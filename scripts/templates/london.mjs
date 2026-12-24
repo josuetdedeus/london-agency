@@ -1,5 +1,5 @@
 // Take one, The Private Office: a printed house book. Spreads, plates, captions, folios.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isPale, isWest, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isWest, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { figure } from "./figures.mjs";
 
 export const id = "london";
@@ -46,12 +46,12 @@ export function home({ houses, lead, pools }) {
   const ours = houses.filter(house => !isWest(house));
   return `<section class="cover" aria-labelledby="cover-title">
   <div class="cover-text">
-    <h1 id="cover-title">Twenty houses, <span class="second">written down plainly</span></h1>
+    <h1 id="cover-title">Twenty<br class="tall-only"> houses,<br> written down<br> plainly</h1>
     <p class="cover-note">Ten in England, ten in Montana and Wyoming. Each has its drawbacks printed beside its price.</p>
     <p class="cover-acts"><a class="act" href="/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask the office</button></p>
     <p class="demo">${DEMO_LABEL}. Every house here is made up.</p>
   </div>
-  ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 1.3, sizes: "(max-width: 800px) 100vw, 70vw" })}
+  ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 0.9, sizes: "(max-width: 800px) 100vw, 50vw" })}
 </section>
 ${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Tell the page what you could pay and why you are moving. It weighs the houses here, on your device. The assistant hears only which ones fit." })}
 <article class="spread spread-a">
@@ -92,23 +92,25 @@ ${group("london", "London and the country")}${group("west", "The West")}`;
 }
 
 /**
- * Each house has its own cover and its own order of plates, set by hand. In an essay a
+ * Each house has its own cover and its own order of plates, set by hand. No cover prints
+ * a word over its plate. "side" and "left" stand the plate beside the title, "tall" is a
+ * door, upright, and "wide" sets the title above a plate at its full shape. In an essay a
  * number is a photograph's place in the set, "+" puts two side by side, "h" sets the
  * house's history beside a plate, and "drawn" is the one fact drawn from the record.
  */
 const ESSAY = {
   "weavers-house": ["tall", "1>2", "drawn", "4h", "3full"],
   "marsh-rectory": ["wide", "1full", "drawn", "2<3", "4h"],
-  "fallow-court": ["over", "2h", "drawn", "1full", "3>4"],
+  "fallow-court": ["left", "2h", "drawn", "1full", "3>4"],
   "long-library": ["side", "drawn", "1full", "2<4", "3h"],
   "tide-house": ["wide", "drawn", "1h", "2<3", "4full", "5mid"],
   "halter-mews": ["side", "1>2", "drawn", "3full", "4h"],
   "lantern-house": ["tall", "1full", "2h", "drawn", "4full", "3mid"],
-  "sallow-hall": ["over", "drawn", "1mid", "2<4", "3h"],
-  "pightle-farm": ["wide", "3h", "1full", "drawn", "2>4"],
-  "narrow-house": ["tall", "drawn", "1>2", "h"],
+  "sallow-hall": ["left", "drawn", "1mid", "2<4", "3h"],
+  "pightle-farm": ["wide", "2h", "1full", "drawn", "3<4"],
+  "narrow-house": ["side", "drawn", "h"],
 };
-const WESTERN = [["over", "1full", "drawn", "2h", "3mid", "4full", "5mid"], ["wide", "drawn", "1>2", "3full", "4h", "5mid"], ["over", "1h", "drawn", "2full", "3<4", "5mid"]];
+const WESTERN = [["left", "1full", "drawn", "2h", "3mid", "4full", "5mid"], ["wide", "drawn", "1>2", "3full", "4h", "5mid"], ["side", "1h", "drawn", "2full", "3<4", "5mid"]];
 
 function essay(house) {
   const west = isWest(house);
@@ -130,20 +132,20 @@ function essay(house) {
   });
   return { cover: plan[0], rows: rows.join("\n") };
 }
-const COVER_RATIO = { side: 1.02, tall: 0.8, over: 1.6, wide: 2 };
+const COVER = { side: [1.05, "58vw"], left: [1.1, "62vw"], tall: [0.8, "38vw"], wide: [1.5, "58vw"] };
 
 export function house({ house, houses, next }) {
   const [first] = house.photos;
   const { cover, rows } = essay(house);
   const size = measure(house);
   return `<article class="house" data-house-page="${house.id}">
-<header class="title-spread cover-${cover}${isPale(house.photos[0]) ? " pale" : ""}">
+<header class="title-spread cover-${cover}" style="--n:${Math.max(...house.name.split(" ").map(word => word.length))};--len:${house.name.length}">
   <div class="title-leaf">${running("Droveway", esc(house.place))}
-    <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length))}">${esc(house.name)}</h1><p class="where">${esc(house.place)}</p>
+    <h1>${esc(house.name)}</h1><p class="where">${esc(house.place)}</p>
     <p class="price">${money(house.price)}</p><p class="line">${esc(house.line)}</p>
     <p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/compare/?a=${house.id}">Set beside another</a><button type="button" class="plain" data-print>Print it</button></p>
     <p class="demo">${PHOTO_NOTE}</p></div>
-  ${plate(first, { cls: "lead", number: 1, eager: true, ratio: COVER_RATIO[cover], sizes: cover === "tall" || cover === "side" ? "(max-width: 800px) 100vw, 54vw" : "100vw" })}
+  ${plate(first, { cls: "lead", number: 1, eager: true, ratio: COVER[cover][0], sizes: `(max-width: 800px) 100vw, ${COVER[cover][1]}` })}
 </header>
 <nav class="tabs" aria-label="On this page"><ul>${[["intro", "House"], ["rooms", "Rooms"], ["record", "Record"], ["worth", "Worth knowing"], ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
 <section class="opening" id="intro" aria-label="Description"><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}</section>

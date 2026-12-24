@@ -1,6 +1,6 @@
 // Take two, The High Country: large quiet photographs, blunt type beside very small type,
 // and an elevation line along the foot of each house that is also its navigation.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isPale, isWest, keyFacts, knocking, mark, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isWest, keyFacts, knocking, mark, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { figure } from "./figures.mjs";
 
 export const id = "west";
@@ -21,7 +21,7 @@ export function shell({ page, houses, site, twin }) {
 ${twin ? `<nav class="switch" aria-label="Office"><a href="${twin}" data-take="london">London</a><a href="/west/" data-take="west" aria-current="true">The West</a></nav>` : ""}
 <dialog class="contents" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title" class="sr">Menu</h2><button type="button" class="close" data-close>Close</button>
-  <div class="menu-photos" aria-hidden="true">${houses.filter(isWest).map(house => `<div data-peek-for="${house.id}">${img(house.photos[0], { ratio: 1.6, sizes: "100vw", widths: [960, 1680], alt: "" })}</div>`).join("")}</div>
+  <div class="menu-photos" aria-hidden="true">${houses.filter(isWest).map(house => `<div data-peek-for="${house.id}">${img(house.photos[0], { ratio: 1, sizes: "46vw", widths: [640, 960, 1280], alt: "" })}</div>`).join("")}</div>
   <nav class="menu-big" aria-label="Houses in the West"><ul>${houses.filter(isWest).map(house => `<li><a href="${url(house)}" data-peek="${house.id}"${page.path === url(house) ? ' aria-current="page"' : ""}>${esc(house.name)}</a></li>`).join("")}</ul></nav>
   <nav class="menu-small" aria-label="Pages"><ul>${[["/west/", "Home"], ["/west/houses/", "All twenty"], ["/west/brief/", "Private brief"], ["/west/compare/", "Compare two"], ["/west/day/", "Plan a day"], ["/west/kept/", "Kept"], ["/west/left/", "What has left this page"], ["/west/colophon/", "Credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul>
   <button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button><span data-options></span></nav>
@@ -60,11 +60,11 @@ const short = (house, key) => fact(house, key)?.split(/[.,;] /)[0].replace(/\.$/
 export function home({ houses, pools }) {
   const get = id => houses.find(house => house.id === id);
   const [hard, dark, snow, small] = ["hard-winter", "dark-timber", "snowline", "small-hours"].map(get);
-  const scene = (house, photo, cls, ratio) => `<article class="scene ${cls}">${frame(photo, { ratio, sizes: "100vw" })}<div class="scene-text"><h2><a href="${url(house)}">${esc(house.name)}</a></h2><p class="tiny">${esc(house.place)}<br>${house.acres.toLocaleString("en-US")} acres deeded<br>${feet(house).toLocaleString("en-US")} feet<br>${money(house.price)}</p><p class="say">${esc(house.line)}</p></div></article>`;
+  const scene = (house, photo, cls, ratio) => `<article class="scene ${cls}">${frame(photo, { ratio, sizes: "100vw" })}<div class="scene-text"><h2><a href="${url(house)}">${esc(house.name)}</a></h2><p class="big">${house.acres.toLocaleString("en-US")} acres<br>${money(house.price)}</p><p class="tiny">${esc(house.place)}<br>${feet(house).toLocaleString("en-US")} feet above the sea</p><p class="say">${esc(house.line)}</p></div></article>`;
   const opener = pools["1622797377969"];
   return `<section class="opener" aria-labelledby="opener-title">
-  <figure class="opener-photo">${img(opener, { ratio: 1.6, eager: true, sizes: "100vw" })}${poolCaption(opener, "First light.")}</figure>
-  <h1 id="opener-title">Ten houses at<br>the end of the road.</h1>
+  <figure class="opener-photo">${img(opener, { eager: true, sizes: "100vw" })}${poolCaption(opener, "First light.")}</figure>
+  <h1 id="opener-title">Ten houses at <span>the end of the road.</span></h1>
   <p class="tiny opener-note">Ten ranches, camps and houses in Montana and Wyoming. Ten more in England. ${DEMO_LABEL}. Every one is made up, and every drawback is written down.</p>
   <p class="opener-acts"><a class="act" href="/west/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask about a house</button></p>
 </section>
@@ -72,18 +72,18 @@ ${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We 
 ${scene(hard, hard.photos[1], "low", 1.6)}
 ${today(get("cottonwood"), "/west/houses/cottonwood/")}
 <section class="heights" aria-labelledby="heights-title"><header><h2 id="heights-title">Where they stand</h2><p class="tiny">Height above the sea, west to east. The higher it is, the longer the winter.</p></header>${ridge(houses)}</section>
-${scene(dark, dark.photos[0], "tall", 1.6)}
+${scene(dark, dark.photos[0], "tall", 1.3)}
 <section class="wild"><figure class="frame half">${img(pools["1711928932404"], { ratio: 1.5, sizes: "(max-width: 800px) 100vw, 62vw" })}${poolCaption(pools["1711928932404"], "A bison waits out the weather.")}</figure>
   <div class="wild-text"><h2>What else lives there</h2><p>Bison stand on the drive at Sage Flat. Grizzly bears use the creek at Lame Horse. Wolves took two calves at Hard Winter in 2025. It is all in the records.</p><p><button type="button" class="act" data-ask="Which houses are in wolf or bear country?">Ask which houses have bears</button></p></div></section>
 ${scene(snow, snow.photos[0], "low", 1.6)}
 <section class="winter" aria-labelledby="winter-title"><header><h2 id="winter-title">Getting in, in January</h2><p class="tiny">The first thing to ask about any house out here.</p></header>
 <table class="winter-table"><thead><tr><th scope="col">House</th><th scope="col">The road</th><th scope="col">Hospital</th></tr></thead><tbody>${houses.filter(isWest).sort((a, b) => feet(b) - feet(a)).map(house => `<tr><th scope="row"><a href="${url(house)}">${esc(house.name)}</a></th><td>${esc(fact(house, "winter"))}</td><td>${esc(short(house, "hospital"))}</td></tr>`).join("")}</tbody></table></section>
-${scene(small, small.photos[0], "tall", 1.5)}
+${scene(small, small.photos[0], "tall", 1.3)}
 <section class="far" aria-labelledby="far-title"><header><h2 id="far-title">The other end of the road</h2><p class="tiny">Ten houses in London and the English country.</p></header><ul class="far-list">${houses.filter(house => !isWest(house)).map(house => `<li><a href="${url(house)}"><span>${esc(house.name)}</span><small>${esc(house.place)}</small></a></li>`).join("")}</ul></section>`;
 }
 
 export function index({ houses }) {
-  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="wall">${houses.filter(house => house.office === office).map((house, i) => `<li class="w${i % 5}" data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: i % 5 === 0 ? 2.1 : 1.45, sizes: i % 5 === 0 ? "100vw" : "(max-width: 700px) 100vw, 50vw", widths: [480, 800, 1200, 1800] })}<span class="wall-name">${esc(house.name)}</span></a><p class="tiny">${esc(house.place)}. ${house.acres ? `${house.acres.toLocaleString("en-US")} acres. ` : ""}${money(house.price)}.</p></li>`).join("")}</ul></section>`;
+  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="wall">${houses.filter(house => house.office === office).map((house, i) => `<li class="w${i % 5}" data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: i % 5 === 0 ? 2.1 : 1.45, sizes: i % 5 === 0 ? "100vw" : "(max-width: 700px) 100vw, 50vw", widths: [480, 800, 1200, 1800] })}<span class="wall-name">${esc(house.name)}</span></a><p class="big">${money(house.price)}${house.acres ? `, ${house.acres.toLocaleString("en-US")} acres` : ""}</p><p class="tiny">${esc(house.place)}</p></li>`).join("")}</ul></section>`;
   return `<header class="page-head"><h1>All twenty</h1><p class="tiny">${DEMO_LABEL}. The prices are made up, like the houses. The photographs are real, and show other places.</p></header>
 <form class="sift form" data-sift aria-label="Sift the houses"><label>Bedrooms, at least<input type="number" name="minBedrooms" min="0" max="12"></label><label>Acres, at least<input type="number" name="minAcres" min="0"></label><label>Price, at most<input name="maxPrice" inputmode="numeric" placeholder="Dollars"></label><input type="hidden" name="currency" value="USD">
 <div class="ticks"><label class="tick"><input type="checkbox" name="water"> Water</label><label class="tick"><input type="checkbox" name="stock"> Livestock</label><label class="tick"><input type="checkbox" name="stepFree"> Level access</label><label class="tick"><input type="checkbox" name="openRoad"> Open road all winter</label></div><button type="reset" class="plain">Clear</button></form>
@@ -110,8 +110,12 @@ const REEL = {
 const ENGLISH = [["1bleed", "2right", "drawn", "3wide", "4mid", "5bleed"], ["drawn", "1wide", "2tall", "3bleed", "4right", "5mid"], ["1mid", "drawn", "2bleed", "3right", "4wide", "5tall"]];
 const SHAPE = { bleed: [2.1, "100vw"], wide: [1.6, "75vw"], mid: [1.5, "60vw"], right: [1.25, "44vw"], tall: [0.8, "44vw"], small: [1.4, "38vw"] };
 
+/** The four openings with quiet, dark ground at the foot of the picture, where a name can stand. */
+const QUIET = ["dark-timber", "small-hours", "lodgepole", "timber-section"];
+
 export function house({ house, houses, next }) {
   const [first] = house.photos;
+  const quiet = QUIET.includes(house.id);
   const west = isWest(house);
   const reel = (west ? REEL[house.id] : ENGLISH[house.name.length % 3]).map(row => {
     if (row === "drawn") return figure(house);
@@ -124,10 +128,10 @@ export function house({ house, houses, next }) {
     : house.facts.slice(0, 4).map(item => [item.label, item.key]);
   const far = west ? [["Town", "town"], ["Air", "airstrip"], ["Hospital", "hospital"]] : [];
   return `<article class="house" data-house-page="${house.id}">
-<header class="hero${isPale(first) ? " pale" : ""}">
-  <figure class="hero-photo">${img(first, { ratio: 1.6, eager: true, sizes: "100vw" })}<figcaption>${esc(first.caption)} ${by(first)}</figcaption></figure>
-  <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length), house.name.length * 0.62).toFixed(1)}">${esc(house.name)}</h1>
-  <div class="hero-foot"><p class="tiny">${esc(house.place)}</p><p class="tiny">${house.acres ? `${house.acres.toLocaleString("en-US")} acres${west ? " deeded" : ""}` : esc(house.period)}</p><p class="tiny">${money(house.price)}</p><p class="tiny demo">${PHOTO_NOTE}</p></div>
+<header class="hero ${quiet ? "over" : west ? "beside" : "beside left"}">
+  <figure class="hero-photo">${img(first, { eager: true, sizes: quiet ? "100vw" : "(max-width: 1000px) 100vw, 68vw" })}<figcaption>${esc(first.caption)} ${by(first)}</figcaption></figure>
+  <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length), house.name.length * 0.62).toFixed(1)};--len:${Math.max(house.name.length, 7)}">${esc(house.name)}</h1>
+  <div class="hero-foot"><p class="big">${house.acres ? `${house.acres.toLocaleString("en-US")} acres<br>` : ""}${money(house.price)}</p><p class="tiny">${esc(house.place)}${house.acres ? "" : `<br>${esc(house.period)}`}</p><p class="tiny demo">${PHOTO_NOTE}</p></div>
 </header>
 <nav class="tabs" aria-label="On this page"><svg class="tabs-line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="land-fill" d="${profile(house)}V60H0z"/><path class="land-far" d="${profile(house)}"/><path class="land-walked" d="${profile(house)}"/></svg><ul>${[["intro", "House"], ["land", west ? "Land" : "Record"], ["rooms", "Rooms"], ["worth", "What is hard"], ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
 <section class="opening" id="intro" aria-label="Description"><p class="line">${esc(house.line)}</p><div><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}<p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/west/compare/?a=${house.id}">Compare it</a><button type="button" class="plain" data-print>Print it</button></p></div></section>

@@ -3,7 +3,7 @@
 import { DEMO_LABEL, dayInWords, money, OFFICES, VIEWING_NOTE } from "../../site/js/agency.js";
 import { AVOID, PLACES, WANTS } from "../../site/js/brief.js";
 import { EXAMPLES, toldSide } from "../../site/js/sides.js";
-import { bounds, measure, planSvg, roomSize, roomsOf } from "../../site/js/plan.js";
+import { bounds, measure, planSvg, planWidth, roomSize, roomsOf } from "../../site/js/plan.js";
 
 export { DEMO_LABEL, measure, money, roomSize, roomsOf };
 export const PHOTO_NOTE = "Demonstration house, not for sale. Photographs show other real homes.";
@@ -79,7 +79,7 @@ export function rooms(house, base) {
   </div>
   <div class="room-list">${levels.map(level => `<section><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button>${room.note ? `<p>${esc(room.note)}</p>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>
   </div>
-  <div class="plans${bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0] < 9 ? " slim" : ""}">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}</figcaption></figure>`).join("")}</div>
+  <div class="plans" style="--wide:${planWidth(bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0], imperial)}px">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}</figcaption></figure>`).join("")}</div>
 </div>`;
 }
 
@@ -155,8 +155,3 @@ export const knocking = () => `<div class="knock" data-knock>
 export const options = (houses, chosen) => ["london", "west"].map(office => `<optgroup label="${OFFICES[office]}">${houses.filter(house => house.office === office).map(house => `<option value="${house.id}"${house.id === chosen ? " selected" : ""}>${esc(house.name)}, ${esc(house.place)}</option>`).join("")}</optgroup>`).join("");
 export { dayInWords, OFFICES };
 
-/** Light photographs need more shade under a title laid across them. */
-export const isPale = photo => {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(photo.tone.slice(i, i + 2), 16));
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.48;
-};

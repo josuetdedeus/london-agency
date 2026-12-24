@@ -81,3 +81,35 @@ The editor read every record in full and sent 225 line edits. Nearly all are in.
 5. **Money in words.** Records now use £ and $ throughout. Diary notes about May are no longer dated April. Western houses have an asking price, and English ones a guide price.
 
 The West's opening line, "The road ends. The land goes on.", was called a poster slogan. It now says "Ten houses at the end of the road."
+
+## An outside review with the real photographs, 24 December 2026
+
+The first look at the site with the photographs loaded. No scores were given. The plans, models, writing and the two identities were called very good. Nine faults, all worked on:
+
+1. **A picture of somebody else's painting** opened The Narrow House. It is gone, and so is a second picture with a painting in it.
+2. **The openings were too dark.** Shade had turned the lower half of every first picture black. London now prints nothing over a picture. The West keeps shade to the bottom third of four dark pictures, behind the name.
+3. **London's first screen was black.** The door now has its own half of the page, whole and unshaded, and the headline stands beside it.
+4. **The rider in The West was covered.** The headline is one line across the horse's legs. The hat, the head and the sun are clear.
+5. **Pale words on snow.** Those names moved onto the dark page.
+6. **Pightle Farm opened on a plain field.** It opens on its timber frame. The field is small.
+7. **Small type in The West was too small.** Captions are 16 pixels at 1440, and price and acreage about 30.
+8. **On a phone the office tab covered London's text.** The foot of the window is now a bar with its own space.
+9. **Sage Flat's first picture shows the park's barn.** Its caption says so.
+
+The same faults were then looked for elsewhere: names over pictures on the West index, home page, menu and next-house links, and small lettering on plans, maps and drawings.
+
+## Round 5: hostile security, accessibility and speed, 24 December 2026
+
+| Security and privacy | Accessibility | Speed | Overall |
+| --- | --- | --- | --- |
+| 8 | 7 | 7 | **8** |
+
+The reviewer attacked a copy of the site with false routers, foreign pages, script in every field and a hostile model. The brief never left the page.
+
+1. **The Tab key wandered out of the assistant** into the page behind it. It now stays until Escape. On a phone the page behind cannot be reached at all.
+2. **A dishonest model could say a viewing was booked after the visitor went back.** The page now writes its own line in the chat: nothing was recorded.
+3. **The names of the houses that fit are still a clue.** This is a real limit, and the site already says so.
+4. **Half a megabyte of assistant arrives with every page.** Fetching it only on demand was tried, and it failed the official check, which needs a running assistant on a page nobody has touched. It still loads last, and at once if somebody reaches for it.
+5. **"Two million bricks" set off the privacy warning.** Counts of things no longer do.
+
+Contrast of words over a truly white photograph could not be measured. After the outside review, no words sit over one.

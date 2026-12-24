@@ -61,9 +61,7 @@
   },
   "questions": ["Would my sofa fit?", "What is next door planning?", "What would it cost to repaint?"],
   "photos": [
-    ["1730991568704", "drawing", "Slate green walls and a brass picture light."],
-    ["1723894960978", "dining", "Black walls, pale floor, yellow chairs."],
-    ["1643233948547", "hall", "The olive wall and the cane cabinet."]
+    ["1723894960978", "dining", "Black walls, pale floor, yellow chairs."]
   ],
   "plan": {
     "north": 0,

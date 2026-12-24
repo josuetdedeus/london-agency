@@ -22,7 +22,7 @@ Made without the owner, who was asleep. Each can be undone.
 
 **The rate of 1.30 dollars to the pound** is fixed for the demonstration and used only to sort houses priced in two currencies.
 
-**No photograph is altered.** They are cropped through the address and shown at full colour. Where words sit on a picture, the page darkens the edge behind them with a gradient, as a caption bar would.
+**No photograph is altered.** They are cropped through the address and shown at full colour. In London no word is ever printed over a picture. In The West words cross a picture on five openings only, where the ground at its foot is dark and quiet, with shade behind the words and none above them.
 
 **Sound is off until pressed.** The music, the rain and the clock were made from scratch by `scripts/sound.py`.
 
@@ -43,3 +43,13 @@ Made without the owner, who was asleep. Each can be undone.
 **The privacy warning waits for an outside AI.** The brief asked for a warning before a private figure is sent. With no AI connected nothing is sent, so the page says that quietly and answers the question.
 
 **Viewings respect the light and the road.** Sunset is worked out from the house's place and the date, with no outside service.
+
+**Two pictures were taken out because they showed paintings.** The challenge bans third-party artwork. `1730991568704` was mostly a framed print. `1643233948547` had a landscape painting on the wall, so it went too. The Narrow House now has one photograph and one drawing. A test keeps both out, and looks for the word "painting" in every description.
+
+**Snow gets no shade.** Snowline and The Old Place open on almost white pictures. Their names stand on the dark page beside or under the picture.
+
+**A national park barn is not the ranch's barn.** Two of Sage Flat's pictures show Grand Teton National Park, and both captions say so.
+
+**Nothing in The West is set under 14 pixels at desktop width,** plans included. Price and acreage are set large. On a phone a wide plan slides sideways and keeps its lettering readable.
+
+**The assistant starts by itself, once the page is quiet.** Fetching it only on demand would save half a megabyte a page, but the official check opens a page, touches nothing and expects a running assistant. It is fetched last, after everything a reader needs.

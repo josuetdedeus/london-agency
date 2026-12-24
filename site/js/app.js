@@ -214,6 +214,7 @@ async function setUpCompare(form) {
       el("div", { class: "versus-plans" }, pair.map((house, i) => plan(house, boxes[i]))),
       el("p", {}, el("button", { type: "button", class: "act", "data-ask": `Compare ${pair[0].name} and ${pair[1].name}` }, "Talk it through with the office")),
     );
+    slides();
   };
   form.addEventListener("change", run);
   form.addEventListener("submit", event => event.preventDefault());
@@ -644,6 +645,9 @@ function setUpOptions() {
   });
 }
 
+/** A plan wider than the window slides, so the keyboard must be able to reach it. */
+const slides = () => $$(".plan-figure").forEach(figure => figure.scrollWidth > figure.clientWidth + 1 ? figure.setAttribute("tabindex", "0") : figure.removeAttribute("tabindex"));
+addEventListener("resize", slides);
 const topMark = () => root.classList.toggle("scrolled", scrollY > innerHeight * 0.7);
 addEventListener("scroll", topMark, { passive: true });
 topMark();
@@ -658,8 +662,9 @@ setUpSound();
 setUpPeeks($("#contents"));
 $("#contents [data-peek-for]")?.classList.add("on");
 setUpPage();
-// The assistant waits until the page is quiet, then gets ready behind its button.
-const later = window.requestIdleCallback ?? (run => setTimeout(run, 1200));
+slides();
+// The assistant waits until the page is quiet, or until somebody reaches for it. It must start
+// by itself: the official check opens the page, touches nothing and expects a running assistant.
 const reopen = (() => {
   try {
     const was = sessionStorage.getItem("office-open");
@@ -670,6 +675,10 @@ const reopen = (() => {
   }
 })();
 if (reopen) office.open();
+for (const reach of ["pointerover", "focusin", "touchstart"]) {
+  addEventListener(reach, event => { if (event.target.closest?.('[data-open="office"], [data-ask]')) office.start(); }, { passive: true });
+}
+const later = window.requestIdleCallback ?? (run => setTimeout(run, 1200));
 const begin = () => later(() => office.start(), { timeout: 4000 });
 if (document.readyState === "complete") begin();
 else addEventListener("load", begin, { once: true });

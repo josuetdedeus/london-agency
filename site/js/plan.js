@@ -243,6 +243,12 @@ function settle(room, wide, tall, swings) {
 }
 
 function label(room, imperial, most, swings) {
+  // A name that will not fit across a passage runs up it.
+  if (room.size[0] < most * 5 && room.size[1] > room.size[0] * 1.6 && Math.max(...room.name.split(" ").map(word => word.length)) * most * 0.56 > room.size[0] * 0.86) {
+    const [x, y] = [round(room.at[0] + room.size[0] / 2 + most * 0.35), round(room.at[1] + room.size[1] / 2)];
+    return `<text x="${x}" y="${y}" transform="rotate(-90 ${x} ${y})" class="plan-name" font-size="${round(Math.min(most, (room.size[1] * 0.9) / (room.name.length * 0.52)))}">${xml(room.name)}</text>`;
+  }
+  const small = imperial ? 1 : 0.9;
   const longest = Math.max(...room.name.split(" ").map(word => word.length));
   const size = round(Math.min(most, Math.max(0.3, (room.size[0] * 0.86) / (longest * 0.56))));
   const words = room.name.split(" ");
@@ -259,7 +265,16 @@ function label(room, imperial, most, swings) {
   const all = roomy ? [...lines, roomSize(room, imperial)] : lines;
   const [cx, cy] = settle(room, Math.max(...all.map(line => line.length)) * size * 0.5, all.length * size * 1.2, swings);
   const top = cy - ((all.length - 1) * size * 1.2) / 2 + size * 0.35;
-  return all.map((line, i) => `<text x="${round(cx)}" y="${round(top + i * size * 1.2)}" class="${i >= lines.length ? "plan-size plan-area" : "plan-name"}" font-size="${i >= lines.length ? round(size * 0.82) : size}">${xml(line)}</text>`).join("");
+  return all.map((line, i) => `<text x="${round(cx)}" y="${round(top + i * size * 1.2)}" class="${i >= lines.length ? "plan-size plan-area" : "plan-name"}" font-size="${i >= lines.length ? round(size * small) : size}">${xml(line)}</text>`).join("");
+}
+
+const PAD = 1.1;
+const lettering = (width, imperial) => Math.max(imperial ? 0.46 : 0.58, Math.min(0.76, width / 44));
+
+/** How many pixels wide a plan must be drawn for its room names to be readable, near 14px. */
+export function planWidth(span, imperial) {
+  const width = span + PAD * 2;
+  return Math.ceil((width / lettering(width, imperial)) * (imperial ? 14.2 : 13.2));
 }
 
 /**
@@ -271,10 +286,10 @@ function label(room, imperial, most, swings) {
 export function planSvg(house, level, { frame, imperial = false, interactive = false, scale = true } = {}) {
   const all = house.plan.levels.flatMap(item => item.rooms);
   const [x0, y0, x1, y1] = frame ?? bounds(all);
-  const pad = 1.1;
+  const pad = PAD;
   const width = x1 - x0 + pad * 2;
   const height = y1 - y0 + pad * 2 + (scale ? 1.4 : 0);
-  const size = Math.max(imperial ? 0.42 : 0.52, Math.min(0.72, width / 46));
+  const size = lettering(width, imperial);
   const out = [];
   const swings = [];
   const walls = layout(level);
@@ -331,15 +346,15 @@ export function planSvg(house, level, { frame, imperial = false, interactive = f
   }
   if (scale) {
     const y = y1 + pad + 0.5;
-    const narrow = x1 - x0 < 14;
+    const narrow = x1 - x0 < 17;
     const slim = x1 - x0 < 9;
     const unit = slim && !imperial ? 1 : (imperial ? 0.3048 * 10 : 5) / (narrow ? 2 : 1);
-    const count = 2;
+    const count = slim ? 1 : 2;
     out.push(`<path class="plan-scale" d="M${x0} ${y}h${round(unit * count)}M${x0} ${y - 0.2}v.4M${round(x0 + unit)} ${y - 0.2}v.4M${round(x0 + unit * count)} ${y - 0.2}v.4"/>`);
-    out.push(`<text class="plan-size" text-anchor="start" style="text-anchor:start" x="${round(x0 + unit * count + 0.4)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">${imperial ? (narrow ? "10 ft" : "20 feet") : (slim ? "2 m" : narrow ? "5 m" : "10 metres")}</text>`);
+    out.push(`<text class="plan-size" text-anchor="start" style="text-anchor:start" x="${round(x0 + unit * count + 0.4)}" y="${round(y + 0.2)}" font-size="${round(size * (imperial ? 1 : 0.9))}">${imperial ? (narrow ? "10 ft" : "20 feet") : (slim ? "2 m" : narrow ? "5 m" : "10 metres")}</text>`);
     const nx = x1 - 0.5;
-    out.push(`<g transform="translate(${round(nx)} ${round(y)}) rotate(${house.plan.north ?? 0})"><path class="plan-north" d="M0 .5V-.6M-.22 -.25L0 -.6L.22 -.25"/></g><text class="plan-size" x="${round(nx - 0.9)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">N</text>`);
+    out.push(`<g transform="translate(${round(nx)} ${round(y)}) rotate(${house.plan.north ?? 0})"><path class="plan-north" d="M0 .5V-.6M-.22 -.25L0 -.6L.22 -.25"/></g><text class="plan-size" x="${round(nx - 0.9)}" y="${round(y + 0.2)}" font-size="${round(size * (imperial ? 1 : 0.9))}">N</text>`);
   }
   const names = level.rooms.filter(room => room.kind !== "stair").map(room => room.name).join(", ");
-  return `<svg class="plan" viewBox="${round(x0 - pad)} ${round(y0 - pad)} ${round(width)} ${round(height)}" role="img" aria-label="${xml(`${level.name} plan of ${house.name}: ${names}.`)}">${out.join("")}</svg>`;
+  return `<svg class="plan" style="--wide:${planWidth(x1 - x0, imperial)}px" viewBox="${round(x0 - pad)} ${round(y0 - pad)} ${round(width)} ${round(height)}" role="img" aria-label="${xml(`${level.name} plan of ${house.name}: ${names}.`)}">${out.join("")}</svg>`;
 }

@@ -94,7 +94,7 @@ test("private figures in a chat message are caught, and ordinary questions are n
   for (const text of ["We can go to £4.2m", "my budget is tight", "up to 6 million dollars", "around 750k", "we could afford it", "after my divorce", "I have 3,500,000 pounds", "leaving after a long illness", "about two million to spend", "we are divorcing", "my wife left me", "one and a half million at most"]) {
     assert.ok(looksPrivate(text, brief).length, text);
   }
-  for (const text of ["Which houses have three bedrooms?", "Has The Tide House ever flooded?", "What happened in the 2021 fire?", "Is the road open in January 2027?", "Compare Hard Winter Ranch and The Old Place", "Do the nine thousand books stay?"]) {
+  for (const text of ["Which houses have three bedrooms?", "Has The Tide House ever flooded?", "What happened in the 2021 fire?", "Is the road open in January 2027?", "Compare Hard Winter Ranch and The Old Place", "Do the nine thousand books stay?", "Does the wall have 2 million bricks?", "Are all 4,180 acres deeded?"]) {
     assert.deepEqual(looksPrivate(text, brief), [], text);
   }
 });

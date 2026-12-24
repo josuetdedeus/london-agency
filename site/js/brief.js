@@ -92,7 +92,10 @@ export function told(brief, houses) {
 }
 
 const MONEY = /(?:[£$€]\s?\d[\d,.]*\s?(?:k|m|bn|mil|million|thousand)?\b)|(?:\b\d[\d,.]*\s?(?:k|m|mil|million|thousand|grand)\b)|(?:\b\d{1,3}(?:,\d{3}){1,3}\b\s?(?:pounds|dollars|gbp|usd)?)|(?:\b\d+(?:\.\d+)?\s?(?:pounds|dollars|gbp|usd|quid)\b)|(?:\b\d{6,9}\b)/gi;
-const WORDED = /\b(?:(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|half a|a couple of|several|few)[\s-]+(?:and a half[\s-]+)?(?:hundred[\s-]+)?(?:thousand|million|mil|billion))\b(?!\s+(?:acres|books|years|miles|feet|people|visitors))/gi;
+const WORDED = /\b(?:(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|half a|a couple of|several|few)[\s-]+(?:and a half[\s-]+)?(?:hundred[\s-]+)?(?:thousand|million|mil|billion))\b/gi;
+/** A count of something is not a figure anybody is hiding. */
+const COUNTED = /^\s*(?:acres?|books?|bricks?|years?|miles?|feet|foot|ft|met(?:re|er)s?|sq|square|people|visitors?|cattle|cows|head|trees|tiles|stitches|gallons?|litres?|tonnes?)\b/i;
+const figures = (text, pattern) => [...text.matchAll(pattern)].filter(match => /[£$€]|pounds|dollars|gbp|usd|quid/i.test(match[0]) || !COUNTED.test(text.slice(match.index + match[0].length))).map(match => match[0]);
 const LIFE = /\b(?:divorc\w*|redundan\w*|bankrupt\w*|laid off|terminal(?:ly)? ill\w*|cancer|pregnan\w*|widow\w*)\b|\b(?:my|our) (?:ex|late)[- ]?(?:wife|husband|partner)\b|\bmy (?:wife|husband|partner) (?:left|is leaving|died|has left)\b|\bwe (?:are|have) (?:separat\w+|split)\b|\b(?:my|our|his|her|their)\s+(?:budget|ceiling|limit|divorce|inheritance|salary|income|bonus|net worth|savings|trust|diagnosis|illness|separation)\b|\b(?:can|could|can't|cannot)\s+afford\b|\b(?:going|been) through (?:a |my )?divorce\b/gi;
 
 const digits = text => String(text).replace(/(\d)[,\s](?=\d{3}\b)/g, "$1");
@@ -133,6 +136,6 @@ export function leaks(text, brief) {
 
 /** What in a chat message looks private, so the page can ask before it is sent. */
 export function looksPrivate(text, brief) {
-  const found = [...(String(text).match(MONEY) ?? []), ...(String(text).match(WORDED) ?? []), ...(String(text).match(LIFE) ?? [])].map(part => part.trim());
+  const found = [...figures(String(text), MONEY), ...figures(String(text), WORDED), ...(String(text).match(LIFE) ?? [])].map(part => part.trim());
   return [...new Set([...found, ...leaks(text, brief)])];
 }

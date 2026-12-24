@@ -20,7 +20,10 @@ img { display: block !important; width: 100% !important; height: auto !important
 /* First sheet: the picture, the name, the price. */
 .title-spread, .hero { break-after: page; }
 .title-spread { display: flex !important; flex-direction: column-reverse; justify-content: flex-end; }
-.title-spread .plate, .hero-photo { position: static !important; }
+.title-spread .plate, .hero-photo { position: static !important; contain: none !important; width: 100% !important; height: auto !important; padding: 0 !important; }
+.title-leaf { height: auto !important; }
+.hero h1 { margin-left: 0 !important; padding-left: 0 !important; }
+.plan { min-width: 0 !important; }
 .title-spread img, .hero-photo img { height: 138mm !important; }
 .title-leaf .running { display: none !important; }
 .hero-foot { display: block !important; position: static !important; padding: 0 !important; }

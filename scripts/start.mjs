@@ -51,9 +51,14 @@ export async function serve({ port = 4173, host = "127.0.0.1", site = SITE } = {
         rule.headers.forEach(([name, value]) => response.setHeader(name, value));
       }
     }
+    if (request.method === "OPTIONS") {
+      response.writeHead(204, { Allow: "GET, HEAD, OPTIONS" }).end();
+      return;
+    }
     response.setHeader("Cache-Control", "no-cache");
     let status = 200;
     try {
+      if (path === "/_headers") throw new Error("The host keeps this file to itself");
       if ((await stat(file)).isDirectory()) {
         if (!path.endsWith("/")) {
           response.writeHead(308, { Location: `${path.replace(/^[\/\\]+/, "/")}/` }).end();
@@ -70,7 +75,7 @@ export async function serve({ port = 4173, host = "127.0.0.1", site = SITE } = {
     // Safari will not play a sound file unless it can ask for part of it.
     const range = status === 200 && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
     response.setHeader("Content-Type", types[extname(file)] ?? "application/octet-stream");
-    if (range && Number(range[1]) < body.length) {
+    if (range && Number(range[1]) < body.length && (!range[2] || Number(range[2]) >= Number(range[1]))) {
       const last = Math.min(Number(range[2] || body.length - 1), body.length - 1);
       response.writeHead(206, { "Content-Range": `bytes ${range[1]}-${last}/${body.length}` });
       response.end(body.subarray(Number(range[1]), last + 1));

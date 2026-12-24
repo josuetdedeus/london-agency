@@ -141,7 +141,7 @@ th { font-weight: inherit; }
 .map-stop { fill: var(--ink); }
 .map-other { fill: var(--dim); opacity: 0.6; }
 .map-name, .map-miles { fill: var(--ink); font-family: var(--text); font-size: 21px; }
-.map-miles { font-size: 16px; fill: var(--dim); }
+.map-miles { font-size: 18px; fill: var(--dim); }
 .map-scale { fill: none; stroke: var(--dim); }
 
 /* Dialogs */
@@ -183,6 +183,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 #agent-app :is(.ns-w-btn, .ns-w-choice, .ns-consent-actions button) { border-radius: 0; font: inherit; background: var(--ink); color: var(--ground); }
 #agent-app .ns-inputbar input:focus-visible { outline-offset: 0; }
 #agent-app .ns-chat > details { font-size: var(--small); color: var(--dim); }
+.office-word { border-block: 1px solid var(--rule-strong); padding: 12px 0; margin: 12px 0; }
 .office-start button { width: 100%; min-height: 48px; padding: 11px 0; border-top: 1px solid var(--rule); line-height: 1.35; }
 .office-start li:last-child button { border-bottom: 1px solid var(--rule); }
 .office-start button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
@@ -224,13 +225,15 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 .f-wood { fill: var(--raised); }
 .f-cut { stroke: var(--ground); stroke-width: 1.6; }
 .f-word { fill: var(--dim); font-size: 19px; stroke: none; }
-.drawn-art.wait { opacity: 1; transform: none; clip-path: inset(-4% 100% -4% -1%); }
-.drawn-art.wait.seen { clip-path: inset(-4% -1% -4% -1%); transition: clip-path 3.2s cubic-bezier(0.3, 0.1, 0.2, 1); }
+.drawn-art.wait { opacity: 1; transform: none; clip-path: inset(-4% 100% -16% -1%); }
+.drawn-art.wait.seen { clip-path: inset(-4% -1% -16% -1%); transition: clip-path 3.2s cubic-bezier(0.3, 0.1, 0.2, 1); }
 @media (prefers-reduced-motion: no-preference) {
   .f-tide { animation: tide 16s ease-in-out infinite alternate; }
 }
 @keyframes tide { from { transform: translateY(26px); } to { transform: translateY(-46px); } }
-@media (max-width: 800px) { .f-word { font-size: 40px; } .f-line, .f-faint { stroke-width: 2; } .f-mark, .f-dash, .dashed { stroke-width: 4; } .f-bold { stroke-width: 9; } }
+@media (max-width: 1100px) { .f-word { font-size: 23px; } .day-plan { grid-template-columns: minmax(0, 1fr) !important; } .day-map { position: static !important; } }
+@media (max-width: 1000px) { .versus-plans { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 800px) { .f-word { font-size: 46px; transform: translateY(24px); } .f-line, .f-faint { stroke-width: 2; } .f-mark, .f-dash, .dashed { stroke-width: 4; } .f-bold { stroke-width: 9; } }
 
 /* The room chosen in the model, set on the corner of the stage */
 .stage { position: relative; }
@@ -249,8 +252,9 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 
 /* Small plans keep the room names; the sizes are in the list beside them */
 .plan-figure { container-type: inline-size; }
+/* On a phone a plan keeps its lettering at a size you can read, and slides sideways if it must. */
+@media (max-width: 800px) { .plan-figure { overflow-x: auto; scrollbar-width: thin; } .plan-figure .plan { min-width: var(--wide); } .plan-figure figcaption { position: sticky; left: 0; width: max-content; } .map-name { font-size: 27px; } .map-miles { font-size: 26px; } }
 @container (max-width: 480px) { .plan-area { display: none; } }
-@media (min-width: 1100px) { .plans.slim { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: 18px; } }
 
 /* The two sides of a private brief */
 .side h3 { font-size: 1em; }
@@ -258,9 +262,9 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 .hears { list-style: none; padding: 0; margin: 0; }
 .hears em { font-style: inherit; }
 .hears strong { display: block; font-weight: inherit; }
-.side pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; max-height: 320px; overflow: auto; }
+.side pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; max-height: 320px; overflow: auto; }
 .side-acts, .cover-acts, .opener-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
-.knock pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; max-height: 60vh; overflow: auto; padding: 18px; margin-top: 14px; }
+.knock pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5; max-height: 60vh; overflow: auto; padding: 18px; margin-top: 14px; }
 .knock-call { font: 14px/1.6 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 .knock [aria-current="true"] { color: var(--ember); }
 

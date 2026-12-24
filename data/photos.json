@@ -416,24 +416,6 @@
    "tone": "#2a1d0a",
    "house": "sallow-hall"
   },
-  "1730991568704": {
-   "url": "https://images.unsplash.com/photo-1730991568704-7456621bb75a",
-   "by": "@the_knurled_project",
-   "credit": "https://unsplash.com/@the_knurled_project",
-   "alt": "Slate green wall, brass picture light, candle.",
-   "ratio": 1.58,
-   "tone": "#747883",
-   "house": "narrow-house"
-  },
-  "1643233948547": {
-   "url": "https://images.unsplash.com/photo-1643233948547-b0fbb4368089",
-   "by": "@priscilladupreez",
-   "credit": "https://unsplash.com/@priscilladupreez",
-   "alt": "Olive wall, landscape painting, cane cabinet.",
-   "ratio": 1.5,
-   "tone": "#4c3f2c",
-   "house": "narrow-house"
-  },
   "1723894960978": {
    "url": "https://images.unsplash.com/photo-1723894960978-3f1e1cead774",
    "by": "@claybanks",
@@ -825,7 +807,7 @@
    "url": "https://images.unsplash.com/photo-1778704904143-23ee6279096a",
    "by": "@samuelqyx",
    "credit": "https://unsplash.com/@samuelqyx",
-   "alt": "Teton peaks in gold light.",
+   "alt": "Teton peaks in gold light, with an old barn low on the left.",
    "ratio": 1.5,
    "tone": "#4c4241",
    "house": "sage-flat"

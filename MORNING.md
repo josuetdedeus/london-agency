@@ -4,14 +4,14 @@
 
 **Finished.** Both designs and all twenty houses, with plans, timber models, records, drawbacks, a diary for each season, a page for the solicitor and viewing forms. The private brief, live on both home pages. Comparison, day planner, kept houses, and the record of what has left the page. The assistant, with and without a key. A page where anyone can try the questions other sites may ask. The official check passes. Sound for both sides, off until pressed. A kit for other agencies in `community/`.
 
-**Scores so far, as given.** Design juror: London 6.7, The West 6.9. Challenge judge: 6.1. Buyer with old money: 5. Copy editor: 6.5. Every fault they named has been worked on since, and no one has scored the result again yet. The full log is in `JUDGING.md`.
+**Scores so far, as given.** Design juror: London 6.7, The West 6.9. Challenge judge: 6.1. Buyer with old money: 5. Copy editor: 6.5. Security, accessibility and speed: 8. Your nine points with the real photographs are done. The full log is in `JUDGING.md`.
 
 **The stronger design: The West,** narrowly. Its large type and empty space are harder to mistake for another agency's site, and it depends less on ornament. London reads better on a long page.
 
 **Not finished.** No real AI model has answered a question yet, because this machine had no key and no route to one.
 
 **Please check on your computer**
-1. The photographs. This machine could not load them, so every crop was judged with a plain stand-in. Look at the first picture on each house page, and at words that sit on pictures in The West.
+1. The photographs. This machine cannot load them, so crops were set from your notes. Look first at both home pages, then Dark Timber, Small Hours, Lodgepole Camp and Timber Section in The West, where the name still crosses the foot of the picture. I also took out a second picture of The Narrow House (`1643233948547`), because its description names a landscape painting.
 2. The assistant with your own key. Try "What is wrong with Lantern House?" and "Match my private brief".
 3. **The music is a draft.** It is original, made by code: a slow guitar, wind and a stove. Listen before you keep it. To replace it, put another file at `site/sound/west.m4a`.
 

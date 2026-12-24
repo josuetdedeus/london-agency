@@ -26,8 +26,26 @@ export class Office {
         this.warn.querySelector("button")?.click();
       } else if (event.key === "Escape") {
         this.close();
+      } else if (event.key === "Tab") {
+        this.keepFocus(event);
       }
     });
+  }
+
+  /** The panel covers part of the page, so the Tab key goes round inside it. Escape leaves. */
+  keepFocus(event) {
+    const within = this.warn.hidden ? this.panel : this.warn;
+    const stops = [...within.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex='0']")].filter(item => !item.disabled && item.checkVisibility?.({ visibilityProperty: true }) !== false && item.getClientRects().length);
+    const [first, last] = [stops[0], stops.at(-1)];
+    if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
+  }
+
+  /** On a phone the panel is the whole window, so nothing behind it can be reached. */
+  cover(on) {
+    document.querySelectorAll("body > .skip, body > .head, body > .switch, body > main, body > .foot").forEach(part => { part.inert = on && innerWidth <= 800; });
   }
 
   /** Start the runtime. Safe to call often: it starts once. */
@@ -153,6 +171,7 @@ export class Office {
     if (!this.panel.contains(document.activeElement)) this.last = document.activeElement;
     this.panel.hidden = false;
     document.documentElement.classList.add("office-open");
+    this.cover(true);
     requestAnimationFrame(() => this.panel.classList.add("on"));
     this.start().then(engine => {
       const input = document.querySelector("#ns-input");
@@ -172,6 +191,7 @@ export class Office {
   close() {
     this.panel.classList.remove("on");
     document.documentElement.classList.remove("office-open");
+    this.cover(false);
     setTimeout(() => {
       if (!this.panel.classList.contains("on")) this.panel.hidden = true;
     }, 450);
@@ -196,6 +216,10 @@ export class Office {
       throw new Error(check.reason);
     }
     const yes = await askToConfirm({ ...VIEWING_WORDS, details: viewingDetails(check.viewing) });
+    if (!yes) {
+      // Said by the page, whatever the model goes on to say.
+      document.querySelector("#ns-msgs")?.append(el("p", { class: "office-word" }, "From this page: you went back, so nothing was recorded and no viewing was requested."));
+    }
     document.querySelector("#ns-input")?.focus();
     return yes;
   }

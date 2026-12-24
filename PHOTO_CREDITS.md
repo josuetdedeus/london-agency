@@ -53,8 +53,6 @@ This file is written by scripts/pages.mjs from data/photos.json. The site's own 
 | Sallow Hall | [@claybanks](https://unsplash.com/@claybanks) | Red-brown shelves full of books. | https://images.unsplash.com/photo-1777896067223-9990008a07d7 |
 | Sallow Hall | [@bridjett_renae_photography](https://unsplash.com/@bridjett_renae_photography) | Silver tea service at a tall window. | https://images.unsplash.com/photo-1657639398998-f1a0463c859f |
 | Sallow Hall | [@bridjett_renae_photography](https://unsplash.com/@bridjett_renae_photography) | Carved landing, beams and a chandelier. | https://images.unsplash.com/photo-1657639404987-510d15b6184a |
-| The Narrow House | [@the_knurled_project](https://unsplash.com/@the_knurled_project) | Slate green wall, brass picture light, candle. | https://images.unsplash.com/photo-1730991568704-7456621bb75a |
-| The Narrow House | [@priscilladupreez](https://unsplash.com/@priscilladupreez) | Olive wall, landscape painting, cane cabinet. | https://images.unsplash.com/photo-1643233948547-b0fbb4368089 |
 | The Narrow House | [@claybanks](https://unsplash.com/@claybanks) | Black dining room, pale floor, yellow chairs. | https://images.unsplash.com/photo-1723894960978-3f1e1cead774 |
 | Snowline | [@ahmetyuksek](https://unsplash.com/@ahmetyuksek) | Large log house under snow, white forest behind. | https://images.unsplash.com/photo-1765253702602-d0e628a3d575 |
 | Snowline | [@claybanks](https://unsplash.com/@claybanks) | Stone fireplace, leather sofas, timber ceiling. | https://images.unsplash.com/photo-1680703486830-1b5af60635d7 |
@@ -98,7 +96,7 @@ This file is written by scripts/pages.mjs from data/photos.json. The site's own 
 | The Old Place | [@hansphoto](https://unsplash.com/@hansphoto) | View through the doorway to the stove. | https://images.unsplash.com/photo-1631941392209-70cad44ecfb7 |
 | The Old Place | [@hansphoto](https://unsplash.com/@hansphoto) | Timber kitchen and stove. | https://images.unsplash.com/photo-1631555542605-877a63b6e3a6 |
 | The Old Place | [@hansphoto](https://unsplash.com/@hansphoto) | Bed against a warm timber wall. | https://images.unsplash.com/photo-1631805991633-eb01749753af |
-| Sage Flat | [@samuelqyx](https://unsplash.com/@samuelqyx) | Teton peaks in gold light. | https://images.unsplash.com/photo-1778704904143-23ee6279096a |
+| Sage Flat | [@samuelqyx](https://unsplash.com/@samuelqyx) | Teton peaks in gold light, with an old barn low on the left. | https://images.unsplash.com/photo-1778704904143-23ee6279096a |
 | Sage Flat | [@alexmoliski](https://unsplash.com/@alexmoliski) | Big cloud over a farm at dusk. | https://images.unsplash.com/photo-1720881013056-80fb97cb3763 |
 | Sage Flat | [@amyjoyhumphries](https://unsplash.com/@amyjoyhumphries) | Log room, stone hearth and a small Christmas tree. | https://images.unsplash.com/photo-1576536423721-d68a48c8ffd8 |
 | Sage Flat | [@matreding](https://unsplash.com/@matreding) | Almost dark log room, one window and a stove. | https://images.unsplash.com/photo-1788888883026-1d7db35b9784 |

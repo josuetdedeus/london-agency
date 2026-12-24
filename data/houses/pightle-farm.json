@@ -61,11 +61,11 @@
   },
   "questions": ["Will I hit my head?", "Who farms the land?", "What would the barn let me build?"],
   "photos": [
-    ["1790685648198", "", "The farm from above, in June haze."],
     ["1693728587126", "hall", "The hall frame, and the log basket."],
     ["1676250747639", "kitchen", "The kitchen hearth, table half laid."],
     ["1783799651593", "stair-g", "The oak stair."],
-    ["1597076845776", "parlour", "The copper table by the parlour fire."]
+    ["1597076845776", "parlour", "The copper table by the parlour fire."],
+    ["1790685648198", "", "The fields in June haze."]
   ],
   "plan": {
     "north": 0,
