@@ -84,7 +84,18 @@ ${scene(small, small.photos[0], "tall", 1.3)}
 }
 
 export function index({ houses }) {
-  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="wall">${houses.filter(house => house.office === office).map((house, i) => `<li class="w${i % 5}" data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: i % 5 === 0 ? 2.1 : 1.45, sizes: i % 5 === 0 ? "100vw" : "(max-width: 700px) 100vw, 50vw", widths: [480, 800, 1200, 1800] })}<span class="wall-name">${esc(house.name)}</span></a><p class="big">${money(house.price)}${house.acres ? `, ${house.acres.toLocaleString("en-US")} acres` : ""}</p><p class="tiny">${esc(house.place)}</p></li>`).join("")}</ul></section>`;
+  // The wide places on the wall go to pictures with light in them.
+  const hung = office => {
+    const list = houses.filter(house => house.office === office);
+    for (const i of [0, 5]) {
+      if (isNight(list[i].photos[0])) {
+        const swap = list.findIndex((house, at) => at > i && at !== 5 && !isNight(house.photos[0]));
+        [list[i], list[swap]] = [list[swap], list[i]];
+      }
+    }
+    return list;
+  };
+  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="wall">${hung(office).map((house, i) => `<li class="w${i % 5}" data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: i % 5 === 0 ? 2.1 : 1.45, sizes: i % 5 === 0 ? "100vw" : "(max-width: 700px) 100vw, 50vw", widths: [480, 800, 1200, 1800] })}<span class="wall-name">${esc(house.name)}</span></a><p class="big">${money(house.price)}${house.acres ? `, ${house.acres.toLocaleString("en-US")} acres` : ""}</p><p class="tiny">${esc(house.place)}</p></li>`).join("")}</ul></section>`;
   return `<header class="page-head"><h1>All twenty</h1><p class="tiny">${DEMO_LABEL}. The prices are made up, like the houses. The photographs are real, and show other places.</p></header>
 <form class="sift form" data-sift aria-label="Sift the houses"><label>Bedrooms, at least<input type="number" name="minBedrooms" min="0" max="12"></label><label>Acres, at least<input type="number" name="minAcres" min="0"></label><label>Price, at most<input name="maxPrice" inputmode="numeric" placeholder="Dollars"></label><input type="hidden" name="currency" value="USD">
 <div class="ticks"><label class="tick"><input type="checkbox" name="water"> Water</label><label class="tick"><input type="checkbox" name="stock"> Livestock</label><label class="tick"><input type="checkbox" name="stepFree"> Level access</label><label class="tick"><input type="checkbox" name="openRoad"> Open road all winter</label></div><button type="reset" class="plain">Clear</button></form>

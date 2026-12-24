@@ -168,7 +168,7 @@
 .lead figcaption { padding: 12px var(--margin) 16px 0; }
 .plate-no { font-style: italic; }
 /* A photograph nearly as dark as the board is tipped on to a leaf of paper, so it has an edge and some light round it. */
-.mount { --ink: var(--sheet-ink); --dim: var(--sheet-dim); background: var(--sheet); color: var(--ink); padding: clamp(18px, 2.4vw, 46px) clamp(18px, 2.4vw, 46px) 14px; }
+.mount { --focus: var(--sheet-ink); --ink: var(--sheet-ink); --dim: var(--sheet-dim); background: var(--sheet); color: var(--ink); padding: clamp(18px, 2.4vw, 46px) clamp(18px, 2.4vw, 46px) 14px; }
 .cover-plate.mount, .title-spread .lead.mount { --mat: clamp(18px, 2.4vw, 46px); padding: calc(var(--head) + var(--mat)) var(--mat) 12px; }
 .cover-wide .lead.mount { padding: var(--mat) var(--mat) 12px !important; }
 .mount a { text-decoration-color: currentColor; }
@@ -300,6 +300,8 @@ section > h2:has(+ .gallery) { font-style: italic; color: var(--dim); font-size:
 .gallery li:nth-child(4n + 4) { grid-column: 6 / 13; }
 .gallery a { text-decoration: none; display: block; overflow: hidden; }
 .gallery img { width: 100%; }
+.gallery .tipped { padding: clamp(12px, 1.3vw, 24px); background: var(--sheet) !important; }
+.confirm, .offline { --focus: var(--sheet-ink); }
 .gallery .entry-name { display: block; padding: 16px 0 6px; font-size: clamp(27px, 2.6vw, 46px); }
 .gallery a:hover .entry-name { font-style: italic; transform: none; }
 .gallery p { color: var(--dim); }
@@ -360,7 +362,7 @@ main:has(.house) + .foot { margin-top: 0; }
 .foot-sound { align-self: end; grid-row: 2; }
 
 /* The office: a sheet of paper laid on the book */
-.office { top: 0; right: 0; bottom: 0; width: min(560px, 100vw); padding: 26px 36px 18px; transform: translateX(102%); transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.15, 1); }
+.office { --focus: var(--sheet-ink); top: 0; right: 0; bottom: 0; width: min(560px, 100vw); padding: 26px 36px 18px; transform: translateX(102%); transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.15, 1); }
 .office.on { transform: none; }
 .office h2 { font-size: 2.1em; line-height: 1.1; }
 .office-note { padding: 6px 0 12px; font-style: italic; border-bottom: 1px solid var(--rule-strong); }
