@@ -1,0 +1,93 @@
+{
+  "id": "hard-winter", "name": "Hard Winter Ranch", "office": "west",
+  "place": "Paradise Valley, Montana", "region": "Montana", "country": "United States", "coords": [45.38, -110.65],
+  "built": 1911, "period": "Log house 1911, wing 2008", "type": "Cattle ranch",
+  "price": { "amount": 38500000, "currency": "USD" }, "tenure": "Fee simple",
+  "line": "A log house, 340 cows, and the county plow stops at the second gate.",
+  "intro": "The first winter here killed most of the herd, and they named the place for it. The log house faces the mountains across a mile of hay meadow. Its kitchen stove has not been cold since October. Cattle come down to the feed ground at first light. By four the snow goes pink, and then blue.",
+  "history": "Homesteaded in 1887. The log house dates from 1911. The present owners bought in 1974 and added the south wing in 2008.",
+  "facts": [
+    { "key": "deeded", "label": "Deeded land", "value": "4,180 acres", "source": "Title file", "date": "2026-05" },
+    { "key": "leased", "label": "Leased land", "value": "6,300 acres of Forest Service allotment, and 640 acres of state lease. Both are permissions, not ownership.", "source": "Lease file", "date": "2026-05" },
+    { "key": "water", "label": "Water rights", "value": "Seven irrigation rights, the oldest dated 1889, for 410 acres of hay", "source": "Water file", "date": "2026-04" },
+    { "key": "creek", "label": "Creek", "value": "2.3 miles of Widow Creek, both banks", "source": "Measured survey", "date": "2026-06" },
+    { "key": "elevation", "label": "Elevation", "value": "5,240 feet at the house, 8,100 at the top fence", "source": "Measured survey", "date": "2026-06" },
+    { "key": "winter", "label": "Winter road", "value": "County plows to the second gate. The last 1.4 miles are yours.", "source": "Owner's statement", "date": "2026-06" },
+    { "key": "town", "label": "Nearest town", "value": "Livingston, 31 miles", "source": "Agency visit", "date": "2026-06" },
+    { "key": "airstrip", "label": "Air", "value": "Livingston airfield, 38 miles. Bozeman airport, 62 miles.", "source": "Agency visit", "date": "2026-06" },
+    { "key": "hospital", "label": "Hospital", "value": "Livingston, 32 miles", "source": "Agency visit", "date": "2026-06" },
+    { "key": "stock", "label": "Livestock", "value": "340 cow-calf pairs and 14 horses. The herd is not in the price.", "source": "Owner's statement", "date": "2026-06" },
+    { "key": "fence", "label": "Fencing", "value": "26 miles, four-strand wire. About a fifth needs new posts.", "source": "Agency visit", "date": "2026-06" },
+    { "key": "wildlife", "label": "Seen here", "value": "Elk from November, mule deer, moose on the creek, grizzly bear in spring", "source": "Owner's statement", "date": "2026-06" },
+    { "key": "buildings", "label": "Buildings", "value": "Hay barn, horse barn, calving shed and two staff houses", "source": "Agency visit", "date": "2026-06" },
+    { "key": "heating", "label": "Heating", "value": "Propane boiler, two wood stoves, standby generator", "source": "Agency visit", "date": "2026-06" },
+    { "key": "access", "label": "Level access", "value": "One step to the porch. Two bedrooms on the ground floor.", "source": "Agency visit", "date": "2026-06" }
+  ],
+  "worth": [
+    { "text": "Someone must be here every day of the year. The manager and one hand live on the place, and calving in March takes four.", "source": "Owner's statement", "date": "2026-06" },
+    { "text": "Wolves took three calves in 2024 and two in 2025. Grizzly bears cross the upper pasture each spring.", "source": "Ranch log", "date": "2025-12" },
+    { "text": "Wind closes the highway to Livingston for a few hours at a time most winters. Drifts can shut the ranch road for two days.", "source": "Owner's statement", "date": "2026-06" },
+    { "text": "The timber above the house has not been thinned since 1998. The wildfire insurer has asked for a cleared strip by 2027.", "source": "Insurance letter", "date": "2026-02" }
+  ],
+  "neighbourhood": "The Absarokas stand to the east and the Yellowstone River runs down the middle. Livingston has a rail yard, good bookshops and a hardware store that opens at seven. This valley is homeland of the Apsáalooke, the Crow people, whose nation is east of here today.",
+  "traits": { "garden": true, "quiet": true, "study": true, "parking": true, "land": true, "stepFree": false, "listed": false, "attached": false, "needsWork": true, "remote": true, "modern": false, "water": true, "winterRoad": true, "predators": true, "stock": true },
+  "questions": ["Who runs it when I am away?", "How often do wolves take calves?", "What does the leased land mean?"],
+  "photos": [
+    { "id": "front", "view": "exterior", "shape": "wide", "caption": "The log house and the hay meadow, looking east." },
+    { "id": "porch", "view": "porch", "shape": "tall", "caption": "The long porch, where the day starts." },
+    { "id": "great", "view": "great", "shape": "wide", "caption": "The main room, built in 1911." },
+    { "id": "kitchen", "view": "kitchen", "shape": "wide", "caption": "The kitchen and its stove." },
+    { "id": "land", "view": "land", "shape": "wide", "caption": "Barns, creek and the timber above." },
+    { "id": "bed", "view": "bed-1", "shape": "tall", "caption": "The east bedroom at first light." }
+  ],
+  "plan": {
+    "north": 90,
+    "levels": [
+      { "name": "Ground floor", "height": 3.0,
+        "rooms": [
+          { "id": "porch", "name": "Porch", "kind": "outside", "at": [0, -3], "size": [15, 3], "note": "Fifteen metres of it, facing the mountains." },
+          { "id": "great", "name": "Main room", "kind": "living", "at": [0, 0], "size": [9.4, 7.4], "note": "Hewn logs, a river-stone chimney, and the first floor of the 1911 house." },
+          { "id": "kitchen", "name": "Kitchen", "kind": "living", "at": [9.4, 0], "size": [5.6, 7.4], "note": "Wood stove, table for ten, and a window over the feed ground." },
+          { "id": "mud", "name": "Mud room", "kind": "service", "at": [15, 2.4], "size": [4, 5], "note": "Boots, tack, a chest freezer and the back door." },
+          { "id": "hall", "name": "Passage", "kind": "hall", "at": [0, 7.4], "size": [15, 1.6], "note": "Joins the old house to the new wing." },
+          { "id": "office", "name": "Ranch office", "kind": "study", "at": [15, 7.4], "size": [4, 4.2], "note": "Maps, radio, brand book." },
+          { "id": "bed-1", "name": "East bedroom", "kind": "bed", "at": [0, 9], "size": [5.6, 6], "note": "Wakes to the mountains." },
+          { "id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [5.6, 9], "size": [3.4, 3], "note": "Cast-iron tub." },
+          { "id": "dress", "name": "Closet", "kind": "service", "at": [5.6, 12], "size": [3.4, 3], "note": "Cedar lined." },
+          { "id": "bed-2", "name": "South bedroom", "kind": "bed", "at": [9, 9], "size": [6, 6], "note": "Part of the 2008 wing." },
+          { "id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [15, 11.6], "size": [4, 3.4], "note": "Shower and a heated floor." }
+        ],
+        "doors": [["great", "porch", 0.6, 1.2], ["kitchen", "porch", 0.5], ["great", "kitchen", 0.5, 2.0], ["kitchen", "mud", 0.5], ["mud", "E", 0.5, 1.1], ["mud", "office", 0.5], ["great", "hall", 0.8, 1.2], ["kitchen", "hall", 0.5], ["hall", "bed-1", 0.6], ["hall", "bath-1", 0.5], ["bed-1", "dress", 0.5], ["hall", "bed-2", 0.4], ["bed-2", "bath-2", 0.4]],
+        "windows": [["great", "W", 0.2, 1.6], ["great", "W", 0.8, 1.6], ["mud", "N", 0.5, 1.2], ["office", "E", 0.5, 1.4], ["bed-1", "W", 0.5, 2.0], ["bed-1", "S", 0.5, 1.6], ["bed-2", "S", 0.5, 2.4], ["bath-2", "S", 0.5, 0.9]] },
+      { "name": "Loft", "height": 2.4,
+        "rooms": [
+          { "id": "bunk", "name": "Bunk room", "kind": "bed", "at": [0, 0.6], "size": [6, 6], "note": "Six bunks, built for the crew." },
+          { "id": "loft-hall", "name": "Loft", "kind": "hall", "at": [6, 0.6], "size": [3.4, 6], "note": "Reached by the ladder stair." },
+          { "id": "bed-3", "name": "Gable bedroom", "kind": "bed", "at": [9.4, 0.6], "size": [5.6, 3.6], "note": "Above the stove pipe." },
+          { "id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [9.4, 4.2], "size": [5.6, 2.4], "note": "Tin walls." }
+        ],
+        "doors": [["bunk", "loft-hall", 0.5], ["loft-hall", "bed-3", 0.5], ["loft-hall", "bath-3", 0.5]],
+        "windows": [["bunk", "W", 0.5, 1.6], ["bed-3", "E", 0.5, 1.4]] }
+    ],
+    "roofs": [
+      { "type": "gable", "axis": "x", "at": [0, 0], "size": [15, 7.4], "level": 1, "rise": 4.4, "over": 0.6 },
+      { "type": "shed", "at": [0, -3], "size": [15, 3], "level": 1, "rise": 0.9, "high": "S" },
+      { "type": "gable", "axis": "x", "at": [0, 7.4], "size": [19, 7.6], "level": 1, "rise": 2.8, "over": 0.5 },
+      { "type": "shed", "at": [15, 2.4], "size": [4, 5], "level": 1, "rise": 0.9, "high": "W" }
+    ],
+    "chimneys": [[1.2, 3.7, 6.2], [13, 3.7, 5.4]],
+    "site": {
+      "size": [120, 96], "centre": [16, 6], "step": 1.6,
+      "hills": [[-46, -48, 46, 17], [6, -62, 44, 21], [58, -58, 40, 15], [70, 40, 30, 6]],
+      "creek": { "width": 3.4, "points": [[-48, 22], [-30, 26], [-14, 33], [6, 31], [24, 38], [44, 33], [62, 41], [82, 38]] },
+      "pines": [[-34, -28, 13, 26], [4, -34, 16, 34], [46, -30, 12, 22], [-36, 10, 6, 8], [70, 0, 5, 6]],
+      "barns": [
+        { "name": "Hay barn", "at": [38, 2], "size": [11, 20], "height": 4.6, "rise": 4.2, "axis": "y" },
+        { "name": "Horse barn", "at": [54, 10], "size": [15, 8], "height": 3.2, "rise": 2.8, "axis": "x" },
+        { "name": "Calving shed", "at": [36, 27.4], "size": [18, 4.6], "height": 2.6, "rise": 1.4, "axis": "x" },
+        { "name": "Staff house", "at": [-20, 14], "size": [8, 6], "height": 2.7, "rise": 2.2, "axis": "x" }
+      ],
+      "fences": [[34, -4, 72, -4, 72, 25, 34, 25], [-26, -8, 28, -8, 28, 22, -26, 22]]
+    }
+  }
+}

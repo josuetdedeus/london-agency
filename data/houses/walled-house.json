@@ -1,0 +1,73 @@
+{
+  "id": "walled-house", "name": "The Walled House", "office": "london",
+  "place": "Holland Park, London", "region": "London", "country": "United Kingdom", "coords": [51.504, -0.204],
+  "built": 2014, "period": "Contemporary, 2014", "type": "Courtyard house",
+  "price": { "amount": 9200000, "currency": "GBP" }, "tenure": "Freehold",
+  "line": "A single storey round a moss court, behind a wall you would walk past.",
+  "intro": "From the lane there is a brick wall and a charred larch door. Behind it, one long low house turns its back on London and faces a court of moss, stone and a single maple. Every room opens on that court. Nothing is painted. After rain the paving stays dark for hours, and the kitchen smells faintly of cedar.",
+  "history": "Built in 2014 on the site of a builder's yard. The moss court was laid in 2015 and has been left largely to itself since.",
+  "facts": [
+    { "key": "plot", "label": "Garden", "value": "Moss court of 78 square metres and a gravel strip", "source": "Measured survey", "date": "2026-10" },
+    { "key": "heating", "label": "Heating", "value": "Ground-source heat pump and heated floors", "source": "Owner's papers", "date": "2026-09" },
+    { "key": "listing", "label": "Listing", "value": "Not listed. In a conservation area.", "source": "Owner's papers", "date": "2026-09" },
+    { "key": "parking", "label": "Parking", "value": "One covered space off the lane", "source": "Agency visit", "date": "2026-10" },
+    { "key": "timber", "label": "Timber", "value": "Smoked oak floors, charred larch outside, cedar bath", "source": "Agency visit", "date": "2026-10" },
+    { "key": "access", "label": "Level access", "value": "Level throughout, with doors at least 90 cm wide", "source": "Measured survey", "date": "2026-10" }
+  ],
+  "worth": [
+    { "text": "The house looks inward. No room has a view of the street, the park or the sky at any distance.", "source": "Agency visit", "date": "2026-10" },
+    { "text": "The neighbours' upper windows see into a third of the court in winter, when the maple is bare.", "source": "Agency visit", "date": "2026-10" },
+    { "text": "The lane is private and shared by six houses. Each pays towards its upkeep, and building work needs notice to the other five.", "source": "Owner's papers", "date": "2026-09" }
+  ],
+  "neighbourhood": "Holland Park is a few minutes on foot, with its peacocks and its ruined house. Kensington High Street is beyond it. The lane itself has no shops and no through traffic.",
+  "traits": { "garden": true, "quiet": true, "study": true, "parking": true, "land": false, "stepFree": true, "listed": false, "attached": false, "needsWork": false, "remote": false, "modern": true, "water": false, "winterRoad": false },
+  "questions": ["Who can see into the court?", "Is it level all the way through?", "What does the shared lane involve?"],
+  "photos": [
+    { "id": "front", "view": "exterior", "shape": "wide", "caption": "The house from above, turned in on its court." },
+    { "id": "court", "view": "garden", "shape": "wide", "caption": "Moss, stone and one maple." },
+    { "id": "living", "view": "living", "shape": "wide", "caption": "The long room with its screens drawn back." },
+    { "id": "kitchen", "view": "kitchen", "shape": "tall", "caption": "The kitchen, smoked oak on three sides." },
+    { "id": "bath", "view": "bath-1", "shape": "tall", "caption": "The cedar bath beside its own small court." },
+    { "id": "study", "view": "study", "shape": "wide", "caption": "The study, one desk deep." }
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      { "name": "Ground floor", "height": 3.0,
+        "rooms": [
+          { "id": "entry", "name": "Entry", "kind": "hall", "at": [0, 0], "size": [3.6, 4.2], "note": "Stone floor. Shoes come off here." },
+          { "id": "living", "name": "Long room", "kind": "living", "at": [3.6, 0], "size": [11.4, 5.4], "note": "Sliding screens open its whole length to the court." },
+          { "id": "kitchen", "name": "Kitchen", "kind": "living", "at": [15, 0], "size": [5, 7.2], "note": "A single oak counter seven metres long." },
+          { "id": "pantry", "name": "Pantry", "kind": "service", "at": [15, 7.2], "size": [5, 2.2], "note": "Cold shelf and laundry." },
+          { "id": "study", "name": "Study", "kind": "study", "at": [0, 4.2], "size": [3.6, 5], "note": "One desk, one window, one tree." },
+          { "id": "walk", "name": "West passage", "kind": "hall", "at": [2.2, 9.2], "size": [1.4, 7.4], "note": "Glass on the court side." },
+          { "id": "bath-1", "name": "Cedar bath", "kind": "bath", "at": [0, 9.2], "size": [2.2, 4], "note": "The tub is set below the floor." },
+          { "id": "store", "name": "Linen", "kind": "service", "at": [0, 13.2], "size": [2.2, 3.4], "note": "Fitted from floor to ceiling." },
+          { "id": "court", "name": "Moss court", "kind": "outside", "at": [3.6, 5.4], "size": [11.4, 11.2], "note": "Moss, three stones and a maple." },
+          { "id": "bed-1", "name": "South bedroom", "kind": "bed", "at": [0, 16.6], "size": [6.4, 4.6], "note": "Wakes to the court." },
+          { "id": "bed-2", "name": "Middle bedroom", "kind": "bed", "at": [6.4, 16.6], "size": [4.6, 4.6], "note": "Low window at bed height." },
+          { "id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [11, 16.6], "size": [2.6, 4.6], "note": "Grey plaster, lit from the roof." },
+          { "id": "bed-3", "name": "Guest bedroom", "kind": "bed", "at": [15, 13.4], "size": [5, 7.8], "note": "Has its own door to the lane." },
+          { "id": "link", "name": "East passage", "kind": "hall", "at": [15, 9.4], "size": [5, 1.6], "note": "Joins the kitchen to the guest side." },
+          { "id": "bath-3", "name": "Guest bath", "kind": "bath", "at": [15, 11], "size": [5, 2.4], "note": "Black slate and a long basin." },
+          { "id": "passage", "name": "South passage", "kind": "hall", "at": [13.6, 16.6], "size": [1.4, 4.6], "note": "A place to put down a book." }
+        ],
+        "doors": [["entry", "N", 0.5, 1.2], ["entry", "living", 0.6, 1.2], ["entry", "study", 0.5], ["living", "kitchen", 0.5, 2.4], ["living", "court", 0.5, 9.6], ["kitchen", "pantry", 0.3], ["pantry", "link", 0.3], ["link", "bath-3", 0.8], ["link", "court", 0.5, 1.2], ["bath-3", "bed-3", 0.5], ["study", "walk", 0.5], ["walk", "bath-1", 0.4], ["walk", "store", 0.5], ["walk", "bed-1", 0.5], ["walk", "court", 0.3, 4], ["bed-1", "court", 0.8, 1.8], ["bed-1", "bed-2", 0.15], ["bed-2", "bath-2", 0.8], ["bath-2", "passage", 0.8], ["passage", "bed-3", 0.7], ["passage", "court", 0.5, 1.0], ["bed-3", "E", 0.9]],
+        "windows": [["study", "W", 0.5, 1.6], ["bed-2", "S", 0.5, 2.4], ["bed-1", "S", 0.5, 1.6], ["bed-3", "S", 0.5, 2.6], ["kitchen", "E", 0.5, 2.4], ["bath-1", "W", 0.5, 1.6]] }
+    ],
+    "roofs": [
+      { "type": "flat", "at": [0, 0], "size": [20, 5.4], "level": 1 },
+      { "type": "flat", "at": [0, 5.4], "size": [3.6, 11.2], "level": 1 },
+      { "type": "flat", "at": [15, 5.4], "size": [5, 11.2], "level": 1 },
+      { "type": "flat", "at": [0, 16.6], "size": [20, 4.6], "level": 1 }
+    ],
+    "chimneys": [],
+    "site": {
+      "size": [32, 32], "centre": [10, 10.6],
+      "moss": [[3.8, 5.6, 11, 10.8]], "stones": [[7, 9, 0.7], [8.2, 10.2, 0.45], [12.2, 13.4, 0.6]],
+      "paths": [[-6, -4.6, 32, 2.6]],
+      "hedges": [[-2.4, -1.8, 0.6, -1.8, 2.8, "wall"], [2.6, -1.8, 22.4, -1.8, 2.8, "wall"], [-2.4, -1.8, -2.4, 23.6, 2.8, "wall"], [22.4, -1.8, 22.4, 23.6, 2.8, "wall"], [-2.4, 23.6, 22.4, 23.6, 2.8, "wall"]],
+      "trees": [[11.4, 9.4, 5], [24.6, 8, 5], [-4.6, 18, 6]]
+    }
+  }
+}

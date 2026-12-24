@@ -1,0 +1,87 @@
+{
+  "id": "lodgepole", "name": "Lodgepole Camp", "office": "west",
+  "place": "Near West Yellowstone, Montana", "region": "Montana", "country": "United States", "coords": [44.75, -111.2],
+  "built": 1936, "period": "Timber lodge, 1936", "type": "Lake lodge",
+  "price": { "amount": 14200000, "currency": "USD" }, "tenure": "Fee simple",
+  "line": "A summer camp in the pines that becomes an island in December.",
+  "intro": "One big room, one big fire, and lodgepole pines to the water's edge. The camp was built for fishermen who wanted a dry bed and no conversation. From mid-December to April the road closes and you come in by snowmobile, four miles through the trees. Bison sometimes winter in the clearing. Nobody hurries them.",
+  "history": "Built in 1936 as a private fishing camp. The two sleeping wings were insulated in 1999. It has changed hands three times.",
+  "facts": [
+    { "key": "deeded", "label": "Deeded land", "value": "312 acres, with national forest on three sides", "source": "Title file", "date": "2026-07" },
+    { "key": "leased", "label": "Leased land", "value": "None", "source": "Title file", "date": "2026-07" },
+    { "key": "water", "label": "Water rights", "value": "One domestic spring right, dated 1935. No irrigation.", "source": "Water file", "date": "2026-07" },
+    { "key": "creek", "label": "Shore", "value": "0.6 miles of lake shore and the mouth of Otter Creek", "source": "Measured survey", "date": "2026-08" },
+    { "key": "elevation", "label": "Elevation", "value": "6,580 feet", "source": "Measured survey", "date": "2026-08" },
+    { "key": "winter", "label": "Winter road", "value": "Closed to cars from about 15 December to 15 April. Four miles by snowmobile.", "source": "Owner's statement", "date": "2026-07" },
+    { "key": "town", "label": "Nearest town", "value": "West Yellowstone, 19 miles", "source": "Agency visit", "date": "2026-08" },
+    { "key": "airstrip", "label": "Air", "value": "West Yellowstone airport, 21 miles, summer only. Bozeman airport, 96 miles.", "source": "Agency visit", "date": "2026-08" },
+    { "key": "hospital", "label": "Hospital", "value": "Big Sky, 51 miles. A clinic in West Yellowstone.", "source": "Agency visit", "date": "2026-08" },
+    { "key": "stock", "label": "Livestock", "value": "None. A corral for six horses.", "source": "Agency visit", "date": "2026-08" },
+    { "key": "fence", "label": "Fencing", "value": "None beyond the corral. Bison move through freely.", "source": "Agency visit", "date": "2026-08" },
+    { "key": "wildlife", "label": "Seen here", "value": "Bison, elk, osprey, trumpeter swans, black and grizzly bear", "source": "Owner's statement", "date": "2026-07" },
+    { "key": "buildings", "label": "Buildings", "value": "Boathouse, wood barn, caretaker's cabin", "source": "Agency visit", "date": "2026-08" },
+    { "key": "heating", "label": "Heating", "value": "Wood boiler with propane behind it. Solar panels and a generator.", "source": "Agency visit", "date": "2026-08" },
+    { "key": "access", "label": "Level access", "value": "All bedrooms on one floor. Two steps to the door.", "source": "Agency visit", "date": "2026-08" }
+  ],
+  "worth": [
+    { "text": "For four months you cannot drive to it. Food, fuel and guests come in over snow, and so would a doctor.", "source": "Owner's statement", "date": "2026-07" },
+    { "text": "The roof must be shoveled after heavy snow. The caretaker did it eleven times last winter.", "source": "Owner's statement", "date": "2026-07" },
+    { "text": "Lodgepole pine burns. The camp was evacuated for six days in 2021. A sprinkler line now runs round the lodge.", "source": "Owner's statement", "date": "2026-07" },
+    { "text": "Bears are resident. Garbage is locked up and the grill comes indoors.", "source": "Agency visit", "date": "2026-08" }
+  ],
+  "neighbourhood": "The west gate of the park is the nearest landmark, and the town exists because of it. It is loud in July and nearly silent in November. The National Park Service recognises 27 tribes with ties to Yellowstone. Their trails cross this country and are older than any road here.",
+  "traits": { "garden": false, "quiet": true, "study": false, "parking": true, "land": true, "stepFree": false, "listed": false, "attached": false, "needsWork": false, "remote": true, "modern": false, "water": true, "winterRoad": true, "predators": true, "stock": false },
+  "questions": ["How do we get there in January?", "What happened in the 2021 fire?", "Can we keep horses?"],
+  "photos": [
+    { "id": "front", "view": "exterior", "shape": "wide", "caption": "The lodge between the pines and the lake." },
+    { "id": "great", "view": "great", "shape": "wide", "caption": "The fire room, thirteen metres long." },
+    { "id": "porch", "view": "porch", "shape": "wide", "caption": "The lake porch, screened against July." },
+    { "id": "kitchen", "view": "kitchen", "shape": "tall", "caption": "The camp kitchen." },
+    { "id": "land", "view": "land", "shape": "wide", "caption": "The clearing, where bison winter." },
+    { "id": "bunk", "view": "bed-3", "shape": "tall", "caption": "A bunk room in the north wing." }
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      { "name": "Ground floor", "height": 3.0,
+        "rooms": [
+          { "id": "great", "name": "Fire room", "kind": "living", "at": [10, 0], "size": [13, 9], "note": "Open to the roof. The hearth takes a log a metre and a half long." },
+          { "id": "porch", "name": "Lake porch", "kind": "outside", "at": [10, 9], "size": [13, 3.4], "note": "Screened, with a row of chairs." },
+          { "id": "kitchen", "name": "Camp kitchen", "kind": "living", "at": [10, -5.4], "size": [8, 5.4], "note": "Two ranges, and hooks for every pan." },
+          { "id": "gear", "name": "Gear room", "kind": "service", "at": [18, -5.4], "size": [5, 5.4], "note": "Rods, skis, snowshoes, drying racks." },
+          { "id": "hall-w", "name": "West passage", "kind": "hall", "at": [0, 3.6], "size": [10, 1.6], "note": "Pine boards, one lamp." },
+          { "id": "bed-1", "name": "Lake bedroom", "kind": "bed", "at": [0, 5.2], "size": [5, 5], "note": "Water on two sides." },
+          { "id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [5, 5.2], "size": [5, 3], "note": "Tub, and a view of the dock." },
+          { "id": "bed-2", "name": "Pine bedroom", "kind": "bed", "at": [0, -0.6], "size": [5, 4.2], "note": "Dark, quiet, faces the trees." },
+          { "id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [5, 0.6], "size": [5, 3], "note": "Shower." },
+          { "id": "hall-e", "name": "East passage", "kind": "hall", "at": [23, 3.6], "size": [10, 1.6], "note": "Leads to the bunks." },
+          { "id": "bed-3", "name": "Bunk room", "kind": "bed", "at": [23, -0.6], "size": [5, 4.2], "note": "Four bunks, wool blankets." },
+          { "id": "bed-4", "name": "Bunk room two", "kind": "bed", "at": [28, -0.6], "size": [5, 4.2], "note": "Four more." },
+          { "id": "bath-3", "name": "Wash room", "kind": "bath", "at": [23, 5.2], "size": [5, 3], "note": "Three basins in a row." },
+          { "id": "bed-5", "name": "East bedroom", "kind": "bed", "at": [28, 5.2], "size": [5, 5], "note": "First sun, then the lake." }
+        ],
+        "doors": [["great", "porch", 0.5, 3.0], ["great", "kitchen", 0.4, 1.4], ["great", "gear", 0.8], ["gear", "E", 0.5, 1.1], ["kitchen", "gear", 0.5], ["great", "hall-w", 0.5, 1.1], ["hall-w", "bed-1", 0.6], ["hall-w", "bath-1", 0.5], ["hall-w", "bed-2", 0.5], ["hall-w", "bath-2", 0.5], ["great", "hall-e", 0.5, 1.1], ["hall-e", "bed-3", 0.5], ["hall-e", "bed-4", 0.5], ["hall-e", "bath-3", 0.5], ["hall-e", "bed-5", 0.4]],
+        "windows": [["great", "S", 0.05, 2.4], ["great", "S", 0.95, 2.4], ["kitchen", "N", 0.5, 2.0], ["kitchen", "W", 0.5, 1.4], ["bed-1", "S", 0.5, 1.8], ["bed-1", "W", 0.5, 1.4], ["bath-1", "S", 0.5, 1.0], ["bed-2", "N", 0.5, 1.4], ["bed-2", "W", 0.5, 1.2], ["bath-2", "N", 0.5, 0.8], ["bed-3", "N", 0.5, 1.4], ["bed-4", "N", 0.5, 1.4], ["bed-4", "E", 0.5, 1.2], ["bath-3", "S", 0.5, 1.4], ["bed-5", "S", 0.5, 1.8], ["bed-5", "E", 0.5, 1.4], ["hall-w", "W", 0.5, 0.8], ["hall-e", "E", 0.5, 0.8]] }
+    ],
+    "roofs": [
+      { "type": "gable", "axis": "y", "at": [10, 0], "size": [13, 9], "level": 1, "rise": 5.4, "over": 0.8 },
+      { "type": "shed", "at": [10, 9], "size": [13, 3.4], "level": 1, "rise": 0.9, "high": "N" },
+      { "type": "gable", "axis": "y", "at": [10, -5.4], "size": [13, 5.4], "level": 1, "rise": 3.2, "over": 0.5 },
+      { "type": "gable", "axis": "x", "at": [0, -0.6], "size": [10, 10.8], "level": 1, "rise": 3.2, "over": 0.6 },
+      { "type": "gable", "axis": "x", "at": [23, -0.6], "size": [10, 10.8], "level": 1, "rise": 3.2, "over": 0.6 }
+    ],
+    "chimneys": [[12, 1.6, 6.4]],
+    "site": {
+      "size": [104, 88], "centre": [16, 6], "step": 1.3,
+      "hills": [[-30, -46, 36, 12], [40, -52, 40, 14], [76, -14, 26, 8]],
+      "lake": [[-40, 27], [-22, 25], [-4, 28.5], [12, 26], [26, 29], [44, 25.6], [58, 29], [72, 27], [72, 54], [-40, 54]],
+      "pines": [[-20, -12, 13, 30], [16, -28, 16, 40], [50, -12, 12, 30], [-24, 14, 8, 14], [52, 14, 7, 14], [-2, 19, 3, 3], [37, 19, 3, 3]],
+      "barns": [
+        { "name": "Boathouse", "at": [30, 21.6], "size": [6, 9], "height": 2.6, "rise": 2.2, "axis": "y" },
+        { "name": "Wood barn", "at": [40, -8], "size": [6, 9], "height": 2.8, "rise": 2.4, "axis": "y" },
+        { "name": "Caretaker's cabin", "at": [-18, 4], "size": [7, 5.4], "height": 2.6, "rise": 2.2, "axis": "x" }
+      ],
+      "fences": []
+    }
+  }
+}

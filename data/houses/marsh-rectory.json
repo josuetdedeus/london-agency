@@ -1,0 +1,86 @@
+{
+  "id": "marsh-rectory", "name": "Marsh Rectory", "office": "london",
+  "place": "Near Burnham Market, Norfolk", "region": "English countryside", "country": "United Kingdom", "coords": [52.95, 0.73],
+  "built": 1791, "period": "Late Georgian, 1791", "type": "Former rectory",
+  "price": { "amount": 4850000, "currency": "GBP" }, "tenure": "Freehold",
+  "line": "Flint, tall sashes, and the sound of geese going over at dusk.",
+  "intro": "Built for a clergyman with nine children and a taste for daylight. The rooms are square and tall, five windows look south, and the light comes off the marsh. Geese pass over in their thousands from October. There is a walled garden with old pears, a coach house, and a path that ends at salt water.",
+  "history": "Built in 1791 as the rectory. The church sold it in 1958. A north range was added in 1840 and altered in 1996.",
+  "facts": [
+    { "key": "plot", "label": "Garden", "value": "5.6 acres, with a walled garden of half an acre", "source": "Title file", "date": "2026-08" },
+    { "key": "heating", "label": "Heating", "value": "Oil boiler, 2012. No gas in the village.", "source": "Agency visit", "date": "2026-10" },
+    { "key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Title file", "date": "2026-08" },
+    { "key": "parking", "label": "Parking", "value": "Coach house for three cars and a gravel sweep", "source": "Agency visit", "date": "2026-10" },
+    { "key": "flood", "label": "Flood record", "value": "House never flooded. The lowest meadow took sea water in 1953 and 2013.", "source": "Owner's statement", "date": "2026-08" },
+    { "key": "access", "label": "Level access", "value": "Ramp to the north door. The principal bedrooms are upstairs.", "source": "Agency visit", "date": "2026-10" }
+  ],
+  "worth": [
+    { "text": "The lower meadow is on the flood plain. Insurance is available, and one insurer declined in 2025.", "source": "Owner's statement", "date": "2026-08" },
+    { "text": "The wind is a presence. The north rooms need their shutters closed from November.", "source": "Owner's statement", "date": "2026-08" },
+    { "text": "In August the coast road is slow and the village is full. In January several shops close.", "source": "Agency visit", "date": "2026-10" }
+  ],
+  "neighbourhood": "Creeks, saltmarsh and very large skies. Burnham Market has a green, a fishmonger and a bakery. King's Lynn is the nearest railway town, and the line runs to London.",
+  "traits": { "garden": true, "quiet": true, "study": true, "parking": true, "land": true, "stepFree": false, "listed": true, "attached": false, "needsWork": false, "remote": true, "modern": false, "water": true, "winterRoad": false },
+  "questions": ["Has it ever flooded?", "What is August like?", "How is it heated?"],
+  "photos": [
+    { "id": "front", "view": "exterior", "shape": "wide", "caption": "The south front and its five bays." },
+    { "id": "morning", "view": "morning", "shape": "tall", "caption": "The morning room, first to catch the sun." },
+    { "id": "drawing", "view": "drawing", "shape": "wide", "caption": "The drawing room and its tall sashes." },
+    { "id": "kitchen", "view": "kitchen", "shape": "wide", "caption": "The kitchen in the north range." },
+    { "id": "bed", "view": "bed-1", "shape": "tall", "caption": "The marsh bedroom, with a long view north." },
+    { "id": "garden", "view": "garden", "shape": "wide", "caption": "The walled garden and the coach house." }
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      { "name": "Ground floor", "height": 3.4,
+        "rooms": [
+          { "id": "drawing", "name": "Drawing room", "kind": "living", "at": [0, 4.4], "size": [6, 7.4], "note": "Two south sashes and one west, all with shutters." },
+          { "id": "hall", "name": "Hall", "kind": "hall", "at": [6, 6.6], "size": [3.6, 5.2], "note": "Stone flags, and a fanlight over the door." },
+          { "id": "stair-g", "name": "Stair", "kind": "stair", "at": [6, 4.4], "size": [3.6, 2.2] },
+          { "id": "dining", "name": "Dining room", "kind": "living", "at": [9.6, 4.4], "size": [6, 7.4], "note": "Looks south across the lawn to the church." },
+          { "id": "morning", "name": "Morning room", "kind": "living", "at": [9.6, 0], "size": [6, 4.4], "note": "East window, breakfast light." },
+          { "id": "study", "name": "Rector's study", "kind": "study", "at": [0, 0], "size": [6, 4.4], "note": "Where the sermons were written." },
+          { "id": "back-hall", "name": "Back hall", "kind": "hall", "at": [6, 0], "size": [3.6, 4.4], "note": "Bells on springs, still in order." },
+          { "id": "kitchen", "name": "Kitchen", "kind": "living", "at": [4, -6.6], "size": [7.6, 6.6], "note": "Oil range, scrubbed table, brick floor." },
+          { "id": "utility", "name": "Laundry", "kind": "service", "at": [11.6, -6.6], "size": [4, 3.4], "note": "And the north door, with its ramp." },
+          { "id": "bath-g", "name": "Shower room", "kind": "bath", "at": [11.6, -3.2], "size": [4, 3.2], "note": "For wet dogs and wet sailors." }
+        ],
+        "doors": [["hall", "S", 0.5, 1.3], ["hall", "drawing", 0.6], ["hall", "dining", 0.6], ["hall", "stair-g", 0.1, 1.2], ["stair-g", "back-hall", 0.9], ["back-hall", "study", 0.5], ["back-hall", "morning", 0.5], ["back-hall", "kitchen", 0.5, 1.1], ["kitchen", "utility", 0.5], ["utility", "bath-g", 0.5], ["utility", "E", 0.5, 1.1]],
+        "windows": [["drawing", "S", 0.1, 1.2], ["drawing", "S", 0.9, 1.2], ["drawing", "W", 0.5, 1.2], ["dining", "S", 0.1, 1.2], ["dining", "S", 0.9, 1.2], ["dining", "E", 0.5, 1.2], ["morning", "E", 0.5, 1.6], ["study", "W", 0.5, 1.4], ["kitchen", "W", 0.5, 2.4], ["kitchen", "N", 0.5, 2.0], ["bath-g", "E", 0.5, 0.9]] },
+      { "name": "First floor", "height": 3.0,
+        "rooms": [
+          { "id": "bed-1", "name": "Marsh bedroom", "kind": "bed", "at": [0, 0], "size": [6, 5.6], "note": "North over the marsh. The best room for geese." },
+          { "id": "bed-2", "name": "South bedroom", "kind": "bed", "at": [0, 5.6], "size": [6, 6.2], "note": "Two sashes, and sun until evening." },
+          { "id": "stair-1", "name": "Stair", "kind": "stair", "at": [6, 4.4], "size": [3.6, 2.2] },
+          { "id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [6, 0], "size": [3.6, 4.4], "note": "A long bath facing the window." },
+          { "id": "landing", "name": "Landing", "kind": "hall", "at": [6, 6.6], "size": [3.6, 5.2], "note": "The middle window, and a desk." },
+          { "id": "bed-3", "name": "Church bedroom", "kind": "bed", "at": [9.6, 5.6], "size": [6, 6.2], "note": "Faces the tower." },
+          { "id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [9.6, 0], "size": [6, 5.6], "note": "Wakes early." }
+        ],
+        "doors": [["stair-1", "bed-1", 0.5], ["landing", "bed-2", 0.6], ["landing", "stair-1", 0.1, 1.2], ["stair-1", "bath-1", 0.8], ["landing", "bed-3", 0.6], ["stair-1", "bed-4", 0.5]],
+        "windows": [["bed-1", "N", 0.5, 1.4], ["bed-1", "W", 0.5, 1.2], ["bed-2", "S", 0.1, 1.2], ["bed-2", "S", 0.9, 1.2], ["bath-1", "N", 0.5, 1.2], ["landing", "S", 0.5, 1.2], ["bed-3", "S", 0.1, 1.2], ["bed-3", "S", 0.9, 1.2], ["bed-4", "N", 0.5, 1.4], ["bed-4", "E", 0.5, 1.2]] },
+      { "name": "Attic", "height": 2.3,
+        "rooms": [
+          { "id": "bed-5", "name": "Attic bedroom", "kind": "bed", "at": [2, 2.6], "size": [4.6, 6.6], "note": "Dormer south." },
+          { "id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [6.6, 2.6], "size": [2.6, 3.2], "note": "Under the ridge." },
+          { "id": "attic-hall", "name": "Attic landing", "kind": "hall", "at": [6.6, 5.8], "size": [2.6, 3.4], "note": "Trunks." },
+          { "id": "bed-6", "name": "Sailors' room", "kind": "bed", "at": [9.2, 2.6], "size": [4.4, 6.6], "note": "Four bunks built in 1922." }
+        ],
+        "doors": [["attic-hall", "bed-5", 0.5], ["attic-hall", "bath-2", 0.5], ["attic-hall", "bed-6", 0.5]],
+        "windows": [["bed-5", "S", 0.5, 1.0], ["bed-6", "S", 0.5, 1.0], ["attic-hall", "S", 0.5, 0.9]] }
+    ],
+    "roofs": [
+      { "type": "hip", "at": [0, 0], "size": [15.6, 11.8], "level": 2, "rise": 4.2, "over": 0.35 },
+      { "type": "hip", "at": [4, -6.6], "size": [11.6, 6.6], "level": 1, "rise": 2.6, "over": 0.3 }
+    ],
+    "chimneys": [[0.8, 5, 5.2], [14.8, 5, 5.2]],
+    "site": {
+      "size": [52, 46], "centre": [9, 3],
+      "barns": [{ "name": "Coach house", "at": [22, -10], "size": [6, 12], "height": 3, "rise": 2.4, "axis": "y" }],
+      "terraces": [[4.6, 11.8, 6.4, 2.6]], "paths": [[6.8, 14.4, 2, 11.6]],
+      "hedges": [[-15, -16, 0, -16, 2.4, "wall"], [-15, -16, -15, 4, 2.4, "wall"], [0, -16, 0, -8.6, 2.4, "wall"], [-15, 4, -3, 4, 2.4, "wall"]],
+      "trees": [[-12, -12.4, 3], [-8, -12.4, 3], [-4, -12.4, 3], [-12, -6, 3], [-8, -6, 3], [-4, -2, 3], [-12, 0, 3], [-10, 18, 8], [27, 16, 8], [21, 21, 7], [-3, 22, 6]]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "sage-flat", "name": "Sage Flat", "office": "west",
+  "place": "Cora, Wyoming", "region": "Wyoming", "country": "United States", "coords": [42.95, -109.98],
+  "built": 2017, "period": "Contemporary, 2017", "type": "Cattle ranch",
+  "price": { "amount": 31000000, "currency": "USD" }, "tenure": "Fee simple",
+  "line": "One low house on a high plain, with the Wind River Range for a wall.",
+  "intro": "You see it for ten minutes before you reach it. The house is a single dark line on the sage, seventy paces from end to end, with the mountains behind. Inside there is concrete, pine, wool and a great deal of window. In January it can be thirty below and dead still. You can hear a horse breathe.",
+  "history": "Cattle have been summered here since 1891. The old headquarters burned in 2011. The present house was finished in 2017.",
+  "facts": [
+    { "key": "deeded", "label": "Deeded land", "value": "9,640 acres", "source": "Title file", "date": "2026-04" },
+    { "key": "leased", "label": "Leased land", "value": "18,200 acres of BLM grazing and 1,280 acres of state lease. Neither can be fenced off or sold.", "source": "Lease file", "date": "2026-04" },
+    { "key": "water", "label": "Water rights", "value": "Direct-flow rights from 1893 and 1906 for 1,150 acres, and two stock reservoirs", "source": "Water file", "date": "2026-04" },
+    { "key": "creek", "label": "Creek", "value": "4.1 miles of Hollis Creek", "source": "Measured survey", "date": "2026-06" },
+    { "key": "elevation", "label": "Elevation", "value": "7,420 feet at the house", "source": "Measured survey", "date": "2026-06" },
+    { "key": "winter", "label": "Winter road", "value": "County plows to the ranch gate. 0.8 miles of private road, plowed by staff.", "source": "Owner's statement", "date": "2026-05" },
+    { "key": "town", "label": "Nearest town", "value": "Pinedale, 22 miles", "source": "Agency visit", "date": "2026-06" },
+    { "key": "airstrip", "label": "Air", "value": "Private grass strip, 4,800 feet, summer only. Pinedale airfield, 27 miles.", "source": "Agency visit", "date": "2026-06" },
+    { "key": "hospital", "label": "Hospital", "value": "Jackson, 84 miles. A clinic in Pinedale.", "source": "Agency visit", "date": "2026-06" },
+    { "key": "stock", "label": "Livestock", "value": "720 mother cows and 22 horses, available separately", "source": "Owner's statement", "date": "2026-05" },
+    { "key": "fence", "label": "Fencing", "value": "61 miles. Forty of them are wildlife-friendly, with a smooth bottom wire.", "source": "Agency visit", "date": "2026-06" },
+    { "key": "wildlife", "label": "Seen here", "value": "Pronghorn in thousands each spring and fall, sage grouse, elk, coyote, wolf", "source": "Owner's statement", "date": "2026-05" },
+    { "key": "buildings", "label": "Buildings", "value": "Steel barn, horse barn, shop, three staff houses", "source": "Agency visit", "date": "2026-06" },
+    { "key": "heating", "label": "Heating", "value": "Ground loop and heated concrete floors, with an iron stove", "source": "Agency visit", "date": "2026-06" },
+    { "key": "access", "label": "Level access", "value": "Level throughout, from the car to every room", "source": "Measured survey", "date": "2026-06" }
+  ],
+  "worth": [
+    { "text": "It is cold. The record low at the house is minus 41 Fahrenheit, and snow has fallen in every month but July.", "source": "Ranch log", "date": "2026-01" },
+    { "text": "The hospital is 84 miles away over a pass that closes in storms.", "source": "Agency visit", "date": "2026-06" },
+    { "text": "Sage grouse rules limit new building and road work on 5,900 of the deeded acres.", "source": "Title file", "date": "2026-04" },
+    { "text": "Four full-time people work here. Wages, feed and machinery are the largest cost, and it is not a hobby.", "source": "Owner's statement", "date": "2026-05" }
+  ],
+  "neighbourhood": "Cora is a post office. Pinedale has groceries, a rodeo ground and an excellent small museum. One of the longest pronghorn migrations known passes close by. Shoshone and Bannock people followed the same animals through this basin, and their descendants live in Wyoming and Idaho now.",
+  "traits": { "garden": false, "quiet": true, "study": true, "parking": true, "land": true, "stepFree": true, "listed": false, "attached": false, "needsWork": false, "remote": true, "modern": true, "water": true, "winterRoad": true, "predators": true, "stock": true },
+  "questions": ["How cold does it get?", "What can I not build?", "How far is a hospital?"],
+  "photos": [
+    { "id": "front", "view": "exterior", "shape": "wide", "caption": "The house from the south, low against the plain." },
+    { "id": "living", "view": "living", "shape": "wide", "caption": "The long room and its iron stove." },
+    { "id": "kitchen", "view": "kitchen", "shape": "wide", "caption": "The kitchen, open at both ends." },
+    { "id": "bed", "view": "bed-1", "shape": "tall", "caption": "The end bedroom, glass on two sides." },
+    { "id": "land", "view": "land", "shape": "wide", "caption": "Barns and corrals to the east." },
+    { "id": "office", "view": "office", "shape": "tall", "caption": "The office, where the ranch is run." }
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      { "name": "Ground floor", "height": 3.0,
+        "rooms": [
+          { "id": "bed-1", "name": "End bedroom", "kind": "bed", "at": [0, 0], "size": [6, 7.2], "note": "Glass west and north. The mountains are the headboard." },
+          { "id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [6, 0], "size": [3.4, 5.4], "note": "Concrete tub, low window." },
+          { "id": "hall-w", "name": "West passage", "kind": "hall", "at": [6, 5.4], "size": [9.4, 1.8], "note": "South glass, warm floor." },
+          { "id": "dress", "name": "Closet", "kind": "service", "at": [9.4, 0], "size": [2.4, 5.4], "note": "Pine and felt." },
+          { "id": "office", "name": "Office", "kind": "study", "at": [11.8, 0], "size": [3.6, 5.4], "note": "Two desks and the lease maps." },
+          { "id": "living", "name": "Long room", "kind": "living", "at": [15.4, 0], "size": [12.6, 7.2], "note": "Nine metres of glass to the north and an iron stove in the middle." },
+          { "id": "terrace", "name": "South porch", "kind": "outside", "at": [15.4, 7.2], "size": [12.6, 3], "note": "Out of the wind. The place for coffee." },
+          { "id": "kitchen", "name": "Kitchen", "kind": "living", "at": [28, 0], "size": [7, 7.2], "note": "Pine counter, steel range, both views." },
+          { "id": "mud", "name": "Mud room", "kind": "service", "at": [35, 0], "size": [4.4, 7.2], "note": "Drain in the floor, dog bath, freezer." },
+          { "id": "hall-e", "name": "East passage", "kind": "hall", "at": [39.4, 5.4], "size": [11, 1.8], "note": "To the guest rooms." },
+          { "id": "bed-2", "name": "Guest bedroom", "kind": "bed", "at": [39.4, 0], "size": [4, 5.4], "note": "Faces the range." },
+          { "id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [43.4, 0], "size": [3, 5.4], "note": "Between the guest rooms." },
+          { "id": "bed-3", "name": "Guest bedroom two", "kind": "bed", "at": [46.4, 0], "size": [4, 5.4], "note": "The same, reversed." },
+          { "id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [50.4, 0], "size": [5, 7.2], "note": "Sun first, cattle second." }
+        ],
+        "doors": [["bed-1", "bath-1", 0.5], ["bed-1", "hall-w", 0.5], ["hall-w", "dress", 0.5], ["hall-w", "office", 0.5], ["hall-w", "living", 0.5, 1.2], ["living", "terrace", 0.5, 5], ["living", "kitchen", 0.5, 3.6], ["kitchen", "mud", 0.7], ["mud", "S", 0.5, 1.2], ["mud", "hall-e", 0.5, 1.0], ["hall-e", "bed-2", 0.5], ["bed-2", "bath-2", 0.5], ["bath-2", "bed-3", 0.5], ["hall-e", "bed-3", 0.5], ["hall-e", "bed-4", 0.5]],
+        "windows": [["bed-1", "W", 0.5, 4.6], ["bed-1", "N", 0.5, 3.6], ["bath-1", "N", 0.5, 1.8], ["hall-w", "S", 0.5, 6], ["office", "N", 0.5, 2.2], ["living", "N", 0.5, 9], ["kitchen", "N", 0.5, 3.6], ["kitchen", "S", 0.5, 3.6], ["mud", "N", 0.5, 1.2], ["bed-2", "N", 0.5, 2.2], ["bath-2", "N", 0.5, 1.0], ["bed-3", "N", 0.5, 2.2], ["bed-4", "E", 0.5, 3], ["bed-4", "N", 0.5, 2.2], ["hall-e", "S", 0.5, 5]] }
+    ],
+    "roofs": [
+      { "type": "shed", "at": [0, 0], "size": [55.4, 7.2], "level": 1, "rise": 1.3, "high": "N", "over": 0.7 },
+      { "type": "flat", "at": [15.4, 7.2], "size": [12.6, 3], "level": 1 }
+    ],
+    "chimneys": [[21.6, 3.6, 2.6]],
+    "site": {
+      "size": [132, 96], "centre": [34, 4], "step": 1.5,
+      "hills": [[-10, -56, 40, 19], [32, -66, 46, 27], [78, -56, 40, 21], [-30, 40, 24, 3.2]],
+      "creek": { "width": 3, "points": [[-34, 24], [-14, 30], [8, 26], [26, 33], [48, 29], [70, 37], [102, 33]] },
+      "pines": [[-8, -34, 9, 14], [34, -38, 14, 22], [76, -32, 9, 14]],
+      "barns": [
+        { "name": "Steel barn", "at": [72, 6], "size": [20, 11], "height": 4.6, "rise": 2.2, "axis": "x" },
+        { "name": "Horse barn", "at": [66, 21.5], "size": [16, 7], "height": 3, "rise": 2.2, "axis": "x" },
+        { "name": "Staff house", "at": [-22, 8], "size": [9, 6], "height": 2.7, "rise": 1.6, "axis": "x" }
+      ],
+      "fences": [[62, -2, 98, -2, 98, 31, 62, 31], [-30, 16, 58, 16]]
+    }
+  }
+}

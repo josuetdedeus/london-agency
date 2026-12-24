@@ -1,0 +1,284 @@
+// House geometry. Both the floor plan and the 3D model are drawn from this one module, so
+// they cannot disagree. Everything is in metres: x runs east, y runs south.
+
+export const OUTER = 0.36;
+export const INNER = 0.14;
+const EPS = 1e-6;
+const SIDES = { N: "h", S: "h", W: "v", E: "v" };
+const FT2 = 10.7639;
+
+const round = value => Math.round(value * 1000) / 1000;
+const box = room => ({ x0: room.at[0], y0: room.at[1], x1: round(room.at[0] + room.size[0]), y1: round(room.at[1] + room.size[1]) });
+const overlap = (a0, a1, b0, b1) => [Math.max(a0, b0), Math.min(a1, b1)];
+const isOpen = room => room.kind === "outside";
+const isFloor = room => room.kind !== "outside" && room.kind !== "void";
+
+/** The line a room's side lies on: which way it runs, where it is, and its two ends. */
+function sideOf(room, side) {
+  const b = box(room);
+  return {
+    N: { way: "h", c: b.y0, from: b.x0, to: b.x1 },
+    S: { way: "h", c: b.y1, from: b.x0, to: b.x1 },
+    W: { way: "v", c: b.x0, from: b.y0, to: b.y1 },
+    E: { way: "v", c: b.x1, from: b.y0, to: b.y1 },
+  }[side];
+}
+
+/** The stretch of wall two rooms share, or null. */
+export function sharedWall(a, b) {
+  for (const [one, two] of [["N", "S"], ["S", "N"], ["W", "E"], ["E", "W"]]) {
+    const p = sideOf(a, one);
+    const q = sideOf(b, two);
+    const [from, to] = overlap(p.from, p.to, q.from, q.to);
+    if (Math.abs(p.c - q.c) < EPS && to - from > EPS) {
+      return { way: p.way, c: p.c, from, to };
+    }
+  }
+  return null;
+}
+
+function opening(level, spec, type) {
+  const rooms = new Map(level.rooms.map(room => [room.id, room]));
+  const [first, second, along = 0.5, given] = spec;
+  const a = rooms.get(first);
+  if (!a) {
+    throw new Error(`${level.name}: no room called ${first}`);
+  }
+  const outside = Object.hasOwn(SIDES, second);
+  const wall = outside ? sideOf(a, second) : sharedWall(a, rooms.get(second) ?? { at: [NaN, NaN], size: [0, 0] });
+  if (!wall) {
+    throw new Error(`${level.name}: ${first} and ${second} share no wall`);
+  }
+  const width = given ?? (type === "door" ? 0.9 : 1.4);
+  const length = wall.to - wall.from;
+  if (width > length - 0.1) {
+    throw new Error(`${level.name}: the ${type} between ${first} and ${second} is wider than its wall`);
+  }
+  const start = wall.from + (length - width) * along;
+  return { type, way: wall.way, c: wall.c, from: round(start), to: round(start + width), outside, side: second, room: first, other: outside ? null : second, wide: width > 1.3 };
+}
+
+/** Every wall of a level, split where rooms meet, with its doors and windows. */
+export function layout(level) {
+  const lines = new Map();
+  for (const room of level.rooms) {
+    for (const side of "NSWE") {
+      const { way, c, from, to } = sideOf(room, side);
+      const key = `${way}${round(c)}`;
+      if (!lines.has(key)) {
+        lines.set(key, { way, c: round(c), edges: [] });
+      }
+      lines.get(key).edges.push({ from, to, room, before: side === "S" || side === "E" });
+    }
+  }
+  const openings = [
+    ...(level.doors ?? []).map(spec => opening(level, spec, "door")),
+    ...(level.windows ?? []).map(spec => opening(level, spec, "window")),
+  ];
+  const walls = [];
+  for (const { way, c, edges } of lines.values()) {
+    const cuts = [...new Set(edges.flatMap(edge => [edge.from, edge.to]))].sort((a, b) => a - b);
+    let last = null;
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      const [from, to] = [cuts[i], cuts[i + 1]];
+      const touching = edges.filter(edge => edge.from < to - EPS && edge.to > from + EPS);
+      const closed = touching.filter(edge => !isOpen(edge.room));
+      if (!touching.length) {
+        last = null;
+        continue;
+      }
+      const kind = closed.length === 0 ? "rail" : closed.length === 1 ? "outer" : "inner";
+      if (last && last.kind === kind && Math.abs(last.to - from) < EPS) {
+        last.to = to;
+      } else {
+        last = { way, c, from, to, kind, openings: [] };
+        walls.push(last);
+      }
+    }
+  }
+  for (const item of openings) {
+    const wall = walls.find(w => w.way === item.way && Math.abs(w.c - item.c) < EPS && w.from <= item.from + EPS && w.to >= item.to - EPS);
+    if (!wall || wall.kind === "rail") {
+      throw new Error(`${level.name}: the ${item.type} from ${item.room} to ${item.side} is not in one wall`);
+    }
+    if (item.type === "window" && wall.kind !== "outer") {
+      throw new Error(`${level.name}: a window in ${item.room} faces another room`);
+    }
+    for (const other of wall.openings) {
+      if (item.from < other.to + 0.05 && item.to > other.from - 0.05) {
+        throw new Error(`${level.name}: two openings overlap on the ${item.side} side of ${item.room}`);
+      }
+    }
+    wall.openings.push(item);
+    wall.openings.sort((a, b) => a.from - b.from);
+  }
+  return walls;
+}
+
+/** The outside edges of a level: [x0, y0, x1, y1]. */
+export function bounds(rooms) {
+  const boxes = rooms.map(box);
+  return [
+    Math.min(...boxes.map(b => b.x0)), Math.min(...boxes.map(b => b.y0)),
+    Math.max(...boxes.map(b => b.x1)), Math.max(...boxes.map(b => b.y1)),
+  ];
+}
+
+export const roomArea = room => room.size[0] * room.size[1];
+export const roomsOf = house => house.plan.levels.flatMap(level => level.rooms.map(room => ({ ...room, level: level.name })));
+
+/** Figures worked out from the plan, so no page can state a different number. */
+export function measure(house) {
+  const rooms = roomsOf(house);
+  const inside = rooms.filter(isFloor);
+  const metres = Math.round(inside.reduce((sum, room) => sum + roomArea(room), 0));
+  return {
+    bedrooms: rooms.filter(room => room.kind === "bed").length,
+    bathrooms: rooms.filter(room => room.kind === "bath").length,
+    floors: house.plan.levels.length,
+    squareMetres: metres,
+    squareFeet: Math.round(metres * FT2 / 10) * 10,
+  };
+}
+
+export const feet = metres => {
+  const inches = Math.round(metres * 39.3701);
+  return `${Math.floor(inches / 12)}′ ${inches % 12}″`;
+};
+export const roomSize = (room, imperial) => imperial
+  ? `${feet(room.size[0])} × ${feet(room.size[1])}`
+  : `${room.size[0].toFixed(1)} × ${room.size[1].toFixed(1)} m`;
+
+/** Every fault in a house's plan, as readable sentences. */
+export function checkPlan(house) {
+  const faults = [];
+  const ids = new Set();
+  for (const level of house.plan.levels) {
+    for (const [i, room] of level.rooms.entries()) {
+      if (ids.has(room.id)) {
+        faults.push(`${room.id} is used twice`);
+      }
+      ids.add(room.id);
+      const a = box(room);
+      for (const other of level.rooms.slice(i + 1)) {
+        const b = box(other);
+        const [x0, x1] = overlap(a.x0, a.x1, b.x0, b.x1);
+        const [y0, y1] = overlap(a.y0, a.y1, b.y0, b.y1);
+        if (x1 - x0 > EPS && y1 - y0 > EPS) {
+          faults.push(`${level.name}: ${room.id} overlaps ${other.id}`);
+        }
+      }
+    }
+    try {
+      const walls = layout(level);
+      // Every room must be reachable: joined to another room or to the outside by a door.
+      const joined = new Set(walls.flatMap(w => w.openings).filter(o => o.type === "door").flatMap(o => [o.room, o.other]));
+      for (const room of level.rooms) {
+        if (!joined.has(room.id) && isFloor(room)) {
+          faults.push(`${level.name}: ${room.id} has no door`);
+        }
+      }
+    } catch (error) {
+      faults.push(error.message);
+    }
+  }
+  return faults;
+}
+
+const xml = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+/** Break a room's name into lines that fit its width, at a size that reads on a plan. */
+function label(room, imperial, size) {
+  const words = room.name.split(" ");
+  const fit = Math.max(6, Math.floor(room.size[0] / (size * 0.5)));
+  const lines = [];
+  for (const word of words) {
+    if (lines.length && `${lines.at(-1)} ${word}`.length <= fit) {
+      lines[lines.length - 1] += ` ${word}`;
+    } else {
+      lines.push(word);
+    }
+  }
+  const roomy = room.size[1] > (lines.length + 1.6) * size * 1.2 && room.size[0] > size * 6.4;
+  const all = roomy ? [...lines, roomSize(room, imperial)] : lines;
+  const cx = room.at[0] + room.size[0] / 2;
+  const top = room.at[1] + room.size[1] / 2 - ((all.length - 1) * size * 1.2) / 2 + size * 0.35;
+  return all.map((line, i) => `<text x="${round(cx)}" y="${round(top + i * size * 1.2)}" class="${i >= lines.length ? "plan-size" : "plan-name"}" font-size="${i >= lines.length ? round(size * 0.82) : size}">${xml(line)}</text>`).join("");
+}
+
+/**
+ * One level as an SVG string, in the page's own colours (see .plan in the stylesheets).
+ *
+ * :param frame: The [x0, y0, x1, y1] to show, so every level lines up, or two houses
+ *   compare at one scale.
+ */
+export function planSvg(house, level, { frame, imperial = false, interactive = false, scale = true } = {}) {
+  const all = house.plan.levels.flatMap(item => item.rooms);
+  const [x0, y0, x1, y1] = frame ?? bounds(all);
+  const pad = 1.1;
+  const width = x1 - x0 + pad * 2;
+  const height = y1 - y0 + pad * 2 + (scale ? 1.4 : 0);
+  const size = Math.max(0.42, Math.min(0.72, width / 46));
+  const out = [];
+  for (const room of level.rooms) {
+    const attrs = interactive ? ` data-room="${room.id}"` : "";
+    out.push(`<rect class="plan-room plan-${room.kind}"${attrs} x="${room.at[0]}" y="${room.at[1]}" width="${room.size[0]}" height="${room.size[1]}"/>`);
+    if (room.kind === "stair") {
+      const long = room.size[0] > room.size[1];
+      const length = long ? room.size[0] : room.size[1];
+      const steps = Math.floor(length / 0.28);
+      for (let i = 1; i < steps; i++) {
+        const at = round((long ? room.at[0] : room.at[1]) + (i * length) / steps);
+        out.push(long
+          ? `<path class="plan-step" d="M${at} ${room.at[1]}v${room.size[1]}"/>`
+          : `<path class="plan-step" d="M${room.at[0]} ${at}h${room.size[0]}"/>`);
+      }
+    }
+  }
+  for (const wall of layout(level)) {
+    const point = (along, off = 0) => wall.way === "h" ? `${round(along)} ${round(wall.c + off)}` : `${round(wall.c + off)} ${round(along)}`;
+    if (wall.kind === "rail") {
+      out.push(`<path class="plan-rail" d="M${point(wall.from)}L${point(wall.to)}"/>`);
+      continue;
+    }
+    let from = wall.from;
+    const solid = to => {
+      if (to - from > EPS) {
+        out.push(`<path class="plan-wall plan-wall-${wall.kind}" d="M${point(from)}L${point(to)}"/>`);
+      }
+    };
+    for (const item of wall.openings) {
+      solid(item.from);
+      from = item.to;
+      if (item.type === "window") {
+        for (const off of [-0.12, 0, 0.12]) {
+          out.push(`<path class="plan-window" d="M${point(item.from, off)}L${point(item.to, off)}"/>`);
+        }
+      } else if (!item.wide) {
+        // A door: its leaf, drawn open, and the quarter circle it sweeps.
+        const w = item.to - item.from;
+        const sweep = wall.way === "h" ? 0 : 1;
+        out.push(`<path class="plan-door" d="M${point(item.from)}L${point(item.from, w)}A${w} ${w} 0 0 ${sweep} ${point(item.to)}"/>`);
+      } else {
+        out.push(`<path class="plan-door plan-wide" d="M${point(item.from)}L${point(item.to)}"/>`);
+      }
+    }
+    solid(wall.to);
+  }
+  for (const room of level.rooms) {
+    if (room.kind !== "stair" && roomArea(room) > 2.6) {
+      out.push(label(room, imperial, size));
+    }
+  }
+  if (scale) {
+    const y = y1 + pad + 0.5;
+    const unit = imperial ? 0.3048 * 10 : 5;
+    const count = 2;
+    out.push(`<path class="plan-scale" d="M${x0} ${y}h${round(unit * count)}M${x0} ${y - 0.2}v.4M${round(x0 + unit)} ${y - 0.2}v.4M${round(x0 + unit * count)} ${y - 0.2}v.4"/>`);
+    out.push(`<text class="plan-size" text-anchor="start" style="text-anchor:start" x="${round(x0 + unit * count + 0.4)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">${imperial ? "20 feet" : "10 metres"}</text>`);
+    const nx = x1 - 0.5;
+    out.push(`<g transform="translate(${round(nx)} ${round(y)}) rotate(${house.plan.north ?? 0})"><path class="plan-north" d="M0 .5V-.6M-.22 -.25L0 -.6L.22 -.25"/></g><text class="plan-size" x="${round(nx - 0.9)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">N</text>`);
+  }
+  const names = level.rooms.filter(room => room.kind !== "stair").map(room => room.name).join(", ");
+  return `<svg class="plan" viewBox="${round(x0 - pad)} ${round(y0 - pad)} ${round(width)} ${round(height)}" role="img" aria-label="${xml(`${level.name} plan of ${house.name}: ${names}.`)}">${out.join("")}</svg>`;
+}
