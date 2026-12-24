@@ -2,7 +2,11 @@
 
 **To start:** double-click `Start site.bat`. It needs Node 22 or later. The pull request is [here](https://github.com/josuetdedeus/london-agency/pull/1).
 
-**Finished.** Both designs, all twenty houses, with plans, timber models, records, drawbacks and viewing forms. The private brief, comparison, day planner, kept houses and the record of what has left the page. The assistant, with and without a key. The official check passes. Sound for both sides, off until pressed. A kit for other agencies in `community/`.
+**Finished.** Both designs and all twenty houses, with plans, timber models, records, drawbacks, a diary for each season and viewing forms. The private brief, live on both home pages. Comparison, day planner, kept houses, and the record of what has left the page. The assistant, with and without a key. A page where anyone can try the questions other sites may ask. The official check passes. Sound for both sides, off until pressed. A kit for other agencies in `community/`.
+
+**Scores so far, as given.** Design juror: London 6.7, The West 6.9. Challenge judge: 6.1. Every fault they named has been worked on since, and no one has scored the result again yet. The full log is in `JUDGING.md`.
+
+**The stronger design: The West,** narrowly. Its large type and empty space are harder to mistake for another agency's site, and it depends less on ornament. London reads better on a long page.
 
 **Not finished.** No real AI model has answered a question yet, because this machine had no key and no route to one.
 
