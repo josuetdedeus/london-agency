@@ -131,3 +131,22 @@ Told to be harsher than the first juror and to start on a large desktop and a ta
 6. **The private brief dropped its own idea.** The full page is now the same open book. What the assistant hears is in sentences, with the exact text one click away. The West counts in dollars and lists its own houses first.
 7. **Names and pictures never met.** Wide pictures on The West's home page are kept to 60% of the window's height, so the name is in view with them.
 8. **Plain side pages.** London's contents page has a picture that follows the pointer. The missing page and the empty kept page have a drawing each. On the home page the picture follows the line you are reading, so it works on a tablet.
+
+## Round 7: a second challenge judge, 24 December 2026
+
+| Agent usefulness | Innovation | Trust and safety | Spec and engineering | Design and polish | Community value | Overall |
+| --- | --- | --- | --- | --- | --- | --- |
+| 6.2 | 7.6 | 7.8 | 8.4 | 8.9 | 6.8 | **7.6** |
+
+The first challenge judge gave 6.1. This one had not seen that report, and asked about 100 questions with no AI key.
+
+1. **"What is my budget?" got a house record.** It now says "I was not told", with a link to every word it was given. The button beside the brief on both home pages asks that very question.
+2. **Negatives were read backwards.** "Which ranch doesn't have bears?" listed nine ranches with bears. One helper now reads no, not, without and doesn't for every filter. The answer is The Old Place.
+3. **"The record does not say", when it did.** Grizzlies, caretakers and noise are found now. Small talk, the photographs, the site itself and nonsense have their own plain answers.
+4. **A form drawn by the assistant skipped the privacy check.** Every message now passes one check on its way out, and the check knows more ways of saying a private thing.
+5. **A model with a key did not know which house was open.** It has a read-only action for that.
+6. **A change of mind broke a viewing request.** "Actually Sunday" was taken as a name. Details can now arrive in any order, be changed or be dropped, and a planned day can be changed too.
+7. **Three houses were called quiet against their own records.** The Tide House, Lantern House and Sage Flat have lost that word. A price typed as 4 500 000 or "four million" is now read, and one that cannot be read is refused in words.
+8. **Sharing was a demonstration to itself.** This is the next thing to build.
+
+The judge also asked for the second setting of type and colour to go. It stays for now. It is one small link in the menu, and `settings.json` turns it off.

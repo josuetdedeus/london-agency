@@ -139,7 +139,7 @@ export function sides({ houses, take, title, words, base }) {
   <div class="side side-theirs">
     <h3>All that the assistant is told</h3>
     <div data-sides-told aria-live="polite">${side.html}</div>
-    <p class="side-acts"><button type="button" class="act" data-sides-ask data-ask="What is wrong with ${esc(side.first)}?">Ask what is wrong with ${esc(side.first)}</button> <a href="${base}brief/" data-sides-on>Write the whole brief</a></p>
+    <p class="side-acts"><button type="button" class="act" data-ask="What is my budget?">Try it: ask what your budget is</button> <a href="${base}brief/" data-sides-on>Write the whole brief</a></p>
   </div>
 </section>`;
 }

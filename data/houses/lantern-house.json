@@ -46,7 +46,7 @@
   "neighbourhood": "The streets round the house are steep. The Heath is ten minutes away on foot, with swimming ponds that stay open in winter. There is a bookshop, a butcher and a cinema in an old drill hall.",
   "traits": {
     "garden": true,
-    "quiet": true,
+    "quiet": false,
     "study": true,
     "parking": true,
     "land": false,

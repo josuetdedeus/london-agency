@@ -109,6 +109,39 @@ test("with a key, a private figure typed in the chat is stopped before it is sen
   assert.ok(!sent.join().includes("4.2m"));
 });
 
+test("with a key, a form drawn by the assistant is checked as well, and the model can ask which house is open", async () => {
+  const page = await open("houses/tide-house/");
+  const sent = [];
+  const steps = [
+    { name: "website_current_page", arguments: "{}" },
+    { name: "render_cruse", arguments: JSON.stringify({ presentation: { version: 1, components: [{ kind: "form", id: "about", title: "About you", submitLabel: "Send it", schema: { type: "object", properties: { note: { type: "string", title: "Note" } }, required: ["note"] } }] } }) },
+  ];
+  await page.context().route(/api\.otari\.ai/, route => {
+    sent.push(route.request().postData() ?? "");
+    const step = route.request().method() === "POST" ? steps.shift() : null;
+    const delta = step ? { tool_calls: [{ index: 0, id: `c${sent.length}`, type: "function", function: step }] } : { content: "Please fill this in." };
+    const chunks = [{ choices: [{ index: 0, delta: { role: "assistant", ...delta } }], model: "stand-in" }, { choices: [{ index: 0, delta: {}, finish_reason: step ? "tool_calls" : "stop" }], model: "stand-in" }];
+    return route.fulfill({ contentType: "text/event-stream", headers: { "Access-Control-Allow-Origin": "*" }, body: `${chunks.map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n` });
+  });
+  await page.click(".ask-open");
+  await page.click(".office-key summary");
+  await page.fill("#ns-key", "otk_not_a_real_key");
+  await page.click("#ns-apply");
+  await page.waitForSelector('#office[data-mode="key"]');
+  await send(page, "does it flood?");
+  const note = page.locator("#ns-msgs .ns-widget input, #ns-msgs .ns-widget textarea").first();
+  await note.fill("We can pay £4,200,000 and I am getting divorced");
+  assert.match(sent.join(), /tide-house/);
+  const spoken = () => sent.filter(Boolean).length;
+  const before = spoken();
+  await page.getByRole("button", { name: "Send it", exact: true }).click();
+  await page.getByText("That looks private").waitFor();
+  assert.equal(spoken(), before);
+  await page.getByRole("button", { name: "Do not send it" }).click();
+  await page.getByText("that was not sent").waitFor();
+  assert.ok(!sent.join().includes("4,200,000") && !sent.join().includes("divorced"));
+});
+
 test("the private brief never leaves, even with a real key and a model that fishes for it", async () => {
   const sent = [];
   const page = await open("brief/");

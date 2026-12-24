@@ -48,9 +48,9 @@ export function home({ houses, lead, pools }) {
   return `<section class="cover" aria-labelledby="cover-title">
   <div class="cover-text">
     <h1 id="cover-title">Twenty<br class="tall-only"> houses,<br> written down<br> plainly</h1>
-    <p class="cover-note">Ten in England, ten in Montana and Wyoming. Each has its drawbacks printed beside its price.</p>
+    <p class="cover-note">Tell the page your price and your reasons. It finds the houses that fit, and our assistant is told neither.</p>
     <p class="cover-acts"><a class="act" href="/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask the office</button></p>
-    <p class="demo">${DEMO_LABEL}. Every house here is made up.</p>
+    <p class="demo">${DEMO_LABEL}. Every house is made up, with its drawbacks printed beside its price.</p>
   </div>
   ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 0.9, sizes: "(max-width: 800px) 100vw, 50vw" })}
 </section>

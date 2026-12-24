@@ -69,7 +69,9 @@ export class Office {
     this.clerk = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
     if (this.clerk) {
       engine.mockLLM = true;
-      engine.top.llm = new ReadingClerk({ houses: state.houses, today: () => state.agency.viewingDays().today, current: () => state.current(), trace: engine.trace ?? engine.top.trace });
+      engine.top.llm = new ReadingClerk({ houses: state.houses, today: () => state.agency.viewingDays().today, current: () => state.current(), trace: engine.trace ?? engine.top.trace, base: new URL(document.documentElement.dataset.base, location.href).href, checkDay: date => state.agency.checkDay(date) });
+    } else {
+      this.watch(engine);
     }
     if (this.clerk) {
       // The runtime opens its key form when there is no key. This page can answer without one.
@@ -142,13 +144,39 @@ export class Office {
     };
     this.panel.addEventListener("keydown", check, true);
     this.panel.addEventListener("click", check, true);
+    // The runtime opens links in a new tab. A link to this site should stay in this one, with its brief.
+    this.panel.addEventListener("click", event => {
+      const link = event.target.closest("#ns-msgs a[href]");
+      if (link?.origin === location.origin) {
+        link.removeAttribute("target");
+        if (innerWidth <= 800) this.close();
+      }
+    }, true);
     // Applying a key reloads the page. Come back to the open panel, where the visitor was.
     this.panel.addEventListener("click", event => {
       if (event.target.closest("#ns-apply")) sessionStorage.setItem("office-open", "1");
     }, true);
   }
 
-  ask(input, found) {
+  /**
+   * With a visitor's own key, every message passes here on its way to the model, however it was
+   * made: typed, or filled in on a form that the assistant drew. This is the last door.
+   */
+  watch(engine) {
+    const run = engine.runTurn.bind(engine);
+    engine.runTurn = async (text, options = {}) => {
+      const typed = options.interaction?.values ? Object.entries(options.interaction.values).map(([key, value]) => `${key}: ${value}`).join("\n") : options.interaction ? "" : text;
+      const found = this.passed === text ? [] : looksPrivate(typed, state.brief);
+      this.passed = null;
+      if (found.length && !await new Promise(answer => this.ask(document.querySelector("#ns-input"), found, answer))) {
+        return { text: "From this page: that was not sent. Nobody has read it.", turnId: crypto.randomUUID() };
+      }
+      return run(text, options);
+    };
+  }
+
+  /** Ask before something private is sent. With an answer to give, the message waits for it. */
+  ask(input, found, answer = null) {
     const done = then => {
       this.warn.hidden = true;
       this.warn.replaceChildren();
@@ -159,9 +187,9 @@ export class Office {
       el("h3", { id: "warn-title" }, "That looks private"),
       el("p", { id: "warn-text" }, `Your message mentions ${found.slice(0, 3).map(part => `“${part}”`).join(", ")}. It would go to the AI provider you chose. The private brief can use it without anyone reading it.`),
       el("p", { class: "warn-buttons" },
-        el("button", { type: "button", onclick: () => done() }, "Go back and edit"),
-        el("a", { href: `${document.documentElement.dataset.base}brief/`, onclick: () => done(() => { input.value = ""; }) }, "Use the private brief"),
-        el("button", { type: "button", class: "plain", onclick: () => done(() => { this.cleared = input.value; document.querySelector("#ns-send").click(); }) }, "Send it anyway")),
+        el("button", { type: "button", onclick: () => done(() => answer?.(false)) }, answer ? "Do not send it" : "Go back and edit"),
+        el("a", { href: `${document.documentElement.dataset.base}brief/`, onclick: () => done(() => { input.value = ""; answer?.(false); }) }, "Use the private brief"),
+        el("button", { type: "button", class: "plain", onclick: () => done(() => { if (answer) { answer(true); return; } this.passed = input.value.trim(); this.cleared = input.value; document.querySelector("#ns-send").click(); }) }, "Send it anyway")),
     );
     this.warn.hidden = false;
     this.warn.querySelector("button").focus();

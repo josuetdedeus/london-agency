@@ -73,6 +73,7 @@
       "search_houses",
       "read_house",
       "compare_houses",
+      "current_page",
       "match_brief",
       "plan_viewing_day",
       "open_room",

@@ -19,7 +19,7 @@ The site opens in your browser. London is at the front door and The West is at `
 
 ## What is unusual about it
 
-**The private brief.** You tell the page what you could pay, why you are moving and what you will not put up with. Code in the page weighs the houses. The assistant is told only which houses fit, with a fixed set of public facts about each. Both home pages show the two sides at work: write on the left and read what the assistant hears on the right. Once you connect your own AI, the page stops a figure or a common private phrase in the chat and asks before it is sent. With no AI connected, nothing is sent at all. It cannot catch every way of saying such a thing. A page called *What has left this page* lists every request made to another computer since you opened the tab.
+**The private brief.** You tell the page what you could pay, why you are moving and what you will not put up with. Code in the page weighs the houses. The assistant is told only which houses fit, with a fixed set of public facts about each. Both home pages show the two sides at work: write on the left and read what the assistant hears on the right. Once you connect your own AI, the page checks each message on its way out, typed or filled in on a form, and asks before it sends a figure or a common private phrase. With no AI connected, nothing is sent at all. It cannot catch every way of saying such a thing. A page called *What has left this page* lists every request made to another computer since you opened the tab.
 
 **Records that admit what they do not know.** Each fact has a source and a month. When a record is silent, the assistant says "The record does not say" and offers to have it asked at the viewing.
 
@@ -33,7 +33,7 @@ The site opens in your browser. London is at the front door and The West is at `
 
 It runs on the official Agentic Web runtime, copied without changes into `site/runtime`. The network is written in [site/droveway.hocon](site/droveway.hocon). It has two agents: the office, and a terms desk that explains words such as *freehold* and *water right* to buyers from another country.
 
-It works without a key. In that mode a small reader written for this site stands in for the AI model, inside the same runtime, and answers from the records. It handles ordinary questions and no more. With your own key it uses the model you choose. The key goes only to that provider.
+It works without a key. In that mode a small reader written for this site stands in for the AI model, inside the same runtime, and answers from the records. It follows a conversation, reads "without" and "doesn't", and takes a viewing request over several messages. It is a set of rules, so an unusual question can still puzzle it, and then it says so. With your own key it uses the model you choose. The key goes only to that provider.
 
 ## Checks
 

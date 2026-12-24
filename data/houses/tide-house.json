@@ -46,7 +46,7 @@
   "neighbourhood": "Rotherhithe has a church, a film archive, two pubs with river terraces and some long, empty streets. The Overground goes to Shoreditch in ten minutes. A path follows the river east past old wharves for several miles.",
   "traits": {
     "garden": false,
-    "quiet": true,
+    "quiet": false,
     "study": true,
     "parking": true,
     "land": false,

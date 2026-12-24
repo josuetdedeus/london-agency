@@ -66,7 +66,7 @@ export function home({ houses, pools }) {
   return `<section class="opener" aria-labelledby="opener-title">
   <figure class="opener-photo">${img(opener, { eager: true, sizes: "100vw" })}${poolCaption(opener, "First light.")}</figure>
   <h1 id="opener-title">Ten houses at <span>the end of the road.</span></h1>
-  <p class="tiny opener-note">Ten ranches, camps and houses in Montana and Wyoming. Ten more in England. ${DEMO_LABEL}. Every one is made up, and every drawback is written down.</p>
+  <p class="tiny opener-note">Tell the page what you can pay and why you are moving. It finds the houses that fit, and our assistant is told neither. ${DEMO_LABEL}. Every house is made up, and every drawback is written down.</p>
   <p class="opener-acts"><a class="act" href="/west/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask about a house</button></p>
 </section>
 ${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "Your price and your reasons stay on this device. The assistant gets only the names of the houses that fit, with public facts about them." })}

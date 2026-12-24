@@ -11,6 +11,17 @@ const day = description => ({ type: "string", format: "date", description });
 const none = { type: "object", properties: {}, additionalProperties: false };
 const object = (required, properties) => ({ type: "object", additionalProperties: false, required, properties });
 
+const currentPage = {
+  name: "current_page",
+  description: "Which house the visitor has open on this page, if any. Call it first when the visitor says \"it\", \"here\" or \"this house\" and has named no house. Changes nothing.",
+  effect: "read",
+  inputSchema: none,
+  execute: () => {
+    const house = state.agency.find(state.current());
+    return house ? { ok: true, open: { id: house.id, name: house.name, label: "Demo, not for sale" } } : { ok: true, open: null, note: "No house is open. Ask which house the visitor means." };
+  },
+};
+
 const matchBrief = {
   name: "match_brief",
   description: "Match the houses to the visitor's private brief, on the visitor's own device. Returns only the names that fit, public facts in their favour and one drawback each. It never returns the visitor's figures or reasons, and you must not guess at them. Call it when the visitor asks what suits them or mentions their brief.",
@@ -56,7 +67,7 @@ const requestViewing = {
 };
 
 export function registerActions(actions) {
-  for (const action of [...readActions(state.agency, houses), matchBrief, planDay, openRoom, requestViewing]) {
+  for (const action of [...readActions(state.agency, houses), currentPage, matchBrief, planDay, openRoom, requestViewing]) {
     actions.register(action);
   }
 }

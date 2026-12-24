@@ -2,7 +2,7 @@
 // forms, the model, the assistant and page turns that keep the assistant's chat alive.
 import { Ledger } from "./ledger.js";
 import { addDays, DEMO_LABEL, money } from "./agency.js";
-import { isEmpty, leaks, weigh, WANTS } from "./brief.js";
+import { isEmpty, leaks, readAmount, weigh, WANTS } from "./brief.js";
 import { EXAMPLES, toldSide } from "./sides.js";
 import { askToConfirm, VIEWING_WORDS, viewingDetails } from "./confirm-dialog.js";
 import { calm, el, parse, picture } from "./dom.js";
@@ -102,6 +102,8 @@ state.openRoom = async (houseId, roomId) => {
     await go(`${base}houses/${houseId}/`);
   }
   await ready;
+  // On a phone the talk covers the page, so it steps aside and lets the room be seen.
+  if (innerWidth <= 800 && $("#office").classList.contains("on")) setTimeout(() => office.close(), 1400);
   const holder = $("[data-rooms]");
   holder.scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
   rooms?.choose(roomId);
@@ -226,7 +228,6 @@ function setUpSides(section) {
   const form = $("form", section);
   const example = EXAMPLES[section.dataset.sides];
   const theirs = $("[data-sides-told]", section);
-  const ask = $("[data-sides-ask]", section);
   const read = () => {
     const data = new FormData(form);
     return { ...example, ceiling: data.get("ceiling"), reasons: data.get("reasons"), wants: data.getAll("wants"), avoid: data.getAll("avoid") };
@@ -239,10 +240,7 @@ function setUpSides(section) {
     wait = setTimeout(() => {
       const side = toldSide(read(), state.houses);
       theirs.replaceChildren(...parse(side.html).body.childNodes);
-      ask.hidden = !side.first;
-      ask.dataset.ask = `What is wrong with ${side.first}?`;
-      ask.textContent = `Ask what is wrong with ${side.first}`;
-      $("[data-sides-note]", section).textContent = "Your words now. They have not left this page.";
+      $("[data-sides-note]", section).textContent = form.ceiling.value.trim() && !readAmount(form.ceiling.value) ? "I could not read that amount yet. Write it in figures, such as 6,000,000." : "Your words now. They have not left this page.";
     }, 180);
   });
   form.addEventListener("submit", event => event.preventDefault());
@@ -294,7 +292,16 @@ function setUpBrief(form) {
   };
   form.addEventListener("input", save);
   form.addEventListener("submit", event => event.preventDefault());
-  form.ceiling.addEventListener("blur", () => { form.ceiling.value = group(state.brief.ceiling ?? 0); });
+  form.ceiling.addEventListener("blur", () => {
+    const unread = form.ceiling.value.trim() && !state.brief.ceiling;
+    if (unread) form.ceiling.setAttribute("aria-invalid", "true");
+    else form.ceiling.removeAttribute("aria-invalid");
+    if (unread) say(form, "I could not read that amount, so no price is set. Write it in figures, such as 6,000,000.", true);
+    else {
+      form.ceiling.value = group(state.brief.ceiling ?? 0);
+      if ($(".form-status", form).classList.contains("bad")) say(form, "");
+    }
+  });
   $("[data-brief-clear]", form).addEventListener("click", () => {
     form.reset();
     if (root.dataset.take === "west") form.currency.value = "USD";

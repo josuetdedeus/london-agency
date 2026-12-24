@@ -55,7 +55,7 @@
   "neighbourhood": "Jackson has galleries, a hospital and a busy airport. The national park begins across the river. The Shoshone name for the highest peaks is Teewinot, meaning many pinnacles, and Shoshone people summered in this valley for thousands of years.",
   "traits": {
     "garden": true,
-    "quiet": true,
+    "quiet": false,
     "study": true,
     "parking": true,
     "land": true,

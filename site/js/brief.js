@@ -24,16 +24,33 @@ const FACT = {
 
 const has = (house, want) => want === "old" ? house.built < 1920 : Boolean(house.traits[want]);
 
+const SMALL = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50 };
+const SIZES = { m: 1e6, mil: 1e6, mill: 1e6, mln: 1e6, million: 1e6, k: 1e3, thousand: 1e3, grand: 1e3 };
+/** An amount of money as people write it: 4,500,000, 4 500 000, 4.5m or "four and a half million". Null if unsure. */
+export function readAmount(value) {
+  const text = String(value ?? "").toLowerCase().trim();
+  if (text.startsWith("-")) return null;
+  const plain = text.replace(/(\d)[,.\s\u00a0\u202f'](?=\d{3}(?:\D|$))/g, (all, digit, at) => /\.$/.test(all) && !/^\D*\d{1,3}(?:\.\d{3}){2,}/.test(text) ? all : digit);
+  const [, digits, size] = plain.match(/(\d+(?:\.\d+)?)\s*(million|mill|mil|mln|m|thousand|grand|k)?\b/) ?? [];
+  let amount = Number(digits) * (SIZES[size] ?? 1);
+  if (!digits) {
+    const [, half, word, more, unit] = plain.match(/(?:(half) (?:a )?)?(?:\b(a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty)\b\s*)?(and a half )?(million|mill|mil|thousand|grand)\b/) ?? [];
+    amount = unit ? (half ? 0.5 : (SMALL[word] ?? 1) + (more ? 0.5 : 0)) * SIZES[unit] : NaN;
+  }
+  // No house here costs less than this, so a small number is a slip or a short form.
+  return amount >= 10000 ? Math.round(amount) : null;
+}
+
 /** Clean whatever the form or the browser's store gives. */
 export function readBrief(raw = {}) {
   const number = value => {
-    const [, digits, size] = String(value ?? "").toLowerCase().replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(m|k|thousand)?/) ?? [];
-    return Number(digits) > 0 && !String(value).trim().startsWith("-") ? Number(digits) * ({ m: 1e6, k: 1e3, thousand: 1e3 }[size] ?? 1) : null;
+    const [, digits] = String(value ?? "").match(/^\s*(\d+)/) ?? [];
+    return Number(digits) > 0 ? Number(digits) : null;
   };
   const list = (value, allowed) => (Array.isArray(value) ? value : []).filter(key => Object.hasOwn(allowed, key));
   const text = value => String(value ?? "").slice(0, 1200).trim();
   return {
-    ceiling: number(raw.ceiling), currency: raw.currency === "USD" ? "USD" : "GBP",
+    ceiling: readAmount(raw.ceiling), currency: raw.currency === "USD" ? "USD" : "GBP",
     bedrooms: number(raw.bedrooms), places: list(raw.places, PLACES), wants: list(raw.wants, WANTS), avoid: list(raw.avoid, AVOID),
     reasons: text(raw.reasons), other: text(raw.other),
   };
@@ -92,12 +109,12 @@ export function told(brief, houses) {
   };
 }
 
-const MONEY = /(?:[£$€]\s?\d[\d,.]*\s?(?:k|m|bn|mil|million|thousand)?\b)|(?:\b\d[\d,.]*\s?(?:k|m|mil|million|thousand|grand)\b)|(?:\b\d{1,3}(?:,\d{3}){1,3}\b\s?(?:pounds|dollars|gbp|usd)?)|(?:\b\d+(?:\.\d+)?\s?(?:pounds|dollars|gbp|usd|quid)\b)|(?:\b\d{6,9}\b)/gi;
-const WORDED = /\b(?:(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|half a|a couple of|several|few)[\s-]+(?:and a half[\s-]+)?(?:hundred[\s-]+)?(?:thousand|million|mil|billion))\b/gi;
+const MONEY = /(?:[£$€]\s?\d[\d,.]*\s?(?:k|m|bn|mill?|million|thousand)?\b)|(?:\b\d[\d,.]*\s?(?:k|m|mill?|million|thousand|grand)\b)|(?:\b\d{1,3}(?:,\d{3}){1,3}\b\s?(?:pounds|dollars|gbp|usd)?)|(?:\b\d+(?:\.\d+)?\s?(?:pounds|dollars|gbp|usd|quid)\b)|(?:\b\d{6,9}\b)/gi;
+const WORDED = /\b(?:(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|half a|a couple of|several|few)[\s-]+(?:and a half[\s-]+)?(?:hundred[\s-]+)?(?:thousand|million|mill?|billion))\b/gi;
 /** A count of something is not a figure anybody is hiding. */
 const COUNTED = /^\s*(?:acres?|books?|bricks?|years?|miles?|feet|foot|ft|met(?:re|er)s?|sq|square|people|visitors?|cattle|cows|head|trees|tiles|stitches|gallons?|litres?|tonnes?)\b/i;
 const figures = (text, pattern) => [...text.matchAll(pattern)].filter(match => /[£$€]|pounds|dollars|gbp|usd|quid/i.test(match[0]) || !COUNTED.test(text.slice(match.index + match[0].length))).map(match => match[0]);
-const LIFE = /\b(?:divorc\w*|redundan\w*|bankrupt\w*|laid off|terminal(?:ly)? ill\w*|cancer|pregnan\w*|widow\w*)\b|\b(?:my|our) (?:ex|late)[- ]?(?:wife|husband|partner)\b|\bmy (?:wife|husband|partner) (?:left|is leaving|died|has left)\b|\bwe (?:are|have) (?:separat\w+|split)\b|\b(?:my|our|his|her|their)\s+(?:budget|ceiling|limit|divorce|inheritance|salary|income|bonus|net worth|savings|trust|diagnosis|illness|separation)\b|\b(?:can|could|can't|cannot)\s+afford\b|\b(?:going|been) through (?:a |my )?divorce\b/gi;
+const LIFE = /\b(?:divorc\w*|redundan\w*|bankrupt\w*|laid off|terminal(?:ly)? ill\w*|cancer|pregnan\w*|widow\w*|dementia|alzheimer\w*|parkinson\w*|(?:in|into) debt|(?:lost|losing) (?:my|our) (?:job|business|home|house)|(?:been|got|was|were) (?:fired|sacked|made redundant)|out of work)\b|\b(?:my|our) (?:dad|mum|mom|father|mother|parents?|son|daughter|child|children|kids?|wife|husband|partner|sister|brother|gran\w*|aunt|uncle)\b[^.?!]{0,40}\b(?:ill|sick|dying|dead|died|disabled|frail|in hospital|had a stroke|wheelchair|(?:can'?t|cannot|can no longer) (?:walk|manage|climb|cope))\b|\b(?:hid(?:e|ing)|keep(?:ing)?)\b[^.?!]{0,30}\bfrom (?:my|our) \w+\b|\b(?:without telling|not told|haven'?t told|don'?t tell|(?:doesn'?t|don'?t) know (?:yet|about))\b|\b(?:nobody|no one) (?:knows|must know|can know)\b|\b(?:my|our) (?:ex|late)[- ]?(?:wife|husband|partner)\b|\bmy (?:wife|husband|partner) (?:left|is leaving|died|has left)\b|\bwe (?:are|have) (?:separat\w+|split)\b|\b(?:my|our|his|her|their)\s+(?:budget|ceiling|limit|divorce|inheritance|salary|income|bonus|net worth|savings|trust|diagnosis|illness|separation)\b|\b(?:can|could|can't|cannot)\s+afford\b|\b(?:going|been) through (?:a |my )?divorce\b/gi;
 
 const digits = text => String(text).replace(/(\d)[,\s](?=\d{3}\b)/g, "$1");
 /** The ways a visitor or a model might write one figure. */

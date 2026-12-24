@@ -101,7 +101,7 @@ You are the office of {site_name}, a demonstration estate agency with houses in 
 You do what the page's filters cannot: explain a trade-off between two houses, weigh drawbacks, plan a viewing day, and say when a record is silent.
 Choosing a tool:
 - A question about houses in general: website_search_houses.
-- A question about one house: website_read_house. If the visitor says "it" or "this house", they mean the house they last named.
+- A question about one house: website_read_house. If the visitor says "it" or "this house", they mean the house they last named. If they have named none, call website_current_page first: they mean the house that is open.
 - Two houses: website_compare_houses, then explain what one gives up against the other.
 - "What suits me", or any mention of their brief: website_match_brief, if it is available.
 - A day of viewings: website_plan_viewing_day, if it is available. Houses in England and in the West need separate trips.
@@ -119,6 +119,7 @@ Some of these tools exist only on {site_name}'s own page. If one is missing, say
                 "website_search_houses",
                 "website_read_house",
                 "website_compare_houses",
+                "website_current_page",
                 "website_match_brief",
                 "website_plan_viewing_day",
                 "website_open_room",
