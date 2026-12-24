@@ -142,7 +142,7 @@
 .title-spread { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: var(--fold); }
 .title-leaf { padding: calc(var(--head) + 12px) var(--gap) 4vh var(--margin); display: flex; flex-direction: column; }
 .running { display: flex; justify-content: space-between; color: var(--dim); font-style: italic; font-size: var(--small); border-bottom: 1px solid var(--rule); padding-bottom: 9px; }
-.title-leaf h1 { font-size: clamp(50px, min(7.8vw, 66vw / var(--n), 17svh), 156px); line-height: 0.92; letter-spacing: -0.022em; margin: auto 0 0 -0.03em; padding-top: 40px; }
+.title-leaf h1 { font-size: clamp(50px, min(7.8vw, 66vw / var(--n), 17svh, 45svh / var(--words)), 156px); line-height: 0.92; letter-spacing: -0.022em; margin: auto 0 0 -0.03em; padding-top: 40px; }
 .title-leaf .where { padding: 20px 0 30px; font-size: 1.15em; }
 .price { font-size: 1.5em; line-height: 1.2; }
 .line { padding-top: 8px; max-width: 25em; }
@@ -159,11 +159,11 @@
 .cover-left .lead { order: -1; }
 .cover-left .lead figcaption { padding: 12px 0 16px var(--margin); }
 .cover-left .title-leaf { padding: calc(var(--head) + 12px) var(--margin) 4vh var(--gap); }
-.cover-left h1 { font-size: clamp(50px, min(9.4vw, 58vw / var(--n), 19svh), 200px); line-height: 0.86; }
+.cover-left h1 { font-size: clamp(50px, min(9.4vw, 58vw / var(--n), 19svh, 48svh / var(--words)), 200px); line-height: 0.86; }
 .cover-tall { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
 .cover-tall .lead { padding-right: var(--margin); padding-top: calc(var(--head) + 12px); }
 .cover-tall .lead figcaption { padding-right: 0; }
-.cover-tall h1 { font-size: clamp(60px, min(11.4vw, 92vw / var(--n), 19svh), 250px); line-height: 0.82; letter-spacing: -0.03em; }
+.cover-tall h1 { font-size: clamp(60px, min(11.4vw, 92vw / var(--n), 19svh, 50svh / var(--words)), 250px); line-height: 0.82; letter-spacing: -0.03em; }
 .cover-wide { display: block; padding: calc(var(--head) + 10px) 0 0; position: relative; }
 .cover-wide .running { display: none; }
 .cover-wide .title-leaf { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap); padding: 0 var(--margin) 0; align-content: start; height: calc(var(--fold) - var(--head) - 10px); grid-template-rows: auto 1fr auto auto auto auto auto; }
@@ -466,4 +466,15 @@ main:has(.house) + .foot { margin-top: 0; }
   .title-leaf .where, .cover-wide .title-leaf .where { padding: 12px 0 8px; }
   .title-leaf .demo { padding-top: 10px; order: 1; }
   .title-leaf .keep-row { order: 2; gap: 4px 20px; padding: 14px 0; }
+}
+
+/* A short window, as on many laptops: the same cover, drawn tighter. */
+@media (max-height: 820px) and (min-width: 801px) {
+  .title-leaf { padding-bottom: 14px; }
+  .title-leaf h1 { padding-top: 14px; font-size: clamp(50px, min(7.4vw, 60vw / var(--n), 36svh / var(--words)), 156px); }
+  .cover-wide h1 { padding-top: 0; font-size: clamp(58px, min(11vw, 186vw / var(--len), 22svh), 220px); }
+  .cover-left h1 { font-size: clamp(50px, min(8vw, 54vw / var(--n), 38svh / var(--words)), 200px); }
+  .cover-tall h1 { font-size: clamp(56px, min(11vw, 88vw / var(--n), 42svh / var(--words)), 250px); }
+  .title-leaf .where { padding: 10px 0 12px; }
+  .title-leaf .keep-row { padding: 8px 0; gap: 0 22px; }
 }

@@ -139,7 +139,7 @@ export function house({ house, houses, next }) {
   const { cover, rows } = essay(house);
   const size = measure(house);
   return `<article class="house" data-house-page="${house.id}">
-<header class="title-spread cover-${cover}" style="--n:${Math.max(...house.name.split(" ").map(word => word.length))};--len:${house.name.length}">
+<header class="title-spread cover-${cover}" style="--n:${Math.max(...house.name.split(" ").map(word => word.length))};--len:${house.name.length};--words:${house.name.split(" ").length}">
   <div class="title-leaf">${running("Droveway", esc(house.place))}
     <h1>${esc(house.name)}</h1><p class="where">${esc(house.place)}</p>
     <p class="price">${money(house.price)}</p><p class="line">${esc(house.line)}</p>
