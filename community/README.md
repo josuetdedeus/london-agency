@@ -18,7 +18,7 @@ node community/make-site.mjs community/example-listings.csv --name "Harbour & Fe
 npm start -- --site my-site
 ```
 
-The first command fetches the official Agentic Web tools once. The folder it makes is plain files, so any static host can serve it. We ran the official conformance check on the example and it passed.
+The first command fetches the official Agentic Web tools once. The folder it makes is plain files, so any static host can serve it. The assistant works without an AI key: a small set of rules reads the records on the visitor's device. [example-site](example-site) is what these commands made, and `npm start` shows it being questioned by a buyer's site. We ran the official conformance check on the example and it passed.
 
 ## The listings file
 

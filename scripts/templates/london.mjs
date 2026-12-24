@@ -1,5 +1,5 @@
 // Take one, The Private Office: a printed house book. Spreads, plates, captions, folios.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isNight, isWest, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isNight, isWest, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, secondOpinion, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { blankLeaves, figure, tornLeaf } from "./figures.mjs";
 
 export const id = "london";
@@ -197,7 +197,7 @@ export const left = () => `<header class="page-head"><h1>What has left this page
 <p>One thing can still be inferred. If the assistant is told that three houses fit your brief, a careful reader could guess something about it. The names and their order are the only clues it gets.</p></div></section>`;
 
 export const agents = () => `<header class="page-head"><h1>For other assistants</h1><p>Another site’s assistant may put questions to these houses. It can search them, read one record and compare two. Every fact it gets is already on the public pages.</p></header>${knocking()}
-<section class="chapter how" aria-labelledby="door-title"><header><h2 id="door-title">What the door allows</h2></header><div><p>The last two are here because they fail. The private brief and the viewing request are never offered to another site.</p><p>An assistant elsewhere finds the door through <a href="/agent-manifest.json">the manifest</a> and <a href="/agent-mcp.json">the list of actions</a>. The records it reads are a fresh copy, so it cannot see what a visitor has typed or kept.</p></div></section>`;
+<section class="chapter how" aria-labelledby="door-title"><header><h2 id="door-title">What the door allows</h2></header><div><p>The last two are here because they fail. The private brief and the viewing request are never offered to another site.</p><p>An assistant elsewhere finds the door through <a href="/agent-manifest.json">the manifest</a> and <a href="/agent-mcp.json">the list of actions</a>. The records it reads are a fresh copy, so it cannot see what a visitor has typed or kept.</p>${secondOpinion()}</div></section>`;
 
 export const colophon = ({ houses, photos, site }) => `<header class="page-head"><h1>Colophon</h1><p>${site.name} is an entry for the Open Agentic Web Challenge. The agency, the houses and the records are invented.</p></header>
 <section class="chapter" aria-labelledby="made-title"><header><h2 id="made-title">How it is made</h2></header><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. <a href="/agents/">Try the questions they can ask.</a></p><p data-options></p></div></section>

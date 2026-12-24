@@ -82,7 +82,7 @@ test("the words are plain", () => {
   const banned = /\b(nestled?|boasts?|boasting|stunning|elevate[sd]?|seamless(ly)?|timeless|curated?|bespoke|unparalleled|oasis|sanctuary|testament|tapestry|discerning|exquisite|meticulously|fluff|luxurious|breathtaking|prestigious|iconic|captivating|sought-after)\b/i;
   const formula = /\bnot (just|only|merely|simply)\b[^.]{0,80}\b(but|it is|it's)\b|\b(it|this)('s| is) not [^.]{1,40}[,;] (it|this)('s| is)\b/i;
   const docs = ["README.md", "RESEARCH.md", "DECISIONS.md", "JUDGE_ANSWERS.md", "MORNING.md", "JUDGING.md", "PHOTO_CREDITS.md", "community/README.md"].filter(file => existsSync(new URL(file, root)));
-  for (const file of [...pages, ...docs]) {
+  for (const file of [...pages, "adviser/index.html", "community/example-site/index.html", ...docs]) {
     const text = file.endsWith(".md") ? read(file) : visible(read(file));
     assert.ok(!text.includes("—"), `${file} has an em dash`);
     if (!file.endsWith(".md")) assert.equal(text.match(banned)?.[0], undefined, file);

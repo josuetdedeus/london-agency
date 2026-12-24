@@ -27,6 +27,8 @@ The site opens in your browser. London is at the front door and The West is at `
 
 **Other sites' assistants can ask questions.** Three public reads are shared through the official bridge: search, read and compare. The page at `/agents/` lets you put those questions through the same bridge, along with two that it refuses.
 
+**A site that works for the buyer does ask.** *Second Reading* is a second small site on its own address. It reads a house's record through the bridge, checks it against eighteen questions a careful buyer asks, and prints what the record leaves out. Its assistant can hand a question to Droveway's own assistant, after showing you the exact words. It then asks for your private brief, and you can watch it be refused. `npm start` opens it beside the main site, and every house page links to it.
+
 **Another agency can use it.** [community/](community/) turns any listings spreadsheet into a working site by the same rules.
 
 ## The assistant
@@ -56,10 +58,19 @@ The second needs Playwright. [conformance-report.txt](conformance-report.txt) is
 | `settings.json` | The name, and whether to show both sides or one. |
 | `site/` | The finished site. Any static host can serve it. |
 | `scripts/` | Builds the pages, starts the local server, makes the stills and the sound. |
-| `community/` | The record format and the script for other agencies. |
+| `community/` | The record format, the script for other agencies, and an example site it made. |
+| `adviser/` | Second Reading, the buyer's site. |
 
 To keep one side only, set `"show"` in `settings.json` to `"london"` or `"west"` and run `npm run build`. That side moves to the front door and the switch goes.
 
 ## Credits
 
 The photographs are from Unsplash and are credited in [PHOTO_CREDITS.md](PHOTO_CREDITS.md) and on the site. They show other real homes. The typefaces are under the SIL Open Font License, in `site/fonts/OFL.txt`. The models use [three.js](https://threejs.org), under the MIT licence. The music and the rain were made for this site by `scripts/sound.py`.
+
+## Putting the three sites online
+
+`site/`, `adviser/` and `community/example-site/` each need an address of their own. The last two borrow `site/runtime` when run here, so copy that folder into each before you upload it. Then write the real addresses in three places:
+
+- `site/neighbours.json`, as `{"adviser": "https://…/"}`. Leave it as `{}` and the links to the adviser stay hidden.
+- `adviser/agencies.json`, and `allowed_peers` in `adviser/agent-manifest.json`.
+- The partner addresses in `adviser/second_reading.hocon`. Then run `npm run adviser`.

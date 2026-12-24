@@ -21,7 +21,16 @@ form.addEventListener("submit", event => event.preventDefault());
 try {
   const { boot } = await import("./runtime/index.js");
   const originUrl = new URL("./", location.href).href;
-  await boot("#assistant", { originUrl, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", originUrl).href });
+  const { engine } = await boot("#assistant", { originUrl, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", originUrl).href });
+  if (!engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo")) {
+    // No key: a small reader answers from the records, on this device.
+    const { RecordReader } = await import("./reader.js");
+    engine.mockLLM = true;
+    engine.top.llm = new RecordReader({ trace: engine.trace });
+    document.querySelectorAll("#assistant details").forEach(details => { details.open = false; });
+    const first = document.querySelector("#ns-msgs .ns-msg.bot");
+    if (first) first.textContent = "Ask about any property here. I read the records on this device, and nothing is sent. Add your own AI key in the settings for fuller answers.";
+  }
 } catch (error) {
   console.error(error);
   document.querySelector("#assistant").textContent = "The assistant could not load. The rest of the page still works.";

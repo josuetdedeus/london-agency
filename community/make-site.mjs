@@ -131,8 +131,9 @@ ${records.map(property).join("\n")}
   <p id="brief-answer" role="status">Fill in anything above and the matches appear here.</p>
 </form>
 <h2>Ask about a property</h2>
-<p class="dim">The assistant answers from the records above. It needs your own AI key, which stays in this browser.</p>
-<div id="assistant"></div>
+<p class="dim">The assistant answers from the records above. It works without a key. Your own AI key gives fuller answers, and stays in this browser.</p>
+<div id="assistant"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div>
+<details class="key"><summary>Use your own AI model</summary><p>Optional. If you add a key, what you type and the records it reads go to the provider you choose. The key stays in this browser.</p><div data-ns-slot="settings"></div></details></div>
 </main></body>
 </html>
 `;
@@ -140,8 +141,9 @@ ${records.map(property).join("\n")}
 const target = resolve(out);
 const write = (file, content) => writeFileSync(join(target, file), content);
 mkdirSync(join(target, "bridge"), { recursive: true });
-cpSync(join(root, "site/runtime"), join(target, "runtime"), { recursive: true });
-for (const file of ["listings.js", "reads.js", "site-actions.js", "page.js", "kit.css"]) cpSync(join(here, file), join(target, file));
+// "npm start" lends its own copy of the runtime to a site made with --no-runtime.
+if (!args.includes("--no-runtime")) cpSync(join(root, "site/runtime"), join(target, "runtime"), { recursive: true });
+for (const file of ["listings.js", "reads.js", "reader.js", "site-actions.js", "page.js", "kit.css"]) cpSync(join(here, file), join(target, file));
 cpSync(join(here, "bridge-actions.js"), join(target, "bridge/bridge-actions.js"));
 write("listings.json", `${JSON.stringify({ format: "house-record/1", records }, null, 1)}\n`);
 write("index.html", html);
@@ -161,5 +163,5 @@ manifest.actions.agentTools = ["search_properties", "read_property", "compare_pr
 write("agent-manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);
 write("links.json", `${JSON.stringify({ version: 1, networks: { agency: {} } }, null, 2)}\n`);
 write("_headers", readFileSync(join(root, "site/_headers"), "utf8").replace(/\/droveway\./g, "/agency.").replace(/# No other site may put[\s\S]*?\n\/\*\n/, "# No other site may put the page in a frame. bridge/ stays frameable on purpose.\n/\n  Content-Security-Policy: frame-ancestors 'none'\n\n/*\n"));
-execFileSync(process.execPath, [builder, join(target, "agency.hocon"), "--manifest", join(target, "agent-manifest.json")], { stdio: "inherit" });
+execFileSync(process.execPath, [builder, join(target, "agency.hocon"), "--manifest", join(target, "agent-manifest.json"), "--runtime", join(root, "site/runtime")], { stdio: "inherit" });
 console.log(`\n${records.length} properties written to ${out}.\nLook at it with:\n  npm start -- --site "${out}"`);

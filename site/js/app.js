@@ -437,6 +437,14 @@ function setUpKnock(box) {
   });
 }
 
+/** The buyer's adviser, when neighbours.json gives its address. "npm start" fills that in. */
+async function setUpSecond(line) {
+  const { adviser } = await fetch("/neighbours.json").then(response => response.json()).catch(() => ({}));
+  if (!/^https?:\/\//.test(adviser ?? "")) return;
+  $("a", line).href = new URL(line.dataset.second ? `#droveway/${line.dataset.second}` : "", adviser).href;
+  line.hidden = false;
+}
+
 function setUpLedger(out) {
   const time = date => date.toLocaleTimeString("en-GB");
   const show = () => {
@@ -554,6 +562,7 @@ function setUpPage() {
   markKept();
   refreshSound();
   setUpOptions();
+  $$("[data-second]", main()).forEach(setUpSecond);
   $$("[data-knock]", main()).forEach(setUpKnock);
   $$("img", main()).forEach(image => image.addEventListener("error", () => image.classList.add("lost"), { once: true }));
   const needs = $("[data-rooms], [data-viewing], [data-sift], [data-compare], [data-brief], [data-sides], [data-today], [data-day], [data-kept], [data-ledger]", main());

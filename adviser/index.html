@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-src https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Reading, a buyer's adviser</title>
+<meta name="description" content="We read an agency's record of a house again, on the buyer's side, and list what it leaves out. A demonstration.">
+<meta name="theme-color" content="#f1ede3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1ede3'/%3E%3Cpath d='M5 25 16 8l11 17' fill='none' stroke='%239c2a1f' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/courier-prime.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="adviser.css">
+<script type="module" src="adviser.js"></script>
+</head>
+<body>
+<a class="skip" href="#report">Skip to the report</a>
+<header class="head">
+  <p class="name">Second Reading</p>
+  <p class="who">For people buying a house. No agency pays us. A demonstration: the agencies and houses are made up.</p>
+</header>
+<main>
+  <section class="ask" aria-labelledby="title">
+    <h1 id="title">An agency tells you what it knows. We tell you what it left out.</h1>
+    <form class="choose"><label for="house">House to read again</label><select id="house" disabled><option>Asking two agencies for their houses</option></select></form>
+  </section>
+  <div class="desk">
+    <article class="sheet" id="report" tabindex="-1" aria-live="polite" aria-busy="true"><p class="waiting">Reading the record.</p><noscript>This page needs JavaScript to read another site's record.</noscript></article>
+    <div class="side">
+      <section aria-labelledby="asked-title"><h2 id="asked-title">What we asked them</h2>
+        <p>Every question goes through the agency's own bridge, from this address to theirs. This is the whole list since you opened the page.</p>
+        <ol class="calls" id="calls" tabindex="0" aria-labelledby="asked-title"></ol></section>
+      <section aria-labelledby="try-title"><h2 id="try-title">What they will not tell us</h2>
+        <p>Droveway lets a buyer write a private brief: a budget, and the real reason for moving. It stays in the buyer's browser. See what happens when another site asks for it.</p>
+        <p><button type="button" id="try">Ask Droveway for your private brief</button></p>
+        <p id="tried" role="status"></p></section>
+    </div>
+  </div>
+  <section class="talk" aria-labelledby="talk-title">
+    <div><h2 id="talk-title">Ask about one thing</h2>
+      <p>“What does the record of Snowline leave out?” we answer ourselves. “Does The Weaver's House have a lift?” goes to the agency's own assistant. You see the exact words first, and you can say no.</p>
+      <p>Leave your budget and your reasons out of it. An agency has no need of them.</p>
+      <p id="talk-note">The assistant is starting.</p></div>
+    <div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div>
+      <details class="key"><summary>Use your own AI model</summary><p>Optional. If you add a key, what you type and the records it reads go to the provider you choose. The key stays in this browser.</p><div data-ns-slot="settings"></div></details></div>
+  </section>
+</main>
+<footer class="foot"><p>Second Reading is a second small site, on its own address, made to show Droveway's records being read by somebody else. The questions are ours and are general ones. They are not legal or survey advice.</p><p><a href="agent-manifest.json">Our manifest</a> <a href="questions.js">The questions, as code</a></p></footer>
+</body>
+</html>

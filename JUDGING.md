@@ -147,6 +147,6 @@ The first challenge judge gave 6.1. This one had not seen that report, and asked
 5. **A model with a key did not know which house was open.** It has a read-only action for that.
 6. **A change of mind broke a viewing request.** "Actually Sunday" was taken as a name. Details can now arrive in any order, be changed or be dropped, and a planned day can be changed too.
 7. **Three houses were called quiet against their own records.** The Tide House, Lantern House and Sage Flat have lost that word. A price typed as 4 500 000 or "four million" is now read, and one that cannot be read is refused in words.
-8. **Sharing was a demonstration to itself.** This is the next thing to build.
+8. **Sharing was a demonstration to itself.** There is now a second site on its own address, Second Reading, that works for the buyer. It reads any house through the bridge, lists what the record leaves out, puts questions to Droveway's assistant after a yes, and is refused the private brief on screen. The community kit now answers without a key, and the site it makes is one of the two agencies that Second Reading asks.
 
 The judge also asked for the second setting of type and colour to go. It stays for now. It is one small link in the menu, and `settings.json` turns it off.

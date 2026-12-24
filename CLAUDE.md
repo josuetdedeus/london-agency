@@ -6,6 +6,8 @@ A static site for a made-up estate agency, Droveway: twenty demonstration houses
 
 - `npm start`: serve and open the site. `PORT=8123 npm start -- --quiet` for a fixed port and no browser.
 - `npm run build`: rebuild the pages and the agent network. Needs `npm run setup` once.
+- `npm run adviser`: rebuild the buyer's site's agent network after a change to `adviser/second_reading.hocon`.
+- `node community/make-site.mjs community/example-listings.csv --name "Harbour & Fell" --out community/example-site --no-runtime --replace`: rebuild the kit's example after a change to `community/template/`. Copy `reader.js` to `adviser/` too.
 - `npm test`, `npm run test:browser`: run both before you push.
 - `npm run conformance -- http://127.0.0.1:8123/ --local-site --scripted-only`: the official check.
 - `node scripts/stills.mjs [house-id]`: redraw model stills and share cards after a plan changes.

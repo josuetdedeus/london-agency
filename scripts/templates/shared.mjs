@@ -57,7 +57,10 @@ export const factTable = house => `<table class="facts"><caption class="sr">Fact
 
 /** What a solicitor or a land agent asks on the first call, including what nobody knows yet. */
 export const papers = house => `<details class="papers-fold"><summary>${house.office === "west" ? "For your lawyer" : "For your solicitor"}<small>${esc(house.papers.map((item, i) => i ? item.label[0].toLowerCase() + item.label.slice(1) : item.label).join(", "))}</small></summary><table class="facts papers"><caption class="sr">${house.office === "west" ? "For your lawyer" : "For your solicitor"}</caption><thead class="sr"><tr><th scope="col">Question</th><th scope="col">What we have</th><th scope="col">Source</th></tr></thead><tbody>${
-  house.papers.map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}, ${month(item.date)}</td></tr>`).join("")}</tbody></table></details>`;
+  house.papers.map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}, ${month(item.date)}</td></tr>`).join("")}</tbody></table></details>${secondOpinion(house.id)}`;
+
+/** A way out to the buyer's adviser. It stays hidden unless this copy of the site has one. */
+export const secondOpinion = (id = "") => `<p class="second" data-second="${id}" hidden>${id ? "Would you like this read by somebody who does not work for us? " : "Second Reading is a small site on another address. It reads our records for buyers and lists what they leave out. "}<a href="/agents/">${id ? "See what the record leaves out" : "See it question these houses"}</a></p>`;
 
 export const worth = house => `<ul class="worth">${house.worth.map(item => `<li><p>${esc(item.text)}</p><p class="source">${esc(item.source)}, ${month(item.date)}</p></li>`).join("")}</ul>`;
 

@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { serve } from "../scripts/start.mjs";
+import { serve, together } from "../scripts/start.mjs";
 
 const { chromium } = createRequire(join(process.env.NODE_PATH ?? process.cwd(), "x"))("playwright");
 const { houses } = JSON.parse(readFileSync(new URL("../site/houses.json", import.meta.url)));
@@ -271,4 +271,57 @@ test("when the network drops, the page says so and keeps its words", async () =>
   await page.getByText("You are offline").waitFor();
   await page.context().setOffline(false);
   await page.getByText("You are offline").waitFor({ state: "hidden" });
+});
+
+test("another site reads a house through the bridge, asks its assistant after a yes, and is refused the private brief", async () => {
+  const all = await together({ port: 4270 });
+  try {
+    const page = await open("", {});
+    await page.goto(`${all.url}houses/snowline/`);
+    const link = page.locator("[data-second] a");
+    await link.waitFor();
+    await link.click();
+    await page.waitForFunction(() => document.querySelector("#report h2")?.textContent === "Snowline");
+    assert.ok(page.url().startsWith(all.adviser), "the adviser is on another address");
+    assert.match(await page.locator("#report").innerText(), /silent on 5[\s\S]*How deep is the well/);
+    await page.click("#try");
+    await page.locator("#tried", { hasText: "Refused" }).waitFor();
+    assert.match(await page.locator("#tried").innerText(), /not exposed to this caller/);
+    await page.locator("#talk-note", { hasText: "No AI key" }).waitFor();
+
+    const asked = [];
+    page.on("request", request => { if (request.url().endsWith("/droveway.network.json")) asked.push(request.url()); });
+    await send(page, "Does The Weaver's House have a lift?");
+    await page.locator('#ns-msgs [data-d="decline"]').click();
+    await page.locator("#ns-msgs", { hasText: "Nothing was sent to Droveway" }).waitFor();
+    assert.equal(asked.length, 0, "a no means that nothing was fetched");
+    await send(page, "Does The Weaver's House have a lift?");
+    await page.locator('#ns-msgs [data-d="allow"]').click();
+    await page.locator("#ns-msgs", { hasText: "Droveway's own assistant says" }).waitFor();
+    assert.match(await lastReply(page).innerText(), /No lift/);
+    assert.equal(asked.length, 1);
+    await send(page, "What should I ask about Quay Cottage?");
+    await page.waitForFunction(() => document.querySelector("#report h2").textContent === "Quay Cottage");
+    assert.deepEqual(page.faults, []);
+    await page.context().close();
+  } finally {
+    all.servers.forEach(item => item.close());
+  }
+});
+
+test("a site made by the community kit answers without a key", async () => {
+  const all = await together({ port: 4290 });
+  try {
+    const page = await open("", {});
+    await page.goto(all.kit);
+    await page.locator("#ns-msgs", { hasText: "nothing is sent" }).waitFor();
+    await send(page, "What is wrong with Quay Cottage?");
+    await page.locator("#ns-msgs", { hasText: "The slipway floods at spring tides" }).waitFor();
+    await send(page, "Does it have solar panels?");
+    await page.locator("#ns-msgs", { hasText: "The record does not say" }).waitFor();
+    assert.deepEqual(page.faults, []);
+    await page.context().close();
+  } finally {
+    all.servers.forEach(item => item.close());
+  }
 });

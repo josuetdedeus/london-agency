@@ -2,13 +2,15 @@
 //   npm start            opens the browser
 //   npm start -- --quiet prints the address only
 //   npm start -- --site <folder> serves another folder, such as one made by community/make-site.mjs
+// It also starts the buyer's adviser and the kit's example agency, on addresses of their own.
 import { spawn } from "node:child_process";
 import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve as full, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SITE = fileURLToPath(new URL("../site", import.meta.url));
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const SITE = join(ROOT, "site");
 const types = {
   ".css": "text/css; charset=utf-8", ".hocon": "text/plain; charset=utf-8", ".html": "text/html; charset=utf-8",
   ".jpg": "image/jpeg", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -27,8 +29,14 @@ async function headerRules(site) {
   return rules.map(rule => ({ ...rule, test: new RegExp(`^${rule.path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".*")}$`) }));
 }
 
-export async function serve({ port = 4173, host = "127.0.0.1", site = SITE } = {}) {
+/**
+ * Serve one folder. A folder without its own runtime/ borrows the one in site/. "swap" puts
+ * the real address in place of the usual one when a neighbour had to take another port, and
+ * "extra" answers a path that is not a file.
+ */
+export async function serve({ port = 4173, host = "127.0.0.1", name = host, site = SITE, swap = {}, extra = {} } = {}) {
   const rules = await headerRules(site);
+  const hasRuntime = await stat(join(site, "runtime")).then(() => true, () => false);
   const server = createServer(async (request, response) => {
     let path;
     try {
@@ -41,8 +49,14 @@ export async function serve({ port = 4173, host = "127.0.0.1", site = SITE } = {
       response.writeHead(405).end();
       return;
     }
-    let file = normalize(join(site, path));
-    if (file !== site && !file.startsWith(site + sep)) {
+    if (extra[path]) {
+      response.setHeader("Content-Type", "application/json; charset=utf-8");
+      response.end(JSON.stringify(extra[path]()));
+      return;
+    }
+    const folder = path.startsWith("/runtime/") && !hasRuntime ? SITE : site;
+    let file = normalize(join(folder, path));
+    if (file !== folder && !file.startsWith(folder + sep)) {
       response.writeHead(403).end();
       return;
     }
@@ -71,7 +85,10 @@ export async function serve({ port = 4173, host = "127.0.0.1", site = SITE } = {
       status = 404;
       file = join(site, path.startsWith("/west/") ? "west" : "", "404.html");
     }
-    const body = await readFile(file).catch(() => Buffer.from("Page missing"));
+    let body = await readFile(file).catch(() => Buffer.from("Page missing"));
+    if (extname(file) === ".json" && Object.entries(swap).some(([from, to]) => from !== to)) {
+      body = Buffer.from(Object.entries(swap).reduce((text, [from, to]) => text.replaceAll(from, to), body.toString()));
+    }
     // Safari will not play a sound file unless it can ask for part of it.
     const range = status === 200 && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
     response.setHeader("Content-Type", types[extname(file)] ?? "application/octet-stream");
@@ -90,10 +107,24 @@ export async function serve({ port = 4173, host = "127.0.0.1", site = SITE } = {
       server.once("error", resolve);
       server.listen(attempt, host, () => { server.removeListener("error", resolve); resolve(null); });
     });
-    if (!error) return { server, url: `http://${host}:${server.address().port}/` };
+    if (!error) return { server, url: `http://${name}:${server.address().port}/` };
     if (!["EADDRINUSE", "EACCES"].includes(error.code)) throw error;
   }
   throw new Error("No free port was found.");
+}
+
+/**
+ * Droveway, and the two small sites that show it being read by others: an agency made by
+ * the community kit, and a buyer's adviser. Each has its own address, as it would online.
+ */
+export async function together({ port = 4173 } = {}) {
+  const near = {};
+  const [house, kit] = await Promise.all([serve({ port, extra: { "/neighbours.json": () => near } }), serve({ port: port + 8, site: join(ROOT, "community/example-site") })]);
+  const swap = { "http://127.0.0.1:4173": house.url.slice(0, -1), "http://127.0.0.1:4181": kit.url.slice(0, -1) };
+  // Another host name, so that a key saved on one site is never sent to the other.
+  const adviser = await serve({ port: port + 7, name: "localhost", site: join(ROOT, "adviser"), swap });
+  near.adviser = adviser.url;
+  return { url: house.url, adviser: adviser.url, kit: kit.url, servers: [house.server, kit.server, adviser.server] };
 }
 
 function openBrowser(url) {
@@ -105,7 +136,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const wanted = Number(process.env.PORT);
   const other = process.argv[process.argv.indexOf("--site") + 1];
   const chosen = process.argv.includes("--site") && other ? full(other) : null;
-  const { url } = await serve({ ...(wanted && { port: wanted }), ...(chosen && { site: chosen }) });
-  console.log(`\n  The site is running at ${url}\n${chosen ? "" : `  The West is at ${url}west/\n`}\n  Keep this window open while you look round. Close it to stop.\n`);
+  let url;
+  let more = "";
+  if (chosen) {
+    ({ url } = await serve({ ...(wanted && { port: wanted }), site: chosen }));
+  } else {
+    const all = await together(wanted ? { port: wanted } : {});
+    url = all.url;
+    more = `  The West is at ${url}west/\n  A buyer's adviser that questions it is at ${all.adviser}\n`;
+  }
+  console.log(`\n  The site is running at ${url}\n${more}\n  Keep this window open while you look round. Close it to stop.\n`);
   if (!process.argv.includes("--quiet")) openBrowser(url);
 }

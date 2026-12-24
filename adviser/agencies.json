@@ -1,0 +1,4 @@
+[
+  { "id": "droveway", "name": "Droveway", "site": "http://127.0.0.1:4173/", "page": "houses/{id}/", "note": "Twenty houses in England, Montana and Wyoming" },
+  { "id": "agency", "name": "Harbour & Fell", "site": "http://127.0.0.1:4181/", "page": "#{id}", "note": "Three houses. Its whole site was made from a spreadsheet by our kit" }
+]

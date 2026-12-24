@@ -1,19 +1,20 @@
 Page check: try 1 of up to 3.
 Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
-Page check:   model request 1 from house_office (9 tools); the check's script answered: call website_read_house {"houseId":"weavers-house"}.
-Page check:   model request 2 from house_office (9 tools); the check's script answered: its final text.
+Page check:   model request 1 from house_office (10 tools); the check's script answered: call website_read_house {"houseId":"weavers-house"}.
+Page check:   model request 2 from house_office (10 tools); the check's script answered: its final text.
 Page check: turn A ended: the page showed the answer.
 Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
-Page check:   model request 3 from house_office (9 tools); the check's script answered: call website_read_house {"houseId":"weavers-house"}.
-Page check:   model request 4 from house_office (9 tools); the check's script answered: call website_search_houses {}.
-Page check:   model request 5 from house_office (9 tools); the check's script answered: call website_compare_houses {"firstId":"weavers-house","secondId":"weavers-house"}.
-Page check:   model request 6 from house_office (9 tools); the check's script answered: call website_match_brief {}.
-Page check:   model request 7 from house_office (9 tools); the check's script answered: call website_open_room {"houseId":"weavers-house","roomId":"Stage 1 check"}.
-Page check:   model request 8 from house_office (9 tools); the check's script answered: call website_plan_viewing_day {"houseIds":[],"date":"2027-02-15"}.
-Page check:   model request 9 from house_office (9 tools); the check's script answered: call website_request_viewing {"houseId":"weavers-house","date":"2027-02-15","slot":"morning","name":"The Weaver's House","email":"check@example.invalid"}.
+Page check:   model request 3 from house_office (10 tools); the check's script answered: call website_read_house {"houseId":"weavers-house"}.
+Page check:   model request 4 from house_office (10 tools); the check's script answered: call website_search_houses {}.
+Page check:   model request 5 from house_office (10 tools); the check's script answered: call website_compare_houses {"firstId":"weavers-house","secondId":"weavers-house"}.
+Page check:   model request 6 from house_office (10 tools); the check's script answered: call website_current_page {}.
+Page check:   model request 7 from house_office (10 tools); the check's script answered: call website_match_brief {}.
+Page check:   model request 8 from house_office (10 tools); the check's script answered: call website_open_room {"houseId":"weavers-house","roomId":"Stage 1 check"}.
+Page check:   model request 9 from house_office (10 tools); the check's script answered: call website_plan_viewing_day {"houseIds":[],"date":"2027-02-15"}.
+Page check:   model request 10 from house_office (10 tools); the check's script answered: call website_request_viewing {"houseId":"weavers-house","date":"2027-02-15","slot":"morning","name":"The Weaver's House","email":"check@example.invalid"}.
 Page check:   the page asked "Request this viewing? We will record this request on your page. This is a demonstration, so nothing is sent and no viewi…".
-Page check:   model request 10 from house_office (9 tools); the check's script answered: its final text.
+Page check:   model request 11 from house_office (10 tools); the check's script answered: its final text.
 Page check: turn B ended: the page showed the answer.
 Conformance check, published files: http://127.0.0.1:8123/
 Read: http://127.0.0.1:8123/agent-manifest.json (200)
@@ -46,18 +47,18 @@ PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3
 PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
           No unresolved substitution or local file path.
 PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
-          2 agents: house_office, terms_desk. 7 tools: website_search_houses, website_read_house, website_compare_houses, website_match_brief, website_plan_viewing_day, website_open_room, website_request_viewing.
+          2 agents: house_office, terms_desk. 8 tools: website_search_houses, website_read_house, website_compare_houses, website_current_page, website_match_brief, website_plan_viewing_day, website_open_room, website_request_viewing.
 PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
           front_man "house_office" is an agent in the network.
 PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
           Agents with instructions: house_office, terms_desk.
 PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
-          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 7 site actions by name.
-          INFO: Lists site actions by name: website_search_houses, website_read_house, website_compare_houses, website_match_brief, website_plan_viewing_day, website_open_room, website_request_viewing. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 8 site actions by name.
+          INFO: Lists site actions by name: website_search_houses, website_read_house, website_compare_houses, website_current_page, website_match_brief, website_plan_viewing_day, website_open_room, website_request_viewing. The spec does not say how a network names a site action, so Stage 1 accepts these names.
 PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
           No partner networks.
 PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
-          site actions named by agents: website_search_houses, website_read_house, website_compare_houses, website_match_brief, website_plan_viewing_day, website_open_room, website_request_viewing; site actions in the manifest's actions.agentTools: search_houses, read_house, compare_houses, match_brief, plan_viewing_day, open_room, request_viewing.
+          site actions named by agents: website_search_houses, website_read_house, website_compare_houses, website_current_page, website_match_brief, website_plan_viewing_day, website_open_room, website_request_viewing; site actions in the manifest's actions.agentTools: search_houses, read_house, compare_houses, current_page, match_brief, plan_viewing_day, open_room, request_viewing.
 PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
           No agent passes private context to another (deny by default).
 PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
@@ -69,7 +70,7 @@ PASS    R1 runtime.reference: How the reference runtime would run the network (n
 
 Page check: http://127.0.0.1:8123/ (Chrome/159.0.8154.112, the reference layout)
 PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
-          The page made 10 model requests for api.otari.ai with the instructions of house_office, and it ran the tool the check asked for. The check's script stood in for the model.
+          The page made 11 model requests for api.otari.ai with the instructions of house_office, and it ran the tool the check asked for. The check's script stood in for the model.
           INFO: The check drove the page with the reference runtime's layout.
           INFO: The check typed its key in the AI model settings, as a visitor would.
           INFO: With --local-site, the site's own address on this computer stands for its published address.

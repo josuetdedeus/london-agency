@@ -286,3 +286,5 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 }
 #agent-app summary, #agent-app .office-key { font-size: 15px !important; }
 #agent-app .ns-rich a { color: inherit; text-underline-offset: 0.2em; }
+.second { padding-top: 26px; max-width: 60ch; }
+.second[hidden] { display: none; }

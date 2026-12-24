@@ -61,3 +61,15 @@ Made without the owner, who was asleep. Each can be undone.
 **The papers for a solicitor are folded.** The line on the fold names what is inside. They always print, on a page of their own.
 
 **Shorter pages, with every picture kept.** The gaps and the forms gave way instead.
+
+**The buyer gets a site of their own.** Second Reading is on another address and works for the buyer. It has an honest use, finding the gaps in a record, and it shows the private brief being refused to somebody who really asks. Its eighteen questions are ordinary ones a careful buyer's lawyer or surveyor would put. They are code, so the count is the same each time.
+
+**The records keep their gaps.** The adviser found that no record gives a well's depth and that few give a wiring test. The gaps stay. Filling them would make the demonstration tidier and less true to a real agency.
+
+**The adviser is served on `localhost` and the agencies on `127.0.0.1`.** A browser treats those as two places, so a key saved on one site is not sent to the other.
+
+**A small reader answers when there is no key, on all three sites.** Droveway has its own, because its houses need more. The kit and the adviser share a shorter one.
+
+**Three houses are no longer called quiet.** Their own drawbacks said otherwise.
+
+**Every message to a visitor's AI passes one check on its way out.** The first version watched the text box, and a form drawn by the assistant went round it.
