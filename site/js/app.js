@@ -156,7 +156,7 @@ function setUpSift(form) {
   form.addEventListener("submit", event => event.preventDefault());
 }
 
-const table = (head, rows, caption) => el("table", { class: "facts versus" }, el("caption", { class: "sr" }, caption), el("thead", {}, el("tr", {}, head.map(text => el("th", { scope: "col" }, text)))), el("tbody", {}, rows.map(([label, ...cells]) => el("tr", {}, el("th", { scope: "row" }, label), cells.map(text => el("td", {}, text))))));
+const table = (head, rows, caption) => el("table", { class: "facts versus" }, el("caption", { class: "sr" }, caption), el("thead", {}, el("tr", {}, head.map(text => el("th", { scope: "col" }, text || el("span", { class: "sr" }, "Fact"))))), el("tbody", {}, rows.map(([label, ...cells]) => el("tr", {}, el("th", { scope: "row" }, label), cells.map(text => el("td", {}, text))))));
 
 async function setUpCompare(form) {
   const query = new URLSearchParams(location.search);

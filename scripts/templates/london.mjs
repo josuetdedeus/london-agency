@@ -14,9 +14,9 @@ export function shell({ page, houses, site, twin }) {
   const link = (href, text) => `<a href="${href}"${page.path === href ? ' aria-current="page"' : ""}>${text}</a>`;
   return {
     before: `<header class="head">
-  <a class="brand" href="/" aria-label="${site.name} ${site.descriptor}, home">${mark(26)}<span class="word">${site.name}</span><span class="descriptor">${site.descriptor}</span></a>
+  <a class="brand" href="/" aria-label="${site.name} ${site.descriptor}, home">${mark(26)}<span class="word">${site.name}</span> <span class="descriptor">${site.descriptor}</span></a>
   <nav class="bar" aria-label="Main">${link("/houses/", "Houses")}${link("/brief/", "Private brief")}${link("/day/", "A day of viewings")}<button type="button" data-open="contents" aria-haspopup="dialog">Contents</button></nav>
-  <div class="tools">${twin ? `<p class="switch" role="group" aria-label="Office"><a href="/" data-take="london" aria-current="true">London</a><a href="${twin}" data-take="west">The West</a></p>` : ""}<button type="button" class="ask-open" data-open="office">Ask the office</button></div>
+  <div class="tools">${twin ? `<nav class="switch" aria-label="Office"><a href="/" data-take="london" aria-current="true">London</a><a href="${twin}" data-take="west">The West</a></nav>` : ""}<button type="button" class="ask-open" data-open="office">Ask the office</button></div>
 </header>
 <dialog class="contents" id="contents" aria-labelledby="contents-title">
   <div class="contents-top"><h2 id="contents-title">Contents</h2><button type="button" class="plain" data-close>Close</button></div>

@@ -17,16 +17,16 @@ export function shell({ page, houses, site, twin }) {
   <a class="brand" href="/west/" aria-label="${site.name} ${site.descriptor}, home">${mark(30)}<span class="word">${site.name}</span></a>
   <div class="tools"><button type="button" class="ask-open" data-open="office">Ask</button><button type="button" data-open="contents" aria-haspopup="dialog">Menu</button></div>
 </header>
-${twin ? `<p class="switch" role="group" aria-label="Office"><a href="${twin}" data-take="london">London</a><a href="/west/" data-take="west" aria-current="true">The West</a></p>` : ""}
+${twin ? `<nav class="switch" aria-label="Office"><a href="${twin}" data-take="london">London</a><a href="/west/" data-take="west" aria-current="true">The West</a></nav>` : ""}
 <dialog class="contents" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title" class="sr">Menu</h2><button type="button" class="close" data-close>Close</button>
   <div class="menu-photos" aria-hidden="true">${houses.filter(isWest).map(house => `<div data-peek-for="${house.id}">${img(house.photos[0], { ratio: 1.6, sizes: "100vw", widths: [960, 1680], alt: "" })}</div>`).join("")}</div>
   <nav class="menu-big" aria-label="Houses in the West"><ul>${houses.filter(isWest).map(house => `<li><a href="${url(house)}" data-peek="${house.id}"${page.path === url(house) ? ' aria-current="page"' : ""}>${esc(house.name)}</a></li>`).join("")}</ul></nav>
-  <nav class="menu-small" aria-label="Pages"><ul>${[["/west/", "Start"], ["/west/houses/", "All twenty"], ["/west/brief/", "Private brief"], ["/west/compare/", "Compare two"], ["/west/day/", "Plan a day"], ["/west/kept/", "Kept"], ["/west/left/", "What has left this page"], ["/west/colophon/", "Credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul>
+  <nav class="menu-small" aria-label="Pages"><ul>${[["/west/", "Home"], ["/west/houses/", "All twenty"], ["/west/brief/", "Private brief"], ["/west/compare/", "Compare two"], ["/west/day/", "Plan a day"], ["/west/kept/", "Kept"], ["/west/left/", "What has left this page"], ["/west/colophon/", "Credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul>
   <button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button><span data-options></span></nav>
 </dialog>`,
     after: `<footer class="foot">
-  <p class="foot-word" aria-hidden="true">${site.name}</p>
+  <p class="foot-word" aria-hidden="true" data-word="${site.name}"></p>
   <div class="foot-cols">
     <p>A droveway is a wide road for moving cattle. Ours runs from the Yellowstone country to London.</p>
     <nav aria-label="Foot of page"><ul><li>${link("/west/houses/", "All twenty houses")}</li><li>${link("/west/brief/", "Private brief")}</li><li>${link("/west/compare/", "Compare two")}</li><li>${link("/west/day/", "Plan a day")}</li></ul><ul><li>${link("/west/kept/", "Kept")}</li><li>${link("/west/left/", "What has left this page")}</li><li>${link("/west/colophon/", "Credits")}</li><li><button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button></li></ul></nav>

@@ -276,6 +276,7 @@ pre { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13.5
 .foot { padding: clamp(130px, 17vw, 300px) var(--margin) 40px; }
 main:has(.house) + .foot { padding-bottom: 110px; padding-top: 90px; }
 .foot-word { font-weight: var(--black); letter-spacing: -0.07em; font-size: 21.3vw; line-height: 0.74; margin: 0 0 0.16em -0.06em; color: var(--raised); user-select: none; }
+.foot-word::before { content: attr(data-word); }
 .foot-cols { display: grid; grid-template-columns: 4fr 5fr 3fr; gap: var(--gap); font-size: 15px; }
 .foot-cols nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: -10px; }
 .foot-cols :is(a, button) { min-height: 40px; display: inline-flex; align-items: center; }

@@ -148,6 +148,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 .office-top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
 .office-note { font-size: var(--small); color: var(--dim); }
 .office-foot { font-size: var(--small); }
+.office-foot a { display: inline-flex; align-items: center; min-height: 40px; }
 .office #agent-app { flex: 1; min-height: 0; display: flex; flex-direction: column; font-family: var(--text); color: inherit; }
 #agent-app :is([data-ns-slot="header"], [data-ns-slot="agents"]) { display: none; }
 #agent-app [data-ns-slot="chat"] { flex: 1; min-height: 0; }
