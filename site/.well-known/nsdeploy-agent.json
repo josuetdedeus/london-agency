@@ -1,7 +1,7 @@
 {
   "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "london_agency",
-  "front_man": "homes_assistant",
+  "network": "droveway",
+  "front_man": "house_office",
   "available": false,
   "reason": "This is a static bundle; a public MCP facade requires an application host."
 }

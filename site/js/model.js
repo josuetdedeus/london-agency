@@ -480,6 +480,12 @@ export class HouseModel {
     });
   }
 
+  /** The middle of one floor, in the scene's own measure. */
+  middle(level) {
+    const [x0, y0, x1, y1] = bounds(this.house.plan.levels[level].rooms);
+    return [(x0 + x1) / 2 - this.centre[0], this.base[level] + 1, (y0 + y1) / 2 - this.centre[1]];
+  }
+
   choose(id) {
     for (const [key, item] of this.rooms) {
       item.mesh.material = key === id ? this.chosen : item.rest;
@@ -573,7 +579,7 @@ function furnish(solid, room, y, walls) {
 
 /** Shared scene set-up: renderer, lights and a soft pool of shadow under the plinth. */
 export class Stage {
-  constructor(canvas, { still = false } = {}) {
+  constructor(canvas, { still = false, lite = false } = {}) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: still, powerPreference: "low-power" });
     this.renderer.toneMapping = ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.02;
@@ -594,8 +600,8 @@ export class Stage {
       this.scene.add(light, light.target);
       return light;
     };
-    this.sun = SUN.map(() => lamp(still ? 4096 : 2048));
-    this.dome = DOME.map(() => lamp(still ? 2048 : 1024));
+    this.sun = SUN.slice(0, lite ? 2 : 4).map(() => lamp(still ? 4096 : 2048));
+    this.dome = DOME.slice(0, lite ? 3 : 5).map(() => lamp(still ? 2048 : 1024));
   }
 
   show(model) {
@@ -625,12 +631,12 @@ export class Stage {
     const sun = [Math.sin(side) * flat, set.sun[1], Math.cos(side) * flat];
     this.sun.forEach((light, i) => {
       light.color.set(set.key);
-      light.intensity = set.keyPower / SUN.length;
+      light.intensity = set.keyPower / this.sun.length;
       light.position.set(sun[0] + SUN[i][0], sun[1] + SUN[i][1] * 0.5, sun[2] + SUN[i][1]).normalize().multiplyScalar(this.reach * 2.4);
     });
     this.dome.forEach((light, i) => {
       light.color.set(set.dome);
-      light.intensity = set.domePower / DOME.length;
+      light.intensity = set.domePower / this.dome.length;
       light.position.set(...DOME[i]).normalize().multiplyScalar(this.reach * 2.4);
     });
     this.sky.color.set(set.sky);

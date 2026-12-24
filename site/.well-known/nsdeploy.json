@@ -2,13 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "london_agency",
-      "front_man": "homes_assistant",
+      "network": "droveway",
+      "front_man": "house_office",
       "aliases": [
-        "london_agency",
-        "homes_assistant"
+        "droveway",
+        "house_office"
       ],
-      "url": "london_agency"
+      "url": "droveway"
     }
   ],
   "imports": [],

@@ -1,0 +1,30 @@
+// Small helpers for building page parts without ever writing visitor text as HTML.
+import { trustedHtml } from "../runtime/trusted-types.js";
+
+/** Make an element: el("p", { class: "x", onclick: f }, "text", child). */
+export function el(tag, options = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(options ?? {})) {
+    if (value === null || value === undefined || value === false) {
+      continue;
+    }
+    if (key.startsWith("on")) {
+      node.addEventListener(key.slice(2), value);
+    } else if (key === "style") {
+      node.style.cssText = value;
+    } else {
+      node.setAttribute(key, value === true ? "" : value);
+    }
+  }
+  node.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
+  return node;
+}
+/** Parse HTML this site made itself, such as one of its own pages or a plan. */
+export const parse = html => new DOMParser().parseFromString(trustedHtml(html), "text/html");
+export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** A photograph from the library, sized by its address. */
+export function picture(photo, ratio, sizes, widths = [480, 800, 1200], alt = photo.alt) {
+  const at = w => `${photo.url}?auto=format&fit=crop&w=${w}&h=${Math.round(w / ratio)}&q=75`;
+  return el("img", { src: at(widths[1]), srcset: widths.map(w => `${at(w)} ${w}w`).join(", "), sizes, width: widths[1], height: Math.round(widths[1] / ratio), alt, loading: "lazy", decoding: "async", style: `background-color:${photo.tone}` });
+}

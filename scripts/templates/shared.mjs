@@ -1,0 +1,108 @@
+// Pieces both takes use. Each returns HTML; the takes arrange them and their stylesheets
+// dress them. Nothing here decides what a take looks like.
+import { DEMO_LABEL, dayInWords, money, OFFICES, VIEWING_NOTE } from "../../site/js/agency.js";
+import { AVOID, PLACES, WANTS } from "../../site/js/brief.js";
+import { bounds, measure, planSvg, roomSize, roomsOf } from "../../site/js/plan.js";
+
+export { DEMO_LABEL, measure, money, roomSize, roomsOf };
+export const PHOTO_NOTE = "Demonstration house, not for sale. Photographs show other real homes.";
+
+export const esc = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+export const LOGO = '<path d="M2 2h6.5C11.5 7.4 13 11.4 13 16s-1.5 8.6-4.5 14H2zM30 2h-6.5C20.5 7.4 19 11.4 19 16s1.5 8.6 4.5 14H30z"/>';
+export const mark = (size = 28) => `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${LOGO}</svg>`;
+
+export const isWest = house => house.office === "west";
+export const area = house => {
+  const size = measure(house);
+  return isWest(house) ? `${size.squareFeet.toLocaleString("en-US")} sq ft` : `${size.squareMetres} sq m`;
+};
+export const fact = (house, key) => house.facts.find(item => item.key === key)?.value;
+export const month = date => {
+  const [year, m] = date.split("-");
+  return `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][Number(m) - 1]} ${year}`;
+};
+
+const at = (photo, w, ratio) => `${photo.url}?auto=format&amp;fit=crop&amp;w=${w}&amp;h=${Math.round(w / ratio)}&amp;q=75`;
+/**
+ * A photograph from the library's own address, cropped only by its size.
+ * :param ratio: Width over height of the space it fills. sizes: as in HTML.
+ */
+export function img(photo, { ratio = photo.ratio, sizes = "100vw", eager = false, widths = [640, 960, 1280, 1680, 2200], cls = "", alt = photo.alt } = {}) {
+  const set = widths.map(w => `${at(photo, w, ratio)} ${w}w`).join(", ");
+  const mid = widths[Math.min(2, widths.length - 1)];
+  return `<img${cls && ` class="${cls}"`} src="${at(photo, mid, ratio)}" srcset="${set}" sizes="${sizes}" width="${mid}" height="${Math.round(mid / ratio)}" alt="${esc(alt)}" style="background-color:${photo.tone}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+export const by = photo => `<a class="credit" href="${photo.credit}" rel="noopener">${esc(photo.by)}</a>`;
+
+/** The facts every house opens with. */
+export function keyFacts(house) {
+  const size = measure(house);
+  return [
+    ["Guide price", money(house.price)], ["Bedrooms", size.bedrooms], ["Bathrooms", size.bathrooms], ["Floor area", area(house)],
+    ...(house.acres ? [["Deeded land", `${house.acres.toLocaleString("en-US")} acres`]] : []),
+    ["Built", house.built === 1590 ? "About 1590" : house.built], ["Tenure", house.tenure],
+  ];
+}
+export const dl = (rows, cls = "") => `<dl class="pairs ${cls}">${rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`;
+
+/** Every fact with where it came from and when. */
+export const factTable = house => `<table class="facts"><caption class="sr">Facts from the record of ${esc(house.name)}</caption><thead><tr><th scope="col">Fact</th><th scope="col">What the record says</th><th scope="col">Source</th></tr></thead><tbody>${
+  [...house.facts, { label: "History", value: house.history, source: "House history", date: null }].map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}${item.date ? `, ${month(item.date)}` : ""}</td></tr>`).join("")}</tbody></table>`;
+
+export const worth = house => `<ul class="worth">${house.worth.map(item => `<li><p>${esc(item.text)}</p><p class="source">${esc(item.source)}, ${month(item.date)}</p></li>`).join("")}</ul>`;
+
+/** The timber model with its floors, the rooms list and the plans, all from one record. */
+export function rooms(house, base) {
+  const levels = house.plan.levels;
+  const first = levels.findIndex(level => level.name.startsWith("Ground")) < 0 ? 0 : levels.findIndex(level => level.name.startsWith("Ground"));
+  const imperial = isWest(house);
+  return `<div class="rooms" data-rooms="${house.id}">
+  <div class="stage">
+    <div class="model" data-model="${house.id}"><img src="/stills/${house.id}.webp" width="1400" height="850" loading="lazy" decoding="async" alt="Timber model of ${esc(house.name)} and its land, lit at dusk."></div>
+    <div class="stage-bar" data-model-bar hidden>
+      <div class="floors" role="group" aria-label="Open the model at a floor">
+        <button type="button" data-level="" aria-pressed="true">Whole house</button>${levels.map((level, i) => `<button type="button" data-level="${i}" aria-pressed="false">${esc(level.name)}</button>`).join("")}
+      </div>
+      <div class="turns" role="group" aria-label="Move the model">
+        <button type="button" data-turn="-1" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><button type="button" data-turn="1" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button><button type="button" data-zoom="-1" aria-label="Move closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" data-zoom="1" aria-label="Move back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+      </div>
+    </div>
+    <p class="stage-hint" data-model-hint>Drag to turn it. Open a floor, then choose a room.</p>
+  </div>
+  <div class="room-card" data-room-card aria-live="polite" hidden></div>
+  <div class="plans">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}</figcaption></figure>`).join("")}</div>
+  <div class="room-list">${levels.map(level => `<section><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button><p>${esc(room.note ?? "")}</p></li>`).join("")}</ul></section>`).join("")}</div>
+</div>`;
+}
+
+export const askList = (house, words = "") => `<ul class="ask-list">${house.questions.map(question => `<li><button type="button" data-ask="About ${esc(house.name)}: ${esc(question)}">${esc(question)}</button></li>`).join("")}</ul>${words}`;
+
+/** The viewing form. It works through the same rules as the assistant's request. */
+export const viewingForm = (house, houses) => `<form class="viewing form" data-viewing novalidate>
+  ${house ? `<input type="hidden" name="houseId" value="${house.id}">` : `<label>House<select name="houseId" required><option value="">Choose a house</option>${houses.map(item => `<option value="${item.id}">${esc(item.name)}</option>`).join("")}</select></label>`}
+  <div class="row"><label>Day<input type="date" name="date" required></label>
+  <fieldset><legend>Time</legend><label class="tick"><input type="radio" name="slot" value="morning" checked> Morning</label><label class="tick"><input type="radio" name="slot" value="afternoon"> Afternoon</label></fieldset></div>
+  <div class="row"><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label><label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label></div>
+  <label>Something to ask on the day <span class="optional">(optional)</span><textarea name="question" rows="3" maxlength="400"></textarea></label>
+  <button class="act" type="submit">Review the request</button>
+  <p class="form-note">You check it once more before anything is recorded. ${VIEWING_NOTE}</p>
+  <p class="form-status" role="status"></p>
+</form>`;
+
+const ticks = (name, options) => `<div class="ticks">${Object.entries(options).map(([key, label]) => `<label class="tick"><input type="checkbox" name="${name}" value="${key}"> ${esc(label)}</label>`).join("")}</div>`;
+/** The Private Brief. No name on this form is ever sent: page code reads it in place. */
+export const briefForm = () => `<form class="brief form" data-brief autocomplete="off">
+  <fieldset class="money"><legend>The most you would pay</legend><div class="row"><label><span class="sr">Amount</span><input name="ceiling" inputmode="numeric" placeholder="For example 6,000,000"></label><label class="tick"><input type="radio" name="currency" value="GBP" checked> Pounds</label><label class="tick"><input type="radio" name="currency" value="USD"> Dollars</label></div></fieldset>
+  <fieldset><legend>Where</legend>${ticks("places", PLACES)}</fieldset>
+  <label class="short">Fewest bedrooms<input name="bedrooms" type="number" min="0" max="12" inputmode="numeric"></label>
+  <fieldset><legend>What you would like</legend>${ticks("wants", WANTS)}</fieldset>
+  <fieldset><legend>What would rule a house out</legend>${ticks("avoid", AVOID)}</fieldset>
+  <label>Why you are moving<textarea name="reasons" rows="4" maxlength="1200" placeholder="Write it as you would say it to someone you trust. It is for you. Nobody else reads it."></textarea></label>
+  <label>Anything else<textarea name="other" rows="2" maxlength="1200"></textarea></label>
+  <label class="tick keep-brief"><input type="checkbox" name="remember"> Keep this on this device after I close the tab</label>
+  <p class="form-buttons"><button type="button" class="plain" data-brief-clear>Wipe the brief</button></p>
+  <p class="form-status" role="status"></p>
+</form>`;
+
+export const options = (houses, chosen) => ["london", "west"].map(office => `<optgroup label="${OFFICES[office]}">${houses.filter(house => house.office === office).map(house => `<option value="${house.id}"${house.id === chosen ? " selected" : ""}>${esc(house.name)}, ${esc(house.place)}</option>`).join("")}</optgroup>`).join("");
+export { dayInWords, OFFICES };

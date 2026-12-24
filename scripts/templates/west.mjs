@@ -1,0 +1,163 @@
+// Take two, The High Country: large quiet photographs, blunt type beside very small type,
+// and an elevation line along the foot of each house that is also its navigation.
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isWest, keyFacts, mark, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
+
+export const id = "west";
+export const root = "/west/";
+export const theme = "#0c1012";
+const url = house => `/west/houses/${house.id}/`;
+const feet = house => Number((fact(house, "elevation") ?? "").match(/[\d,]+/)?.[0].replace(",", ""));
+const frame = (photo, { cls = "", ...rest } = {}) => `<figure class="frame ${cls}">${img(photo, rest)}<figcaption>${esc(photo.caption)} ${by(photo)}</figcaption></figure>`;
+const poolCaption = (photo, text) => `<figcaption>${text} ${by(photo)}</figcaption>`;
+
+export function shell({ page, houses, site, twin }) {
+  const link = (href, text, cls = "") => `<a${cls && ` class="${cls}"`} href="${href}"${page.path === href ? ' aria-current="page"' : ""}>${text}</a>`;
+  return {
+    before: `<header class="head">
+  <a class="brand" href="/west/" aria-label="${site.name} ${site.descriptor}, home">${mark(30)}<span class="word">${site.name}</span></a>
+  <div class="tools"><button type="button" class="ask-open" data-open="office">Ask</button><button type="button" data-open="contents" aria-haspopup="dialog">Menu</button></div>
+</header>
+${twin ? `<p class="switch" role="group" aria-label="Office"><a href="${twin}" data-take="london">London</a><a href="/west/" data-take="west" aria-current="true">The West</a></p>` : ""}
+<dialog class="contents" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title" class="sr">Menu</h2><button type="button" class="close" data-close>Close</button>
+  <div class="menu-photos" aria-hidden="true">${houses.filter(isWest).map(house => `<div data-peek-for="${house.id}">${img(house.photos[0], { ratio: 1.6, sizes: "100vw", widths: [960, 1680], alt: "" })}</div>`).join("")}</div>
+  <nav class="menu-big" aria-label="Houses in the West"><ul>${houses.filter(isWest).map(house => `<li><a href="${url(house)}" data-peek="${house.id}"${page.path === url(house) ? ' aria-current="page"' : ""}>${esc(house.name)}</a></li>`).join("")}</ul></nav>
+  <nav class="menu-small" aria-label="Pages"><ul>${[["/west/", "Start"], ["/west/houses/", "All twenty"], ["/west/brief/", "Private brief"], ["/west/compare/", "Compare two"], ["/west/day/", "Plan a day"], ["/west/kept/", "Kept"], ["/west/left/", "What has left this page"], ["/west/colophon/", "Credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul>
+  <button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button><span data-options></span></nav>
+</dialog>`,
+    after: `<footer class="foot">
+  <p class="foot-word" aria-hidden="true">${site.name}</p>
+  <div class="foot-cols">
+    <p>A droveway is a wide road for moving cattle. Ours runs from the Yellowstone country to London.</p>
+    <nav aria-label="Foot of page"><ul><li>${link("/west/houses/", "All twenty houses")}</li><li>${link("/west/brief/", "Private brief")}</li><li>${link("/west/compare/", "Compare two")}</li><li>${link("/west/day/", "Plan a day")}</li></ul><ul><li>${link("/west/kept/", "Kept")}</li><li>${link("/west/left/", "What has left this page")}</li><li>${link("/west/colophon/", "Credits")}</li><li><button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button></li></ul></nav>
+    <p>${site.name} is a demonstration. Nothing is for sale. We do not value land, lend money or give legal advice.</p>
+  </div>
+</footer>`,
+  };
+}
+
+/** Every western house at its true height, west to east. Drawn from the records. */
+function ridge(houses) {
+  const list = houses.filter(isWest).sort((a, b) => a.coords[1] - b.coords[1]);
+  const [low, high] = [4000, 8400];
+  const y = value => Math.round(400 - ((value - low) / (high - low)) * 360);
+  const x = i => Math.round(70 + i * ((1300 - 140) / (list.length - 1)));
+  const points = list.map((house, i) => [x(i), y(feet(house))]);
+  const line = points.map(([px, py], i) => {
+    if (!i) return `M0 ${py + 30}L${px} ${py}`;
+    const [qx, qy] = points[i - 1];
+    const dip = Math.max(qy, py) + 26 + ((i * 37) % 30);
+    const mid = (qx + px) / 2;
+    return `L${mid - 24} ${dip - 9}L${mid + 6} ${dip}L${mid + 26} ${dip - 14}L${px} ${py}`;
+  }).join("") + `L1300 ${points.at(-1)[1] + 44}`;
+  return `<div class="ridge" role="group" aria-label="The ten western houses by height above the sea, west to east"><svg viewBox="0 0 1300 430" aria-hidden="true" preserveAspectRatio="none"><path class="ridge-fill" d="${line}V430H0Z"/><path class="ridge-line" d="${line}" vector-effect="non-scaling-stroke"/></svg>
+  <ol>${list.map((house, i) => `<li${i > list.length - 3 ? ' class="flip"' : ""} style="--x:${(points[i][0] / 13).toFixed(2)}%;--y:${(points[i][1] / 4.3).toFixed(2)}%"><a href="${url(house)}" data-peek="${house.id}"><span class="ridge-name">${esc(house.name)}</span><span class="ridge-feet">${feet(house).toLocaleString("en-US")} ft</span></a></li>`).join("")}</ol></div>`;
+}
+
+const short = (house, key) => fact(house, key)?.split(/[.,;] /)[0].replace(/\.$/, "");
+
+export function home({ houses, pools }) {
+  const get = id => houses.find(house => house.id === id);
+  const [hard, dark, snow, small] = ["hard-winter", "dark-timber", "snowline", "small-hours"].map(get);
+  const scene = (house, photo, cls, ratio) => `<article class="scene ${cls}">${frame(photo, { ratio, sizes: "100vw" })}<div class="scene-text"><h2><a href="${url(house)}">${esc(house.name)}</a></h2><p class="tiny">${esc(house.place)}<br>${house.acres.toLocaleString("en-US")} acres deeded<br>${feet(house).toLocaleString("en-US")} feet<br>${money(house.price)}</p><p class="say">${esc(house.line)}</p></div></article>`;
+  const opener = pools["1622797377969"];
+  return `<section class="opener" aria-labelledby="opener-title">
+  <figure class="opener-photo">${img(opener, { ratio: 1.6, eager: true, sizes: "100vw" })}${poolCaption(opener, "First light.")}</figure>
+  <h1 id="opener-title">The road ends.<br>The land goes on.</h1>
+  <p class="tiny opener-note">Ten ranches, camps and houses in Montana and Wyoming. Ten more in England. ${DEMO_LABEL}. Every one is made up, and every drawback is written down.</p>
+</section>
+${scene(hard, hard.photos[1], "low", 1.6)}
+<section class="heights" aria-labelledby="heights-title"><header><h2 id="heights-title">Where they stand</h2><p class="tiny">Height above the sea, west to east. The higher it is, the longer the winter.</p></header>${ridge(houses)}</section>
+${scene(dark, dark.photos[0], "tall", 1.6)}
+<section class="wild"><figure class="frame half">${img(pools["1711928932404"], { ratio: 1.5, sizes: "(max-width: 800px) 100vw, 62vw" })}${poolCaption(pools["1711928932404"], "A bison waits out the weather.")}</figure>
+  <div class="wild-text"><h2>What else lives there</h2><p>Bison stand on the drive at Sage Flat. Grizzly bears use the creek at Lame Horse. Wolves took two calves at Hard Winter in 2025. It is all in the records, because you should know before you fall for the view.</p><p><button type="button" class="act" data-ask="Which houses are in wolf or bear country?">Ask which houses have bears</button></p></div></section>
+${scene(snow, snow.photos[0], "low", 1.6)}
+<section class="winter" aria-labelledby="winter-title"><header><h2 id="winter-title">Getting in, in January</h2><p class="tiny">The first thing to ask about any house out here.</p></header>
+<table class="winter-table"><thead><tr><th scope="col">House</th><th scope="col">The road</th><th scope="col">Hospital</th></tr></thead><tbody>${houses.filter(isWest).sort((a, b) => feet(b) - feet(a)).map(house => `<tr><th scope="row"><a href="${url(house)}">${esc(house.name)}</a></th><td>${esc(fact(house, "winter"))}</td><td>${esc(short(house, "hospital"))}</td></tr>`).join("")}</tbody></table></section>
+<section class="brief-call" aria-labelledby="brief-title"><h2 id="brief-title">Say it to the page,<br>not to us.</h2><div><p>What you could spend. Why you want to go so far away. What would make you turn round. Write it in the private brief and this page weighs the houses against it on your own device.</p><p>The assistant is given the names that fit. Your figure and your reasons stay where you typed them.</p><p><a class="act" href="/west/brief/">Write a private brief</a></p></div></section>
+${scene(small, small.photos[0], "tall", 1.5)}
+<section class="far" aria-labelledby="far-title"><header><h2 id="far-title">The other end of the road</h2><p class="tiny">Ten houses in London and the English country.</p></header><ul class="far-list">${houses.filter(house => !isWest(house)).map(house => `<li><a href="${url(house)}"><span>${esc(house.name)}</span><small>${esc(house.place)}</small></a></li>`).join("")}</ul></section>`;
+}
+
+export function index({ houses }) {
+  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="wall">${houses.filter(house => house.office === office).map((house, i) => `<li class="w${i % 5}" data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: i % 5 === 0 ? 2.1 : 1.45, sizes: i % 5 === 0 ? "100vw" : "(max-width: 700px) 100vw, 50vw", widths: [480, 800, 1200, 1800] })}<span class="wall-name">${esc(house.name)}</span></a><p class="tiny">${esc(house.place)}. ${house.acres ? `${house.acres.toLocaleString("en-US")} acres. ` : ""}${money(house.price)}.</p></li>`).join("")}</ul></section>`;
+  return `<header class="page-head"><h1>All twenty</h1><p class="tiny">${DEMO_LABEL}. The prices are made up, like the houses. The photographs are real, and show other places.</p></header>
+<form class="sift form" data-sift aria-label="Sift the houses"><label>Bedrooms, at least<input type="number" name="minBedrooms" min="0" max="12"></label><label>Acres, at least<input type="number" name="minAcres" min="0"></label><label>Price, at most<input name="maxPrice" inputmode="numeric" placeholder="Dollars"></label><input type="hidden" name="currency" value="USD">
+<div class="ticks"><label class="tick"><input type="checkbox" name="water"> Water</label><label class="tick"><input type="checkbox" name="stock"> Livestock</label><label class="tick"><input type="checkbox" name="stepFree"> Level access</label><label class="tick"><input type="checkbox" name="openRoad"> Open road all winter</label></div><button type="reset" class="plain">Clear</button></form>
+<p class="sift-status" role="status" data-sift-status>All twenty houses.</p>
+${group("west", "The West")}${group("london", "London and the country")}`;
+}
+
+const ORDER = [["bleed", 1.9], ["small-right", 1.25], ["wide-left", 1.6], ["bleed", 2.2], ["small-left", 0.85]];
+
+export function house({ house, houses, next }) {
+  const [first, ...rest] = house.photos;
+  const west = isWest(house);
+  const figures = rest.map((photo, i) => {
+    const [cls, ratio] = ORDER[(i + (house.id.length % 2) * 2) % ORDER.length];
+    return frame(photo, { cls, ratio: photo.ratio >= 1.7 && ratio < 1.2 ? 1.4 : ratio, sizes: cls === "bleed" ? "100vw" : "(max-width: 800px) 100vw, 60vw" });
+  });
+  const lead = west
+    ? [["Deeded", "deeded"], ["Leased", "leased"], ["Water", "water"], ["Winter road", "winter"]]
+    : house.facts.slice(0, 4).map(item => [item.label, item.key]);
+  const far = west ? [["Town", "town"], ["Air", "airstrip"], ["Hospital", "hospital"]] : [];
+  return `<article class="house" data-house-page="${house.id}">
+<header class="hero">
+  <figure class="hero-photo">${img(first, { ratio: 1.6, eager: true, sizes: "100vw" })}<figcaption>${esc(first.caption)} ${by(first)}</figcaption></figure>
+  <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length), house.name.length * 0.62).toFixed(1)}">${esc(house.name)}</h1>
+  <div class="hero-foot"><p class="tiny">${esc(house.place)}</p><p class="tiny">${house.acres ? `${house.acres.toLocaleString("en-US")} acres deeded` : esc(house.period)}</p><p class="tiny">${money(house.price)}</p><p class="tiny demo">${PHOTO_NOTE}</p></div>
+</header>
+<nav class="tabs" aria-label="On this page"><svg class="tabs-line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="${profile(house)}" vector-effect="non-scaling-stroke"/></svg><ul>${[["intro", "House"], ["land", west ? "Land" : "Record"], ["rooms", "Rooms"], ["worth", "What is hard"], ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
+<section class="opening" id="intro" aria-label="Description"><p class="line">${esc(house.line)}</p><div><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}<p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/west/compare/?a=${house.id}">Compare it</a></p></div></section>
+<section class="reel" aria-label="Photographs">${figures.join("")}</section>
+<section class="land" id="land" aria-labelledby="land-title"><h2 id="land-title">${west ? "The land" : "The record"}</h2><dl class="blunt">${lead.map(([label, key]) => `<div><dt>${esc(label)}</dt><dd>${esc(fact(house, key))}</dd></div>`).join("")}</dl>
+<details class="all-facts"><summary>Everything on record, with sources</summary>${factTable(house)}</details></section>
+<section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "The house in timber"}</h2>${rooms(house)}</section>
+<section class="hard" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">What is hard about it</h2><p class="tiny">Worth knowing before you book a flight.</p></header>${worth(house)}</section>
+<section class="near" id="near" aria-labelledby="near-title"><h2 id="near-title">Nearby</h2><div><p>${esc(house.neighbourhood)}</p>${far.length ? dl(far.map(([label, key]) => [label, fact(house, key)]), "miles") : ""}</div></section>
+<section class="asking" aria-labelledby="ask-title"><h2 id="ask-title">Ask about it</h2>${askList(house)}</section>
+<section class="visit" id="view" aria-labelledby="view-title"><header><h2 id="view-title">Go and see it</h2><p class="tiny">${PHOTO_NOTE}</p></header>${viewingForm(house)}</section>
+<nav class="next" aria-label="Next house"><a href="${url(next)}">${img(next.photos[0], { ratio: 2, sizes: "100vw", alt: "" })}<span class="tiny">Next</span><strong>${esc(next.name)}</strong></a></nav>
+</article>`;
+}
+
+/** A line across the foot of the page: the hills behind a ranch, or the roofs of a street. */
+function profile(house) {
+  const hills = house.plan.site.hills ?? [];
+  const [w] = house.plan.site.size;
+  const left = house.plan.site.centre[0] - w / 2;
+  const top = Math.max(8, ...hills.map(hill => hill[3]));
+  const out = [];
+  for (let i = 0; i <= 60; i++) {
+    const x = left + (w * i) / 60;
+    let rise = hills.reduce((sum, [hx, , r, h]) => sum + h * Math.exp(-(((x - hx) ** 2) / (r * r)) * 1.6), 0) / top;
+    const roof = house.plan.roofs.find(item => x >= item.at[0] && x <= item.at[0] + item.size[0]);
+    if (!hills.length && roof) rise = 0.75;
+    if (!hills.length && (house.plan.site.neighbours ?? []).some(([nx, , nw]) => x >= nx && x <= nx + nw)) rise = 0.9;
+    out.push(`${i ? "L" : "M"}${i * 20} ${(36 - Math.min(1, rise) * 30).toFixed(1)}`);
+  }
+  return out.join("");
+}
+
+export const compare = ({ houses }) => `<header class="page-head"><h1>Compare two</h1><p class="tiny">The same questions of both, and what is hard about each.</p></header>
+<form class="pick form" data-compare><label>First house<select name="a">${options(houses, "hard-winter")}</select></label><label>Second house<select name="b">${options(houses, "cottonwood")}</select></label></form>
+<div class="compared" data-compared aria-live="polite"><noscript>This page needs JavaScript to compare two houses.</noscript></div>`;
+
+export const brief = () => `<header class="page-head"><h1>The private brief</h1><p class="tiny">Your answers stay in this browser. Nothing on this form is sent to us, to the assistant or to anyone else.</p></header>
+<div class="brief-spread"><div>${briefForm()}</div><div class="brief-results"><section aria-labelledby="fit-title"><h2 id="fit-title">Still standing</h2><div data-brief-fits aria-live="polite"></div></section>
+<section class="told" aria-labelledby="told-title"><h2 id="told-title">What the assistant may be told</h2><p>Word for word. If you ask it to match your brief, this is all it receives.</p><pre data-brief-told tabindex="0"></pre></section></div></div>`;
+
+export const day = ({ houses }) => `<header class="page-head"><h1>Plan a day</h1><p class="tiny">Up to three houses from one office, in a sensible order. Out here the drive is most of it.</p></header>
+<form class="day form" data-day><div class="row"><label>First<select name="one">${options(houses, "hard-winter")}</select></label><label>Second<select name="two"><option value="">None</option>${options(houses, "old-place")}</select></label><label>Third<select name="three"><option value="">None</option>${options(houses)}</select></label></div><div class="row"><label>Day<input type="date" name="date" required></label><label>Start<select name="start">${["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"].map(time => `<option${time === "08:00" ? " selected" : ""}>${time}</option>`).join("")}</select></label></div></form>
+<div class="day-plan" data-day-plan aria-live="polite"><noscript>This page needs JavaScript to plan a day.</noscript></div>`;
+
+export const kept = () => `<header class="page-head"><h1>Kept</h1><p class="tiny">In this browser only. Print the page and it becomes a small book.</p></header><div class="kept" data-kept aria-live="polite"><noscript>This page needs JavaScript to remember houses.</noscript></div>`;
+
+export const left = () => `<header class="page-head"><h1>What has left this page</h1><p class="tiny">Every request this page has made to another computer since you arrived, and what was in it.</p></header><div class="ledger" data-ledger aria-live="polite"></div>
+<section class="how" aria-labelledby="how-title"><h2 id="how-title">How this is kept true</h2><div><p>The page watches its own network calls and writes each one down here before it goes. It then searches the text for your ceiling and your reasons, and tells you if it finds them.</p><p>Without a key, the assistant reads the records on your own device and sends nothing. If you add your own AI key, your chat messages and the public records it reads go to the provider you chose. Nothing goes to us, because there is no server.</p><p>One thing can still be inferred. If the assistant is told that three houses fit your brief, a careful reader could guess something about it. The names are the only clue it gets.</p></div></section>`;
+
+export const colophon = ({ photos, site }) => `<header class="page-head"><h1>Credits</h1><p class="tiny">${site.name} is an entry for the Open Agentic Web Challenge. The agency, the houses and the records are invented.</p></header>
+<section class="how" aria-labelledby="made-title"><h2 id="made-title">How it is made</h2><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. They get the facts, the sources and the drawbacks, and nothing a visitor has typed.</p><p>The land in these records is Apsáalooke, Shoshone, Salish and other peoples’ country. We name them because it is true and because the records would be incomplete without it.</p><p data-options></p></div></section>
+<section class="how" aria-labelledby="credits-title"><h2 id="credits-title">Photographs</h2><div><p>All from Unsplash, under its free licence. They show other real homes and places, cropped but not altered.</p><ul class="credits">${photos.map(photo => `<li><a href="${photo.url}?w=1600&amp;q=75" rel="noopener">${esc(photo.alt)}</a> <span>${by(photo)}${photo.on ? `, ${esc(photo.on)}` : ""}</span></li>`).join("")}</ul></div></section>`;
+
+export const missing = () => `<header class="page-head missing"><h1>No road here</h1><p>The page you asked for does not exist, or has moved.</p><p><a class="act" href="/west/houses/">All twenty houses</a></p></header>`;

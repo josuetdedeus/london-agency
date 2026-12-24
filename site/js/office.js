@@ -1,0 +1,163 @@
+// Mounts the assistant in the page's own panel. The official runtime does the work and is
+// not changed. Without a visitor's key, a reading clerk stands in for the model, inside
+// the same runtime, so the network's instructions, tools and confirmations still apply.
+import { looksPrivate } from "./brief.js";
+import { askToConfirm, VIEWING_WORDS, viewingDetails } from "./confirm-dialog.js";
+import { el } from "./dom.js";
+import { ReadingClerk } from "./reader.js";
+import { state } from "./state.js";
+
+const GREETING = "Ask about any of the twenty houses, or two of them together. I read from their records and say so when a record is silent. Every house is a demo, not for sale.";
+const NOTES = {
+  clerk: "Reading from the houses’ records on this device. No AI provider, no key, nothing sent.",
+  key: "Using your own AI model. What you type here goes to your provider, with the public records it reads.",
+};
+
+export class Office {
+  constructor(panel) {
+    this.panel = panel;
+    this.note = panel.querySelector("[data-office-note]");
+    this.warn = panel.querySelector("[data-office-warn]");
+    panel.querySelector("[data-close-office]").addEventListener("click", () => this.close());
+    panel.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !this.warn.hidden) {
+        this.warn.querySelector("button")?.click();
+      } else if (event.key === "Escape") {
+        this.close();
+      }
+    });
+  }
+
+  /** Start the runtime. Safe to call often: it starts once. */
+  start() {
+    this.starting ??= this.boot().catch(error => {
+      this.note.textContent = "The assistant could not load. Everything else on the page still works.";
+      console.error("Assistant startup failed", error);
+      return null;
+    });
+    return this.starting;
+  }
+
+  async boot() {
+    await state.load();
+    const base = new URL("/", location.href).href;
+    const { boot } = await import("../runtime/index.js");
+    const { engine } = await boot("#agent-app", { originUrl: base, sandboxWorkerUrl: new URL("/runtime/sandbox-worker.js", base).href });
+    this.engine = engine;
+    this.review = engine.onActionConfirm;
+    engine.onActionConfirm = items => this.confirm(items);
+    this.clerk = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
+    if (this.clerk) {
+      engine.mockLLM = true;
+      engine.top.llm = new ReadingClerk({ houses: state.houses, today: () => state.agency.viewingDays().today, current: () => state.current(), trace: engine.trace ?? engine.top.trace });
+    }
+    this.panel.dataset.mode = this.clerk ? "clerk" : "key";
+    this.note.textContent = this.clerk ? NOTES.clerk : NOTES.key;
+    const first = document.querySelector("#ns-msgs .ns-msg.bot");
+    if (first) {
+      first.textContent = GREETING;
+    }
+    const input = document.querySelector("#ns-input");
+    input.setAttribute("aria-label", "Your question");
+    input.placeholder = "Ask about a house";
+    input.maxLength = 2000;
+    const messages = document.querySelector("#ns-msgs");
+    messages.setAttribute("role", "log");
+    messages.setAttribute("aria-label", "Conversation");
+    messages.tabIndex = 0;
+    this.guard(input);
+    return engine;
+  }
+
+  /** Stop a private figure at the door. Runs before the runtime's own listeners. */
+  guard(input) {
+    const check = event => {
+      const sending = event.type === "click" ? event.target.closest?.("#ns-send") : event.target === input && event.key === "Enter" && !event.shiftKey && !event.isComposing;
+      if (!sending || !input.value.trim()) {
+        return;
+      }
+      if (this.cleared === input.value) {
+        this.cleared = null;
+        return;
+      }
+      const found = looksPrivate(input.value, state.brief);
+      if (found.length) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.ask(input, found);
+      }
+    };
+    this.panel.addEventListener("keydown", check, true);
+    this.panel.addEventListener("click", check, true);
+  }
+
+  ask(input, found) {
+    const done = then => {
+      this.warn.hidden = true;
+      this.warn.replaceChildren();
+      input.focus();
+      then?.();
+    };
+    const where = this.clerk ? "Nothing leaves this device while you have no AI key. It would still sit in the chat." : "It would go to the AI provider you chose.";
+    this.warn.replaceChildren(
+      el("h3", { id: "warn-title" }, "That looks private"),
+      el("p", { id: "warn-text" }, `Your message mentions ${found.slice(0, 3).map(part => `“${part}”`).join(", ")}. ${where} The private brief can use it without anyone reading it.`),
+      el("p", { class: "warn-buttons" },
+        el("button", { type: "button", onclick: () => done() }, "Go back and edit"),
+        el("a", { href: `${document.documentElement.dataset.take === "west" ? "/west" : ""}/brief/`, onclick: () => done(() => { input.value = ""; }) }, "Use the private brief"),
+        el("button", { type: "button", class: "plain", onclick: () => done(() => { this.cleared = input.value; document.querySelector("#ns-send").click(); }) }, "Send it anyway")),
+    );
+    this.warn.hidden = false;
+    this.warn.querySelector("button").focus();
+  }
+
+  open(question) {
+    this.last = document.activeElement;
+    this.panel.hidden = false;
+    document.documentElement.classList.add("office-open");
+    requestAnimationFrame(() => this.panel.classList.add("on"));
+    this.start().then(engine => {
+      const input = document.querySelector("#ns-input");
+      if (!engine || !input) {
+        return;
+      }
+      if (question) {
+        input.value = question;
+        document.querySelector("#ns-send").click();
+      }
+      input.focus({ preventScroll: true });
+    });
+    document.querySelectorAll('[data-open="office"]').forEach(button => button.setAttribute("aria-expanded", "true"));
+  }
+
+  close() {
+    this.panel.classList.remove("on");
+    document.documentElement.classList.remove("office-open");
+    setTimeout(() => {
+      if (!this.panel.classList.contains("on")) this.panel.hidden = true;
+    }, 450);
+    document.querySelectorAll('[data-open="office"]').forEach(button => button.setAttribute("aria-expanded", "false"));
+    if (this.last?.isConnected) this.last.focus();
+  }
+
+  /**
+   * Confirm what cannot be undone. This page's viewing request gets this page's dialog,
+   * after the page's own rules have passed it. Anything else gets the runtime's dialog.
+   */
+  async confirm(items) {
+    const own = items.filter(item => item.origin === location.origin && item.action === "request_viewing");
+    if (own.length && items.length > 1) {
+      throw new Error("Nothing ran. A viewing request needs its own confirmation, so ask for it on its own.");
+    }
+    if (!own.length) {
+      return this.review(items);
+    }
+    const check = state.agency.checkViewing(items[0].arguments);
+    if (!check.ok) {
+      throw new Error(check.reason);
+    }
+    const yes = await askToConfirm({ ...VIEWING_WORDS, details: viewingDetails(check.viewing) });
+    document.querySelector("#ns-input")?.focus();
+    return yes;
+  }
+}

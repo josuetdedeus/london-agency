@@ -1,10 +1,11 @@
 {
   "networks": [
     {
-      "name": "london_agency"
+      "name": "droveway"
     }
   ],
   "actions": {
-    "version": 1
+    "version": 1,
+    "module": "./bridge-actions.js"
   }
 }

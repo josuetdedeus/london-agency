@@ -20,7 +20,7 @@
     {"key": "water", "label": "Water rights", "value": "Three ditch rights, the oldest dated 1896, for 160 acres", "source": "Water file", "date": "2026-06"},
     {"key": "creek", "label": "River", "value": "1.1 miles of river, one bank. The other bank is public.", "source": "Measured survey", "date": "2026-07"},
     {"key": "elevation", "label": "Elevation", "value": "7,050 feet", "source": "Measured survey", "date": "2026-07"},
-    {"key": "winter", "label": "Winter road", "value": "Plowed to the mailbox by the county, 300 yards from the house", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "winter", "label": "Winter road", "value": "Ploughed to the mailbox by the county, 300 yards from the house", "source": "Owner's statement", "date": "2026-07"},
     {"key": "town", "label": "Nearest town", "value": "Dubois, 9 miles", "source": "Agency visit", "date": "2026-07"},
     {"key": "airstrip", "label": "Air", "value": "Dubois airfield, 12 miles. Jackson Hole airport, 78 miles.", "source": "Agency visit", "date": "2026-07"},
     {"key": "hospital", "label": "Hospital", "value": "Lander, 84 miles. A clinic in Dubois.", "source": "Agency visit", "date": "2026-07"},
