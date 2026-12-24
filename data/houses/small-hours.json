@@ -11,8 +11,8 @@
   "price": {"amount": 4800000, "currency": "USD"},
   "view": 0.6,
   "line": "Two bedrooms and one lit window in 420 acres of dark.",
-  "intro": "It is the smallest house we have and the hardest to leave. Two black cabins stand among the trees, with one glass corner and one stove. On a night with fog you see a single window and nothing else for miles. People buy it to finish a book, or to stop talking for a while. The coffee is made on the stove because the stove is always on.",
-  "history": "Built in 2016 for a composer who wanted no neighbours and got none. The second cabin followed in 2019.",
+  "intro": "It is one of our two smallest houses. Two black cabins stand among the trees, with a glass corner and two wood stoves. On a night with fog you see a single window and nothing else for miles. It was built for a composer who wanted no neighbours. The stove in the main room heats the water as well.",
+  "history": "Built in 2016 for a composer. The second cabin followed in 2019.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "420 acres, mostly lodgepole pine and wet meadow", "source": "Title file", "date": "2026-08"},
     {"key": "leased", "label": "Leased land", "value": "None", "source": "Title file", "date": "2026-08"},
@@ -31,13 +31,13 @@
     {"key": "access", "label": "Level access", "value": "Level between the car and the main room in summer", "source": "Agency visit", "date": "2026-08"}
   ],
   "worth": [
-    {"text": "For four months you arrive by snowmobile, five miles, with your groceries.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "From December to April you arrive by snowmobile, five miles, with your groceries.", "source": "Owner's statement", "date": "2026-08"},
     {"text": "The nearest hospital is 41 miles away on a summer road. In winter you should think of it as three hours.", "source": "Agency visit", "date": "2026-08"},
-    {"text": "There is no grid power. A cloudy week in December means candles and less music.", "source": "Owner's statement", "date": "2026-08"},
-    {"text": "Mosquitoes own the meadow from mid-June to late July.", "source": "Agency visit", "date": "2026-07"}
+    {"text": "There is no grid power. After two cloudy days in December you are down to candles.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "Mosquitoes are bad in the meadow from mid-June to late July.", "source": "Agency visit", "date": "2026-07"}
   ],
   "papers": [
-    {"label": "Property tax", "value": "9,800 dollars in 2025", "source": "County bill", "date": "2026-09"},
+    {"label": "Property tax", "value": "$9,800 in 2025", "source": "County bill", "date": "2026-09"},
     {"label": "Mineral rights", "value": "None. The federal government kept them when the land was first claimed.", "source": "Title file", "date": "2026-06"},
     {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-07"},
     {"label": "Septic", "value": "One system, 2016", "source": "County permit", "date": "2026-08"},
@@ -49,10 +49,10 @@
   "seasons": {
     "winter": {"text": "You bring in everything by snowmobile. The batteries last two cloudy days if you read by candles.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The road opens in April, more or less. The cranes come back to the meadow and argue at five in the morning.", "source": "House diary", "date": "2026-04"},
-    "summer": {"text": "The mosquitoes have the meadow until the end of July. August belongs to you.", "source": "House diary", "date": "2026-07"},
+    "summer": {"text": "The mosquitoes have the meadow until the end of July. August is clear of them.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The pronghorn go past on their way south. By the first of December the car is left at the other end of the road.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "There is no neighbourhood. Pinedale has a museum, a brewery and a good vet. The Wind River peaks stand to the east. Pronghorn still walk past here each spring and autumn, on a route older than any person's memory of it. Shoshone hunters followed the same animals for generations.",
+  "neighbourhood": "There is no neighbourhood. Pinedale has a museum, a brewery and a good vet. The Wind River peaks stand to the east. Pronghorn still walk past here each spring and autumn, on a route thousands of years old. Shoshone hunters followed the same animals for generations.",
   "traits": {
     "garden": false,
     "quiet": true,
@@ -91,9 +91,9 @@
           {"id": "entry", "name": "Entry", "kind": "hall", "at": [6.4, 4.6], "size": [4.4, 4.8], "note": "Boots, wood, a bench."},
           {"id": "walk", "name": "Covered walk", "kind": "outside", "at": [10.8, 5.4], "size": [5, 2], "note": "Between the cabins. Wood is stacked along it."},
           {"id": "snug", "name": "Fire room", "kind": "living", "at": [15.8, 3], "size": [5.4, 5.2], "note": "A log wall saved from an older cabin, and a fire."},
-          {"id": "bed-2", "name": "Sleeping room", "kind": "bed", "at": [15.8, 8.2], "size": [5.4, 4], "note": "A bed, a lamp, and quiet you can hear."},
+          {"id": "bed-2", "name": "Sleeping room", "kind": "bed", "at": [15.8, 8.2], "size": [5.4, 4], "note": "A bed and a lamp."},
           {"id": "bath-2", "name": "Wash room", "kind": "bath", "at": [21.2, 3], "size": [2.4, 3.4], "note": "Small and warm."},
-          {"id": "desk", "name": "Writing room", "kind": "study", "at": [21.2, 6.4], "size": [2.4, 5.8], "note": "A desk facing a wall, by request."}
+          {"id": "desk", "name": "Writing room", "kind": "study", "at": [21.2, 6.4], "size": [2.4, 5.8], "note": "A desk facing the wall, as the composer asked."}
         ],
         "doors": [
           ["living", "kitchen", 0.3],

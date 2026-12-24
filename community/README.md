@@ -39,7 +39,7 @@ For more than one source per property, more pictures or longer records, write JS
 
 ## Three rules worth keeping
 
-1. **A fact without a source is marked as one.** The script writes "Source not given" on the page, where buyers can see it.
+1. **A fact without a source is marked as unsourced.** The script writes "Source not given" on the page, where buyers can see it.
 2. **Drawbacks are part of the record.** The assistant is told to give one whenever it recommends a property. If the list is empty, the page tells buyers that nothing is recorded and that they should ask.
 3. **The private brief stays private.** A buyer's ceiling and refusals are read by the page in their own browser. The assistant is given the names that fit. A clever reader could still guess a range from those names, so the page never claims otherwise.
 

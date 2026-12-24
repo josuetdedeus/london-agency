@@ -12,7 +12,7 @@
   "price": {"amount": 46000000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "A log house on open sage, with the whole Teton range across the river.",
-  "intro": "The mountains start without any foothills, which surprises people every time. The house keeps low on the sage and looks straight at them. Logs, a stone hearth, a small stove in the bedroom, and very little on the walls, because the windows are enough. A cloud can take an hour to cross. You get used to watching.",
+  "intro": "The mountains start without any foothills, which surprises people every time. The house keeps low on the sage, and the library looks straight at them. The rooms have log walls, a stone hearth, a small stove in the bedroom and very little on the walls. A cloud can take an hour to cross.",
   "history": "Grazed since the 1920s as part of a larger ranch. The log house was built in 1998 on the footings of an older one.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "312 acres. A conservation easement covers 270 of them.", "source": "Title file", "date": "2026-08"},
@@ -34,11 +34,11 @@
   "worth": [
     {"text": "The easement is permanent. Nothing new can be built on 270 acres, by you or anyone after you.", "source": "Title file", "date": "2026-08"},
     {"text": "The airport is nine miles away and jets come over from seven in the morning in ski season.", "source": "Agency visit", "date": "2026-09"},
-    {"text": "Bison sometimes stand on the drive. You wait.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "Bison sometimes stand on the drive, and you have to wait.", "source": "Owner's statement", "date": "2026-08"},
     {"text": "Wind crosses the flat with nothing to stop it, and it drifts the drive shut several times each winter.", "source": "Owner's statement", "date": "2026-08"}
   ],
   "papers": [
-    {"label": "Property tax", "value": "187,000 dollars in 2025", "source": "County bill", "date": "2026-07"},
+    {"label": "Property tax", "value": "$187,000 in 2025", "source": "County bill", "date": "2026-07"},
     {"label": "Mineral rights", "value": "All that the seller owns. The easement forbids any use of the surface to reach them.", "source": "Title file", "date": "2026-08"},
     {"label": "Grazing terms", "value": "The neighbour's yearlings are on a yearly agreement that ends with the season.", "source": "Lease file", "date": "2026-09"},
     {"label": "Septic", "value": "Two systems, 1998 and 2011", "source": "County permit", "date": "2026-06"},
@@ -48,11 +48,11 @@
   ],
   "seasons": {
     "winter": {"text": "The spring creek does not freeze, so the ducks stay. The drive drifts shut several times and has to be opened with the loader.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "The snow leaves the flat in April, some weeks before it leaves the mountains. The yearlings arrive at the end of May.", "source": "House diary", "date": "2026-04"},
+    "spring": {"text": "The snow leaves the flat in April, some weeks before it leaves the mountains. The yearlings arrive at the end of May.", "source": "House diary", "date": "2026-06"},
     "summer": {"text": "Clouds build over the range by two in the afternoon. The storm usually reaches the porch at about five.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The elk come down on to the flat. You can hear them from bed in September with the window open.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "Jackson has galleries, a good hospital and more jets than you expect. The national park begins across the river. The Shoshone name for the highest peaks is Teewinot, many pinnacles, and Shoshone people summered in this valley for thousands of years.",
+  "neighbourhood": "Jackson has galleries, a hospital and a busy airport. The national park begins across the river. The Shoshone name for the highest peaks is Teewinot, meaning many pinnacles, and Shoshone people summered in this valley for thousands of years.",
   "traits": {
     "garden": true,
     "quiet": true,
@@ -138,7 +138,7 @@
         "rooms": [
           {"id": "bed-2", "name": "Barn bedroom", "kind": "bed", "at": [18.6, 5.4], "size": [7.4, 5.6], "note": "Over the kitchen, with the stove's warmth."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [18.6, 0], "size": [3.6, 1.7], "note": "Fir walls, one high window."},
-          {"id": "bed-3", "name": "North bedroom", "kind": "bed", "at": [22.2, 0], "size": [3.8, 5.4], "note": "Mountains, framed."},
+          {"id": "bed-3", "name": "North bedroom", "kind": "bed", "at": [22.2, 0], "size": [3.8, 5.4], "note": "Windows north and east."},
           {"id": "landing", "name": "Landing", "kind": "hall", "at": [18.6, 3], "size": [3.6, 2.4], "note": "Overlooks the main room."},
           {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [18.6, 1.7], "size": [3.6, 1.3]}
         ],

@@ -29,7 +29,7 @@ ${twin ? `<nav class="switch" aria-label="Office"><a href="${twin}" data-take="l
     after: `<footer class="foot">
   <p class="foot-word" aria-hidden="true" data-word="${site.name}"></p>
   <div class="foot-cols">
-    <p>A droveway is a wide road for moving cattle. Ours runs from the Yellowstone country to London.</p>
+    <p>A droveway is a wide road for moving cattle. We have houses in the Yellowstone country and in England.</p>
     <nav aria-label="Foot of page"><ul><li>${link("/west/houses/", "All twenty houses")}</li><li>${link("/west/brief/", "Private brief")}</li><li>${link("/west/compare/", "Compare two")}</li><li>${link("/west/day/", "Plan a day")}</li></ul><ul><li>${link("/west/kept/", "Kept")}</li><li>${link("/west/left/", "What has left this page")}</li><li>${link("/west/agents/", "For other agents")}</li><li>${link("/west/colophon/", "Credits")}</li><li><button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button></li></ul></nav>
     <p>${site.name} is a demonstration. Nothing is for sale. We do not value land, lend money or give legal advice.</p>
   </div>
@@ -64,17 +64,17 @@ export function home({ houses, pools }) {
   const opener = pools["1622797377969"];
   return `<section class="opener" aria-labelledby="opener-title">
   <figure class="opener-photo">${img(opener, { ratio: 1.6, eager: true, sizes: "100vw" })}${poolCaption(opener, "First light.")}</figure>
-  <h1 id="opener-title">The road ends.<br>The land goes on.</h1>
+  <h1 id="opener-title">Ten houses at<br>the end of the road.</h1>
   <p class="tiny opener-note">Ten ranches, camps and houses in Montana and Wyoming. Ten more in England. ${DEMO_LABEL}. Every one is made up, and every drawback is written down.</p>
   <p class="opener-acts"><a class="act" href="/west/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask about a house</button></p>
 </section>
-${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "What you could spend and why you want to go so far away stay on your side. The assistant gets the other, and nothing more." })}
+${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "Your price and your reasons stay on this device. The assistant gets only the names of the houses that fit, with public facts about them." })}
 ${scene(hard, hard.photos[1], "low", 1.6)}
 ${today(get("cottonwood"), "/west/houses/cottonwood/")}
 <section class="heights" aria-labelledby="heights-title"><header><h2 id="heights-title">Where they stand</h2><p class="tiny">Height above the sea, west to east. The higher it is, the longer the winter.</p></header>${ridge(houses)}</section>
 ${scene(dark, dark.photos[0], "tall", 1.6)}
 <section class="wild"><figure class="frame half">${img(pools["1711928932404"], { ratio: 1.5, sizes: "(max-width: 800px) 100vw, 62vw" })}${poolCaption(pools["1711928932404"], "A bison waits out the weather.")}</figure>
-  <div class="wild-text"><h2>What else lives there</h2><p>Bison stand on the drive at Sage Flat. Grizzly bears use the creek at Lame Horse. Wolves took two calves at Hard Winter in 2025. It is all in the records, because you should know before you fall for the view.</p><p><button type="button" class="act" data-ask="Which houses are in wolf or bear country?">Ask which houses have bears</button></p></div></section>
+  <div class="wild-text"><h2>What else lives there</h2><p>Bison stand on the drive at Sage Flat. Grizzly bears use the creek at Lame Horse. Wolves took two calves at Hard Winter in 2025. It is all in the records.</p><p><button type="button" class="act" data-ask="Which houses are in wolf or bear country?">Ask which houses have bears</button></p></div></section>
 ${scene(snow, snow.photos[0], "low", 1.6)}
 <section class="winter" aria-labelledby="winter-title"><header><h2 id="winter-title">Getting in, in January</h2><p class="tiny">The first thing to ask about any house out here.</p></header>
 <table class="winter-table"><thead><tr><th scope="col">House</th><th scope="col">The road</th><th scope="col">Hospital</th></tr></thead><tbody>${houses.filter(isWest).sort((a, b) => feet(b) - feet(a)).map(house => `<tr><th scope="row"><a href="${url(house)}">${esc(house.name)}</a></th><td>${esc(fact(house, "winter"))}</td><td>${esc(short(house, "hospital"))}</td></tr>`).join("")}</tbody></table></section>
@@ -136,7 +136,7 @@ export function house({ house, houses, next }) {
 <details class="all-facts"><summary>Everything on record, with sources</summary>${factTable(house)}</details>
 ${papers(house)}</section>
 <section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "The house in timber"}</h2>${rooms(house)}</section>
-<section class="hard" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">What is hard about it</h2><p class="tiny">Worth knowing before you book a flight.</p></header>${worth(house)}</section>
+<section class="hard" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">What is hard about it</h2><p class="tiny">Worth knowing before you travel.</p></header>${worth(house)}</section>
 <section class="diary" id="year" aria-labelledby="year-title"><h2 id="year-title">From the house diary</h2>${year(house)}</section>
 <section class="near" id="near" aria-labelledby="near-title"><h2 id="near-title">Nearby</h2><div><p>${esc(house.neighbourhood)}</p>${far.length ? dl(far.map(([label, key]) => [label, fact(house, key)]), "miles") : ""}</div></section>
 <section class="asking" aria-labelledby="ask-title"><h2 id="ask-title">Ask about it</h2>${askList(house)}</section>
@@ -167,10 +167,10 @@ export const compare = ({ houses }) => `<header class="page-head"><h1>Compare tw
 <div class="compared" data-compared aria-live="polite"><noscript>This page needs JavaScript to compare two houses.</noscript></div>`;
 
 export const brief = () => `<header class="page-head"><h1>The private brief</h1><p class="tiny">Your answers stay in this browser. Nothing on this form is sent to us, to the assistant or to anyone else.</p></header>
-<div class="brief-spread"><div>${briefForm()}</div><div class="brief-results"><section aria-labelledby="fit-title"><h2 id="fit-title">Still standing</h2><div data-brief-fits aria-live="polite"></div></section>
+<div class="brief-spread"><div>${briefForm()}</div><div class="brief-results"><section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits aria-live="polite"></div></section>
 <section class="told" aria-labelledby="told-title"><h2 id="told-title">What the assistant may be told</h2><p>Word for word. If you ask it to match your brief, this is all it receives.</p><pre data-brief-told tabindex="0"></pre></section></div></div>`;
 
-export const day = ({ houses }) => `<header class="page-head"><h1>Plan a day</h1><p class="tiny">Up to three houses from one office, in a sensible order. Out here the drive is most of it.</p></header>
+export const day = ({ houses }) => `<header class="page-head"><h1>Plan a day</h1><p class="tiny">Up to three houses from one office, in a sensible order. Out here most of the day is driving.</p></header>
 <form class="day form" data-day><div class="row"><label>First<select name="one">${options(houses, "hard-winter")}</select></label><label>Second<select name="two"><option value="">None</option>${options(houses, "old-place")}</select></label><label>Third<select name="three"><option value="">None</option>${options(houses)}</select></label></div><div class="row"><label>Day<input type="date" name="date" required></label><label>Start<select name="start">${["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"].map(time => `<option${time === "08:00" ? " selected" : ""}>${time}</option>`).join("")}</select></label></div></form>
 <div class="day-plan" data-day-plan aria-live="polite"><noscript>This page needs JavaScript to plan a day.</noscript></div>`;
 
@@ -183,7 +183,7 @@ export const agents = () => `<header class="page-head"><h1>For other agents</h1>
 <section class="how" aria-labelledby="door-title"><h2 id="door-title">What the gate lets through</h2><div><p>The last two are here because they fail. The private brief and the viewing request are never offered to another site.</p><p>An assistant elsewhere finds the gate through <a href="/agent-manifest.json">the manifest</a> and <a href="/agent-mcp.json">the list of actions</a>. The records it reads are a fresh copy, so it cannot see what a visitor has typed or kept.</p></div></section>`;
 
 export const colophon = ({ photos, site }) => `<header class="page-head"><h1>Credits</h1><p class="tiny">${site.name} is an entry for the Open Agentic Web Challenge. The agency, the houses and the records are invented.</p></header>
-<section class="how" aria-labelledby="made-title"><h2 id="made-title">How it is made</h2><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. <a href="/west/agents/">Try the questions they can ask.</a></p><p>The land in these records is Apsáalooke, Shoshone, Salish and other peoples’ country. We name them because it is true and because the records would be incomplete without it.</p><p data-options></p></div></section>
+<section class="how" aria-labelledby="made-title"><h2 id="made-title">How it is made</h2><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. <a href="/west/agents/">Try the questions they can ask.</a></p><p>The land in these records is Apsáalooke, Shoshone, Salish and other peoples’ country. The records would be incomplete without their names.</p><p data-options></p></div></section>
 <section class="how" aria-labelledby="credits-title"><h2 id="credits-title">Photographs</h2><div><p>All from Unsplash, under its free licence. They show other real homes and places, cropped but not altered.</p><ul class="credits">${photos.map(photo => `<li><a href="${photo.url}?w=1600&amp;q=75" rel="noopener">${esc(photo.alt)}</a> <span>${by(photo)}${photo.on ? `, ${esc(photo.on)}` : ""}</span></li>`).join("")}</ul></div></section>`;
 
 export const missing = () => `<header class="page-head missing"><h1>No road here</h1><p>The page you asked for does not exist, or has moved.</p><p><a class="act" href="/west/houses/">All twenty houses</a></p></header>`;

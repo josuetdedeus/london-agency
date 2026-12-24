@@ -12,19 +12,19 @@
   "price": {"amount": 11900000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "Thirty-one horses, a tall log room, and a homestead cabin in front.",
-  "intro": "Most mornings the horses are at the fence before you are, with frost on their backs. The cabin came first. Four people wintered in it in 1894, and the door is still low. The log house stands behind, with a tall room, a stone chimney and a long dark kitchen. At last light the peaks go pink and the horses keep eating.",
+  "intro": "Most mornings the horses are at the fence before you are, with frost on their backs. The cabin came first. Four people wintered in it in 1894, and the door is still low. The log house stands behind, with a tall room, a stone chimney and a long dark kitchen. At last light the peaks go pink.",
   "history": "The cabin was raised in 1894 and lived in until 1961. The main house was built in 2003. The ranch has bred horses since 1978.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "1,120 acres", "source": "Title file", "date": "2026-06"},
     {"key": "leased", "label": "Leased land", "value": "2,400 acres of Forest Service allotment, 1 July to 30 September", "source": "Lease file", "date": "2026-06"},
     {"key": "water", "label": "Water rights", "value": "Three ditch rights, the oldest dated 1896, for 160 acres", "source": "Water file", "date": "2026-06"},
-    {"key": "creek", "label": "River", "value": "1.1 miles of river, one bank. The other bank is public.", "source": "Measured survey", "date": "2026-07"},
+    {"key": "creek", "label": "River", "value": "1.1 miles of the Wind River, one bank. The other bank is public.", "source": "Measured survey", "date": "2026-07"},
     {"key": "elevation", "label": "Elevation", "value": "7,050 feet", "source": "Measured survey", "date": "2026-07"},
     {"key": "winter", "label": "Winter road", "value": "Ploughed to the mailbox by the county, 300 yards from the house", "source": "Owner's statement", "date": "2026-07"},
     {"key": "town", "label": "Nearest town", "value": "Dubois, 9 miles", "source": "Agency visit", "date": "2026-07"},
     {"key": "airstrip", "label": "Air", "value": "Dubois airfield, 12 miles. Jackson Hole airport, 78 miles.", "source": "Agency visit", "date": "2026-07"},
     {"key": "hospital", "label": "Hospital", "value": "Lander, 84 miles. A clinic in Dubois.", "source": "Agency visit", "date": "2026-07"},
-    {"key": "stock", "label": "Livestock", "value": "31 horses. Six older ones are to stay with the place.", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "stock", "label": "Livestock", "value": "31 horses. They are not in the price. Six older ones stay with the place.", "source": "Owner's statement", "date": "2026-07"},
     {"key": "fence", "label": "Fencing", "value": "9 miles. Jackleg pole fence near the house, wire beyond.", "source": "Agency visit", "date": "2026-07"},
     {"key": "wildlife", "label": "Seen here", "value": "Bighorn sheep on the cliffs, moose, mule deer, mountain lion, grizzly bear", "source": "Owner's statement", "date": "2026-07"},
     {"key": "buildings", "label": "Buildings", "value": "Horse barn with twelve stalls, tack house, hay shed, one staff cabin", "source": "Agency visit", "date": "2026-07"},
@@ -34,11 +34,11 @@
   "worth": [
     {"text": "The river moves. It took about two acres of the lower pasture in the high water of 2023.", "source": "Ranch log", "date": "2023-07"},
     {"text": "Anglers may use the far bank, and in August you will see them from the main room.", "source": "Agency visit", "date": "2026-07"},
-    {"text": "Grizzly bears come down in the fall. Feed is kept in steel, and nobody walks to the barn after dark without a light.", "source": "Owner's statement", "date": "2026-07"},
+    {"text": "Grizzly bears come down in autumn. Feed is kept in steel, and nobody walks to the barn after dark without a light.", "source": "Owner's statement", "date": "2026-07"},
     {"text": "Smoke from fires to the west settled here for nineteen days in August 2024.", "source": "Ranch log", "date": "2024-08"}
   ],
   "papers": [
-    {"label": "Property tax", "value": "32,700 dollars in 2025. The pasture is taxed as farmland.", "source": "County bill", "date": "2026-08"},
+    {"label": "Property tax", "value": "$32,700 in 2025. The pasture is taxed as agricultural land.", "source": "County bill", "date": "2026-08"},
     {"label": "Mineral rights", "value": "None. They were kept back in a sale of 1939.", "source": "Title file", "date": "2026-09"},
     {"label": "Grazing terms", "value": "Forest Service: 31 horses, 1 July to 30 September. The permit does not pass with the ranch, so a buyer applies for it.", "source": "Lease file", "date": "2026-06"},
     {"label": "Septic", "value": "Two systems. The one at the cabin is a tank only.", "source": "County permit", "date": "2026-07"},
@@ -48,11 +48,11 @@
   ],
   "seasons": {
     "winter": {"text": "The horses are fed at seven and again before dark. You break the ice on the trough with the back of an axe.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "The river goes brown and loud in late May. The lower pasture is left empty until it drops.", "source": "House diary", "date": "2026-04"},
+    "spring": {"text": "The river goes brown and loud in late May. The lower pasture is left empty until it drops.", "source": "House diary", "date": "2026-06"},
     "summer": {"text": "The horses go up to the forest allotment from July. The bell mare can be heard from the kitchen some mornings.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The cottonwoods turn in the last week of September and are bare by the middle of October.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "Dubois has one main street, a bakery, a bank and people who wave. The Wind River Reservation, shared by the Eastern Shoshone and the Northern Arapaho, begins downriver. This was Shoshone country before any deed here was written, and the Mountain Shoshone lived in the high ground above it.",
+  "neighbourhood": "Dubois has one main street, with a bakery and a bank. The Wind River Reservation, shared by the Eastern Shoshone and the Northern Arapaho, begins downriver. This was Shoshone country before any deed here was written, and the Mountain Shoshone lived in the high ground above it.",
   "traits": {
     "garden": true,
     "quiet": true,
@@ -70,7 +70,7 @@
     "predators": true,
     "stock": true
   },
-  "questions": ["Is the river moving toward the house?", "What are the horses like?", "Who can fish here?"],
+  "questions": ["Is the river moving toward the house?", "Do the horses come with it?", "Who can fish here?"],
   "photos": [
     ["1563555286126", "", "Horses on the river pasture at last light."],
     ["1645242075656", "great", "The tall room and its chimney."],
@@ -133,7 +133,7 @@
           {"id": "bed-2", "name": "Barn bedroom", "kind": "bed", "at": [16.6, 6], "size": [4.4, 4.8], "note": "Looks at the horses."},
           {"id": "landing", "name": "Landing", "kind": "hall", "at": [9, 5.4], "size": [3.4, 5.4], "note": "Books and a daybed."},
           {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [9, 3.2], "size": [3.4, 2.2]},
-          {"id": "pass-u", "name": "Passage", "kind": "hall", "at": [12.4, 6], "size": [4.2, 1.2], "note": "Boots off here."}
+          {"id": "pass-u", "name": "Passage", "kind": "hall", "at": [12.4, 6], "size": [4.2, 1.2], "note": "Leads to the river and barn bedrooms."}
         ],
         "doors": [
           ["landing", "stair-1", 0.1, 1.1],

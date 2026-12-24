@@ -15,8 +15,8 @@ const CLOSED = ["12-25", "12-26", "01-01"];
 const WORDS = {
   garden: "a garden", quiet: "a quiet setting", study: "a room to work in", parking: "parking on the property",
   land: "land", stepFree: "level access", modern: "a modern house", water: "water on or beside the land",
-  listed: "listed, so changes need consent", attached: "joined to its neighbours", needsWork: "in need of some work",
-  remote: "remote", winterRoad: "hard to reach in winter", predators: "wolf or bear country", stock: "working livestock",
+  listed: "a listed building, so changes need consent", attached: "shared walls", needsWork: "work to be done",
+  remote: "a remote setting", winterRoad: "a hard road in winter", predators: "wolf or bear country", stock: "working livestock",
 };
 
 export const money = ({ amount, currency }) => new Intl.NumberFormat(currency === "GBP" ? "en-GB" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
@@ -229,9 +229,9 @@ export class Agency {
       return `Winter road: ${house.facts.find(fact => fact.key === "winter").value}`;
     }
     if (house.office === "west") {
-      return "Boots. Most of the visit is outdoors.";
+      return "Bring boots. Most of the visit is outdoors.";
     }
-    return house.traits.attached ? "Flat shoes for the stairs." : "Allow time for the garden.";
+    return house.traits.attached ? "Wear flat shoes for the stairs." : "Allow time for the garden.";
   }
 
   /** What a visitor must know about the road on the day they choose. */
@@ -249,7 +249,7 @@ export class Agency {
       return refuse(`Viewings can be requested from ${dayInWords(firstDay)} to ${dayInWords(lastDay)}.`, "date");
     }
     if (CLOSED.includes(date.slice(5))) {
-      return refuse(`${dayInWords(date)} is a holiday and the office is closed. Please choose another day.`, "date");
+      return refuse(`${dayInWords(date)} is a public holiday and no viewings are held. Please choose another day.`, "date");
     }
     return { ok: true };
   }

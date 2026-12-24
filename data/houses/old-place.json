@@ -4,14 +4,14 @@
   "office": "west",
   "place": "Near Big Timber, Montana",
   "region": "Montana",
-  "coords": [45.83, -109.95],
+  "coords": [46.08, -109.78],
   "built": 1908,
   "period": "Homestead, 1908",
   "type": "Homestead",
   "price": {"amount": 8300000, "currency": "USD"},
   "view": 0.45,
   "line": "A dark log homestead, 2,860 acres, and a cabin for whoever turns up.",
-  "intro": "Everyone within thirty miles calls it the old place, and they mean the house. It is dark, square and built of logs hauled by hand in 1908. In deep snow it looks like the only thing left. Inside it is warm timber and a stove that hangs from the ceiling, with a string of small lights somebody put up one winter and nobody took down.",
+  "intro": "Everyone within thirty miles calls it the old place, and they mean the house. It is dark, square and built of logs hauled by hand in 1908. Inside it is warm timber and a stove that hangs from the ceiling, with a string of small lights along the beam.",
   "history": "Homesteaded in 1908 by two sisters from Norway, who took adjoining claims and built the house on the line between them. Sold once since, in 1979. The inside was relined in timber in 2015.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "2,860 acres", "source": "Title file", "date": "2026-10"},
@@ -27,18 +27,18 @@
     {"key": "fence", "label": "Fencing", "value": "17 miles. Six miles are new since 2020.", "source": "Agency visit", "date": "2026-10"},
     {"key": "wildlife", "label": "Seen here", "value": "Mule deer, elk, sharp-tailed grouse, coyote, golden eagle", "source": "Owner's statement", "date": "2026-10"},
     {"key": "buildings", "label": "Buildings", "value": "Hay barn, chicken house, guest cabin", "source": "Agency visit", "date": "2026-10"},
-    {"key": "heating", "label": "Heating", "value": "Wood stove, electric heaters and a propane range", "source": "Agency visit", "date": "2026-10"},
+    {"key": "heating", "label": "Heating", "value": "Two wood stoves, electric heaters and a propane range. A third stove in the cabin.", "source": "Agency visit", "date": "2026-10"},
     {"key": "access", "label": "Level access", "value": "Two steps to the porch. One bedroom on the ground floor.", "source": "Agency visit", "date": "2026-10"}
   ],
   "worth": [
-    {"text": "The logs on the north wall are soft at the bottom two courses. A log builder quoted 48,000 dollars to replace them.", "source": "Builder's quote", "date": "2026-09"},
+    {"text": "The logs on the north wall are soft at the bottom two courses. A log builder quoted $48,000 to replace them.", "source": "Builder's quote", "date": "2026-09"},
     {"text": "It is the windiest county road in the district. The house creaks, and hats leave.", "source": "Owner's statement", "date": "2026-10"},
     {"text": "The state lease ends in 2031. Others may bid for it then, and the holder may match the highest bid.", "source": "Title file", "date": "2026-10"},
     {"text": "The well tested high in iron. It is safe, and it stains the bath orange.", "source": "Water test", "date": "2026-05"}
   ],
   "papers": [
-    {"label": "Property tax", "value": "11,900 dollars in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-07"},
-    {"label": "Mineral rights", "value": "A quarter. The railroad kept the rest.", "source": "Title file", "date": "2026-08"},
+    {"label": "Property tax", "value": "$11,900 in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-07"},
+    {"label": "Mineral rights", "value": "A quarter. The railroad kept the rest when it sold the land round the homestead.", "source": "Title file", "date": "2026-08"},
     {"label": "Grazing terms", "value": "State lease: 1,240 acres, about 310 animal unit months, to 2031. It can be assigned with the state's consent.", "source": "Lease file", "date": "2026-09"},
     {"label": "Septic", "value": "One system, 1996. No permit has been found.", "source": "County permit", "date": "2026-06"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-07"},
@@ -47,7 +47,7 @@
   ],
   "seasons": {
     "winter": {"text": "After a storm the road is ploughed second, so nobody comes for a day. The hanging stove is fed every four hours.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "The neighbour's cattle arrive in May. The wind drops for about a week and everyone remarks on it.", "source": "House diary", "date": "2026-04"},
+    "spring": {"text": "The neighbour's cattle arrive in May. The wind drops for about a week and everyone remarks on it.", "source": "House diary", "date": "2026-06"},
     "summer": {"text": "The hay is cut and the evenings are long. It is light enough to read on the porch until after nine.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The cattle leave in October. Then it is grouse, wind and the small string of lights.", "source": "House diary", "date": "2025-10"}
   },
@@ -71,10 +71,10 @@
   },
   "questions": ["What is wrong with the north wall?", "Who grazes the land?", "What was the sisters' story?"],
   "photos": [
-    ["1611849793043", "", "The house in January, alone."],
+    ["1611849793043", "", "The house in January."],
     ["1631630259742", "great", "The timber room and the hanging stove."],
     ["1631756964162", "great", "Four o'clock, low sun."],
-    ["1631555542605", "kitchen", "The kitchen stove, always on."],
+    ["1631555542605", "kitchen", "The kitchen and its wood stove."],
     ["1631941392209", "hall", "Through the door to the stove."],
     ["1631805991633", "bed-1", "The bed against the timber wall."]
   ],
@@ -88,11 +88,11 @@
           {"id": "porch", "name": "Porch", "kind": "outside", "at": [0, 8.4], "size": [11.6, 2.4], "note": "Two chairs and a boot scraper from 1908."},
           {"id": "great", "name": "Timber room", "kind": "living", "at": [0, 3.4], "size": [7, 5], "note": "A stove hung from the ceiling, and small lights along the beam."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [7, 3.4], "size": [4.6, 5], "note": "Wood stove, pine table, bread most days."},
-          {"id": "bed-2", "name": "North room", "kind": "bed", "at": [0, 0], "size": [4.4, 3.4], "note": "The sisters' room. The coldest and the prettiest."},
+          {"id": "bed-2", "name": "North room", "kind": "bed", "at": [0, 0], "size": [4.4, 3.4], "note": "The sisters' room. The coldest in the house."},
           {"id": "hall", "name": "Passage", "kind": "hall", "at": [4.4, 0], "size": [2.6, 3.4], "note": "Frames the stove when both doors are open."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [7, 0], "size": [2, 3.4]},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [9, 0], "size": [2.6, 3.4], "note": "An orange stain and a good window."},
-          {"id": "cabin", "name": "Guest cabin", "kind": "bed", "at": [17, 2], "size": [5, 5], "note": "One room, one stove, one rule: bring in wood."},
+          {"id": "cabin", "name": "Guest cabin", "kind": "bed", "at": [17, 2], "size": [5, 5], "note": "One room and a wood stove."},
           {"id": "bath-3", "name": "Cabin washroom", "kind": "bath", "at": [22, 2], "size": [2, 5], "note": "Added in 2015."}
         ],
         "doors": [

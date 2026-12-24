@@ -119,7 +119,7 @@ ${after}
   <details class="office-key"><summary>Use your own AI model</summary><p>Optional. The office works without one. If you add a key, what you type here and the public records it reads go to the provider you choose. The key stays in this browser.</p><div data-ns-slot="settings"></div></details></div>
   <p class="office-foot"><a href="${take.root}left/">See what has left this page</a></p>
 </aside>
-<div class="offline" data-offline role="status" hidden>You are offline. The words still work. The photographs will come back when you do.</div>
+<div class="offline" data-offline role="status" hidden>You are offline. The text still works. The photographs will return when you reconnect.</div>
 </body>
 </html>
 `;

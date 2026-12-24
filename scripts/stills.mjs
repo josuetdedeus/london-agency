@@ -70,7 +70,7 @@ for (const house of houses.filter(item => !wanted.length || wanted.includes(item
 }
 if (!wanted.length) {
   const page = await browser.newPage();
-  for (const [take, name, still] of [["london", "Twenty houses, written down plainly", "fallow-court"], ["west", "The road ends. The land goes on.", "hard-winter"]]) {
+  for (const [take, name, still] of [["london", "Twenty houses, written down plainly", "fallow-court"], ["west", "Ten houses at the end of the road", "hard-winter"]]) {
     await card(page, take, name, "London, Montana and Wyoming. Demo, not for sale.", `/stills/${still}.webp`);
     await page.screenshot({ path: "/tmp/card.png" });
     encode("/tmp/card.png", join(site, `share/${take}.jpg`), "-q:v", "4");

@@ -11,7 +11,7 @@
   "price": {"amount": 32000000, "currency": "USD"},
   "view": 0.4,
   "line": "A great log lodge where the ploughed road ends and the forest goes white.",
-  "intro": "Snow arrives in October and the house was built for it. The roofs are steep, the logs are as thick as a man, and the fire in the great room takes a log you need two people to carry. There are leather sofas that have been slept on. Upstairs an arched window looks at white forest and nothing else. Mostly you hear the stove.",
+  "intro": "Snow arrives in October and the house was built for it. The roofs are steep, the logs are as thick as a man, and the fire in the great room takes a log you need two people to carry. The leather sofas are well worn. Upstairs an arched window looks at white forest and nothing else. Mostly you hear the fire.",
   "history": "Built between 1994 and 1996 from standing dead spruce, by a crew of nine who lived on the site. The east wing was added in 2007.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "540 acres, in one piece", "source": "Title file", "date": "2026-11"},
@@ -37,7 +37,7 @@
     {"text": "Snow sliding off the south roof has bent the porch rail three times.", "source": "Owner's statement", "date": "2026-11"}
   ],
   "papers": [
-    {"label": "Property tax", "value": "88,200 dollars in 2025", "source": "County bill", "date": "2026-06"},
+    {"label": "Property tax", "value": "$88,200 in 2025", "source": "County bill", "date": "2026-06"},
     {"label": "Mineral rights", "value": "All that the seller owns. Nobody has searched further back than 1948.", "source": "Title file", "date": "2026-07"},
     {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-08"},
     {"label": "Septic", "value": "Two systems, 1995 and 2007", "source": "County permit", "date": "2026-09"},
@@ -46,12 +46,12 @@
     {"label": "Why it is for sale", "value": "The family no longer meets here at Christmas.", "source": "Owner's statement", "date": "2026-08"}
   ],
   "seasons": {
-    "winter": {"text": "The caretaker has the last mile ploughed by eight. The great room uses about a cord of wood a week.", "source": "House diary", "date": "2026-01"},
+    "winter": {"text": "The great room uses about a cord of wood a week.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The south roof lets go of its snow all through March. Nobody walks on that side.", "source": "House diary", "date": "2026-04"},
     "summer": {"text": "The meadow is cut once, in July. The horses are out all night.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The first snow that stays is usually in October. The wood for the year is already split.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "The Gallatin River runs beside the road the whole way, green and quick. Big Sky has the skiing and the groceries. Bozeman has everything else. Apsáalooke, Shoshone, Salish and other peoples travelled and hunted this canyon long before the road, and many still return to it.",
+  "neighbourhood": "The Gallatin River runs beside the road the whole way, green and quick. Big Sky has skiing and groceries. For anything else you go to Bozeman. Apsáalooke, Shoshone, Salish and other peoples travelled and hunted this canyon long before the road, and many still return to it.",
   "traits": {
     "garden": false,
     "quiet": true,
@@ -87,7 +87,7 @@
           {"id": "porch", "name": "Porch", "kind": "outside", "at": [8, 9.6], "size": [14, 3], "note": "Chairs, a woodpile and a thermometer."},
           {"id": "great", "name": "Great room", "kind": "living", "at": [8, 0], "size": [14, 9.6], "note": "Stone fireplace, leather sofas, timber to the ridge."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [22, 1], "size": [8, 8], "note": "A long table, and a door straight to the woodpile."},
-          {"id": "pantry", "name": "Pantry", "kind": "service", "at": [30, 1], "size": [4, 4], "note": "Stocked in October, eaten by April."},
+          {"id": "pantry", "name": "Pantry", "kind": "service", "at": [30, 1], "size": [4, 4], "note": "Shelved for a winter's food."},
           {"id": "mud", "name": "Mud room", "kind": "service", "at": [30, 5], "size": [4, 4], "note": "Racks for skis, hooks for everything else."},
           {"id": "hall", "name": "Passage", "kind": "hall", "at": [5.4, 1], "size": [2.6, 5], "note": "Slate floor, warm underfoot."},
           {"id": "bed-3", "name": "Garden bedroom", "kind": "bed", "at": [0, 4], "size": [5.4, 5], "note": "Level with the ground. The easiest room in the house."},
@@ -130,7 +130,7 @@
           {"id": "bed-2", "name": "Log bedroom", "kind": "bed", "at": [0, 1], "size": [5.4, 5], "note": "Log walls and a quilt made in the valley."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [0, 6], "size": [5.4, 3], "note": "Under the eaves."},
           {"id": "stair-u", "name": "Stair", "kind": "stair", "at": [5.4, 6], "size": [2.6, 3]},
-          {"id": "land-u", "name": "Landing", "kind": "hall", "at": [5.4, 1], "size": [2.6, 5], "note": "A window seat, usually taken."}
+          {"id": "land-u", "name": "Landing", "kind": "hall", "at": [5.4, 1], "size": [2.6, 5], "note": "A window seat."}
         ],
         "doors": [
           ["gallery", "bed-1", 0.5],

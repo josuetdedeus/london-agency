@@ -5,7 +5,7 @@
   "place": "Near Burnham Market, Norfolk",
   "region": "English countryside",
   "country": "United Kingdom",
-  "coords": [52.95, 0.73],
+  "coords": [52.965, 0.735],
   "built": 1791,
   "period": "Late Georgian, 1791",
   "type": "Former rectory",
@@ -13,34 +13,34 @@
   "acres": 5.6,
   "tenure": "Freehold",
   "line": "Old brick, a dark green kitchen, and geese going over at dusk.",
-  "intro": "Built for a clergyman with nine children and a taste for daylight. The brick is soft red and the blossom comes late, because of the wind. Most of life happens in the kitchen, which is dark green with a brass tap, and at the round table beside it. Geese pass over in their thousands from October. A path ends at salt water.",
-  "history": "Built in 1791 as the rectory. The church sold it in 1958. A north range was added in 1840 and altered in 1996.",
+  "intro": "Built for a clergyman with nine children, with tall sashes on the south front. The brick is soft red. Wind off the marsh keeps the blossom late. Most of life happens in the kitchen, which is dark green with a brass tap, and at the round table beside it. Geese pass over in their thousands from October. The lowest meadow runs down to the marsh.",
+  "history": "Built in 1791 as the rectory. A north range was added in 1840 and altered in 1996. The church sold the house in 1958.",
   "facts": [
     {"key": "plot", "label": "Garden", "value": "5.6 acres, with a walled garden of half an acre", "source": "Title file", "date": "2026-08"},
     {"key": "heating", "label": "Heating", "value": "Oil boiler, 2012. No gas in the village.", "source": "Agency visit", "date": "2026-10"},
     {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Title file", "date": "2026-08"},
     {"key": "parking", "label": "Parking", "value": "Coach house for three cars and a gravel sweep", "source": "Agency visit", "date": "2026-10"},
     {"key": "flood", "label": "Flood record", "value": "House never flooded. The lowest meadow took sea water in 1953 and 2013.", "source": "Owner's statement", "date": "2026-08"},
-    {"key": "access", "label": "Level access", "value": "Ramp to the north door. The principal bedrooms are upstairs.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "access", "label": "Level access", "value": "Ramp to the north door. All six bedrooms are upstairs.", "source": "Agency visit", "date": "2026-10"},
     {"key": "kitchen", "label": "Kitchen", "value": "Refitted in 2023 by a joiner in the next village", "source": "Owner's statement", "date": "2026-08"}
   ],
   "worth": [
     {"text": "The lower meadow is on the flood plain. Insurance is available, and one insurer declined in 2025.", "source": "Owner's statement", "date": "2026-08"},
-    {"text": "The wind is a presence. The north rooms need their shutters closed from November.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "It is windy. The north rooms need their shutters closed from November.", "source": "Owner's statement", "date": "2026-08"},
     {"text": "In August the coast road is slow and the village is full. In January several shops close.", "source": "Agency visit", "date": "2026-10"}
   ],
   "papers": [
-    {"label": "Council tax", "value": "Band H, about 4,600 pounds this year", "source": "Council bill", "date": "2026-07"},
-    {"label": "Energy rating", "value": "None. The owner relies on the listing, and your solicitor should test that.", "source": "Energy certificate", "date": "2026-08"},
+    {"label": "Council tax", "value": "Band H, about £4,600 this year", "source": "Council bill", "date": "2026-07"},
+    {"label": "Energy rating", "value": "None. The owner relies on the listing, and your solicitor should test that.", "source": "Not on file", "date": "2026-08"},
     {"label": "Drainage", "value": "Private treatment plant, installed in 2019", "source": "Owner's statement", "date": "2026-09"},
     {"label": "Broadband", "value": "Copper, about 30 megabits. A mast is planned and has no date.", "source": "Agency visit", "date": "2026-06"},
     {"label": "Rights and covenants", "value": "The church kept a right of way to the churchyard along the east hedge.", "source": "Title file", "date": "2026-07"},
-    {"label": "Last sold", "value": "2009, for 2,350,000 pounds", "source": "Title file", "date": "2026-08"},
+    {"label": "Last sold", "value": "2009, for £2,350,000", "source": "Title file", "date": "2026-08"},
     {"label": "Why it is for sale", "value": "The owners are moving nearer to a hospital.", "source": "Owner's statement", "date": "2026-09"}
   ],
   "seasons": {
     "winter": {"text": "The geese go inland at first light and come back at dusk. The north shutters are kept closed.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "Blossom comes about ten days later here than in the next village. The walled garden is warm by April, if you sit down.", "source": "House diary", "date": "2026-04"},
+    "spring": {"text": "Blossom comes about ten days later here than in the next village. The walled garden is warm enough to sit in by April.", "source": "House diary", "date": "2026-04"},
     "summer": {"text": "Samphire is cut on the marsh from June. In August people here do their shopping before nine.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The first geese arrive in the third week of September. You hear them before you see them.", "source": "House diary", "date": "2025-10"}
   },
@@ -62,9 +62,9 @@
   },
   "questions": ["Has it ever flooded?", "What is August like?", "How is it heated?"],
   "photos": [
-    ["1790377749744", "", "The south front in broken shade."],
+    ["1790377749744", "", "The south front and the blossom."],
     ["1787755336845", "kitchen", "The kitchen, dark green and brass."],
-    ["1787755464323", "kitchen", "The sink, with whatever is in flower."],
+    ["1787755464323", "kitchen", "The sink, with flowers from the garden."],
     ["1787755285035", "morning", "The breakfast table by the window."],
     ["1787755144917", "morning", "The same table, a little later."]
   ],
@@ -84,7 +84,7 @@
           {"id": "back-hall", "name": "Back hall", "kind": "hall", "at": [6, 0], "size": [3.6, 4.4], "note": "Bells on springs, still in order."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [4, -6.6], "size": [7.6, 6.6], "note": "Dark green cupboards, a brass tap, a stone sink and an old cream fridge."},
           {"id": "utility", "name": "Laundry", "kind": "service", "at": [11.6, -6.6], "size": [4, 3.4], "note": "And the north door, with its ramp."},
-          {"id": "bath-g", "name": "Shower room", "kind": "bath", "at": [11.6, -3.2], "size": [4, 3.2], "note": "For wet dogs and wet sailors."}
+          {"id": "bath-g", "name": "Shower room", "kind": "bath", "at": [11.6, -3.2], "size": [4, 3.2], "note": "By the north door."}
         ],
         "doors": [
           ["hall", "S", 0.5, 1.3],
@@ -123,7 +123,7 @@
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [6, 0], "size": [3.6, 4.4], "note": "A long bath facing the window."},
           {"id": "landing", "name": "Landing", "kind": "hall", "at": [6, 6.6], "size": [3.6, 5.2], "note": "The middle window, and a desk."},
           {"id": "bed-3", "name": "Church bedroom", "kind": "bed", "at": [9.6, 5.6], "size": [6, 6.2], "note": "Faces the tower."},
-          {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [9.6, 0], "size": [6, 5.6], "note": "Wakes early."}
+          {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [9.6, 0], "size": [6, 5.6], "note": "Gets the sun first."}
         ],
         "doors": [
           ["stair-1", "bed-1", 0.5],

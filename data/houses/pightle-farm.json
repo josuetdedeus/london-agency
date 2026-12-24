@@ -11,7 +11,7 @@
   "price": {"amount": 4250000, "currency": "GBP"},
   "view": 0.4,
   "line": "Oak, white brick and an open fire, with 62 acres of Suffolk around it.",
-  "intro": "Nothing here is straight. The frame went up in about 1590 and has been leaning comfortably ever since. A log basket the size of a cot sits by the hall fire. The kitchen has its own hearth and a pine table that is always half laid. In Suffolk a pightle is a small odd-shaped field, and there is one behind the barn.",
+  "intro": "The oak frame went up in about 1590, and few of its lines are straight now. A log basket the size of a cot sits by the hall fire. The kitchen has its own hearth, a bread oven and a pine table. In Suffolk a pightle is a small odd-shaped field, and there is one behind the barn.",
   "history": "Framed in oak in about 1590, with a brick chimney added in 1640. Farmed by one family from 1811 to 1996. The white brick infill is Victorian.",
   "facts": [
     {"key": "plot", "label": "Land", "value": "62 acres: 41 arable, let to a neighbour, the rest grass and wood", "source": "Title plan", "date": "2026-06"},
@@ -19,7 +19,7 @@
     {"key": "listing", "label": "Listing", "value": "Grade II* listed", "source": "Owner's papers", "date": "2026-06"},
     {"key": "parking", "label": "Parking", "value": "Cart lodge for three, and a yard", "source": "Agency visit", "date": "2026-06"},
     {"key": "barn", "label": "Barn", "value": "Timber-framed barn, 23 metres long, with consent for a studio, which lapses in May 2028", "source": "Planning file", "date": "2026-06"},
-    {"key": "rent", "label": "Farm rent", "value": "7,400 pounds a year from the arable land, on a tenancy to 2028", "source": "Tenancy agreement", "date": "2026-06"},
+    {"key": "rent", "label": "Farm rent", "value": "£7,400 a year from the arable land, on a tenancy to 2028", "source": "Tenancy agreement", "date": "2026-06"},
     {"key": "access", "label": "Level access", "value": "Level into the kitchen. Low beams and steep stairs after that.", "source": "Agency visit", "date": "2026-06"}
   ],
   "worth": [
@@ -29,21 +29,21 @@
     {"text": "Harvest is loud and dusty and goes on past midnight. It takes two days here and about ten in the fields around.", "source": "Owner's statement", "date": "2026-06"}
   ],
   "papers": [
-    {"label": "Council tax", "value": "Band G, about 3,700 pounds this year", "source": "Council bill", "date": "2026-06"},
-    {"label": "Energy rating", "value": "None. It has not been checked.", "source": "Not on file", "date": "2026-07"},
+    {"label": "Council tax", "value": "Band G, about £3,700 this year", "source": "Council bill", "date": "2026-06"},
+    {"label": "Energy rating", "value": "None on file. We have asked whether the listing exempts the house.", "source": "Not on file", "date": "2026-07"},
     {"label": "Drainage", "value": "Septic tank, emptied each spring", "source": "Owner's statement", "date": "2026-08"},
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-09"},
     {"label": "Rights and covenants", "value": "The arable tenancy runs to 2028. Half of any rise in value from building on the barn field goes to the former owner until 2031.", "source": "Title file", "date": "2026-06"},
-    {"label": "Last sold", "value": "2011, for 1,750,000 pounds", "source": "Title file", "date": "2026-07"},
+    {"label": "Last sold", "value": "2011, for £1,750,000", "source": "Title file", "date": "2026-07"},
     {"label": "Why it is for sale", "value": "The owner has taken a job in Edinburgh.", "source": "Owner's statement", "date": "2026-08"}
   ],
   "seasons": {
-    "winter": {"text": "Two of the fires are lit every day. The dairy is cold in every month and colder in this one.", "source": "House diary", "date": "2026-01"},
+    "winter": {"text": "Two of the fires are lit every day. The dairy is unheated.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The pightle is full of cowslips in April. The footpath is muddy and people walk round the edge.", "source": "House diary", "date": "2026-04"},
     "summer": {"text": "The barley here comes in over two days in August. The windows are kept shut until the neighbours finish too.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The logs are brought in from the wood, and the basket by the hall fire is filled once a day from October.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "Lavenham leans in every direction and is proud of it. It has a guildhall, a big wool church and a butcher worth the queue. Bury St Edmunds has the hospital and the market. The London train leaves from Marks Tey, forty minutes away by car.",
+  "neighbourhood": "Lavenham is a town of leaning timber houses. It has a guildhall, a large wool church and a good butcher. Bury St Edmunds has the hospital and the market. The London train leaves from Marks Tey, forty minutes away by car.",
   "traits": {
     "garden": true,
     "quiet": true,
@@ -115,8 +115,8 @@
           {"id": "bed-2", "name": "Hall chamber", "kind": "bed", "at": [7.4, 0], "size": [4.4, 5.8], "note": "A painted beam found in 1974."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [11.8, 0], "size": [2.4, 1.8], "note": "Small, low and green."},
           {"id": "pass", "name": "Passage", "kind": "hall", "at": [11.8, 1.8], "size": [2.4, 4], "note": "Mind the sill beam."},
-          {"id": "bed-3", "name": "Kitchen chamber", "kind": "bed", "at": [14.2, 0], "size": [6.6, 3], "note": "Always warm, above the oven."},
-          {"id": "bed-4", "name": "End bedroom", "kind": "bed", "at": [14.2, 3], "size": [4.2, 2.8], "note": "A child's room, by scale."},
+          {"id": "bed-3", "name": "Kitchen chamber", "kind": "bed", "at": [14.2, 0], "size": [6.6, 3], "note": "Above the bread oven."},
+          {"id": "bed-4", "name": "End bedroom", "kind": "bed", "at": [14.2, 3], "size": [4.2, 2.8], "note": "Small. Best for a child."},
           {"id": "bath-2", "name": "Shower room", "kind": "bath", "at": [18.4, 3], "size": [2.4, 2.8], "note": "Under the slope."}
         ],
         "doors": [

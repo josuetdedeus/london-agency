@@ -65,3 +65,19 @@ London 5, The West 6. The photographs could not be loaded, so beauty was judged 
 5. **The privacy warning interrupted ordinary questions.** It now appears only when an outside AI is connected. Without one, a line under the chat says that nothing was sent.
 
 Asked which houses were worth a call, the buyer chose Marsh Rectory and The Old Place. On phones the house pages are shorter, and nothing covers the notice that the house is a demonstration.
+
+## Round 4: a copy editor, 24 December 2026
+
+| London copy | West copy | Interface words | Documents | Overall |
+| --- | --- | --- | --- | --- |
+| 6 | 6.5 | 6 | 7.5 | **6.5** |
+
+The editor read every record in full and sent 225 line edits. Nearly all are in.
+
+1. **A joke at the end of the line, about 85 times.** Every speaker had the same dry wit, from the owner to the surveyor. Most are gone. No survey or agency line jokes now.
+2. **The record contradicted itself.** The Tide House was said to touch the river, and its plan shows a terrace between them. Fourteen such faults were put right.
+3. **Facts a specialist would laugh at.** Ivy does not turn red, so Sallow Hall now has Boston ivy, which does. Swallows do not nest outside bedroom windows. Inner London does not allow wood smoke.
+4. **The brief page said the opposite of what it meant.** "Four houses fit everything you ruled out" now reads "Four houses pass everything you asked for".
+5. **Money in words.** Records now use £ and $ throughout. Diary notes about May are no longer dated April. Western houses have an asking price, and English ones a guide price.
+
+The West's opening line, "The road ends. The land goes on.", was called a poster slogan. It now says "Ten houses at the end of the road."

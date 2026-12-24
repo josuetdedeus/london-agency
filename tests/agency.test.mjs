@@ -45,7 +45,7 @@ test("a day of viewings is ordered, timed and kept to one office", () => {
   assert.equal(agency.planDay(["old-place", "tide-house"], "2027-02-10").ok, false);
   assert.equal(agency.planDay([], "2027-02-10").ok, false);
   assert.equal(agency.planDay(["old-place"], "2027-02-30").ok, false);
-  assert.match(new Agency(houses, () => new Date("2026-12-20T12:00:00Z")).checkDay("2026-12-25").reason, /closed/);
+  assert.match(new Agency(houses, () => new Date("2026-12-20T12:00:00Z")).checkDay("2026-12-25").reason, /public holiday/);
 });
 
 test("a viewing request is refused for each missing or broken part", () => {

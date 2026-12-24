@@ -12,12 +12,12 @@
   "price": {"amount": 8900000, "currency": "GBP"},
   "acres": 41,
   "tenure": "Freehold",
-  "line": "A pale stone manor with woven walls, a carved stair, and forty acres of grass.",
-  "intro": "In winter the railings go white and the house floats a little behind them. Inside it is all stone and dark timber, with one tall window lighting the hall. You eat under beams, beside a hearth you could stand in, with woven hangings on the walls. The bed upstairs has blue hangings. It is cold in February and perfect in June.",
+  "line": "A pale stone manor with Flemish wall hangings, a carved stair and 41 acres.",
+  "intro": "On winter mornings the railings are white with frost and there is mist round the house. Inside it is all stone and dark timber, with one tall window lighting the hall. You eat under beams, beside a hearth you could stand in, with woven hangings on the walls. The state bed is hung in blue. In winter the family heats six of the rooms.",
   "history": "Built in 1634 for a wool family, with parts of an earlier farmhouse in the kitchen wing. Two families have owned it since 1802.",
   "facts": [
     {"key": "plot", "label": "Land", "value": "41 acres of pasture and orchard", "source": "Title file", "date": "2026-06"},
-    {"key": "heating", "label": "Heating", "value": "Biomass boiler, 2017, in the dairy. Open fires in the hall and parlour.", "source": "Agency visit", "date": "2026-09"},
+    {"key": "heating", "label": "Heating", "value": "Biomass boiler, 2017, in the dairy. Open fires in the great hall and the woven room.", "source": "Agency visit", "date": "2026-09"},
     {"key": "listing", "label": "Listing", "value": "Grade II* listed, with the barn listed separately", "source": "Title file", "date": "2026-06"},
     {"key": "parking", "label": "Parking", "value": "Yard for eight cars and a cart shed", "source": "Agency visit", "date": "2026-09"},
     {"key": "barn", "label": "Barn", "value": "Threshing barn, 24 by 7 metres, unconverted", "source": "Measured survey", "date": "2026-06"},
@@ -25,27 +25,27 @@
     {"key": "hangings", "label": "Wall hangings", "value": "Three Flemish hangings, fixed to the walls and sold with the house", "source": "Owner's papers", "date": "2026-06"}
   ],
   "worth": [
-    {"text": "Heating it properly costs a great deal. The owner heats six rooms in winter and shuts the rest.", "source": "Owner's statement", "date": "2026-05"},
-    {"text": "The stone roof over the east wing was last relaid in 1974 and slips a few tiles each winter.", "source": "Agency visit", "date": "2026-09"},
+    {"text": "It is expensive to heat. The family heats six rooms in winter and shuts the rest.", "source": "Owner's statement", "date": "2026-05"},
+    {"text": "The stone roof over the east wing was last relaid in 1974 and loses a few stone slates each winter.", "source": "Agency visit", "date": "2026-09"},
     {"text": "A public footpath crosses the lower field, about 200 metres from the house. Walkers use it most weekends.", "source": "Title file", "date": "2026-06"},
     {"text": "Mobile signal is poor inside the walls, which are up to 90 centimetres thick.", "source": "Agency visit", "date": "2026-09"}
   ],
   "papers": [
-    {"label": "Council tax", "value": "Band H, about 4,900 pounds this year", "source": "Council bill", "date": "2026-06"},
-    {"label": "Energy rating", "value": "None. It has not been checked.", "source": "Not on file", "date": "2026-07"},
+    {"label": "Council tax", "value": "Band H, about £4,900 this year", "source": "Council bill", "date": "2026-06"},
+    {"label": "Energy rating", "value": "None on file. We have asked whether the listing exempts the house.", "source": "Not on file", "date": "2026-07"},
     {"label": "Drainage", "value": "Septic tank from 1988. It needs a survey, and may need replacing on a sale.", "source": "Owner's statement", "date": "2026-08"},
     {"label": "Broadband", "value": "Fibre to the yard, not to the house", "source": "Agency visit", "date": "2026-09"},
     {"label": "Rights and covenants", "value": "Public footpath across the lower field. Chancel repair liability was checked in 2024 and none was found.", "source": "Title file", "date": "2026-06"},
     {"label": "Last sold", "value": "1961. The price is not on the public register.", "source": "Title file", "date": "2026-07"},
-    {"label": "Why it is for sale", "value": "Four brothers and sisters own it and they have agreed to agree.", "source": "Owner's statement", "date": "2026-08"}
+    {"label": "Why it is for sale", "value": "Four brothers and sisters own it, and all four have agreed to sell.", "source": "Owner's statement", "date": "2026-08"}
   ],
   "seasons": {
     "winter": {"text": "Six rooms are heated and the rest are shut. The frost on the railings lasts until eleven.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "The orchard flowers in the last days of April. The hall fire goes out in the middle of May.", "source": "House diary", "date": "2026-04"},
-    "summer": {"text": "The hall is the coolest room in the house. The dogs find it before the guests do.", "source": "House diary", "date": "2026-07"},
-    "autumn": {"text": "Apples are stored on the dairy floor, near the boiler, and the whole wing smells of them.", "source": "House diary", "date": "2025-10"}
+    "spring": {"text": "The orchard flowers in the last days of April. The hall fire goes out in the middle of May.", "source": "House diary", "date": "2026-06"},
+    "summer": {"text": "The hall is the coolest room in the house.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "Apples are stored in the loft over the boot room, and the whole wing smells of them.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "The village has a church, a green and a pub that takes its food seriously. Burford is the nearest town, with a steep high street of old stone shops. Oxford is the nearest city. The London trains stop at Charlbury and Kingham.",
+  "neighbourhood": "The village has a church, a green and a pub that serves food. Burford is the nearest town, with a steep high street of old stone shops. Oxford is the nearest city. The London trains stop at Charlbury and Kingham.",
   "traits": {
     "garden": true,
     "quiet": true,
@@ -78,9 +78,9 @@
         "rooms": [
           {"id": "great-hall", "name": "Great hall", "kind": "living", "at": [6.4, 0], "size": [12, 6.6], "note": "Stone floor and dark timber. The tall north window does most of the work."},
           {"id": "porch", "name": "Porch", "kind": "hall", "at": [13.8, 6.6], "size": [2.6, 2.4], "note": "Stone benches and a date over the door."},
-          {"id": "parlour", "name": "Woven room", "kind": "living", "at": [0, 0], "size": [6.4, 6.6], "note": "The dining room, eighteen metres from the kitchen. Beams, a great hearth, and woven hangings that belong to the walls."},
+          {"id": "parlour", "name": "Woven room", "kind": "living", "at": [0, 0], "size": [6.4, 6.6], "note": "The dining room, fourteen metres from the kitchen. Beams, a great hearth, and woven hangings that belong to the walls."},
           {"id": "library", "name": "Library", "kind": "study", "at": [0, 6.6], "size": [6.4, 5.8], "note": "Built-in shelves and a window to the yard."},
-          {"id": "bed-6", "name": "Ground bedroom", "kind": "bed", "at": [0, 12.4], "size": [6.4, 4.6], "note": "Used by grandparents. Level from the yard."},
+          {"id": "bed-6", "name": "Ground bedroom", "kind": "bed", "at": [0, 12.4], "size": [6.4, 4.6], "note": "Level from the yard."},
           {"id": "bath-g", "name": "Bathroom", "kind": "bath", "at": [0, 17], "size": [6.4, 2.6], "note": "Walk-in shower."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [18.4, 0], "size": [2, 6.6], "note": "Carved oak, lit green from the garden side."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [20.4, 0], "size": [6.2, 9.4], "note": "Beams from the earlier farmhouse. Four-oven range."},
@@ -124,7 +124,7 @@
         "rooms": [
           {"id": "bed-1", "name": "State bedroom", "kind": "bed", "at": [0, 0], "size": [5, 6.6], "note": "Panelled, with a four-poster and blue hangings."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 6.6], "size": [5, 3.4], "note": "Fireplace beside the bath."},
-          {"id": "bed-2", "name": "Swallow bedroom", "kind": "bed", "at": [0, 10], "size": [5, 5], "note": "They nest outside it from May."},
+          {"id": "bed-2", "name": "Swallow bedroom", "kind": "bed", "at": [0, 10], "size": [5, 5], "note": "Swallows feed over the yard outside from May."},
           {"id": "bed-5", "name": "End bedroom", "kind": "bed", "at": [0, 15], "size": [6.4, 4.6], "note": "Gable window over the orchard."},
           {"id": "minstrel", "name": "Gallery", "kind": "hall", "at": [6.4, 0], "size": [12, 2.6], "note": "Looks down into the great hall."},
           {"id": "void", "name": "Open to hall below", "kind": "void", "at": [6.4, 2.6], "size": [12, 4], "note": "The open upper half of the great hall."},
@@ -132,7 +132,7 @@
           {"id": "bed-3", "name": "East bedroom", "kind": "bed", "at": [20.4, 0], "size": [6.2, 5.2], "note": "Above the range, so always warm."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [21.8, 5.2], "size": [4.8, 3], "note": "Shared by the east wing."},
           {"id": "bed-4", "name": "Nursery", "kind": "bed", "at": [21.8, 8.2], "size": [4.8, 5.2], "note": "Barred windows, painted shelves."},
-          {"id": "apple", "name": "Apple loft", "kind": "service", "at": [20.4, 13.4], "size": [6.2, 3.4], "note": "Still smells of it."},
+          {"id": "apple", "name": "Apple loft", "kind": "service", "at": [20.4, 13.4], "size": [6.2, 3.4], "note": "Slatted shelves, and the smell of apples."},
           {"id": "pass-w", "name": "West passage", "kind": "hall", "at": [5, 0], "size": [1.4, 15], "note": "Windows on to the yard."},
           {"id": "pass-e", "name": "East passage", "kind": "hall", "at": [20.4, 5.2], "size": [1.4, 8.2], "note": "Uneven boards, and a long rug."}
         ],

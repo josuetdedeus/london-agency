@@ -23,11 +23,11 @@ The site opens in your browser. London is at the front door and The West is at `
 
 **Records that admit what they do not know.** Each fact has a source and a month. When a record is silent, the assistant says "The record does not say" and offers to have it asked at the viewing.
 
-**One set of measurements.** The floor plan, the room list, the floor area and the timber model of each house are drawn from the same numbers, so they cannot disagree.
+**One set of measurements.** The floor plan, the room list, the floor area and the timber model of each house are drawn from the same numbers, so the sizes always agree.
 
 **Other sites' assistants can ask questions.** Three public reads are shared through the official bridge: search, read and compare. The page at `/agents/` lets you put those questions through the same bridge, along with two that it refuses.
 
-**Another agency can use it.** [community/](community/) turns any listings spreadsheet into a working site with the same honesty rules.
+**Another agency can use it.** [community/](community/) turns any listings spreadsheet into a working site by the same rules.
 
 ## The assistant
 

@@ -22,14 +22,14 @@ export function shell({ page, houses, site, twin }) {
 <dialog class="contents" id="contents" aria-labelledby="contents-title">
   <div class="contents-top"><h2 id="contents-title">Contents</h2><button type="button" class="plain" data-close>Close</button></div>
   <div class="contents-cols">
-    <nav aria-label="Pages"><ul>${[["/", "Frontispiece"], ["/houses/", "The houses"], ["/brief/", "Private brief"], ["/compare/", "Two houses, side by side"], ["/day/", "A day of viewings"], ["/kept/", "Kept houses"], ["/left/", "What has left this page"], ["/colophon/", "Colophon and credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul></nav>
+    <nav aria-label="Pages"><ul>${[["/", "Home"], ["/houses/", "The houses"], ["/brief/", "Private brief"], ["/compare/", "Two houses, side by side"], ["/day/", "A day of viewings"], ["/kept/", "Kept houses"], ["/left/", "What has left this page"], ["/colophon/", "Colophon and credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul></nav>
     ${["london", "west"].map(office => `<nav aria-label="${office === "london" ? "Houses, London" : "Houses, the West"}"><h3>${office === "london" ? "London and the country" : "The West"}</h3><ul>${houses.filter(house => house.office === office).map(house => `<li>${link(url(house), esc(house.name))}</li>`).join("")}</ul></nav>`).join("")}
   </div>
   <div class="contents-foot"><button type="button" class="plain" data-sound aria-pressed="false">Play rain and a clock</button><span data-options></span></div>
 </dialog>`,
     after: `<footer class="foot">
   <div class="foot-mark">${mark(54)}</div>
-  <p class="foot-line">A droveway is the wide green road that cattle walked from the hills to London. This office keeps houses at both ends of it.</p>
+  <p class="foot-line">A droveway is a wide green road used for walking cattle to market. We have houses in England and in the American West.</p>
   <div class="foot-cols">
     <nav aria-label="Foot of page"><ul><li>${link("/houses/", "The houses")}</li><li>${link("/brief/", "Private brief")}</li><li>${link("/compare/", "Side by side")}</li><li>${link("/day/", "A day of viewings")}</li></ul><ul><li>${link("/kept/", "Kept houses")}</li><li>${link("/left/", "What has left this page")}</li><li>${link("/agents/", "For other assistants")}</li><li>${link("/colophon/", "Colophon and credits")}</li></ul></nav>
     <p>${site.name} is a demonstration. There is no office, no telephone and nothing for sale. ${site.name} does not value houses, lend money or give legal advice.</p>
@@ -53,7 +53,7 @@ export function home({ houses, lead, pools }) {
   </div>
   ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 1.3, sizes: "(max-width: 800px) 100vw, 70vw" })}
 </section>
-${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Tell the page what you could pay and why you are moving. It weighs the houses here, on your device. The assistant hears only which ones survive." })}
+${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Tell the page what you could pay and why you are moving. It weighs the houses here, on your device. The assistant hears only which ones fit." })}
 <article class="spread spread-a">
   <div class="leaf"><h2><a href="${url(weavers)}">${esc(weavers.name)}</a></h2><p class="where">${esc(weavers.place)}</p><p>${esc(weavers.intro)}</p><p class="more"><a href="${url(weavers)}">Turn to the house</a></p></div>
   ${plate(weavers.photos[1], { ratio: 0.84, sizes: "(max-width: 800px) 100vw, 46vw" })}
@@ -150,7 +150,7 @@ export function house({ house, houses, next }) {
 <div class="plates">${rows}</div>
 <section class="chapter" id="rooms" aria-labelledby="rooms-title"><header><h2 id="rooms-title">Rooms</h2><p>${size.floors === 1 ? "One floor" : `${["", "", "Two", "Three", "Four", "Five"][size.floors]} floors`}, ${roomCount(house)} rooms. The model and the plans are drawn from the same measurements.</p></header>${rooms(house)}</section>
 <section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}${papers(house)}</section>
-<section class="chapter worth-knowing" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">Worth knowing</h2><p>What we would want to be told before we caught the train.</p></header>${worth(house)}</section>
+<section class="chapter worth-knowing" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">Worth knowing</h2><p>What we would want to know before we set out.</p></header>${worth(house)}</section>
 <section class="chapter near diary" id="year" aria-labelledby="year-title"><header><h2 id="year-title">From the house diary</h2></header>${year(house)}</section>
 <section class="chapter near" id="near" aria-labelledby="near-title"><header><h2 id="near-title">Nearby</h2></header><p class="large">${esc(house.neighbourhood)}</p></section>
 <section class="chapter asking" aria-labelledby="ask-title"><header><h2 id="ask-title">Ask about ${esc(house.name)}</h2></header>${askList(house)}</section>
@@ -160,13 +160,13 @@ export function house({ house, houses, next }) {
 }
 export const roomCount = house => house.plan.levels.flatMap(level => level.rooms).filter(room => !["stair", "void", "outside", "hall"].includes(room.kind)).length;
 
-export const compare = ({ houses }) => `<header class="page-head"><h1>Side by side</h1><p>Two houses, the same questions, and what is wrong with each.</p></header>
+export const compare = ({ houses }) => `<header class="page-head"><h1>Side by side</h1><p>The same facts for two houses, and the drawbacks of each.</p></header>
 <form class="pick form" data-compare><label>First house<select name="a">${options(houses, "weavers-house")}</select></label><label>Second house<select name="b">${options(houses, "narrow-house")}</select></label></form>
 <div class="compared" data-compared aria-live="polite"><noscript>This page needs JavaScript to lay two houses side by side.</noscript></div>`;
 
 export const brief = () => `<header class="page-head"><h1>The private brief</h1><p>Your answers stay in this browser. Nothing on this form is sent to us, to the assistant or to anyone else.</p></header>
 <div class="brief-spread"><div class="paper">${briefForm()}</div>
-<div class="brief-results"><section aria-labelledby="fit-title"><h2 id="fit-title">Houses that survive it</h2><div data-brief-fits aria-live="polite"></div></section>
+<div class="brief-results"><section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits aria-live="polite"></div></section>
 <section class="told" aria-labelledby="told-title"><h2 id="told-title">What the assistant may be told</h2><p>Word for word. If you ask it to match your brief, this is all it receives.</p><pre data-brief-told tabindex="0"></pre></section></div></div>`;
 
 export const day = ({ houses }) => `<header class="page-head"><h1>A day of viewings</h1><p>Choose up to three houses from one office. We put them in a sensible order and leave time to look properly.</p></header>

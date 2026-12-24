@@ -117,7 +117,7 @@ const COMPARED = [
 ];
 /** Plain facts at the head of every record, and the ways people ask for them. */
 const PLAIN = [
-  [/\bhow much (is|does|are|would)\b|\b(asking|guide)? ?price\b|\bwhat does it cost\??$/, record => `The guide price is ${record.price}.`],
+  [/\bhow much (is|does|are|would)\b|\b(asking|guide)? ?price\b|\bwhat does it cost\??$/, record => `The ${record.price.startsWith("$") ? "asking" : "guide"} price is ${record.price}.`],
   [/\bhow many bed(room)?s\b/, record => `It has ${record.bedrooms} ${record.bedrooms === 1 ? "bedroom" : "bedrooms"} and ${record.bathrooms} ${record.bathrooms === 1 ? "bathroom" : "bathrooms"}.`],
   [/\bhow many bath(room)?s\b/, record => `It has ${record.bathrooms} ${record.bathrooms === 1 ? "bathroom" : "bathrooms"}.`],
   [/\bhow (much land|many acres)\b/, record => record.acres ? `It has ${record.acres.toLocaleString("en-GB")} acres.${record.facts.filter(fact => /leased/i.test(fact.label)).map(fact => ` Leased: ${fact.value}.`).join("")}` : `It has less than an acre. ${record.facts.filter(fact => /garden|land|outdoor/i.test(fact.label)).map(fact => `${fact.label}: ${fact.value}.`).join(" ")}`],
@@ -369,7 +369,7 @@ export class ReadingClerk {
     if (/\b(which|house|houses|home|homes|ranch|ranches|somewhere|something|looking for|want|need|love|like)\b/.test(low) && !Object.keys(filters).length) {
       return { say: LOST };
     }
-    return Object.keys(filters).length ? { tool: "search_houses", args: filters } : { say: "I read the houses' records aloud. Ask about one by name, ask which houses have a garden or a creek, compare two, or ask for a day of viewings." };
+    return Object.keys(filters).length ? { tool: "search_houses", args: filters } : { say: "I answer from the houses' records. Ask about one by name, ask which houses have a garden or a creek, compare two, or ask for a day of viewings." };
   }
 
   /** Put a tool's result into plain sentences. */
@@ -385,7 +385,7 @@ export class ReadingClerk {
     }
     const result = receipt.result ?? receipt;
     if (receipt.status === "cancelled") {
-      return "Nothing was requested. The offer to ask stands.";
+      return "Nothing was requested. You can ask again at any time.";
     }
     if (receipt.status && receipt.status !== "succeeded") {
       return "I could not read that just now. Please look at the page itself.";
@@ -456,12 +456,12 @@ export class ReadingClerk {
         return `${row.label}. **${a.name}**: ${row.first}. **${b.name}**: ${row.second}. Both are demos, not for sale.`;
       }
       const rows = result.rows.filter(row => !row.same).map(row => `| ${row.label} | ${row.first} | ${row.second} |`).join("\n");
-      const has = (house, list) => list.length ? `${house.name} has or is: ${list.join(", ")}.` : "";
-      return `Both are demos, not for sale.\n\n| | ${a.name} | ${b.name} |\n|---|---|---|\n${rows}\n\n${[has(a, result.onlyFirst), has(b, result.onlySecond)].filter(Boolean).join("\n\n")}\n\nThe drawback of each: ${a.name}: ${result.firstDrawbacks[0]} ${b.name}: ${result.secondDrawbacks[0]}`;
+      const has = (house, list) => list.length ? `Only at ${house.name}: ${list.join(", ")}.` : "";
+      return `Both are demos, not for sale.\n\n| | ${a.name} | ${b.name} |\n|---|---|---|\n${rows}\n\n${[has(a, result.onlyFirst), has(b, result.onlySecond)].filter(Boolean).join("\n\n")}\n\nAgainst ${a.name}: ${result.firstDrawbacks[0]}\n\nAgainst ${b.name}: ${result.secondDrawbacks[0]}`;
     }
     if (tool === "match_brief") {
       return result.matches.length
-        ? `From your private brief, matched on this device, these are worth your time. All are demos, not for sale.\n\n${result.matches.map(item => `**${item.name}**, ${item.place}. ${item.about} Against it: ${item.drawback}`).join("\n\n")}`
+        ? `From your private brief, matched on this device, these fit. All are demos, not for sale.\n\n${result.matches.map(item => `**${item.name}**, ${item.place}. ${item.about} Against it: ${item.drawback}`).join("\n\n")}`
         : "No house fits the whole brief. The brief page shows you what ruled each one out. I am not told.";
     }
     if (tool === "plan_viewing_day") {

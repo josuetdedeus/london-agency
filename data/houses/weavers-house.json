@@ -12,7 +12,7 @@
   "price": {"amount": 6450000, "currency": "GBP"},
   "tenure": "Freehold",
   "line": "Five floors, a gilded library, and a loft built for silk.",
-  "intro": "A black door, sooty brick, and a stair of dark timber climbing between walls of deep green. Silk was woven under this roof for a century, and the loft windows were cut for it. The library is gilded and slightly absurd. Everything else is plain. At night the street is quiet enough to hear a bicycle. It suits people who read, cook and climb stairs.",
+  "intro": "A black door, sooty brick, and a stair of dark timber climbing between walls of deep green. Silk was woven under this roof for a century, and the loft windows were cut for it. The library is gilded and slightly absurd. Everything else is plain. At night the street is quiet enough to hear a bicycle. There are 71 stairs and no lift.",
   "history": "Built in 1724 as a silk merchant's house and workshop. Divided into rooms in the 1880s. Restored as one house between 1983 and 1987.",
   "facts": [
     {"key": "plot", "label": "Garden", "value": "Paved yard, 38 square metres, with a fig", "source": "Measured survey", "date": "2026-07"},
@@ -29,21 +29,21 @@
     {"text": "Walking tours stop outside on weekend mornings.", "source": "Owner's statement", "date": "2026-07"}
   ],
   "papers": [
-    {"label": "Council tax", "value": "Band H, about 3,900 pounds this year", "source": "Council bill", "date": "2026-07"},
+    {"label": "Council tax", "value": "Band H, about £3,900 this year", "source": "Council bill", "date": "2026-07"},
     {"label": "Energy rating", "value": "E, 2020", "source": "Energy certificate", "date": "2026-08"},
     {"label": "Drainage", "value": "Mains", "source": "Owner's statement", "date": "2026-09"},
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-06"},
     {"label": "Rights and covenants", "value": "The restoration trust that sold the house can object to changes in the panelled rooms.", "source": "Title file", "date": "2026-07"},
     {"label": "Last sold", "value": "1987. The price is not on the public register.", "source": "Title file", "date": "2026-08"},
-    {"label": "Why it is for sale", "value": "The owner is 81 and the stairs have won.", "source": "Owner's statement", "date": "2026-09"}
+    {"label": "Why it is for sale", "value": "The owner is 81 and can no longer manage the stairs.", "source": "Owner's statement", "date": "2026-09"}
   ],
   "seasons": {
     "winter": {"text": "Five fires can be lit, and most evenings two are. The loft is cold and very bright.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The fig in the yard comes into leaf in April. The loft windows are washed from the inside.", "source": "House diary", "date": "2026-04"},
     "summer": {"text": "The basement kitchen is the coolest room and the loft is the hottest. Everyone moves down a floor at noon.", "source": "House diary", "date": "2026-07"},
-    "autumn": {"text": "It is dark by six. The green stair is lit by two lamps and looks its age.", "source": "House diary", "date": "2025-10"}
+    "autumn": {"text": "It is dark by six. The green stair is lit by two lamps.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "The market is three streets away and the City begins where the terraces stop. Huguenot weavers settled here in the late 1600s, and later the area was home to Jewish and then Bengali families. Coffee is easy. Grass is a walk.",
+  "neighbourhood": "The market is three streets away and the City begins where the terraces stop. Huguenot weavers settled here in the late 1600s, and later the area was home to Jewish and then Bengali families. There are plenty of cafes and very little grass.",
   "traits": {
     "garden": false,
     "quiet": false,
@@ -64,7 +64,7 @@
     ["1776117745242", "", "The front door on a winter evening."],
     ["1797324565079", "stair-1", "The stair, dark timber against green."],
     ["1696249680087", "study", "The library and its gilded panels."],
-    ["1657639386136", "dining", "The dining room, laid for a long evening."],
+    ["1657639386136", "dining", "The dining room, with the table laid."],
     ["1647012292003", "drawing", "A sofa by the tall window, first floor."]
   ],
   "plan": {
@@ -76,7 +76,7 @@
         "rooms": [
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 0], "size": [6, 4.6], "note": "Range in the old hearth, flagstones underfoot."},
           {"id": "stair-b", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4]},
-          {"id": "scullery", "name": "Scullery", "kind": "service", "at": [2, 4.6], "size": [4, 2.4], "note": "Lead sink, no window, and cold in every month."},
+          {"id": "scullery", "name": "Scullery", "kind": "service", "at": [2, 4.6], "size": [4, 2.4], "note": "Lead sink. No window."},
           {"id": "wine", "name": "Wine vault", "kind": "service", "at": [0, 7], "size": [6, 3.2], "note": "Brick arch, cool all year."}
         ],
         "doors": [["kitchen", "stair-b", 0.5], ["kitchen", "scullery", 0.5], ["scullery", "wine", 0.5]],
@@ -110,7 +110,7 @@
         "rooms": [
           {"id": "drawing", "name": "Drawing room", "kind": "living", "at": [0, 0], "size": [6, 4.6], "note": "Three tall windows to the street. The sofa has been by the middle one since 1987."},
           {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4], "note": "Dark timber balusters against green walls."},
-          {"id": "study", "name": "Library", "kind": "study", "at": [2, 4.6], "size": [4, 5.6], "note": "Gilded panelling from 1880, installed by a man who had done well."},
+          {"id": "study", "name": "Library", "kind": "study", "at": [2, 4.6], "size": [4, 5.6], "note": "Gilded panelling, put in by the owner in 1880."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 7], "size": [2, 3.2], "note": "Narrow, with a window."}
         ],
         "doors": [["drawing", "stair-1", 0.5], ["stair-1", "study", 0.5], ["stair-1", "bath-1", 0.5]],

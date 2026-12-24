@@ -12,7 +12,7 @@
   "price": {"amount": 27500000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "A black house on 380 acres. At dusk it is only its windows.",
-  "intro": "Dark timber is what elk hunters call the thick woods where the animals go to be left alone. The house does the same job. It is black, long and gabled, and at dusk you see only the windows. Inside, a stone chimney rises through the main room between dark walls and pale linen. The snow takes the last of the sound.",
+  "intro": "Dark timber is what elk hunters call the thick woods where the animals go to be left alone. The house does the same job. It is black, long and gabled, and all on one floor. Inside, a stone chimney rises through the main room between dark walls and pale linen. In winter it is very quiet.",
   "history": "Built in 2021 on land that was logged until 1988. The present owners planned it as a winter house and now stay most of the year.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "380 acres, most of it standing timber", "source": "Title file", "date": "2026-07"},
@@ -32,27 +32,27 @@
     {"key": "access", "label": "Level access", "value": "Level throughout, from the car to every room", "source": "Measured survey", "date": "2026-08"}
   ],
   "worth": [
-    {"text": "The house sits in thick timber, which is the point and also the risk. The fire district asked for 100 feet of clearing. Sixty have been done.", "source": "Fire district letter", "date": "2026-05"},
-    {"text": "The road is shared by five owners. The association fee was 18,400 dollars last year and it is not optional.", "source": "Owner's papers", "date": "2026-07"},
+    {"text": "The house sits in thick timber, and that is a fire risk. The fire district asked for 100 feet of clearing. Sixty have been done.", "source": "Fire district letter", "date": "2026-05"},
+    {"text": "The road is shared by five owners. The association fee was $18,400 last year and every owner must pay it.", "source": "Owner's papers", "date": "2026-07"},
     {"text": "Winter sun leaves the main room at half past two.", "source": "Agency visit", "date": "2026-08"},
     {"text": "Bears come through in autumn. Rubbish is locked up and the dogs come in at dusk.", "source": "Owner's statement", "date": "2026-07"}
   ],
   "papers": [
-    {"label": "Property tax", "value": "96,800 dollars in 2025", "source": "County bill", "date": "2026-09"},
+    {"label": "Property tax", "value": "$96,800 in 2025", "source": "County bill", "date": "2026-09"},
     {"label": "Mineral rights", "value": "Severed in 1911. Who holds them today is not known.", "source": "Title file", "date": "2026-06"},
     {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-07"},
-    {"label": "Septic", "value": "One system, for five bedrooms, 2021", "source": "County permit", "date": "2026-08"},
+    {"label": "Septic", "value": "One system, 2021. It is permitted for five bedrooms and the house has four.", "source": "County permit", "date": "2026-08"},
     {"label": "Internet", "value": "Fibre along the shared road", "source": "Agency visit", "date": "2026-09"},
     {"label": "Last sold", "value": "The land, in 2018. Montana does not publish prices.", "source": "Title file", "date": "2026-06"},
     {"label": "Why it is for sale", "value": "The owners are building something smaller.", "source": "Owner's statement", "date": "2026-07"}
   ],
   "seasons": {
     "winter": {"text": "The sun leaves the main room at half past two. The lamps are lit by three.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "Snow comes off the roof in one piece, usually at breakfast. The meadow shows green by the second week of May.", "source": "House diary", "date": "2026-04"},
+    "spring": {"text": "Snow comes off the roof in one piece, usually at breakfast. The meadow shows green by the second week of May.", "source": "House diary", "date": "2026-06"},
     "summer": {"text": "The house stays cool until about four in the afternoon. The deer lie in its shade.", "source": "House diary", "date": "2026-07"},
-    "autumn": {"text": "Elk call in the woods from the middle of September. It carries through a closed window.", "source": "House diary", "date": "2025-10"}
+    "autumn": {"text": "Elk bugle in the woods from the middle of September. You can hear them through a closed window.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "Big Sky is a ski town that has grown quickly, with good food and slow traffic on Saturdays. The Gallatin River is ten minutes down the hill. This was travelled and hunted by many nations, among them the Apsáalooke, Shoshone and Salish, long before it had a road.",
+  "neighbourhood": "Big Sky is a ski town that has grown quickly, with good food and slow traffic on Saturdays. The Gallatin River is ten minutes down the hill. This country was travelled and hunted by many nations, among them the Apsáalooke, Shoshone and Salish, long before it had a road.",
   "traits": {
     "garden": false,
     "quiet": true,
@@ -75,7 +75,7 @@
     ["1724931420584", "", "The house at dusk, mostly windows."],
     ["1696860740793", "living", "The great room, dark walls and linen."],
     ["1724931282671", "", "The gable and its glowing doors."],
-    ["1696860740767", "living", "The chimney, straight on."]
+    ["1696860740767", "living", "The stone chimney in the great room."]
   ],
   "plan": {
     "north": 0,
@@ -96,9 +96,9 @@
           {"id": "hall-e", "name": "East passage", "kind": "hall", "at": [39.4, 5.4], "size": [12.2, 1.8], "note": "To the guest rooms."},
           {"id": "bed-2", "name": "Guest bedroom", "kind": "bed", "at": [39.4, 0], "size": [4, 5.4], "note": "Faces the timber."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [43.4, 0], "size": [3, 2.7], "note": "For the first guest room."},
-          {"id": "bed-3", "name": "Guest bedroom two", "kind": "bed", "at": [46.4, 0], "size": [4, 5.4], "note": "The same, reversed."},
+          {"id": "bed-3", "name": "Guest bedroom two", "kind": "bed", "at": [46.4, 0], "size": [4, 5.4], "note": "The same size as the first."},
           {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [50.4, 0], "size": [5, 5.4], "note": "The first room to get the sun."},
-          {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [43.4, 2.7], "size": [3, 2.7], "note": "For the second. Lit from the roof."},
+          {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [43.4, 2.7], "size": [3, 2.7], "note": "For the second guest room. Lit from the roof."},
           {"id": "bath-4", "name": "Bathroom", "kind": "bath", "at": [51.6, 5.4], "size": [3.8, 1.8], "note": "A shower, and a window to the south."}
         ],
         "doors": [

@@ -274,3 +274,9 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 .papers { margin-top: clamp(40px, 4vw, 72px); }
 .papers caption { text-align: left; padding-bottom: 14px; }
 .papers tr:first-child :is(th, td) { border-top-color: var(--rule-strong); }
+
+@media (max-width: 700px) {
+  .money .row { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .money .row > label:first-child { flex: 1 0 100%; }
+  .money .row > .tick + .tick { margin-left: 0; }
+}

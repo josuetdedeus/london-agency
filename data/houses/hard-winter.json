@@ -12,7 +12,7 @@
   "price": {"amount": 38500000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "A working cattle ranch. 340 cows, seven water rights, one good chair.",
-  "intro": "The first winter here killed most of the herd, and they named the place for it. The work has not changed much. Black cattle, dust in August, snow by November, saddles on the wall. The house is pine inside, with a stone hearth and one good leather chair. By four the snow goes pink, and then blue. The county plough stops at the second gate.",
+  "intro": "The first winter here killed most of the herd, and they named the place for it. The work has not changed much. Black cattle, dust in August, snow by November, saddles on the wall. The house is pine inside, with a stone hearth. By four the snow goes pink, and then blue. The county plough stops at the second gate.",
   "history": "Homesteaded in the summer of 1886. The log house dates from 1911. The present owners bought in 1974 and added the south wing in 2008.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "4,180 acres", "source": "Title file", "date": "2026-05"},
@@ -38,18 +38,18 @@
     {"text": "The timber above the house has not been thinned since 1998. The wildfire insurer has asked for a cleared strip by 2027.", "source": "Insurance letter", "date": "2026-02"}
   ],
   "papers": [
-    {"label": "Property tax", "value": "41,300 dollars in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-09"},
+    {"label": "Property tax", "value": "$41,300 in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-09"},
     {"label": "Mineral rights", "value": "Half. A former owner kept the other half in 1953. No lease is recorded.", "source": "Title file", "date": "2026-06"},
     {"label": "Grazing terms", "value": "Forest Service: 250 pairs, 1 June to 15 October. The permit does not pass with the ranch, so a buyer applies for it. State lease: to 2033.", "source": "Lease file", "date": "2026-07"},
-    {"label": "Septic", "value": "Three systems, all permitted. The one at the bunkhouse is due for replacement.", "source": "County permit", "date": "2026-08"},
+    {"label": "Septic", "value": "Three systems, all permitted. The one at the lower staff house is due for replacement.", "source": "County permit", "date": "2026-08"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-09"},
     {"label": "Last sold", "value": "1974. Montana does not publish prices.", "source": "Title file", "date": "2026-06"},
-    {"label": "Why it is for sale", "value": "Three children, and none of them wants the cattle.", "source": "Owner's statement", "date": "2026-07"}
+    {"label": "Why it is for sale", "value": "The owners have three children, and none wants to run cattle.", "source": "Owner's statement", "date": "2026-07"}
   ],
   "seasons": {
-    "winter": {"text": "The cattle are fed hay every morning, whatever the date is. It takes two people about three hours.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "Calving starts in March and nobody sleeps much. The creek is highest at the end of May.", "source": "House diary", "date": "2026-04"},
-    "summer": {"text": "Hay is cut in July, on 410 acres. The dust settles on the saddles, the porch and the butter.", "source": "House diary", "date": "2026-07"},
+    "winter": {"text": "The cattle are fed hay every morning, Christmas Day included. It takes two people about three hours.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "Calving starts in March and nobody sleeps much. The creek is highest at the end of May.", "source": "House diary", "date": "2026-06"},
+    "summer": {"text": "Hay is cut in July, on 410 acres. Dust gets into everything.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The herd comes down from the forest in October. There is often snow on their backs.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "The Absarokas stand to the east and the Yellowstone River runs down the middle. Livingston has a rail yard, good bookshops and a hardware store that opens at seven. This valley is homeland of the Apsáalooke, the Crow people, whose nation is east of here today.",
@@ -75,7 +75,7 @@
     ["1705849441027", "", "Moving cattle in the dry end of summer."],
     ["1713270005379", "", "The long barn below the mountain."],
     ["1697299261999", "great", "The main room, pine and stone."],
-    ["1697299261617", "great", "The hearth, closer."],
+    ["1697299261617", "great", "The stone hearth."],
     ["1597690799688", "mud", "The saddle wall."]
   ],
   "plan": {
@@ -86,7 +86,7 @@
         "height": 3,
         "rooms": [
           {"id": "porch", "name": "Porch", "kind": "outside", "at": [0, -3], "size": [15, 3], "note": "Fifty feet of it, looking down the valley."},
-          {"id": "great", "name": "Main room", "kind": "living", "at": [0, 0], "size": [9.4, 7.4], "note": "Pine walls, a stone hearth and the leather chair nobody gives up."},
+          {"id": "great", "name": "Main room", "kind": "living", "at": [0, 0], "size": [9.4, 7.4], "note": "Pine walls, a stone hearth and one leather chair."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [9.4, 0], "size": [5.6, 7.4], "note": "Wood stove, table for ten, and a window over the feed ground."},
           {"id": "mud", "name": "Tack room", "kind": "service", "at": [15, 2.4], "size": [4, 5], "note": "Saddles on one wall, boots under them, and the back door."},
           {"id": "hall", "name": "Passage", "kind": "hall", "at": [0, 7.4], "size": [11.6, 1.6], "note": "Joins the old house to the new wing."},
@@ -132,7 +132,7 @@
         "rooms": [
           {"id": "bunk", "name": "Bunk room", "kind": "bed", "at": [0, 0.6], "size": [6, 6], "note": "Six bunks, built for the crew."},
           {"id": "loft-hall", "name": "Loft", "kind": "hall", "at": [6, 0.6], "size": [3.4, 6], "note": "Reached by the ladder stair."},
-          {"id": "bed-3", "name": "Gable bedroom", "kind": "bed", "at": [9.4, 0.6], "size": [5.6, 3.6], "note": "Above the stove pipe."},
+          {"id": "bed-3", "name": "Gable bedroom", "kind": "bed", "at": [9.4, 0.6], "size": [5.6, 3.6], "note": "Warmed by the stove pipe."},
           {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [9.4, 4.2], "size": [5.6, 2.4], "note": "Tin walls."}
         ],
         "doors": [["bunk", "loft-hall", 0.5], ["loft-hall", "bed-3", 0.5], ["loft-hall", "bath-3", 0.5]],

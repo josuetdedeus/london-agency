@@ -432,3 +432,5 @@ main:has(.house) + .foot { padding-bottom: 110px; padding-top: 90px; }
   .office h2 { font-size: 40px; }
   .office-note { padding-top: 8px; max-width: none; }
 }
+
+@media (max-width: 800px) { .page-head { padding-top: calc(var(--head) + 72px); } }

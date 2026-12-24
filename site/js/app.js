@@ -40,7 +40,7 @@ function setUpRooms(holder) {
   function open(level) {
     view.open(level);
     $$("[data-level]", holder).forEach(button => button.setAttribute("aria-pressed", String(button.dataset.level === String(level ?? ""))));
-    if (hint) hint.textContent = level === null ? "Drag to turn it. Open a floor, then choose a room." : `${levels[level].name}. Tap a room.`;
+    if (hint) hint.textContent = level === null ? "Drag to turn it. Open a floor, then choose a room." : `${levels[level].name}. Choose a room.`;
     if (level === null) choose(null);
   }
   function choose(id) {
@@ -171,7 +171,7 @@ function setUpSift(form) {
     const found = new Set(state.agency.search(filters).houses.map(house => house.id));
     items.forEach(item => { item.hidden = !found.has(item.dataset.house); });
     $$("section", main()).forEach(section => section.classList.toggle("bare", !$("[data-house]:not([hidden])", section)));
-    $("[data-sift-status]").textContent = found.size === items.length ? "All twenty houses." : found.size === 0 ? "No house here fits all of that. Loosen one thing." : found.size === 1 ? "One house fits." : `${found.size} houses fit.`;
+    $("[data-sift-status]").textContent = found.size === items.length ? "All twenty houses." : found.size === 0 ? "No house fits all of that. Remove one choice and try again." : found.size === 1 ? "One house fits." : `${found.size} houses fit.`;
   };
   form.addEventListener("input", run);
   form.addEventListener("reset", () => setTimeout(run));
@@ -208,7 +208,7 @@ async function setUpCompare(form) {
     out.replaceChildren(
       el("div", { class: "versus-photos" }, pair.map(house => el("figure", {}, picture(house.photos[0], 1.5, "50vw", [480, 800, 1200]), el("figcaption", {}, link(house), `, ${house.place}`)))),
       table(["", ...result.houses.map(house => house.name)], result.rows.map(row => [row.label, row.first, row.second]), "The two houses, fact by fact"),
-      el("div", { class: "versus-pair" }, pair.map((house, i) => el("section", {}, el("h2", {}, `Only ${house.name} is or has`), list(i ? result.onlySecond : result.onlyFirst)))),
+      el("div", { class: "versus-pair" }, pair.map((house, i) => el("section", {}, el("h2", {}, `Only at ${house.name}`), list(i ? result.onlySecond : result.onlyFirst)))),
       el("div", { class: "versus-pair hard" }, pair.map((house, i) => el("section", {}, el("h2", {}, `Against ${house.name}`), el("ul", {}, (i ? result.secondDrawbacks : result.firstDrawbacks).map(text => el("li", {}, text)))))),
       el("h2", {}, "At the same scale"),
       el("div", { class: "versus-plans" }, pair.map((house, i) => plan(house, boxes[i]))),
@@ -273,7 +273,7 @@ function setUpBrief(form) {
     const shut = all.filter(item => item.out);
     const by = id => state.agency.find(id);
     fits.replaceChildren(...[
-      el("p", { class: "count" }, open.length ? `${open.length === 1 ? "One house fits" : `${open.length} houses fit`} everything you ruled out.` : "No house survives all of it. The nearest are listed below, with what shut them out."),
+      el("p", { class: "count" }, open.length ? `${open.length === 1 ? "One house passes" : `${open.length} houses pass`} everything you asked for.` : "No house passes all of it. Each is listed below with the reason."),
       open.length && el("ol", { class: "fits" }, open.slice(0, 6).map(item => el("li", {}, picture(by(item.id).photos[0], 1.5, "220px", [220, 440, 660]), el("div", {}, el("h3", {}, link(by(item.id))), el("p", {}, `${by(item.id).place}. ${money(by(item.id).price)}.`), item.met.length ? el("p", {}, `Has: ${listed(item.met.map(want => WANTS[want].toLowerCase()))}.`) : null, item.missed.length ? el("p", {}, `Lacks: ${listed(item.missed.map(want => WANTS[want].toLowerCase()))}.`) : null, el("p", { class: "against" }, by(item.id).worth[0].text))))),
       el("details", { open: !open.length }, el("summary", {}, `${shut.length} ruled out, and why`), el("ul", { class: "shut" }, shut.map(item => el("li", {}, link(by(item.id)), `: ${listed(item.against)}.`)))),
       open.length && el("p", {}, el("button", { type: "button", class: "act", "data-ask": "Match my private brief" }, "Ask the office to match it")),
@@ -314,7 +314,7 @@ function setUpDay(form) {
         ? el("li", { class: "drive" }, stop.way === "in" ? `Leave the car. ${stop.miles} miles in by snowmobile, about ${stop.minutes} minutes` : `Back out by snowmobile, about ${stop.minutes} minutes`)
         : stop.kind === "drive"
         ? el("li", { class: "drive" }, `About ${stop.miles} ${stop.miles === 1 ? "mile" : "miles"}, roughly ${stop.minutes} minutes by car`)
-        : el("li", { class: "stop" }, el("span", { class: "time" }, `${stop.from} to ${stop.to}`), el("h3", {}, link(by(stop.id))), el("p", {}, stop.place), el("p", {}, stop.bring), el("p", { class: "against" }, `Look at this: ${by(stop.id).worth[0].text}`)))),
+        : el("li", { class: "stop" }, el("span", { class: "time" }, `${stop.from} to ${stop.to}`), el("h3", {}, link(by(stop.id))), el("p", {}, stop.place), el("p", {}, stop.bring), el("p", { class: "against" }, `Check on the visit: ${by(stop.id).worth[0].text}`)))),
       plan.warning && el("p", { class: "warning" }, plan.warning),
       el("p", { class: "source" }, `Ends about ${plan.ends}. ${plan.note} ${DEMO_LABEL}.`),
       el("p", {}, el("button", { type: "button", class: "plain", onclick: printPage }, "Print the day"))),
@@ -370,7 +370,7 @@ function setUpKept(out) {
       return;
     }
     out.replaceChildren(
-      el("ol", { class: "keepsake" }, houses.map(house => el("li", {}, picture(house.photos[0], 1.5, "(max-width: 800px) 100vw, 50vw", [480, 900, 1400]), el("div", {}, el("h2", {}, link(house)), el("p", { class: "where" }, `${house.place}. ${money(house.price)}. ${DEMO_LABEL}.`), el("p", {}, house.intro), el("p", { class: "against" }, house.worth[0].text), el("p", {}, el("button", { type: "button", class: "plain", "data-keep": house.id, "aria-pressed": "true" }, "Let it go")))))),
+      el("ol", { class: "keepsake" }, houses.map(house => el("li", {}, picture(house.photos[0], 1.5, "(max-width: 800px) 100vw, 50vw", [480, 900, 1400]), el("div", {}, el("h2", {}, link(house)), el("p", { class: "where" }, `${house.place}. ${money(house.price)}. ${DEMO_LABEL}.`), el("p", {}, house.intro), el("p", { class: "against" }, house.worth[0].text), el("p", {}, el("button", { type: "button", class: "plain", "data-keep": house.id, "aria-pressed": "true" }, "Remove it")))))),
       el("p", { class: "kept-acts" }, el("button", { type: "button", class: "act", onclick: printPage }, "Print as a small book"), houses.length > 1 && el("a", { href: `${base}compare/?a=${houses[0].id}&b=${houses[1].id}` }, "Set the first two side by side")));
   };
   show();
@@ -451,7 +451,7 @@ function markKept() {
   $$("[data-keep]").forEach(button => {
     const on = state.kept.includes(button.dataset.keep);
     button.setAttribute("aria-pressed", String(on));
-    if (!button.closest("[data-kept]")) button.textContent = on ? "Kept. Let it go" : "Keep this house";
+    if (!button.closest("[data-kept]")) button.textContent = on ? "Kept. Remove it" : "Keep this house";
   });
 }
 

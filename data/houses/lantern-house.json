@@ -12,7 +12,7 @@
   "price": {"amount": 9750000, "currency": "GBP"},
   "tenure": "Freehold",
   "line": "A painter's house with a green room, a lit stove and north light.",
-  "intro": "Built by a painter who sold well and disliked visitors. The door is green, arched, and set back up dark steps between clipped trees. Inside, the main room is painted the green of moss and has a stove that stays lit from October. Upstairs is the studio, with north light and bare boards. You can hear rain on the lantern from every floor.",
+  "intro": "Built in 1884 by a landscape painter who wanted north light. The door is green, arched, and set back up dark steps between clipped trees. Inside, the main room is painted the green of moss and has a stove that stays lit from October. Upstairs is the studio, with north light and bare boards. You can hear rain on the lantern from every floor.",
   "history": "Built in 1884 as a house and studio for a landscape painter. Used as a school from 1941 to 1946. The lantern was releaded in 2011.",
   "facts": [
     {"key": "plot", "label": "Garden", "value": "0.42 acres, falling west", "source": "Measured survey", "date": "2026-09"},
@@ -29,21 +29,21 @@
     {"text": "Schools at both ends of the road fill it with cars at half past eight and again at half past three.", "source": "Owner's statement", "date": "2026-08"}
   ],
   "papers": [
-    {"label": "Council tax", "value": "Band H, about 4,300 pounds this year", "source": "Council bill", "date": "2026-07"},
-    {"label": "Energy rating", "value": "None. The owner relies on the listing, and your solicitor should test that.", "source": "Energy certificate", "date": "2026-08"},
+    {"label": "Council tax", "value": "Band H, about £4,300 this year", "source": "Council bill", "date": "2026-07"},
+    {"label": "Energy rating", "value": "None. The owner relies on the listing, and your solicitor should test that.", "source": "Not on file", "date": "2026-08"},
     {"label": "Drainage", "value": "Mains", "source": "Owner's statement", "date": "2026-09"},
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-06"},
     {"label": "Rights and covenants", "value": "No second house may be built in the garden, under a covenant of 1884.", "source": "Title file", "date": "2026-07"},
-    {"label": "Last sold", "value": "2010, for 4,600,000 pounds", "source": "Title file", "date": "2026-08"},
+    {"label": "Last sold", "value": "2010, for £4,600,000", "source": "Title file", "date": "2026-08"},
     {"label": "Why it is for sale", "value": "The children have left and three bedrooms are used for boxes.", "source": "Owner's statement", "date": "2026-09"}
   ],
   "seasons": {
     "winter": {"text": "The stove is lit all day. The studio is best between eleven and two, when there is enough light to paint by.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "The magnolia over the wall belongs to next door and flowers mostly on this side. The bowl is taken off the landing in May.", "source": "House diary", "date": "2026-04"},
+    "spring": {"text": "The magnolia over the wall belongs to next door and flowers mostly on this side. The bowl is taken off the landing in May.", "source": "House diary", "date": "2026-06"},
     "summer": {"text": "The garden falls away to the west, so the light stays on the lawn until nearly nine.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The stove is lit again in the first week of October. The bowl goes back under the lantern.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "Hampstead goes uphill in every direction. The Heath is ten minutes away on foot, with swimming ponds that stay open in winter. There is a bookshop, a butcher and a cinema in an old drill hall.",
+  "neighbourhood": "The streets round the house are steep. The Heath is ten minutes away on foot, with swimming ponds that stay open in winter. There is a bookshop, a butcher and a cinema in an old drill hall.",
   "traits": {
     "garden": true,
     "quiet": true,
@@ -59,7 +59,7 @@
     "water": false,
     "winterRoad": false
   },
-  "questions": ["What is wrong with the lantern?", "Could I replace the windows?", "Is the studio warm enough to work in?"],
+  "questions": ["What is wrong with the lantern?", "Could I replace the windows?", "When is the light good in the studio?"],
   "photos": [
     ["1689784606948", "", "The green door, up dark steps."],
     ["1671966550483", "drawing", "The green room with the stove lit."],
@@ -77,10 +77,10 @@
           {"id": "drawing", "name": "Green room", "kind": "living", "at": [0, 0], "size": [6.2, 7.4], "note": "Moss-green walls, a lit stove and a window seat facing west."},
           {"id": "hall", "name": "Stair hall", "kind": "hall", "at": [6.2, 0], "size": [4.6, 4.8], "note": "Open to the lantern two floors above."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [6.2, 4.8], "size": [4.6, 1.3]},
-          {"id": "dining", "name": "Dining room", "kind": "living", "at": [10.8, 0], "size": [5.4, 6.1], "note": "A long dark table under a shallow vault. Best by candlelight."},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [10.8, 0], "size": [5.4, 6.1], "note": "A long dark table under a shallow vault."},
           {"id": "library", "name": "Library", "kind": "study", "at": [0, 7.4], "size": [6.2, 4.4], "note": "Shelves on three walls and a door to the garden."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [6.2, 6.1], "size": [6.8, 5.7], "note": "One big window over the garden, seen from the whole room."},
-          {"id": "larder", "name": "Larder", "kind": "service", "at": [13, 6.1], "size": [3.2, 2.6], "note": "Slate shelves, and cool by noon."},
+          {"id": "larder", "name": "Larder", "kind": "service", "at": [13, 6.1], "size": [3.2, 2.6], "note": "Slate shelves and an east window."},
           {"id": "boot", "name": "Boot room", "kind": "service", "at": [13, 8.7], "size": [3.2, 3.1], "note": "Side door, stone sink, hooks for a large family."}
         ],
         "doors": [
@@ -120,7 +120,7 @@
           {"id": "bed-3", "name": "Front bedroom", "kind": "bed", "at": [10.8, 0], "size": [5.4, 6.1], "note": "Looks into the street trees."},
           {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [6.2, 6.1], "size": [4.6, 1.3]},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [6.2, 7.4], "size": [4.6, 4.4], "note": "Shared by the two east rooms."},
-          {"id": "bed-4", "name": "South bedroom", "kind": "bed", "at": [10.8, 6.1], "size": [5.4, 5.7], "note": "Corner room above the kitchen garden."}
+          {"id": "bed-4", "name": "South bedroom", "kind": "bed", "at": [10.8, 6.1], "size": [5.4, 5.7], "note": "Corner room over the garden."}
         ],
         "doors": [
           ["bed-2", "gallery", 0.5],

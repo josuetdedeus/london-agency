@@ -10,11 +10,11 @@
   "type": "Terraced house",
   "price": {"amount": 4650000, "currency": "GBP"},
   "view": 2.7,
-  "line": "Five metres wide, five floors tall, painted like the inside of a coat.",
-  "intro": "It is five metres across at its best and the owners have never apologised for that. They painted instead. Slate green upstairs, olive on the ground floor, and a black dining room with a pale floor and yellow chairs. Every picture has its own small brass light. You live in this house vertically, and your knees will thank you or not.",
+  "line": "Five metres wide, five floors tall, and painted in dark colours.",
+  "intro": "The house is 5.2 metres across outside and 4.8 at the widest inside. The owners answered that with paint. Slate green upstairs, olive on the ground floor, and a black dining room with a pale floor and yellow chairs. Every picture has its own small brass light. There are 58 stairs above the front door.",
   "history": "Built in 1829 as one of a row of eleven. A boarding house after 1945. The dining room extension and the colours date from 2020.",
   "facts": [
-    {"key": "plot", "label": "Garden", "value": "Walled, 62 square metres, facing south", "source": "Measured survey", "date": "2026-11"},
+    {"key": "plot", "label": "Garden", "value": "Walled, 47 square metres, facing south", "source": "Measured survey", "date": "2026-11"},
     {"key": "heating", "label": "Heating", "value": "Gas boiler, 2020. One wood stove.", "source": "Agency visit", "date": "2026-11"},
     {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Owner's papers", "date": "2026-11"},
     {"key": "parking", "label": "Parking", "value": "Residents' permit only", "source": "Owner's statement", "date": "2026-11"},
@@ -25,25 +25,25 @@
   "worth": [
     {"text": "Nothing in the house is wider than 4.8 metres. A large sofa will need to come in pieces.", "source": "Measured survey", "date": "2026-11"},
     {"text": "The neighbour to the east has consent for a basement. Work could begin at any time before March 2028.", "source": "Planning file", "date": "2026-10"},
-    {"text": "The dark colours are divisive. Repainting the panelled rooms was quoted at 19,000 pounds.", "source": "Decorator's quote", "date": "2026-09"},
+    {"text": "The dark colours will not suit everyone. Repainting the panelled rooms was quoted at £19,000.", "source": "Decorator's quote", "date": "2026-09"},
     {"text": "The single-glazed sash windows cannot be changed without listed building consent.", "source": "Owner's papers", "date": "2026-09"}
   ],
   "papers": [
-    {"label": "Council tax", "value": "Band H, about 4,000 pounds this year", "source": "Council bill", "date": "2026-06"},
+    {"label": "Council tax", "value": "Band H, about £4,000 this year", "source": "Council bill", "date": "2026-06"},
     {"label": "Energy rating", "value": "D, 2020", "source": "Energy certificate", "date": "2026-07"},
     {"label": "Drainage", "value": "Mains", "source": "Owner's statement", "date": "2026-08"},
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-09"},
-    {"label": "Rights and covenants", "value": "No covenants found. The wall to the east is shared, and the basement works would need a party wall agreement.", "source": "Title file", "date": "2026-06"},
-    {"label": "Last sold", "value": "2019, for 2,350,000 pounds", "source": "Title file", "date": "2026-07"},
+    {"label": "Rights and covenants", "value": "No covenants found. The wall to the east is shared, and the basement works would need a party wall award.", "source": "Title file", "date": "2026-06"},
+    {"label": "Last sold", "value": "2019, for £4,150,000", "source": "Title file", "date": "2026-07"},
     {"label": "Why it is for sale", "value": "A second child, and 58 stairs.", "source": "Owner's statement", "date": "2026-08"}
   ],
   "seasons": {
-    "winter": {"text": "The black dining room makes sense at last. The picture lights go on at three in the afternoon.", "source": "House diary", "date": "2026-01"},
+    "winter": {"text": "The black dining room is used most in winter. The picture lights go on at three in the afternoon.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The yard faces south and is out of the wind. Lunch outside is possible on some days in March.", "source": "House diary", "date": "2026-04"},
     "summer": {"text": "The top floor is hot in July. The ground floor never is.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The low sun reaches the back wall of the dining room for about twenty minutes, at breakfast.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "Canonbury has a square, a tower and the calm of a place that knows it is near Upper Street without being on it. The theatre and the restaurants are eight minutes away. The New River walk is a thin strip of water and willow that most of London has not noticed.",
+  "neighbourhood": "Canonbury has a square and a Tudor tower, and is quieter than Upper Street. The theatre and the restaurants are eight minutes away. The New River Walk is a narrow park with water and willows.",
   "traits": {
     "garden": true,
     "quiet": false,
@@ -61,7 +61,7 @@
   },
   "questions": ["Would my sofa fit?", "What is next door planning?", "What would it cost to repaint?"],
   "photos": [
-    ["1730991568704", "drawing", "Slate green, and a brass light for the picture."],
+    ["1730991568704", "drawing", "Slate green walls and a brass picture light."],
     ["1723894960978", "dining", "Black walls, pale floor, yellow chairs."],
     ["1643233948547", "hall", "The olive wall and the cane cabinet."]
   ],
@@ -75,7 +75,7 @@
         "rooms": [
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 0], "size": [4.8, 6], "note": "Range where the first range was."},
           {"id": "stair-b", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [1.9, 3]},
-          {"id": "wash", "name": "Laundry", "kind": "service", "at": [1.9, 6], "size": [2.9, 3], "note": "Out of sight, which is the point."},
+          {"id": "wash", "name": "Laundry", "kind": "service", "at": [1.9, 6], "size": [2.9, 3], "note": "Behind the stair, with its own door."},
           {"id": "dining", "name": "Black dining room", "kind": "living", "at": [0, 9], "size": [4.8, 4.4], "note": "Pale boards, yellow chairs, garden through the glass."}
         ],
         "doors": [["kitchen", "stair-b", 0.4], ["kitchen", "wash", 0.5], ["stair-b", "dining", 0.5], ["dining", "S", 0.5, 3.2], ["kitchen", "N", 0.15, 1]],
@@ -99,7 +99,7 @@
         "rooms": [
           {"id": "drawing", "name": "Green room", "kind": "living", "at": [0, 0], "size": [4.8, 6], "note": "Slate green to the ceiling. Two tall windows."},
           {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [1.9, 3]},
-          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [1.9, 6], "size": [2.9, 3], "note": "Brass taps, allowed to go dull."}
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [1.9, 6], "size": [2.9, 3], "note": "Brass taps, left unpolished."}
         ],
         "doors": [["drawing", "stair-1", 0.5], ["stair-1", "bath-1", 0.5]],
         "windows": [["drawing", "N", 0.12, 1.2], ["drawing", "N", 0.88, 1.2], ["bath-1", "S", 0.5, 1]]
@@ -108,7 +108,7 @@
         "name": "Second floor",
         "height": 2.7,
         "rooms": [
-          {"id": "bed-1", "name": "Front bedroom", "kind": "bed", "at": [0, 0], "size": [4.8, 6], "note": "The width of the house and proud of it."},
+          {"id": "bed-1", "name": "Front bedroom", "kind": "bed", "at": [0, 0], "size": [4.8, 6], "note": "The full width of the house."},
           {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [1.9, 3]},
           {"id": "dress", "name": "Dressing room", "kind": "service", "at": [1.9, 6], "size": [2.9, 3], "note": "One rail each."}
         ],

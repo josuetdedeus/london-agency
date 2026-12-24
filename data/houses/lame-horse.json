@@ -10,8 +10,8 @@
   "type": "Creek camp",
   "price": {"amount": 7400000, "currency": "USD"},
   "view": 0.5,
-  "line": "Dark cabins, one deck and a fire outside, where a horse once refused to go on.",
-  "intro": "In 1931 a pack string stopped here because one horse was lame, and the packer liked the place enough to build. There are three dark cabins on a deck above the creek. The rooms are lined with old barn boards and the stove is iron. In the evening someone lights the fire outside, and people come out with blankets and stay longer than they meant to.",
+  "line": "Three dark cabins on one deck, with a creek below.",
+  "intro": "In 1931 a pack string stopped here because one horse was lame, and the packer liked the place enough to build. There are three dark cabins on a deck above the creek. The rooms are lined with old barn boards and the stove is iron. In the evening someone lights the fire outside, and people sit round it in blankets.",
   "history": "Built in 1931 as an outfitter's camp. The cabins were joined by a deck in 1988 and rebuilt inside in 2020 with boards from a barn on the place.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "214 acres on both sides of the creek", "source": "Title file", "date": "2026-09"},
@@ -19,7 +19,7 @@
     {"key": "water", "label": "Water rights", "value": "Two rights, dated 1906 and 1931, for the camp and 30 acres", "source": "Water file", "date": "2026-09"},
     {"key": "creek", "label": "Creek", "value": "1.3 miles of Trout Creek, both banks", "source": "Measured survey", "date": "2026-09"},
     {"key": "elevation", "label": "Elevation", "value": "5,900 feet", "source": "Measured survey", "date": "2026-09"},
-    {"key": "winter", "label": "Winter road", "value": "State highway is ploughed. 600 yards of drive is yours.", "source": "Owner's statement", "date": "2026-09"},
+    {"key": "winter", "label": "Winter road", "value": "The highway is ploughed. The 600 yards of drive are yours to clear.", "source": "Owner's statement", "date": "2026-09"},
     {"key": "town", "label": "Nearest town", "value": "Cody, 22 miles", "source": "Agency visit", "date": "2026-09"},
     {"key": "airstrip", "label": "Air", "value": "Cody airport, 26 miles", "source": "Agency visit", "date": "2026-09"},
     {"key": "hospital", "label": "Hospital", "value": "Cody, 23 miles", "source": "Agency visit", "date": "2026-09"},
@@ -31,13 +31,13 @@
     {"key": "access", "label": "Level access", "value": "Deck is level throughout. Three steps up from the drive.", "source": "Agency visit", "date": "2026-09"}
   ],
   "worth": [
-    {"text": "You cross the deck to go to bed. In February that is a real decision.", "source": "Agency visit", "date": "2026-09"},
+    {"text": "Two of the three bedrooms are across the open deck. In February it is icy.", "source": "Agency visit", "date": "2026-09"},
     {"text": "Grizzly bears use the creek. Food, rubbish and horse feed are locked up every night of the year.", "source": "Owner's statement", "date": "2026-09"},
     {"text": "The highway to the park's east gate closes in early November and opens in early May. In summer it is busy.", "source": "Agency visit", "date": "2026-09"},
     {"text": "The bunkhouse has no foundation and has settled three inches at one end.", "source": "Measured survey", "date": "2026-09"}
   ],
   "papers": [
-    {"label": "Property tax", "value": "24,100 dollars in 2025", "source": "County bill", "date": "2026-08"},
+    {"label": "Property tax", "value": "$24,100 in 2025", "source": "County bill", "date": "2026-08"},
     {"label": "Mineral rights", "value": "Not known. A search has been ordered.", "source": "Not on file", "date": "2026-09"},
     {"label": "Grazing terms", "value": "Forest Service: 20 horses, July and August. It is renewed each year and does not pass with the land.", "source": "Lease file", "date": "2026-06"},
     {"label": "Septic", "value": "One system for the camp, 1989. It has passed inspection.", "source": "County permit", "date": "2026-07"},
@@ -46,9 +46,9 @@
     {"label": "Why it is for sale", "value": "The owners are going back to teaching.", "source": "Owner's statement", "date": "2026-06"}
   ],
   "seasons": {
-    "winter": {"text": "The highway into the park is shut and the valley has perhaps one car an hour. The path across the deck is swept twice a day.", "source": "House diary", "date": "2026-01"},
-    "spring": {"text": "The east gate opens in early May. The creek is too high to cross on foot until the middle of June.", "source": "House diary", "date": "2026-04"},
-    "summer": {"text": "The fire outside is lit at about nine, when the light goes. Somebody always brings too many blankets.", "source": "House diary", "date": "2026-07"},
+    "winter": {"text": "The highway into the park is shut and the valley road is quiet. The path across the deck is swept twice a day.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The east gate opens in early May. The creek is too high to cross on foot until the middle of June.", "source": "House diary", "date": "2026-06"},
+    "summer": {"text": "The fire outside is lit at about nine, when the light goes.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The bighorn sheep come down to the red rock above the road. The gate shuts again in early November.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "The valley runs west from Cody to the park, with red rock on one side and sage on the other. There is a school with a handful of pupils, and one shop. The Apsáalooke and the Eastern Shoshone knew this road first, as a trail to the hot springs and the high country.",
@@ -74,7 +74,7 @@
     ["1697807650304", "", "The cabins at supper time."],
     ["1697807713050", "sitting", "Barn boards and the iron stove."],
     ["1697807713040", "dining", "The plank table, in its corner."],
-    ["1697807646004", "", "The fire outside, which is the real sitting room."]
+    ["1697807646004", "", "The fire outside, by the creek."]
   ],
   "plan": {
     "north": 30,
@@ -85,12 +85,12 @@
         "rooms": [
           {"id": "deck", "name": "Deck", "kind": "outside", "at": [9.6, 0], "size": [6.4, 14], "note": "Joins the three cabins. Lamps on the posts."},
           {"id": "sitting", "name": "Sitting room", "kind": "living", "at": [0, 0], "size": [9.6, 5.6], "note": "Barn boards, an iron stove and a deep sofa."},
-          {"id": "dining", "name": "Dining corner", "kind": "living", "at": [0, 5.6], "size": [4.6, 4], "note": "A plank table that seats ten if they like each other."},
+          {"id": "dining", "name": "Dining corner", "kind": "living", "at": [0, 5.6], "size": [4.6, 4], "note": "A plank table that seats ten closely."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [4.6, 5.6], "size": [5, 4], "note": "A range, a window and a view of who is coming."},
           {"id": "bed-1", "name": "Creek cabin", "kind": "bed", "at": [16, 0], "size": [6, 5.4], "note": "You hear the water all night."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [22, 0], "size": [2.8, 5.4], "note": "A tin tub."},
           {"id": "bed-2", "name": "Pine cabin", "kind": "bed", "at": [16, 8], "size": [6, 6], "note": "Morning light through the pines."},
-          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [22, 8], "size": [2.8, 6], "note": "Shower and a stove the size of a hat."},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [22, 8], "size": [2.8, 6], "note": "Shower and a very small stove."},
           {"id": "larder", "name": "Cold store", "kind": "service", "at": [0, 9.6], "size": [4.6, 2.6], "note": "Bear-proof door."},
           {"id": "bed-3", "name": "Packer's room", "kind": "bed", "at": [4.6, 9.6], "size": [5, 4.4], "note": "The first room built, with the lowest door."}
         ],

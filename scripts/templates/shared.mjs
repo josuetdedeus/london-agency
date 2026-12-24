@@ -39,7 +39,7 @@ export const by = photo => `<a class="credit" href="${photo.credit}" rel="noopen
 export function keyFacts(house) {
   const size = measure(house);
   return [
-    ["Guide price", money(house.price)], ["Bedrooms", size.bedrooms], ["Bathrooms", size.bathrooms], ["Floor area", area(house)],
+    [house.office === "west" ? "Asking price" : "Guide price", money(house.price)], ["Bedrooms", size.bedrooms], ["Bathrooms", size.bathrooms], ["Floor area", area(house)],
     ...(house.acres ? [[house.office === "west" ? "Deeded land" : "Land", `${house.acres.toLocaleString("en-US")} acres`]] : []),
     ["Built", house.built === 1590 ? "About 1590" : house.built], ["Tenure", house.tenure],
   ];
@@ -128,7 +128,7 @@ export function sides({ houses, take, title, words, base }) {
     <h3>Your side. It stays on this device.</h3>
     <label class="figure">The most you would pay, in ${example.currency === "USD" ? "dollars" : "pounds"}<input name="ceiling" inputmode="numeric" maxlength="13" value="${money({ amount: example.ceiling, currency: example.currency })}"></label>
     <label>Why you are looking<textarea name="reasons" rows="3" maxlength="400">${esc(example.reasons)}</textarea></label>
-    <fieldset><legend>What decides it</legend><div class="ticks">${tick("wants", "stepFree", "Level access")}${tick("wants", "quiet", "Quiet")}${take === "west" ? tick("avoid", "winterRoad", "No road that closes in winter") + tick("avoid", "predators", "No bears") : tick("avoid", "attached", "No shared walls") + tick("avoid", "listed", "Not listed")}</div></fieldset>
+    <fieldset><legend>What decides it</legend><div class="ticks">${tick("wants", "stepFree", "Level access")}${tick("wants", "quiet", "Quiet")}${take === "west" ? tick("avoid", "winterRoad", "No road that closes in winter") + tick("avoid", "predators", "No wolves or bears") : tick("avoid", "attached", "No shared walls") + tick("avoid", "listed", "Not listed")}</div></fieldset>
     <p class="side-note" data-sides-note>This is an example. Write over it.</p>
   </form>
   <div class="side side-theirs">
