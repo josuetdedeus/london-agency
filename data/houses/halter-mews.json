@@ -27,6 +27,12 @@
     {"text": "The mews is narrow. Delivery vans block it most weekday mornings for ten minutes at a time.", "source": "Owner's statement", "date": "2026-09"},
     {"text": "Both side walls are shared and the rear wall has no windows.", "source": "Measured survey", "date": "2026-10"}
   ],
+  "seasons": {
+    "winter": {"text":"The lamps on the mews come on before four. The kitchen floor is the warmest place in the house.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The olive trees lose a few leaves and look worse than they are. The cobbles dry by ten.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"It gets light at five and the first van arrives at seven. The sitting room stays cool with the curtains half drawn.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"Rain on cobbles is the loudest thing here after dark.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Belgravia is orderly and white, and the mews behind it are where the brick begins. Hyde Park Corner is a short walk. There are two old pubs within three streets, one of them up its own set of steps. Sundays are very quiet.",
   "traits": {
     "garden": false,

@@ -126,6 +126,36 @@ test("the private brief never leaves, even with a real key and a model that fish
   await page.getByText("Nothing from your private brief was found in it").first().waitFor();
 });
 
+test("the home pages show both sides of a brief, and only the page reads the private one", async () => {
+  for (const [path, figure, reason, first] of [["", "£4.2m", "The divorce is not public", null], ["west/", "$9m", "I am retiring early", "Lame Horse Camp"]]) {
+    const page = await open(path);
+    const theirs = page.locator("[data-sides-told]");
+    assert.match(await theirs.innerText(), /Neither is there/);
+    await page.fill('.sides [name="ceiling"]', figure);
+    await page.fill('.sides [name="reasons"]', reason);
+    await page.getByText("Your words now").waitFor();
+    const shown = await theirs.textContent();
+    assert.ok(!shown.includes(reason));
+    if (first) assert.match(shown, new RegExp(first));
+    await page.click("[data-sides-on]");
+    await page.waitForSelector("form[data-brief], [data-brief]");
+    assert.equal(await page.locator('[data-brief] [name="reasons"], [name="reasons"]').first().inputValue(), reason);
+    assert.deepEqual(page.faults, []);
+  }
+});
+
+test("the page for other assistants uses the real bridge, which refuses what is private", async () => {
+  const page = await open("agents/");
+  await page.getByRole("button", { name: /Read me the record/ }).click();
+  await page.getByText("was answered").waitFor();
+  assert.match(await page.locator("[data-knock-reply]").innerText(), /Lantern House/);
+  for (const name of [/private brief\?/, /Book a viewing/]) {
+    await page.getByRole("button", { name }).click();
+    await page.getByText("was refused").waitFor();
+    assert.match(await page.locator("[data-knock-reply]").innerText(), /not exposed/);
+  }
+});
+
 test("a viewing asks first, from the form and from the chat", async () => {
   const page = await open("houses/marsh-rectory/");
   await page.fill('[data-viewing] [name="name"]', "Ada King");

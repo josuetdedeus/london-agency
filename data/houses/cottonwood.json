@@ -37,6 +37,12 @@
     {"text": "Grizzly bears come down in the fall. Feed is kept in steel, and nobody walks to the barn after dark without a light.", "source": "Owner's statement", "date": "2026-07"},
     {"text": "Smoke from fires to the west settled here for nineteen days in August 2024.", "source": "Ranch log", "date": "2024-08"}
   ],
+  "seasons": {
+    "winter": {"text":"The horses are fed at seven and again before dark. You break the ice on the trough with the back of an axe.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The river goes brown and loud in late May. The lower pasture is left empty until it drops.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The horses go up to the forest allotment from July. The bell mare can be heard from the kitchen some mornings.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The cottonwoods turn in the last week of September and are bare by the middle of October.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Dubois has one main street, a bakery, a bank and people who wave. The Wind River Reservation, shared by the Eastern Shoshone and the Northern Arapaho, begins downriver. This was Shoshone country before any deed here was written, and the Mountain Shoshone lived in the high ground above it.",
   "traits": {
     "garden": true,

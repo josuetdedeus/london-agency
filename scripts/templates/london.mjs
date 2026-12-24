@@ -1,5 +1,5 @@
 // Take one, The Private Office: a printed house book. Spreads, plates, captions, folios.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isPale, isWest, keyFacts, mark, measure, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isPale, isWest, keyFacts, knocking, mark, measure, money, options, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { figure } from "./figures.mjs";
 
 export const id = "london";
@@ -31,7 +31,7 @@ export function shell({ page, houses, site, twin }) {
   <div class="foot-mark">${mark(54)}</div>
   <p class="foot-line">A droveway is the wide green road that cattle walked from the hills to London. This office keeps houses at both ends of it.</p>
   <div class="foot-cols">
-    <nav aria-label="Foot of page"><ul><li>${link("/houses/", "The houses")}</li><li>${link("/brief/", "Private brief")}</li><li>${link("/compare/", "Side by side")}</li><li>${link("/day/", "A day of viewings")}</li></ul><ul><li>${link("/kept/", "Kept houses")}</li><li>${link("/left/", "What has left this page")}</li><li>${link("/colophon/", "Colophon and credits")}</li></ul></nav>
+    <nav aria-label="Foot of page"><ul><li>${link("/houses/", "The houses")}</li><li>${link("/brief/", "Private brief")}</li><li>${link("/compare/", "Side by side")}</li><li>${link("/day/", "A day of viewings")}</li></ul><ul><li>${link("/kept/", "Kept houses")}</li><li>${link("/left/", "What has left this page")}</li><li>${link("/agents/", "For other assistants")}</li><li>${link("/colophon/", "Colophon and credits")}</li></ul></nav>
     <p>${site.name} is a demonstration. There is no office, no telephone and nothing for sale. ${site.name} does not value houses, lend money or give legal advice.</p>
   </div>
   <p class="foot-sound"><button type="button" class="plain" data-sound aria-pressed="false">Play rain and a clock</button></p>
@@ -48,15 +48,18 @@ export function home({ houses, lead, pools }) {
   <div class="cover-text">
     <h1 id="cover-title">Twenty houses, <span class="second">written down plainly</span></h1>
     <p class="cover-note">Ten in England, ten in Montana and Wyoming. Each has its drawbacks printed beside its price.</p>
+    <p class="cover-acts"><a class="act" href="/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask the office</button></p>
     <p class="demo">${DEMO_LABEL}. Every house here is made up.</p>
   </div>
   ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 1.3, sizes: "(max-width: 800px) 100vw, 70vw" })}
 </section>
+${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Tell the page what you could pay and why you are moving. It weighs the houses here, on your device. The assistant hears only which ones survive." })}
 <article class="spread spread-a">
   <div class="leaf"><h2><a href="${url(weavers)}">${esc(weavers.name)}</a></h2><p class="where">${esc(weavers.place)}</p><p>${esc(weavers.intro)}</p><p class="more"><a href="${url(weavers)}">Turn to the house</a></p></div>
   ${plate(weavers.photos[1], { ratio: 0.84, sizes: "(max-width: 800px) 100vw, 46vw" })}
   ${plate(weavers.photos[2], { cls: "inset", ratio: 1.5, sizes: "(max-width: 800px) 70vw, 30vw" })}
 </article>
+${today(ours.find(house => house.id === "tide-house"), "/houses/tide-house/")}
 <article class="spread spread-b">
   ${plate(marsh.photos[1], { ratio: 1.9, sizes: "100vw" })}
   <div class="leaf"><h2><a href="${url(marsh)}">${esc(marsh.name)}</a></h2><p class="where">${esc(marsh.place)}</p><p>${esc(marsh.intro)}</p><p class="more"><a href="${url(marsh)}">Turn to the house</a></p></div>
@@ -66,12 +69,6 @@ export function home({ houses, lead, pools }) {
   <div class="register-side"><div class="peek" data-peeks aria-hidden="true">${ours.map((house, i) => `<div class="peek-item${i === 0 ? " on" : ""}" data-peek-for="${house.id}">${img(house.photos[0], { ratio: 0.8, sizes: "28vw", widths: [320, 480, 640, 900], alt: "" })}</div>`).join("")}</div></div>
   <div class="register-list"><h2 id="register-title">London and the country</h2><ol class="entries">${ours.map(contentsRow).join("")}</ol>
   <h2>The West</h2><ol class="entries small">${houses.filter(isWest).map(contentsRow).join("")}</ol></div>
-</section>
-<section class="brief-leaf paper" aria-labelledby="brief-title">
-  <h2 id="brief-title">The private brief</h2>
-  <div><p class="large">Tell the page what you could pay, why you are moving and what you will not put up with. It reads your answers here, on your device, and shows you which houses survive.</p>
-  <p>The assistant is given the names that fit and public facts about them. It is never given your figure or your reasons. A running record shows everything that has left this page, so you can check.</p>
-  <p class="more"><a class="act" href="/brief/">Write a private brief</a></p></div>
 </section>
 <article class="spread spread-c">
   <div class="leaf"><h2><a href="${url(fallow)}">${esc(fallow.name)}</a></h2><p class="where">${esc(fallow.place)}</p><p>${esc(fallow.intro)}</p><p class="more"><a href="${url(fallow)}">Turn to the house</a></p></div>
@@ -154,6 +151,7 @@ export function house({ house, houses, next }) {
 <section class="chapter" id="rooms" aria-labelledby="rooms-title"><header><h2 id="rooms-title">Rooms</h2><p>${size.floors === 1 ? "One floor" : `${["", "", "Two", "Three", "Four", "Five"][size.floors]} floors`}, ${roomCount(house)} rooms. The model and the plans are drawn from the same measurements.</p></header>${rooms(house)}</section>
 <section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}</section>
 <section class="chapter worth-knowing" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">Worth knowing</h2><p>What we would want to be told before we caught the train.</p></header>${worth(house)}</section>
+<section class="chapter near diary" id="year" aria-labelledby="year-title"><header><h2 id="year-title">From the house diary</h2></header>${year(house)}</section>
 <section class="chapter near" id="near" aria-labelledby="near-title"><header><h2 id="near-title">Nearby</h2></header><p class="large">${esc(house.neighbourhood)}</p></section>
 <section class="chapter asking" aria-labelledby="ask-title"><header><h2 id="ask-title">Ask about ${esc(house.name)}</h2></header>${askList(house)}</section>
 <section class="chapter visit" id="view" aria-labelledby="view-title"><header><h2 id="view-title">Request a viewing</h2><p>${PHOTO_NOTE}</p></header>${viewingForm(house)}</section>
@@ -177,14 +175,17 @@ export const day = ({ houses }) => `<header class="page-head"><h1>A day of viewi
 
 export const kept = () => `<header class="page-head"><h1>Kept houses</h1><p>Kept in this browser only. Print the page and it becomes a small book.</p></header><div class="kept" data-kept aria-live="polite"><noscript>This page needs JavaScript to remember houses.</noscript></div>`;
 
-export const left = () => `<header class="page-head"><h1>What has left this page</h1><p>Every request this page has made to another computer since you arrived, and what was in it.</p></header><div class="ledger" data-ledger aria-live="polite"></div>
+export const left = () => `<header class="page-head"><h1>What has left this page</h1><p>Every request this page has made to another computer since you opened this tab, and what was in it.</p></header><div class="ledger" data-ledger aria-live="polite"></div>
 <section class="chapter how" aria-labelledby="how-title"><header><h2 id="how-title">How this is kept true</h2></header><div>
 <p>The page watches its own network calls and writes each one down here before it goes. It then searches the text for your ceiling and your reasons, and tells you if it finds them.</p>
 <p>Without a key, the assistant reads the records on your own device and sends nothing. If you add your own AI key, your chat messages and the public records it reads go to the provider you chose. Nothing goes to us, because there is no server.</p>
-<p>One thing can still be inferred. If the assistant is told that three houses fit your brief, a careful reader could guess something about it. The names are the only clue it gets.</p></div></section>`;
+<p>One thing can still be inferred. If the assistant is told that three houses fit your brief, a careful reader could guess something about it. The names and their order are the only clues it gets.</p></div></section>`;
+
+export const agents = () => `<header class="page-head"><h1>For other assistants</h1><p>Another site’s assistant may put questions to these houses. It can search them, read one record and compare two. Every fact it gets is already on the public pages.</p></header>${knocking()}
+<section class="chapter how" aria-labelledby="door-title"><header><h2 id="door-title">What the door allows</h2></header><div><p>The last two are here because they fail. The private brief and the viewing request are never offered to another site.</p><p>An assistant elsewhere finds the door through <a href="/agent-manifest.json">the manifest</a> and <a href="/agent-mcp.json">the list of actions</a>. The records it reads are a fresh copy, so it cannot see what a visitor has typed or kept.</p></div></section>`;
 
 export const colophon = ({ houses, photos, site }) => `<header class="page-head"><h1>Colophon</h1><p>${site.name} is an entry for the Open Agentic Web Challenge. The agency, the houses and the records are invented.</p></header>
-<section class="chapter" aria-labelledby="made-title"><header><h2 id="made-title">How it is made</h2></header><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. They get the facts, the sources and the drawbacks, and nothing a visitor has typed.</p><p data-options></p></div></section>
+<section class="chapter" aria-labelledby="made-title"><header><h2 id="made-title">How it is made</h2></header><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. <a href="/agents/">Try the questions they can ask.</a></p><p data-options></p></div></section>
 <section class="chapter" aria-labelledby="credits-title"><header><h2 id="credits-title">Photographs</h2><p>All from Unsplash, under its free licence. They show other real homes and places, cropped but not altered.</p></header><ul class="credits">${photos.map(photo => `<li><a href="${photo.url}?w=1600&amp;q=75" rel="noopener">${esc(photo.alt)}</a> <span>${by(photo)}${photo.on ? `, ${esc(photo.on)}` : ""}</span></li>`).join("")}</ul></section>`;
 
 export const missing = () => `<header class="page-head missing"><h1>This page is missing from the book</h1><p>It may have been moved, or never written.</p><p class="more"><a href="/houses/">Go to the houses</a></p></header>`;

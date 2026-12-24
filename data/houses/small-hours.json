@@ -36,6 +36,12 @@
     {"text": "There is no grid power. A cloudy week in December means candles and less music.", "source": "Owner's statement", "date": "2026-08"},
     {"text": "Mosquitoes own the meadow from mid-June to late July.", "source": "Agency visit", "date": "2026-07"}
   ],
+  "seasons": {
+    "winter": {"text":"You bring in everything by snowmobile. The batteries last two cloudy days if you read by candles.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The road opens in April, more or less. The cranes come back to the meadow and argue at five in the morning.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The mosquitoes have the meadow until the end of July. August belongs to you.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The pronghorn go past on their way south. By the first of December the car is left at the other end of the road.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "There is no neighbourhood. Pinedale has a museum, a brewery and a good vet. The Wind River peaks stand to the east. Pronghorn still walk past here each spring and autumn, on a route older than any person's memory of it. Shoshone hunters followed the same animals for generations.",
   "traits": {
     "garden": false,

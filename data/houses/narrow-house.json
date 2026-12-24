@@ -28,6 +28,12 @@
     {"text": "The dark colours are divisive. Repainting the panelled rooms was quoted at 19,000 pounds.", "source": "Decorator's quote", "date": "2026-09"},
     {"text": "The single-glazed sash windows cannot be changed without listed building consent.", "source": "Owner's papers", "date": "2026-09"}
   ],
+  "seasons": {
+    "winter": {"text":"The black dining room makes sense at last. The picture lights go on at three in the afternoon.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The yard faces south and is out of the wind. Lunch outside is possible on some days in March.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The top floor is hot in July. The ground floor never is.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The low sun reaches the back wall of the dining room for about twenty minutes, at breakfast.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Canonbury has a square, a tower and the calm of a place that knows it is near Upper Street without being on it. The theatre and the restaurants are eight minutes away. The New River walk is a thin strip of water and willow that most of London has not noticed.",
   "traits": {
     "garden": true,

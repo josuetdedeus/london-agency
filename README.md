@@ -19,13 +19,13 @@ The site opens in your browser. London is at the front door and The West is at `
 
 ## What is unusual about it
 
-**The private brief.** You tell the page what you could pay, why you are moving and what you will not put up with. Code in the page weighs the houses. The assistant is told only which houses fit, with public facts about them. If you type a private figure into the chat, the page stops you before it is sent. A page called *What has left this page* lists every request made to another computer.
+**The private brief.** You tell the page what you could pay, why you are moving and what you will not put up with. Code in the page weighs the houses. The assistant is told only which houses fit, with a fixed set of public facts about each. Both home pages show the two sides at work: write on the left and read what the assistant hears on the right. If you type a figure or a common private phrase into the chat, the page asks before it is sent. It cannot catch every way of saying such a thing. A page called *What has left this page* lists every request made to another computer since you opened the tab.
 
 **Records that admit what they do not know.** Each fact has a source and a month. When a record is silent, the assistant says "The record does not say" and offers to have it asked at the viewing.
 
 **One set of measurements.** The floor plan, the room list, the floor area and the timber model of each house are drawn from the same numbers, so they cannot disagree.
 
-**Other sites' assistants can ask questions.** Three public reads are shared through the official bridge: search, read and compare. Nothing private can be reached that way.
+**Other sites' assistants can ask questions.** Three public reads are shared through the official bridge: search, read and compare. The page at `/agents/` lets you put those questions through the same bridge, along with two that it refuses.
 
 **Another agency can use it.** [community/](community/) turns any listings spreadsheet into a working site with the same honesty rules.
 

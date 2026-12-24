@@ -3,6 +3,7 @@
 import { Ledger } from "./ledger.js";
 import { addDays, DEMO_LABEL, money } from "./agency.js";
 import { isEmpty, leaks, told, weigh, WANTS } from "./brief.js";
+import { EXAMPLES, toldSide } from "./sides.js";
 import { askToConfirm, VIEWING_WORDS, viewingDetails } from "./confirm-dialog.js";
 import { calm, el, parse, picture } from "./dom.js";
 import { ModelView } from "./model-view.js";
@@ -215,6 +216,36 @@ async function setUpCompare(form) {
   run();
 }
 
+/** The live example on the home pages. It touches the visitor's own brief only when they carry it on. */
+function setUpSides(section) {
+  const form = $("form", section);
+  const example = EXAMPLES[section.dataset.sides];
+  const theirs = $("[data-sides-told]", section);
+  const ask = $("[data-sides-ask]", section);
+  const read = () => {
+    const data = new FormData(form);
+    return { ...example, ceiling: data.get("ceiling"), reasons: data.get("reasons"), wants: data.getAll("wants"), avoid: data.getAll("avoid") };
+  };
+  let wrote = false;
+  let wait;
+  form.addEventListener("input", () => {
+    wrote = true;
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      const side = toldSide(read(), state.houses);
+      theirs.replaceChildren(...parse(side.html).body.childNodes);
+      ask.hidden = !side.first;
+      ask.dataset.ask = `What is wrong with ${side.first}?`;
+      ask.textContent = `Ask what is wrong with ${side.first}`;
+      $("[data-sides-note]", section).textContent = "Your words now. They have not left this page.";
+    }, 180);
+  });
+  form.addEventListener("submit", event => event.preventDefault());
+  $("[data-sides-on]", section).addEventListener("click", () => {
+    if (wrote) state.setBrief({ ...state.brief, ...read() }, state.remember);
+  });
+}
+
 function setUpBrief(form) {
   const { brief } = state;
   const group = (figure = 0) => figure ? figure.toLocaleString("en-GB") : "";
@@ -340,6 +371,50 @@ function setUpKept(out) {
   listen("kept", show);
 }
 
+/** The home page carries a different diary note each day, from this side's own houses. */
+function setUpToday(note) {
+  const ours = state.houses.filter(house => (house.office === "west") === (root.dataset.take === "west"));
+  const house = ours[Math.floor(Date.now() / 864e5) % ours.length];
+  const { season } = root.dataset;
+  const link = $("a", note);
+  link.href = link.getAttribute("href").replace(/[^/]+\/$/, `${house.id}/`);
+  $("span", link).textContent = house.seasons[season].text;
+  $("small", link).textContent = `From the diary at ${house.name}, ${season}`;
+}
+
+/** Put a question to the site's own bridge, exactly as another site's assistant would. */
+function setUpKnock(box) {
+  const call = $("[data-knock-call]", box);
+  const reply = $("[data-knock-reply]", box);
+  let turn = 0;
+  box.addEventListener("click", async event => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+    const mine = ++turn;
+    const { action: name, args } = button.dataset;
+    $$("[data-action]", box).forEach(item => item.setAttribute("aria-current", String(item === button)));
+    call.textContent = `${name}(${args === "{}" ? "" : args}) is on its way.`;
+    reply.hidden = true;
+    const { ActionBridgeClient } = await import("/runtime/action-transport.js");
+    const client = new ActionBridgeClient(new URL("/bridge/action-bridge.html", location.href).href);
+    let said;
+    let allowed = true;
+    try {
+      await client.connect();
+      said = await client.request("execute", { name, args: JSON.parse(args), requestId: crypto.randomUUID(), slyData: {} });
+    } catch (error) {
+      allowed = false;
+      said = error.message;
+    } finally {
+      client.dispose();
+    }
+    if (mine !== turn) return;
+    call.textContent = `${name}(${args === "{}" ? "" : args}) ${allowed ? "was answered." : "was refused."}`;
+    reply.textContent = allowed ? JSON.stringify(said, null, 2) : said;
+    reply.hidden = false;
+  });
+}
+
 function setUpLedger(out) {
   const time = date => date.toLocaleTimeString("en-GB");
   const show = () => {
@@ -353,7 +428,7 @@ function setUpLedger(out) {
         : el("p", { class: "empty" }, "No picture has been fetched from another computer.")),
       el("section", {}, el("h2", {}, "Your private brief"), el("p", {}, isEmpty(state.brief) ? "You have not written one." : `It is held in this browser${state.remember ? ", and kept after you close it" : " until you close the tab"}. It has not been sent.`), !isEmpty(state.brief) && ledger.entries.some(entry => entry.found.length) ? el("p", { class: "bad" }, "Part of it was typed into the chat and sent. See the messages above.") : ""),
     );
-    if (!isEmpty(state.brief) && ledger.entries.some(entry => leaks(entry.body, state.brief).length)) {
+    if (!isEmpty(state.brief) && ledger.entries.some(entry => leaks(entry.own, state.brief).length)) {
       out.lastChild.children[1].textContent = "It is held in this browser. The form was not sent, but something in a chat message matched it.";
     }
   };
@@ -443,8 +518,9 @@ function setUpPage() {
   markKept();
   refreshSound();
   setUpOptions();
+  $$("[data-knock]", main()).forEach(setUpKnock);
   $$("img", main()).forEach(image => image.addEventListener("error", () => image.classList.add("lost"), { once: true }));
-  const needs = $("[data-rooms], [data-viewing], [data-sift], [data-compare], [data-brief], [data-day], [data-kept], [data-ledger]", main());
+  const needs = $("[data-rooms], [data-viewing], [data-sift], [data-compare], [data-brief], [data-sides], [data-today], [data-day], [data-kept], [data-ledger]", main());
   ready = needs ? state.load().then(() => {
     const run = (selector, set) => { const node = $(selector, main()); if (node) return set(node); };
     rooms = run("[data-rooms]", setUpRooms) ?? null;
@@ -452,6 +528,8 @@ function setUpPage() {
     run("form[data-sift]", setUpSift);
     run("form[data-compare]", setUpCompare);
     run("[data-brief]", setUpBrief);
+    run("[data-sides]", setUpSides);
+    run("[data-today]", setUpToday);
     run("form[data-day]", setUpDay);
     run("[data-kept]", setUpKept);
     run("[data-ledger]", setUpLedger);

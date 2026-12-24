@@ -36,6 +36,12 @@
     {"text": "The state lease ends in 2031 and renewal goes to public bidding.", "source": "Title file", "date": "2026-10"},
     {"text": "The well tested high in iron. It is safe, and it stains the bath orange.", "source": "Water test", "date": "2026-05"}
   ],
+  "seasons": {
+    "winter": {"text":"After a storm the road is ploughed second, so nobody comes for a day. The hanging stove is fed every four hours.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The neighbour's cattle arrive in May. The wind drops for about a week and everyone remarks on it.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The hay is cut and the evenings are long. It is light enough to read on the porch until after nine.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The cattle leave in October. Then it is grouse, wind and the small string of lights.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Big Timber sits where the Boulder River meets the Yellowstone. It has a grocery, a newspaper and a hotel with a proper bar. The Crazy Mountains stand to the north-west. They are sacred to the Apsáalooke, whose young people went there to fast, and some still do.",
   "traits": {
     "garden": true,

@@ -37,6 +37,12 @@
     {"text": "Bison sometimes stand on the drive. You wait.", "source": "Owner's statement", "date": "2026-08"},
     {"text": "Wind crosses the flat with nothing to stop it, and it drifts the drive shut several times each winter.", "source": "Owner's statement", "date": "2026-08"}
   ],
+  "seasons": {
+    "winter": {"text":"The spring creek does not freeze, so the ducks stay. The drive drifts shut several times and has to be opened with the loader.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The snow leaves the flat in April, some weeks before it leaves the mountains. The yearlings arrive at the end of May.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"Clouds build over the range by two in the afternoon. The storm usually reaches the porch at about five.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The elk come down on to the flat. You can hear them from bed in September with the window open.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Jackson has galleries, a good hospital and more jets than you expect. The national park begins across the river. The Shoshone name for the highest peaks is Teewinot, many pinnacles, and Shoshone people summered in this valley for thousands of years.",
   "traits": {
     "garden": true,

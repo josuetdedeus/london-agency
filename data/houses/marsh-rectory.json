@@ -29,6 +29,12 @@
     {"text": "The wind is a presence. The north rooms need their shutters closed from November.", "source": "Owner's statement", "date": "2026-08"},
     {"text": "In August the coast road is slow and the village is full. In January several shops close.", "source": "Agency visit", "date": "2026-10"}
   ],
+  "seasons": {
+    "winter": {"text":"The geese go inland at first light and come back at dusk. The north shutters are kept closed.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"Blossom comes about ten days later here than in the next village. The walled garden is warm by April, if you sit down.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"Samphire is cut on the marsh from June. In August people here do their shopping before nine.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The first geese arrive in the third week of September. You hear them before you see them.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Creeks, saltmarsh and very large skies. Burnham Market has a green, a fishmonger and a bakery. King's Lynn is the nearest railway town, and the line runs to London.",
   "traits": {
     "garden": true,

@@ -28,6 +28,12 @@
     {"text": "The Underground runs beneath the street. You can feel it in the kitchen, late, when the house is still.", "source": "Agency visit", "date": "2026-09"},
     {"text": "Museum crowds fill the pavements in school holidays.", "source": "Agency visit", "date": "2026-09"}
   ],
+  "seasons": {
+    "winter": {"text":"All four fires are laid. By January the library smells of wood smoke, paper and orange peel.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The plane trees in the square come into leaf late, in the first half of May. Until then you can see right across.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The blinds in the library stay down in the afternoon to protect the bindings. The terrace catches the sun until five.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The museums are quiet for three weeks in September. It is the best time to live on this street.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Three great museums stand within ten minutes' walk, which is a good thing in January and a mixed one in August. The square has plane trees, a gravel path and a rule about ball games. The French bakery opens at seven.",
   "traits": {
     "garden": true,

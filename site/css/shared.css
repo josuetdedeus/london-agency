@@ -74,7 +74,7 @@ th { font-weight: inherit; }
 .form-note { font-size: var(--small); max-width: 60ch; }
 .form-status:empty { display: none; }
 .bad { color: var(--ember); }
-.act { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px; background: var(--ink); color: var(--ground); text-decoration: none; justify-self: start; transition: background 0.4s, color 0.4s; }
+.act { text-align: center; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px; background: var(--ink); color: var(--ground); text-decoration: none; justify-self: start; transition: background 0.4s, color 0.4s; }
 .act:hover { background: var(--moss); color: var(--ground); }
 .plain { min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: var(--rule-strong); }
 .plain:hover { text-decoration-color: currentColor; }
@@ -246,3 +246,21 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 .plan-figure { container-type: inline-size; }
 @container (max-width: 480px) { .plan-area { display: none; } }
 @media (min-width: 1100px) { .plans.slim { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: 18px; } }
+
+/* The two sides of a private brief */
+.side h3 { font-size: 1em; }
+.side textarea { resize: none; }
+.hears { list-style: none; padding: 0; margin: 0; }
+.hears em { font-style: inherit; }
+.hears strong { display: block; font-weight: inherit; }
+.side pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; max-height: 320px; overflow: auto; }
+.side-acts, .cover-acts, .opener-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.knock pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; max-height: 60vh; overflow: auto; padding: 18px; margin-top: 14px; }
+.knock-call { font: 14px/1.6 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.knock [aria-current="true"] { color: var(--ember); }
+
+/* Four seasons from the house diary. The current one comes first. */
+.year { list-style: none; padding: 0; margin: 0; display: grid; }
+[data-season="winter"] [data-when="winter"], [data-season="spring"] [data-when="spring"], [data-season="summer"] [data-when="summer"], [data-season="autumn"] [data-when="autumn"] { order: -1; }
+.today a { text-decoration: none; display: grid; gap: 14px; }
+.today a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }

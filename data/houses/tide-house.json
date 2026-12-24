@@ -28,6 +28,12 @@
     {"text": "The cellar took in 20 centimetres of water in 2018, before the sump was fitted.", "source": "Owner's statement", "date": "2026-08"},
     {"text": "The ivy on the street side is damaging the brick and needs to come down slowly.", "source": "Agency visit", "date": "2026-08"}
   ],
+  "seasons": {
+    "winter": {"text":"The highest tides are after the new year. The water comes to within a few feet of the terrace and then thinks better of it.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The swans build on an old barge upstream. The steps to the foreshore are scrubbed in April.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The light comes off the river and moves about on the bedroom ceiling. On Fridays you also get the songs.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"Fog holds on the river until mid-morning. The boats sound close and cannot be seen.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Rotherhithe has a church, a film archive, two pubs with river terraces and long stretches where nothing happens. The Overground goes to Shoreditch in ten minutes. A path follows the river east past old wharves for several miles.",
   "traits": {
     "garden": false,

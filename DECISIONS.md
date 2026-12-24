@@ -31,3 +31,9 @@ Made without the owner, who was asleep. Each can be undone.
 **The site is plain files.** Pages are built ahead of time and committed, so nobody needs to build anything to look.
 
 **A dark site that prints.** Each house page has a print layout on white.
+
+**The assistant hears the same facts about a house whatever the visitor ticked.** The first version gave reasons, and the reasons gave the visitor away. A test holds the new rule.
+
+**Each house has its own order of pictures and one drawing** made from a single exact fact in its record, so twenty pages do not read as one.
+
+**The seasons come from a made-up house diary.** The page shows the season the visitor is in. The home pages change their note each day.

@@ -28,6 +28,12 @@
     {"text": "A public footpath crosses the pightle and passes 40 metres from the kitchen.", "source": "Definitive map", "date": "2026-05"},
     {"text": "Harvest is loud, dusty and ends at midnight for about ten days in August.", "source": "Owner's statement", "date": "2026-06"}
   ],
+  "seasons": {
+    "winter": {"text":"Two of the fires are lit every day. The dairy is cold in every month and colder in this one.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The pightle is full of cowslips in April. The footpath is muddy and people walk round the edge.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"Barley comes in over about ten days in August. The windows are kept shut until it is done.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The logs are brought in from the wood, and the basket by the hall fire is filled once a day from October.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Lavenham leans in every direction and is proud of it. It has a guildhall, a big wool church and a butcher worth the queue. Bury St Edmunds has the hospital and the market. The London train leaves from Marks Tey, forty minutes away by car.",
   "traits": {
     "garden": true,

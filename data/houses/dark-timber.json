@@ -37,6 +37,12 @@
     {"text": "Winter sun leaves the main room at half past two.", "source": "Agency visit", "date": "2026-08"},
     {"text": "Bears come through in autumn. Rubbish is locked up and the dogs come in at dusk.", "source": "Owner's statement", "date": "2026-07"}
   ],
+  "seasons": {
+    "winter": {"text":"The sun leaves the main room at half past two. The lamps are lit by three.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"Snow comes off the roof in one piece, usually at breakfast. The meadow shows green by the second week of May.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The house stays cool until about four in the afternoon. The deer lie in its shade.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"Elk call in the woods from the middle of September. It carries through a closed window.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Big Sky is a ski town that has grown quickly, with good food and slow traffic on Saturdays. The Gallatin River is ten minutes down the hill. This was travelled and hunted by many nations, among them the Apsáalooke, Shoshone and Salish, long before it had a road.",
   "traits": {
     "garden": false,

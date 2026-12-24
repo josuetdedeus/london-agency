@@ -37,6 +37,12 @@
     {"text": "Lodgepole pine burns. The camp was evacuated for six days in 2021. A sprinkler line now runs round the lodge.", "source": "Owner's statement", "date": "2026-07"},
     {"text": "Bears are resident. Garbage is locked up and the grill comes indoors.", "source": "Agency visit", "date": "2026-08"}
   ],
+  "seasons": {
+    "winter": {"text":"You leave the car at the end of the ploughed road and come in by snowmobile. The lake carries weight by January.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The road opens around the middle of April and is mud until May. The ice goes off the lake in a single night, with a noise like furniture.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The boats go in. The osprey takes more fish than the guests do.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The swans gather at the mouth of Otter Creek. The boathouse is shut and the wood is stacked by the end of October.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "The west gate of the park is the nearest landmark, and the town exists because of it. It is loud in July and nearly silent in November. The National Park Service recognises 27 tribes with ties to Yellowstone. Their trails cross this country and are older than any road here.",
   "traits": {
     "garden": false,

@@ -76,7 +76,7 @@ export class Agency {
   }
 
   search(filters = {}) {
-    const { office, region, minBedrooms, minAcres, maxPrice, minPrice, currency = "GBP" } = filters;
+    const { office, region, minBedrooms, minAcres, maxPrice, minPrice, room, currency = "GBP" } = filters;
     if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
       return refuse("The lowest price is above the highest price.", "minPrice");
     }
@@ -86,10 +86,11 @@ export class Agency {
       && (!region || house.region === region)
       && (minBedrooms === undefined || measure(house).bedrooms >= minBedrooms)
       && (minAcres === undefined || (house.acres ?? 0) >= minAcres)
+      && (!room || roomsOf(house).some(item => item.name.toLowerCase().includes(room.trim().toLowerCase())))
       && (maxPrice === undefined || inPounds(house.price) <= pounds(maxPrice))
       && (minPrice === undefined || inPounds(house.price) >= pounds(minPrice))
       && ["garden", "quiet", "study", "parking", "land", "stepFree", "modern", "water", "stock"].every(key => !filters[key] || house.traits[key])
-      && ["listed", "attached", "needsWork", "remote", "winterRoad", "predators"].every(key => filters[key] !== false || !house.traits[key]));
+      && ["listed", "attached", "needsWork", "remote", "winterRoad", "predators"].every(key => filters[key] === undefined || Boolean(house.traits[key]) === filters[key]));
     return { ok: true, count: houses.length, houses: houses.map(house => this.entry(house)) };
   }
 
@@ -110,6 +111,7 @@ export class Agency {
       worthKnowing: house.worth.map(({ text, source, date }) => ({ text, source, date })),
       rooms: roomsOf(house).filter(room => !["stair", "void"].includes(room.kind)).map(room => ({ id: room.id, name: room.name, floor: room.level, size: roomSize(room, imperial), note: room.note })),
       neighbourhood: house.neighbourhood,
+      throughTheYear: Object.entries(house.seasons ?? {}).map(([season, { text, source, date }]) => ({ season, text, source, date })),
       ifNotHere: `${SILENT}. Offer to ask at the viewing.`,
     };
   }

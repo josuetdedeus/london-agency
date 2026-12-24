@@ -30,6 +30,12 @@
     {"text": "A public footpath crosses the lower field, about 200 metres from the house. Walkers use it most weekends.", "source": "Title file", "date": "2026-06"},
     {"text": "Mobile signal is poor inside the walls, which are up to 90 centimetres thick.", "source": "Agency visit", "date": "2026-09"}
   ],
+  "seasons": {
+    "winter": {"text":"Six rooms are heated and the rest are shut. The frost on the railings lasts until eleven.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The orchard flowers in the last days of April. The hall fire goes out in the middle of May.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The hall is the coolest room in the house. The dogs find it before the guests do.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"Apples are stored on the dairy floor, near the boiler, and the whole wing smells of them.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "The village has a church, a green and a pub that takes its food seriously. Burford is the nearest town, with a steep high street of old stone shops. Oxford is the nearest city and has the trains.",
   "traits": {
     "garden": true,

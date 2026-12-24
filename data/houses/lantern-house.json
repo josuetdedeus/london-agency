@@ -28,6 +28,12 @@
     {"text": "Listed building consent is needed for most changes, including the windows, which are single glazed.", "source": "Owner's papers", "date": "2026-08"},
     {"text": "Schools at both ends of the road fill it with cars at half past eight and again at half past three.", "source": "Owner's statement", "date": "2026-08"}
   ],
+  "seasons": {
+    "winter": {"text":"The stove is lit all day. The studio is best between eleven and two, when there is enough light to paint by.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The magnolia over the wall belongs to next door and flowers mostly on this side. The bowl is taken off the landing in May.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The garden falls away to the west, so the light stays on the lawn until nearly nine.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The stove is lit again in the first week of October. The bowl goes back under the lantern.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Hampstead goes uphill in every direction. The Heath is ten minutes away on foot, with swimming ponds that stay open in winter. There is a bookshop, a butcher and a cinema in an old drill hall.",
   "traits": {
     "garden": true,

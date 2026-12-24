@@ -36,6 +36,12 @@
     {"text": "A lodge this size needs a full-time caretaker. The present one has been here for eleven years and would like to stay.", "source": "Owner's statement", "date": "2026-11"},
     {"text": "Snow sliding off the north roof has bent the porch rail three times.", "source": "Owner's statement", "date": "2026-11"}
   ],
+  "seasons": {
+    "winter": {"text":"The caretaker has the last mile ploughed by eight. The great room uses about a cord of wood a week.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The north roof lets go of its snow all through March. Nobody walks on that side.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The meadow is cut once, in July. The horses are out all night.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The first snow that stays is usually in October. The wood for the year is already split.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "The Gallatin River runs beside the road the whole way, green and quick. Big Sky has the skiing and the groceries. Bozeman has everything else. Apsáalooke, Shoshone, Salish and other peoples travelled and hunted this canyon long before the road, and many still return to it.",
   "traits": {
     "garden": false,

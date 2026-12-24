@@ -74,7 +74,7 @@ const pools = Object.fromEntries(Object.entries(library).filter(([, item]) => !i
 // may run. connect-src stays open to https because visitors choose their own AI provider.
 const CSP = [
   "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://images.unsplash.com",
-  "connect-src 'self' https: http://localhost:* http://127.0.0.1:*", "worker-src 'self' blob:", "frame-src 'none'", "object-src 'none'",
+  "connect-src 'self' https: http://localhost:* http://127.0.0.1:*", "worker-src 'self' blob:", "frame-src 'self'", "object-src 'none'",
   "base-uri 'self'", "form-action 'self'", "require-trusted-types-for 'script'", "trusted-types agentify-website",
 ].join("; ");
 
@@ -156,6 +156,7 @@ const PAGES = [
   ["day/", "day", "A day of viewings", "Put up to three houses into a sensible day."],
   ["kept/", "kept", "Kept houses", "The houses you have kept in this browser."],
   ["left/", "left", "What has left this page", "Every request this page has made to another computer, and what was in it."],
+  ["agents/", "agents", "For other assistants", "The three questions another site's assistant may put to these houses, to try here."],
   ["colophon/", "colophon", "Colophon and credits", "How the site is made, and who took the photographs."],
 ];
 for (const [take, other] of TAKES) {

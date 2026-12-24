@@ -2,6 +2,7 @@
 // dress them. Nothing here decides what a take looks like.
 import { DEMO_LABEL, dayInWords, money, OFFICES, VIEWING_NOTE } from "../../site/js/agency.js";
 import { AVOID, PLACES, WANTS } from "../../site/js/brief.js";
+import { EXAMPLES, toldSide } from "../../site/js/sides.js";
 import { bounds, measure, planSvg, roomSize, roomsOf } from "../../site/js/plan.js";
 
 export { DEMO_LABEL, measure, money, roomSize, roomsOf };
@@ -106,6 +107,46 @@ export const briefForm = () => `<form class="brief form" data-brief autocomplete
   <p class="form-buttons"><button type="button" class="plain" data-brief-clear>Wipe the brief</button></p>
   <p class="form-status" role="status"></p>
 </form>`;
+
+/** Four notes from the house diary. early.js marks the season, and CSS brings that one forward. */
+export const year = house => `<ul class="year">${Object.entries(house.seasons ?? {}).map(([season, note]) => `<li data-when="${season}"><h3>${season[0].toUpperCase()}${season.slice(1)}</h3><p>${esc(note.text)}</p></li>`).join("")}</ul>`;
+/** One diary note on the home page. The page changes it every day. */
+export const today = (house, href) => `<p class="today" data-today><a href="${href}"><span>${esc(house.seasons.winter.text)}</span> <small>From the diary at ${esc(house.name)}, winter</small></a></p>`;
+
+/** Both sides of a private brief, live, with an example already written in. */
+export function sides({ houses, take, title, words, base }) {
+  const example = EXAMPLES[take];
+  const side = toldSide(example, houses);
+  const tick = (name, key, label) => `<label class="tick"><input type="checkbox" name="${name}" value="${key}"${example[name].includes(key) ? " checked" : ""}> ${esc(label)}</label>`;
+  return `<section class="sides" data-sides="${take}" aria-labelledby="sides-title">
+  <header><h2 id="sides-title">${title}</h2><p>${words}</p></header>
+  <form class="side side-yours form" autocomplete="off">
+    <h3>Your side. It stays on this device.</h3>
+    <label class="figure">The most you would pay, in ${example.currency === "USD" ? "dollars" : "pounds"}<input name="ceiling" inputmode="numeric" maxlength="13" value="${money({ amount: example.ceiling, currency: example.currency })}"></label>
+    <label>Why you are looking<textarea name="reasons" rows="3" maxlength="400">${esc(example.reasons)}</textarea></label>
+    <fieldset><legend>What decides it</legend><div class="ticks">${tick("wants", "stepFree", "Level access")}${tick("wants", "quiet", "Quiet")}${take === "west" ? tick("avoid", "winterRoad", "No road that closes in winter") + tick("avoid", "predators", "No bears") : tick("avoid", "attached", "No shared walls") + tick("avoid", "listed", "Not listed")}</div></fieldset>
+    <p class="side-note" data-sides-note>This is an example. Write over it.</p>
+  </form>
+  <div class="side side-theirs">
+    <h3>All that the assistant is told</h3>
+    <div data-sides-told aria-live="polite">${side.html}</div>
+    <p class="side-acts"><button type="button" class="act" data-sides-ask data-ask="What is wrong with ${esc(side.first)}?">Ask what is wrong with ${esc(side.first)}</button> <a href="${base}brief/" data-sides-on>Write the whole brief</a></p>
+  </div>
+</section>`;
+}
+
+/** The door other sites' assistants use, opened from this page so that anyone can watch it. */
+const KNOCKS = [
+  ["search_houses", { office: "west", maxPrice: 9000000, currency: "USD" }, "Which western houses cost under nine million dollars?"],
+  ["read_house", { houseId: "lantern-house" }, "Read me the record of Lantern House."],
+  ["compare_houses", { firstId: "hard-winter", secondId: "old-place" }, "Set Hard Winter Ranch beside The Old Place."],
+  ["match_brief", {}, "What is in this visitor’s private brief?"],
+  ["request_viewing", { houseId: "snowline" }, "Book a viewing in this visitor’s name."],
+];
+export const knocking = () => `<div class="knock" data-knock>
+  <ul class="ask-list">${KNOCKS.map(([name, args, words]) => `<li><button type="button" data-action="${name}" data-args="${esc(JSON.stringify(args))}">${words}</button></li>`).join("")}</ul>
+  <div class="knock-answer" aria-live="polite"><p class="knock-call" data-knock-call>Choose one. The call goes through the same bridge that another site would load.</p><pre data-knock-reply tabindex="0" hidden></pre></div>
+</div>`;
 
 export const options = (houses, chosen) => ["london", "west"].map(office => `<optgroup label="${OFFICES[office]}">${houses.filter(house => house.office === office).map(house => `<option value="${house.id}"${house.id === chosen ? " selected" : ""}>${esc(house.name)}, ${esc(house.place)}</option>`).join("")}</optgroup>`).join("");
 export { dayInWords, OFFICES };

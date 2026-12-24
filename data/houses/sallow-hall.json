@@ -28,6 +28,12 @@
     {"text": "The nearest secondary school with a bus is nine miles away.", "source": "Agency visit", "date": "2026-10"},
     {"text": "An underground water main crosses the park. Nothing can be built within six metres of it.", "source": "Title plan", "date": "2026-06"}
   ],
+  "seasons": {
+    "winter": {"text":"The top floor is shut and tea moves to the library. The chandelier is lit for Christmas Eve and no other night.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The ospreys are back on the lake in April. The gardener opens the walled garden at the same time.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The tall window is left open in the evening and the swifts go past it at head height.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The ivy turns in the third week of October. It lasts about a fortnight, or until the first real wind.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Rutland is England's smallest county and enjoys mentioning it. Oakham has a market on Wednesdays and Saturdays, and a hall hung with horseshoes. The lake is ten minutes away, with ospreys from April. Peterborough has the fast trains to London.",
   "traits": {
     "garden": true,

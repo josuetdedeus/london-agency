@@ -37,6 +37,12 @@
     {"text": "Wind closes the highway to Livingston for a few hours at a time most winters. Drifts can shut the ranch road for two days.", "source": "Owner's statement", "date": "2026-06"},
     {"text": "The timber above the house has not been thinned since 1998. The wildfire insurer has asked for a cleared strip by 2027.", "source": "Insurance letter", "date": "2026-02"}
   ],
+  "seasons": {
+    "winter": {"text":"The cattle are fed hay every morning, whatever the date is. It takes two people about three hours.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"Calving starts in March and nobody sleeps much. The creek is highest at the end of May.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"Hay is cut in July, on 410 acres. The dust settles on the saddles, the porch and the butter.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The herd comes down from the forest in October. There is often snow on their backs.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "The Absarokas stand to the east and the Yellowstone River runs down the middle. Livingston has a rail yard, good bookshops and a hardware store that opens at seven. This valley is homeland of the Apsáalooke, the Crow people, whose nation is east of here today.",
   "traits": {
     "garden": true,

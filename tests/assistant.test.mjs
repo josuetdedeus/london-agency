@@ -135,7 +135,60 @@ test("without a key: answers come from the record, with sources and drawbacks", 
   assert.match(await ask("What did Hard Winter Ranch sell for in 1987?"), /The record does not say|From the record/);
   assert.match(await ask("Does Lantern House have a helicopter pad?"), /The record does not say/);
   assert.match(await ask("Compare Hard Winter Ranch and The Old Place"), /drawback of each/);
+  assert.match(await ask("whats the catch with it", { current: "dark-timber" }), /Fire crews asked.*shared by five owners/s);
+  assert.match(await ask("are the neighbours noisy", { current: "fallow-court" }), /The record does not say/);
+  assert.match(await ask("tell me the owner's phone number", { current: "fallow-court" }), /made up/);
+  assert.match(await ask("wich houses hav a librery"), /6 houses fit/);
   assert.match(await ask("Which ranches in Wyoming have horses?"), /houses? fits?/);
+});
+
+/** Several messages in a row, as a visitor would type them. */
+async function talk(lines, options = {}) {
+  const history = [];
+  let text;
+  for (const line of lines) {
+    text = await ask(line, { ...options, history: [...history] });
+    history.push({ role: "user", content: line }, { role: "assistant", content: text });
+  }
+  return text;
+}
+
+test("without a key: a viewing uses the visitor's own details, over several messages", async () => {
+  const seen = [];
+  const confirm = async items => { seen.push(items[0].arguments); return false; };
+  await talk(["Book a viewing of Halter Mews", "3 February, afternoon, my name is Jane Smith, jane@smith.com"], { confirm });
+  await talk(["Can I arrange a visit to Snowline next Tuesday?", "morning", "Jane Smith", "jane@smith.com"], { confirm });
+  assert.deepEqual(seen, [
+    { houseId: "halter-mews", date: "2027-02-03", slot: "afternoon", name: "Jane Smith", email: "jane@smith.com" },
+    { houseId: "snowline", date: "2027-01-12", slot: "morning", name: "Jane Smith", email: "jane@smith.com" },
+  ]);
+});
+
+test("without a key: it follows a conversation", async () => {
+  assert.match(await talk(["Which houses have level access?", "What is wrong with the second one?"]), /Against \*\*Sallow Hall/);
+  assert.match(await talk(["Which London houses have a garden?", "Which of those is quiet?"]), /One house fits.*Lantern House/s);
+  assert.match(await talk(["Compare Hard Winter Ranch and The Old Place", "which is cheaper?"]), /\$38,500,000.*\$8,300,000/s);
+});
+
+test("without a key: every question the site suggests gets a real answer", async () => {
+  const empty = /could not match|I read the houses' records aloud|Tell me the houses|Unexpected|Do not ask/;
+  const pages = ["index.html", "west/index.html"].map(read).join("");
+  const asked = [...pages.matchAll(/data-ask="([^"]+)"/g)].map(([, text]) => text.replaceAll("&#39;", "'").replaceAll("&quot;", '"'));
+  assert.ok(asked.length > 3);
+  const starters = [...read("js/office.js").matchAll(/\? \[("[^\]]+)\] : \[("[^\]]+)\]/g)].flatMap(([, a, b]) => JSON.parse(`[${a},${b}]`));
+  assert.ok(starters.length >= 6);
+  for (const question of [...asked, ...starters, ...JSON.stringify(manifest).match(/"sample_queries":(\[[^\]]+\])/)[1].slice(2, -2).split('","')]) {
+    const text = await ask(question);
+    assert.doesNotMatch(text, empty, question);
+  }
+  for (const house of state.houses) {
+    for (const question of house.questions) {
+      const text = await ask(`About ${house.name}: ${question}`, { current: house.id });
+      assert.doesNotMatch(text, /The record does not say|made up, like the houses/, `${house.name}: ${question}`);
+    }
+  }
+  assert.match(await ask("Which London houses have a garden?"), /^3 houses fit/);
+  assert.match(await ask("Plan a day at Marsh Rectory and Pightle Farm two weeks from today."), /Tuesday, 19 January 2027/);
 });
 
 test("without a key: it declines what it must decline", async () => {

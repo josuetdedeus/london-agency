@@ -6,8 +6,28 @@ export class Ledger extends EventTarget {
   constructor(brief) {
     super();
     this.brief = brief;
-    this.entries = [];
-    this.images = new Map();
+    const before = Ledger.stored();
+    this.entries = before.entries.map(entry => ({ ...entry, at: new Date(entry.at) }));
+    this.images = new Map(before.images);
+    this.addEventListener("change", () => this.store());
+  }
+
+  /** The record lasts as long as the tab, through reloads. It never leaves the browser. */
+  static stored() {
+    try {
+      const { entries, images } = JSON.parse(sessionStorage.getItem("left-record"));
+      return { entries, images };
+    } catch {
+      return { entries: [], images: [] };
+    }
+  }
+
+  store() {
+    try {
+      sessionStorage.setItem("left-record", JSON.stringify({ entries: this.entries.slice(-60), images: [...this.images] }));
+    } catch {
+      // A full or blocked store: the record then lasts until the page is reloaded.
+    }
   }
 
   watch() {
@@ -34,7 +54,7 @@ export class Ledger extends EventTarget {
       return;
     }
     const body = typeof options.body === "string" ? options.body : "";
-    this.entries.push({ at: new Date(), host: url.host, url: url.origin + url.pathname, body, sent: Ledger.sent(body), found: Ledger.found(body, this.brief()) });
+    this.entries.push({ at: new Date(), host: url.host, url: url.origin + url.pathname, own: Ledger.own(body).slice(0, 20000), sent: Ledger.sent(body), found: Ledger.found(body, this.brief()) });
     this.dispatchEvent(new Event("change"));
   }
 
@@ -43,13 +63,17 @@ export class Ledger extends EventTarget {
    * cost exactly what the visitor could spend, so a figure counts only outside the records.
    */
   static found(body, brief) {
-    let rest = body;
-    try {
-      rest = JSON.parse(body).messages.filter(message => message.role !== "tool").map(message => message.content ?? "").join("\n");
-    } catch {
-      // Something other than a model request. Search all of it.
-    }
+    const rest = Ledger.own(body);
     return [...new Set([...leaks(rest, brief), ...leaks(body, { ...brief, ceiling: null })])];
+  }
+
+  /** A request without the lines read from the houses' records. */
+  static own(body) {
+    try {
+      return JSON.parse(body).messages.filter(message => message.role !== "tool").map(message => message.content ?? "").join("\n");
+    } catch {
+      return body;
+    }
   }
 
   /** The newest things in a model request, in order, without the standing instructions. */

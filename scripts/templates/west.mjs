@@ -1,6 +1,6 @@
 // Take two, The High Country: large quiet photographs, blunt type beside very small type,
 // and an elevation line along the foot of each house that is also its navigation.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isPale, isWest, keyFacts, mark, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isPale, isWest, keyFacts, knocking, mark, money, options, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { figure } from "./figures.mjs";
 
 export const id = "west";
@@ -30,7 +30,7 @@ ${twin ? `<nav class="switch" aria-label="Office"><a href="${twin}" data-take="l
   <p class="foot-word" aria-hidden="true" data-word="${site.name}"></p>
   <div class="foot-cols">
     <p>A droveway is a wide road for moving cattle. Ours runs from the Yellowstone country to London.</p>
-    <nav aria-label="Foot of page"><ul><li>${link("/west/houses/", "All twenty houses")}</li><li>${link("/west/brief/", "Private brief")}</li><li>${link("/west/compare/", "Compare two")}</li><li>${link("/west/day/", "Plan a day")}</li></ul><ul><li>${link("/west/kept/", "Kept")}</li><li>${link("/west/left/", "What has left this page")}</li><li>${link("/west/colophon/", "Credits")}</li><li><button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button></li></ul></nav>
+    <nav aria-label="Foot of page"><ul><li>${link("/west/houses/", "All twenty houses")}</li><li>${link("/west/brief/", "Private brief")}</li><li>${link("/west/compare/", "Compare two")}</li><li>${link("/west/day/", "Plan a day")}</li></ul><ul><li>${link("/west/kept/", "Kept")}</li><li>${link("/west/left/", "What has left this page")}</li><li>${link("/west/agents/", "For other agents")}</li><li>${link("/west/colophon/", "Credits")}</li><li><button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button></li></ul></nav>
     <p>${site.name} is a demonstration. Nothing is for sale. We do not value land, lend money or give legal advice.</p>
   </div>
 </footer>`,
@@ -66,8 +66,11 @@ export function home({ houses, pools }) {
   <figure class="opener-photo">${img(opener, { ratio: 1.6, eager: true, sizes: "100vw" })}${poolCaption(opener, "First light.")}</figure>
   <h1 id="opener-title">The road ends.<br>The land goes on.</h1>
   <p class="tiny opener-note">Ten ranches, camps and houses in Montana and Wyoming. Ten more in England. ${DEMO_LABEL}. Every one is made up, and every drawback is written down.</p>
+  <p class="opener-acts"><a class="act" href="/west/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask about a house</button></p>
 </section>
+${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "What you could spend and why you want to go so far away stay on your side. The assistant gets the other, and nothing more." })}
 ${scene(hard, hard.photos[1], "low", 1.6)}
+${today(get("cottonwood"), "/west/houses/cottonwood/")}
 <section class="heights" aria-labelledby="heights-title"><header><h2 id="heights-title">Where they stand</h2><p class="tiny">Height above the sea, west to east. The higher it is, the longer the winter.</p></header>${ridge(houses)}</section>
 ${scene(dark, dark.photos[0], "tall", 1.6)}
 <section class="wild"><figure class="frame half">${img(pools["1711928932404"], { ratio: 1.5, sizes: "(max-width: 800px) 100vw, 62vw" })}${poolCaption(pools["1711928932404"], "A bison waits out the weather.")}</figure>
@@ -75,7 +78,6 @@ ${scene(dark, dark.photos[0], "tall", 1.6)}
 ${scene(snow, snow.photos[0], "low", 1.6)}
 <section class="winter" aria-labelledby="winter-title"><header><h2 id="winter-title">Getting in, in January</h2><p class="tiny">The first thing to ask about any house out here.</p></header>
 <table class="winter-table"><thead><tr><th scope="col">House</th><th scope="col">The road</th><th scope="col">Hospital</th></tr></thead><tbody>${houses.filter(isWest).sort((a, b) => feet(b) - feet(a)).map(house => `<tr><th scope="row"><a href="${url(house)}">${esc(house.name)}</a></th><td>${esc(fact(house, "winter"))}</td><td>${esc(short(house, "hospital"))}</td></tr>`).join("")}</tbody></table></section>
-<section class="brief-call" aria-labelledby="brief-title"><h2 id="brief-title">Tell the page. <span>We never see it.</span></h2><div><p>What you could spend. Why you want to go so far away. What would make you turn round. Write it in the private brief and this page weighs the houses against it on your own device.</p><p>The assistant is given the names that fit. Your figure and your reasons stay where you typed them.</p><p><a class="act" href="/west/brief/">Write a private brief</a></p></div></section>
 ${scene(small, small.photos[0], "tall", 1.5)}
 <section class="far" aria-labelledby="far-title"><header><h2 id="far-title">The other end of the road</h2><p class="tiny">Ten houses in London and the English country.</p></header><ul class="far-list">${houses.filter(house => !isWest(house)).map(house => `<li><a href="${url(house)}"><span>${esc(house.name)}</span><small>${esc(house.place)}</small></a></li>`).join("")}</ul></section>`;
 }
@@ -134,6 +136,7 @@ export function house({ house, houses, next }) {
 <details class="all-facts"><summary>Everything on record, with sources</summary>${factTable(house)}</details></section>
 <section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "The house in timber"}</h2>${rooms(house)}</section>
 <section class="hard" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">What is hard about it</h2><p class="tiny">Worth knowing before you book a flight.</p></header>${worth(house)}</section>
+<section class="diary" id="year" aria-labelledby="year-title"><h2 id="year-title">From the house diary</h2>${year(house)}</section>
 <section class="near" id="near" aria-labelledby="near-title"><h2 id="near-title">Nearby</h2><div><p>${esc(house.neighbourhood)}</p>${far.length ? dl(far.map(([label, key]) => [label, fact(house, key)]), "miles") : ""}</div></section>
 <section class="asking" aria-labelledby="ask-title"><h2 id="ask-title">Ask about it</h2>${askList(house)}</section>
 <section class="visit" id="view" aria-labelledby="view-title"><header><h2 id="view-title">Go and see it</h2><p class="tiny">${PHOTO_NOTE}</p></header>${viewingForm(house)}</section>
@@ -172,11 +175,14 @@ export const day = ({ houses }) => `<header class="page-head"><h1>Plan a day</h1
 
 export const kept = () => `<header class="page-head"><h1>Kept</h1><p class="tiny">In this browser only. Print the page and it becomes a small book.</p></header><div class="kept" data-kept aria-live="polite"><noscript>This page needs JavaScript to remember houses.</noscript></div>`;
 
-export const left = () => `<header class="page-head"><h1>What has left this page</h1><p class="tiny">Every request this page has made to another computer since you arrived, and what was in it.</p></header><div class="ledger" data-ledger aria-live="polite"></div>
-<section class="how" aria-labelledby="how-title"><h2 id="how-title">How this is kept true</h2><div><p>The page watches its own network calls and writes each one down here before it goes. It then searches the text for your ceiling and your reasons, and tells you if it finds them.</p><p>Without a key, the assistant reads the records on your own device and sends nothing. If you add your own AI key, your chat messages and the public records it reads go to the provider you chose. Nothing goes to us, because there is no server.</p><p>One thing can still be inferred. If the assistant is told that three houses fit your brief, a careful reader could guess something about it. The names are the only clue it gets.</p></div></section>`;
+export const left = () => `<header class="page-head"><h1>What has left this page</h1><p class="tiny">Every request this page has made to another computer since you opened this tab, and what was in it.</p></header><div class="ledger" data-ledger aria-live="polite"></div>
+<section class="how" aria-labelledby="how-title"><h2 id="how-title">How this is kept true</h2><div><p>The page watches its own network calls and writes each one down here before it goes. It then searches the text for your ceiling and your reasons, and tells you if it finds them.</p><p>Without a key, the assistant reads the records on your own device and sends nothing. If you add your own AI key, your chat messages and the public records it reads go to the provider you chose. Nothing goes to us, because there is no server.</p><p>One thing can still be inferred. If the assistant is told that three houses fit your brief, a careful reader could guess something about it. The names and their order are the only clues it gets.</p></div></section>`;
+
+export const agents = () => `<header class="page-head"><h1>For other agents</h1><p class="tiny">Another site’s assistant may put questions to these houses. It can search them, read one record and compare two. Every fact it gets is already on the public pages.</p></header>${knocking()}
+<section class="how" aria-labelledby="door-title"><h2 id="door-title">What the gate lets through</h2><div><p>The last two are here because they fail. The private brief and the viewing request are never offered to another site.</p><p>An assistant elsewhere finds the gate through <a href="/agent-manifest.json">the manifest</a> and <a href="/agent-mcp.json">the list of actions</a>. The records it reads are a fresh copy, so it cannot see what a visitor has typed or kept.</p></div></section>`;
 
 export const colophon = ({ photos, site }) => `<header class="page-head"><h1>Credits</h1><p class="tiny">${site.name} is an entry for the Open Agentic Web Challenge. The agency, the houses and the records are invented.</p></header>
-<section class="how" aria-labelledby="made-title"><h2 id="made-title">How it is made</h2><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. They get the facts, the sources and the drawbacks, and nothing a visitor has typed.</p><p>The land in these records is Apsáalooke, Shoshone, Salish and other peoples’ country. We name them because it is true and because the records would be incomplete without it.</p><p data-options></p></div></section>
+<section class="how" aria-labelledby="made-title"><h2 id="made-title">How it is made</h2><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. <a href="/west/agents/">Try the questions they can ask.</a></p><p>The land in these records is Apsáalooke, Shoshone, Salish and other peoples’ country. We name them because it is true and because the records would be incomplete without it.</p><p data-options></p></div></section>
 <section class="how" aria-labelledby="credits-title"><h2 id="credits-title">Photographs</h2><div><p>All from Unsplash, under its free licence. They show other real homes and places, cropped but not altered.</p><ul class="credits">${photos.map(photo => `<li><a href="${photo.url}?w=1600&amp;q=75" rel="noopener">${esc(photo.alt)}</a> <span>${by(photo)}${photo.on ? `, ${esc(photo.on)}` : ""}</span></li>`).join("")}</ul></div></section>`;
 
 export const missing = () => `<header class="page-head missing"><h1>No road here</h1><p>The page you asked for does not exist, or has moved.</p><p><a class="act" href="/west/houses/">All twenty houses</a></p></header>`;

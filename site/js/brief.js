@@ -14,8 +14,9 @@ export const AVOID = {
   listed: "Listed building rules", attached: "Shared walls", needsWork: "Work to be done", remote: "Being remote",
   winterRoad: "A road that closes in winter", predators: "Wolves or bears nearby",
 };
-// Said only as a public fact about the house. Level access is held back, because it could
-// say something about the visitor's health.
+// Public facts about a house. The assistant gets all of them, whatever the visitor ticked,
+// so they say nothing about the brief. Level access is left out: with so few houses that
+// have it, naming it could hint at someone's health.
 const FACT = {
   garden: "has a garden", land: "has land", water: "has water on or beside it", quiet: "is quiet", study: "has a room to work in",
   parking: "has room for cars", old: "is an old house", modern: "is a modern house", stock: "carries working livestock",
@@ -26,8 +27,8 @@ const has = (house, want) => want === "old" ? house.built < 1920 : Boolean(house
 /** Clean whatever the form or the browser's store gives. */
 export function readBrief(raw = {}) {
   const number = value => {
-    const digits = Number(String(value ?? "").replace(/[^\d.]/g, ""));
-    return Number.isFinite(digits) && digits > 0 ? digits : null;
+    const [, digits, size] = String(value ?? "").toLowerCase().replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(m|k|thousand)?/) ?? [];
+    return Number(digits) > 0 && !String(value).trim().startsWith("-") ? Number(digits) * ({ m: 1e6, k: 1e3, thousand: 1e3 }[size] ?? 1) : null;
   };
   const list = (value, allowed) => (Array.isArray(value) ? value : []).filter(key => Object.hasOwn(allowed, key));
   const text = value => String(value ?? "").slice(0, 1200).trim();
@@ -71,7 +72,7 @@ export function weigh(brief, houses) {
 /** What the assistant is told: the houses that fit, and public facts about them. */
 export function told(brief, houses) {
   if (isEmpty(brief)) {
-    return { ok: false, reason: "There is no private brief yet. The visitor can write one on the Private Brief page. Do not ask for private figures in the chat." };
+    return { ok: false, reason: "There is no private brief yet. You can write one on the private brief page, where it stays in this browser.", note: "Do not ask for private figures in the chat." };
   }
   const fits = weigh(brief, houses).filter(item => !item.out).slice(0, 4);
   return {
@@ -80,7 +81,7 @@ export function told(brief, houses) {
       const house = houses.find(one => one.id === item.id);
       return {
         id: house.id, name: house.name, label: "Demo, not for sale", place: house.place,
-        because: item.met.map(want => `It ${FACT[want]}.`),
+        about: house.line, facts: Object.keys(FACT).filter(key => has(house, key)).map(key => `It ${FACT[key]}.`),
         drawback: house.worth[0].text,
       };
     }),
@@ -91,7 +92,8 @@ export function told(brief, houses) {
 }
 
 const MONEY = /(?:[£$€]\s?\d[\d,.]*\s?(?:k|m|bn|mil|million|thousand)?\b)|(?:\b\d[\d,.]*\s?(?:k|m|mil|million|thousand|grand)\b)|(?:\b\d{1,3}(?:,\d{3}){1,3}\b\s?(?:pounds|dollars|gbp|usd)?)|(?:\b\d+(?:\.\d+)?\s?(?:pounds|dollars|gbp|usd|quid)\b)|(?:\b\d{6,9}\b)/gi;
-const LIFE = /\b(?:my|our|his|her|their)\s+(?:budget|ceiling|limit|divorce|inheritance|salary|income|bonus|net worth|savings|trust|diagnosis|illness|separation)\b|\b(?:can|could|can't|cannot)\s+afford\b|\b(?:going|been) through (?:a |my )?divorce\b/gi;
+const WORDED = /\b(?:(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|half a|a couple of|several|few)[\s-]+(?:and a half[\s-]+)?(?:hundred[\s-]+)?(?:thousand|million|mil|billion))\b(?!\s+(?:acres|books|years|miles|feet|people|visitors))/gi;
+const LIFE = /\b(?:divorc\w*|redundan\w*|bankrupt\w*|laid off|terminal(?:ly)? ill\w*|cancer|pregnan\w*|widow\w*)\b|\b(?:my|our) (?:ex|late)[- ]?(?:wife|husband|partner)\b|\bmy (?:wife|husband|partner) (?:left|is leaving|died|has left)\b|\bwe (?:are|have) (?:separat\w+|split)\b|\b(?:my|our|his|her|their)\s+(?:budget|ceiling|limit|divorce|inheritance|salary|income|bonus|net worth|savings|trust|diagnosis|illness|separation)\b|\b(?:can|could|can't|cannot)\s+afford\b|\b(?:going|been) through (?:a |my )?divorce\b/gi;
 
 const digits = text => String(text).replace(/(\d)[,\s](?=\d{3}\b)/g, "$1");
 /** The ways a visitor or a model might write one figure. */
@@ -131,6 +133,6 @@ export function leaks(text, brief) {
 
 /** What in a chat message looks private, so the page can ask before it is sent. */
 export function looksPrivate(text, brief) {
-  const found = [...(String(text).match(MONEY) ?? []), ...(String(text).match(LIFE) ?? [])].map(part => part.trim());
+  const found = [...(String(text).match(MONEY) ?? []), ...(String(text).match(WORDED) ?? []), ...(String(text).match(LIFE) ?? [])].map(part => part.trim());
   return [...new Set([...found, ...leaks(text, brief)])];
 }

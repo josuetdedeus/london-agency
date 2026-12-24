@@ -36,6 +36,12 @@
     {"text": "A-frames give away headroom. Upstairs you can stand up in the middle two-thirds of each room.", "source": "Measured survey", "date": "2026-10"},
     {"text": "Phone signal stops at the gate. The internet comes by satellite.", "source": "Agency visit", "date": "2026-10"}
   ],
+  "seasons": {
+    "winter": {"text":"The neighbour ploughs the road when it is needed, which was nineteen times last winter. The owl sits on the garage.","source":"House diary","date":"2026-01"},
+    "spring": {"text":"The stream runs from March. The solar panels need sweeping until about the middle of April.","source":"House diary","date":"2026-04"},
+    "summer": {"text":"The roof sprinklers are tested in June. The stream is dry by August and the woods go very quiet.","source":"House diary","date":"2026-07"},
+    "autumn": {"text":"The larch and aspen turn among the pines at the end of September. The mountain highway closes in October.","source":"House diary","date":"2025-10"}
+  },
   "neighbourhood": "Red Lodge is an old coal town with a wide main street, good breakfasts and a ski hill. The Beartooth Highway starts here and closes from October to May. This is Apsáalooke country, and the Crow Nation's reservation lies an hour to the east.",
   "traits": {
     "garden": false,

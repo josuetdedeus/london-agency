@@ -28,6 +28,7 @@ test("a record carries sources, dates and drawbacks, and says what to do when si
     const record = agency.record(id);
     assert.equal(record.label, "Demo, not for sale");
     assert.ok(record.worthKnowing.length >= 3, id);
+    assert.deepEqual(record.throughTheYear.map(note => note.season), ["winter", "spring", "summer", "autumn"], id);
     for (const item of [...record.facts, ...record.worthKnowing]) {
       assert.ok(item.source && /^\d{4}-\d{2}$/.test(item.date), `${id}: ${JSON.stringify(item)}`);
     }
@@ -69,6 +70,16 @@ test("what the assistant is told holds no figure, reason, note or rejected house
   assert.equal(told(readBrief({}), houses).ok, false);
 });
 
+test("what is said about a house is the same whatever the visitor ticked", () => {
+  const plain = told(readBrief({ places: ["country"] }), houses).matches;
+  const picky = told(readBrief({ places: ["country"], wants: ["quiet", "old", "study"], reasons: "Nobody knows yet that we are going" }), houses).matches;
+  for (const match of picky) {
+    const same = plain.find(item => item.id === match.id);
+    if (same) assert.deepEqual(match, same);
+  }
+  assert.ok(picky.some(match => plain.some(item => item.id === match.id)));
+});
+
 test("the brief form survives broken and hostile input", () => {
   for (const raw of [undefined, {}, { ceiling: "NaN", places: "london", wants: ["__proto__", "constructor", "garden"], avoid: null }, { ceiling: -5, bedrooms: "lots" }]) {
     const clean = readBrief(raw);
@@ -80,10 +91,10 @@ test("the brief form survives broken and hostile input", () => {
 });
 
 test("private figures in a chat message are caught, and ordinary questions are not", () => {
-  for (const text of ["We can go to £4.2m", "my budget is tight", "up to 6 million dollars", "around 750k", "we could afford it", "after my divorce", "I have 3,500,000 pounds", "leaving after a long illness"]) {
+  for (const text of ["We can go to £4.2m", "my budget is tight", "up to 6 million dollars", "around 750k", "we could afford it", "after my divorce", "I have 3,500,000 pounds", "leaving after a long illness", "about two million to spend", "we are divorcing", "my wife left me", "one and a half million at most"]) {
     assert.ok(looksPrivate(text, brief).length, text);
   }
-  for (const text of ["Which houses have three bedrooms?", "Has The Tide House ever flooded?", "What happened in the 2021 fire?", "Is the road open in January 2027?", "Compare Hard Winter Ranch and The Old Place"]) {
+  for (const text of ["Which houses have three bedrooms?", "Has The Tide House ever flooded?", "What happened in the 2021 fire?", "Is the road open in January 2027?", "Compare Hard Winter Ranch and The Old Place", "Do the nine thousand books stay?"]) {
     assert.deepEqual(looksPrivate(text, brief), [], text);
   }
 });

@@ -4,9 +4,9 @@
 
 **2. Does it need a building manager, a surveyor or anyone else to reply?** No. Every answer comes from a record that ships with the site. When the record is silent, the assistant says "The record does not say" and offers to add the question to a viewing request. In this demonstration that request goes nowhere, and the page says so.
 
-**3. Are there invented partners?** No. No partner company is named and no discovery is staged. The site does share three public reads with any other site's assistant, through the official bridge. Those are real and can be tried. The manifest lists no partners, because there are none.
+**3. Are there invented partners?** No. No partner company is named and no discovery is staged. The site does share three public reads with any other site's assistant, through the official bridge. Anyone can try them on the page `/agents/`, which also shows two private actions being refused. The manifest lists no partners, because there are none.
 
-**4. Is it useful with no other agentic site in the world?** Yes. The agency gains first: buyers arrive already knowing the drawbacks, so fewer viewings are wasted. That is our reasoning and we have not measured it. The brief, the comparison, the day planner and the assistant all work on one computer with no network, apart from the photographs. The assistant also works without an AI key. In that mode it is a reader of records with a limited ear, and it handles less than a model does.
+**4. Is it useful with no other agentic site in the world?** Yes. The agency gains first: buyers arrive already knowing the drawbacks, so fewer viewings are wasted. That is our reasoning and we have not measured it. The brief, the comparison, the day planner and the assistant all work on one computer with no network, apart from the photographs. The assistant also works without an AI key. In that mode it is a reader of records with a limited ear. When it cannot follow a question it says so.
 
 **5. Where are the market numbers?** There are none. We make no claim about the size of a market, the time saved or the number of users. Every price, size and distance belongs to a house labelled "Demo, not for sale".
 
@@ -24,4 +24,4 @@
 
 - The conformance check passes, but no real AI model has been asked a question on this machine, because it has no key and no route to a provider. That needs one try by hand.
 - From the names that fit a brief, a careful reader could guess at a price range. The site says so.
-- The reader that works without a key can misunderstand an unusual question. It then says that the record does not say, which is safe and sometimes wrong.
+- The reader that works without a key can misunderstand an unusual question. It then says it did not follow, or answers from the nearest part of the record. The second is sometimes wrong.
