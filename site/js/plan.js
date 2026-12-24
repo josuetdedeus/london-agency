@@ -211,9 +211,11 @@ function settle(room, wide, tall, swings) {
   return best.at;
 }
 
-function label(room, imperial, size, swings) {
+function label(room, imperial, most, swings) {
+  const longest = Math.max(...room.name.split(" ").map(word => word.length));
+  const size = round(Math.min(most, Math.max(0.3, (room.size[0] * 0.86) / (longest * 0.56))));
   const words = room.name.split(" ");
-  const fit = Math.max(6, Math.floor(room.size[0] / (size * 0.5)));
+  const fit = Math.max(6, Math.floor((room.size[0] * 0.92) / (size * 0.55)));
   const lines = [];
   for (const word of words) {
     if (lines.length && `${lines.at(-1)} ${word}`.length <= fit) {
@@ -241,7 +243,7 @@ export function planSvg(house, level, { frame, imperial = false, interactive = f
   const pad = 1.1;
   const width = x1 - x0 + pad * 2;
   const height = y1 - y0 + pad * 2 + (scale ? 1.4 : 0);
-  const size = Math.max(0.42, Math.min(0.72, width / 46));
+  const size = Math.max(imperial ? 0.42 : 0.52, Math.min(0.72, width / 46));
   const out = [];
   const swings = [];
   for (const room of level.rooms) {
@@ -298,10 +300,11 @@ export function planSvg(house, level, { frame, imperial = false, interactive = f
   if (scale) {
     const y = y1 + pad + 0.5;
     const narrow = x1 - x0 < 14;
-    const unit = (imperial ? 0.3048 * 10 : 5) / (narrow ? 2 : 1);
+    const slim = x1 - x0 < 9;
+    const unit = slim && !imperial ? 1 : (imperial ? 0.3048 * 10 : 5) / (narrow ? 2 : 1);
     const count = 2;
     out.push(`<path class="plan-scale" d="M${x0} ${y}h${round(unit * count)}M${x0} ${y - 0.2}v.4M${round(x0 + unit)} ${y - 0.2}v.4M${round(x0 + unit * count)} ${y - 0.2}v.4"/>`);
-    out.push(`<text class="plan-size" text-anchor="start" style="text-anchor:start" x="${round(x0 + unit * count + 0.4)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">${imperial ? (narrow ? "10 ft" : "20 feet") : (narrow ? "5 m" : "10 metres")}</text>`);
+    out.push(`<text class="plan-size" text-anchor="start" style="text-anchor:start" x="${round(x0 + unit * count + 0.4)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">${imperial ? (narrow ? "10 ft" : "20 feet") : (slim ? "2 m" : narrow ? "5 m" : "10 metres")}</text>`);
     const nx = x1 - 0.5;
     out.push(`<g transform="translate(${round(nx)} ${round(y)}) rotate(${house.plan.north ?? 0})"><path class="plan-north" d="M0 .5V-.6M-.22 -.25L0 -.6L.22 -.25"/></g><text class="plan-size" x="${round(nx - 0.9)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">N</text>`);
   }

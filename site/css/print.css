@@ -35,6 +35,7 @@ img { display: block !important; width: 100% !important; height: auto !important
 
 /* Plans, rooms and the record. */
 .intro, .large, .near p { font-size: 13pt !important; line-height: 1.42 !important; }
+.pair, .rooms { display: block !important; }
 .plans { display: grid !important; grid-template-columns: 1fr 1fr; gap: 7mm; }
 .plan-figure { display: block !important; }
 .plan-figure:only-child { grid-column: 1 / -1; }

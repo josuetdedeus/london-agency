@@ -57,6 +57,7 @@ export function rooms(house, base) {
   const first = levels.findIndex(level => level.name.startsWith("Ground")) < 0 ? 0 : levels.findIndex(level => level.name.startsWith("Ground"));
   const imperial = isWest(house);
   return `<div class="rooms" data-rooms="${house.id}">
+  <div class="pair">
   <div class="stage">
     <div class="model" data-model="${house.id}"><img src="/stills/${house.id}.webp" width="1400" height="850" loading="lazy" decoding="async" alt="Timber model of ${esc(house.name)} and its land, lit at dusk."></div>
     <div class="room-card" data-room-card aria-live="polite" hidden></div>
@@ -71,8 +72,9 @@ export function rooms(house, base) {
     </div>
     <p class="stage-hint" data-model-hint>Drag to turn it. Open a floor, then choose a room.</p>
   </div>
-  <div class="plans">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}</figcaption></figure>`).join("")}</div>
   <div class="room-list">${levels.map(level => `<section><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button><p>${esc(room.note ?? "")}</p></li>`).join("")}</ul></section>`).join("")}</div>
+  </div>
+  <div class="plans${bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0] < 9 ? " slim" : ""}">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}</figcaption></figure>`).join("")}</div>
 </div>`;
 }
 

@@ -209,7 +209,8 @@
 .chapter > header { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); padding-bottom: clamp(34px, 4vw, 70px); align-items: end; }
 .chapter > header p { max-width: 34em; color: var(--dim); }
 .chapter.paper { margin-top: clamp(80px, 8vw, 140px); padding-bottom: clamp(80px, 9vw, 150px); }
-.rooms { display: grid; grid-template-columns: 8fr 4fr; column-gap: var(--gap); row-gap: 60px; align-items: start; }
+.rooms { display: grid; gap: 60px; }
+.pair { display: grid; grid-template-columns: 8fr 4fr; column-gap: var(--gap); row-gap: 60px; align-items: start; }
 .stage { grid-column: 1; margin-left: calc(var(--margin) * -1); }
 .stage-bar, .stage-hint { padding-left: var(--margin); }
 .stage .floors { flex-basis: 100%; }
@@ -217,7 +218,7 @@
 .room-list h3, .plan-figure figcaption { font-style: italic; color: var(--dim); font-size: 1em; padding: 0 0 8px; }
 .room-list section + section { padding-top: 34px; }
 .room-name { font-size: 1.12em; }
-.plans { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); align-items: end; gap: 60px var(--gap); border-top: 1px solid var(--rule); padding-top: 44px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); align-items: end; gap: 60px var(--gap); border-top: 1px solid var(--rule); padding-top: 44px; }
 .plan-figure { max-width: 760px; }
 .plan-figure figcaption { padding-top: 14px; }
 .worth { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--gap) * 1.4); }
@@ -369,7 +370,7 @@ main:has(.house) + .foot { margin-top: 0; }
   .spread .inset { width: 72%; margin: 0 0 0 auto !important; }
   .spread .plate:not(.inset) { order: -1; }
   .spread-a .leaf { padding-top: 0; }
-  .brief-leaf, .desk-text, .opening, .chapter > header, .near, .asking, .visit, .how, .next, .page-head, .rooms, .worth, .pick, .versus-pair, .versus-plans, .brief-spread, .day-plan, .keepsake li, .foot, .foot-cols { grid-template-columns: minmax(0, 1fr); }
+  .brief-leaf, .desk-text, .opening, .chapter > header, .near, .asking, .visit, .how, .next, .page-head, .pair, .worth, .pick, .versus-pair, .versus-plans, .brief-spread, .day-plan, .keepsake li, .foot, .foot-cols { grid-template-columns: minmax(0, 1fr); }
   .desk-text .ask-list, .foot-cols, .stage, .room-list, .room-card, .plans { grid-column: 1; }
   .title-spread { display: flex; flex-direction: column; min-height: 0; }
   .title-spread .lead { display: contents; }

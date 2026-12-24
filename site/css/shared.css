@@ -225,7 +225,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
   .f-tide { animation: tide 16s ease-in-out infinite alternate; }
 }
 @keyframes tide { from { transform: translateY(26px); } to { transform: translateY(-46px); } }
-@media (max-width: 800px) { .plan-area { display: none; } .f-word { font-size: 40px; } .f-line, .f-faint { stroke-width: 2; } .f-mark, .f-dash, .dashed { stroke-width: 4; } .f-bold { stroke-width: 9; } }
+@media (max-width: 800px) { .f-word { font-size: 40px; } .f-line, .f-faint { stroke-width: 2; } .f-mark, .f-dash, .dashed { stroke-width: 4; } .f-bold { stroke-width: 9; } }
 
 /* The room chosen in the model, set on the corner of the stage */
 .stage { position: relative; }
@@ -241,3 +241,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 }
 .model canvas { mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
 .drawn { overflow-x: clip; }
+
+/* Small plans keep the room names; the sizes are in the list beside them */
+.plan-figure { container-type: inline-size; }
+@container (max-width: 480px) { .plan-area { display: none; } }
+@media (min-width: 1100px) { .plans.slim { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: 18px; } }
