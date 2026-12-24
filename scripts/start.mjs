@@ -56,7 +56,7 @@ export async function serve({ port = 4173, host = "127.0.0.1", site = SITE } = {
     try {
       if ((await stat(file)).isDirectory()) {
         if (!path.endsWith("/")) {
-          response.writeHead(308, { Location: `${path}/` }).end();
+          response.writeHead(308, { Location: `${path.replace(/^[\/\\]+/, "/")}/` }).end();
           return;
         }
         file = join(file, "index.html");

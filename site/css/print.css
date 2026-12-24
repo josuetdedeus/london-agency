@@ -81,5 +81,10 @@ html body .year li p { font-size: 10.5pt !important; font-weight: 400 !important
 .land h2, #rooms h2 { margin-top: 0 !important; }
 td, th { padding-top: 1.5mm !important; padding-bottom: 1.5mm !important; line-height: 1.32 !important; font-size: 9.5pt !important; }
 .near dl { display: none !important; }
-#worth, .hard { break-before: page; }
+/* The solicitor's page is a page, so it can be sent on its own. */
+.papers { break-before: page; break-inside: avoid; margin-top: 0 !important; }
+.papers caption { font-size: 19pt !important; }
+.hard { break-before: page; }
+.worth-knowing { padding-top: 12mm !important; }
+.house .inside { break-before: page; }
 .chapter#worth h2, .hard h2 { margin-top: 0 !important; }
