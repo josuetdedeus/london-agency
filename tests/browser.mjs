@@ -97,16 +97,17 @@ test("the private brief never leaves, even with a real key and a model that fish
     sent.push(body);
     const { messages = [] } = JSON.parse(body || "{}");
     const asked = messages.some(message => message.role === "tool");
-    const message = asked ? { role: "assistant", content: "Those are the ones." } : { role: "assistant", content: null, tool_calls: [{ id: "c1", type: "function", function: { name: "website_match_brief", arguments: "{}" } }] };
-    return route.fulfill({ contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" }, body: JSON.stringify({ id: "x", object: "chat.completion", model: "stand-in", choices: [{ index: 0, message, finish_reason: asked ? "stop" : "tool_calls" }] }) });
+    const delta = asked ? { content: "Those are the ones." } : { tool_calls: [{ index: 0, id: "c1", type: "function", function: { name: "website_match_brief", arguments: "{}" } }] };
+    const chunks = [{ choices: [{ index: 0, delta: { role: "assistant", ...delta } }], model: "stand-in" }, { choices: [{ index: 0, delta: {}, finish_reason: asked ? "stop" : "tool_calls" }], model: "stand-in" }];
+    return route.fulfill({ contentType: "text/event-stream", headers: { "Access-Control-Allow-Origin": "*" }, body: `${chunks.map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n` });
   });
-  await page.fill('[name="ceiling"]', "7,350,000");
+  await page.fill('[name="ceiling"]', "9,350,000");
   await page.fill('[name="reasons"]', "My mother can no longer manage the stairs");
   await page.fill('[name="other"]', "Nowhere near my former business partner");
   await page.check('[name="wants"][value="stepFree"]');
   const told = await page.locator("[data-brief-told]").innerText();
-  for (const secret of ["7,350,000", "7350000", "mother", "stairs", "former business"]) {
-    assert.ok(!told.includes(secret) || secret === "stairs", secret);
+  for (const secret of ["9,350,000", "9350000", "mother", "former business"]) {
+    assert.ok(!told.includes(secret), secret);
   }
   await page.click(".ask-open");
   await page.click(".office-key summary");
@@ -115,8 +116,9 @@ test("the private brief never leaves, even with a real key and a model that fish
   await page.waitForSelector('#office[data-mode="key"]');
   await send(page, "Match my private brief");
   await page.getByText("Those are the ones").waitFor();
-  assert.ok(sent.length >= 2);
-  for (const secret of ["7350000", "7,350,000", "7.35", "My mother", "former business partner", "no longer manage"]) {
+  const result = JSON.parse(sent.at(-1)).messages.findLast(message => message.role === "tool").content;
+  assert.match(result, /Fallow Court/, "the brief was still matched, in the page");
+  for (const secret of ["9350000", "9,350,000", "9.35", "My mother", "former business partner", "no longer manage"]) {
     assert.ok(!sent.join().includes(secret), secret);
   }
   await page.keyboard.press("Escape");
@@ -131,20 +133,20 @@ test("a viewing asks first, from the form and from the chat", async () => {
   const day = await page.locator('[data-viewing] [name="date"]').getAttribute("max");
   await page.fill('[data-viewing] [name="date"]', day);
   await page.click('[data-viewing] button[type="submit"]');
-  await page.getByRole("button", { name: /don.t request/i }).click();
+  await page.getByRole("button", { name: "Go back" }).click();
   await page.getByText("Nothing was requested").waitFor();
   await page.click('[data-viewing] button[type="submit"]');
-  await page.getByRole("button", { name: /^request viewing/i }).click();
+  await page.getByRole("button", { name: "Request the viewing" }).click();
   await page.getByText("Recorded as DEMO-001").waitFor();
 });
 
 test("the model opens a floor and a room by mouse, by keyboard and by asking", async () => {
   const page = await open("houses/fallow-court/");
-  await page.locator("[data-model]").scrollIntoViewIfNeeded();
+  await page.locator(".model").scrollIntoViewIfNeeded();
   await page.waitForSelector(".model.live canvas");
   await page.locator(".room-list button", { hasText: "Great hall" }).click();
   await page.locator("[data-room-card] h3", { hasText: "Great hall" }).waitFor();
-  await page.locator("[data-model] canvas").focus();
+  await page.locator(".model canvas").focus();
   await page.keyboard.press("ArrowRight");
   await page.click(".ask-open");
   await page.waitForSelector("#office[data-mode]");

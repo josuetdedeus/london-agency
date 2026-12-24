@@ -172,6 +172,10 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 #agent-app :is(.ns-w-btn, .ns-w-choice, .ns-consent-actions button) { border-radius: 0; font: inherit; background: var(--ink); color: var(--ground); }
 #agent-app .ns-inputbar input:focus-visible { outline-offset: 0; }
 #agent-app .ns-chat > details { font-size: var(--small); color: var(--dim); }
+.office-start button { width: 100%; min-height: 48px; padding: 11px 0; border-top: 1px solid var(--rule); line-height: 1.35; }
+.office-start li:last-child button { border-bottom: 1px solid var(--rule); }
+.office-start button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+#agent-app details, #agent-app summary, #agent-app .ns-settings, #agent-app .ns-settings-body { padding-left: 0 !important; padding-right: 0 !important; }
 .office-key { border-top: 1px solid var(--rule); font-size: var(--small); max-height: 55%; overflow: auto; flex: none; }
 .office-key summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-color: var(--rule-strong); }
 .office-key > p { padding-bottom: 12px; }

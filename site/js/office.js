@@ -8,6 +8,7 @@ import { ReadingClerk } from "./reader.js";
 import { state } from "./state.js";
 
 const GREETING = "Ask about any of the twenty houses, or two of them together. I read from their records and say so when a record is silent. Every house is a demo, not for sale.";
+const WEST = document.documentElement.dataset.take === "west";
 const NOTES = {
   clerk: "Reading from the houses’ records on this device. No AI provider, no key, nothing sent.",
   key: "Using your own AI model. What you type here goes to your provider, with the public records it reads.",
@@ -74,7 +75,27 @@ export class Office {
     messages.setAttribute("aria-label", "Conversation");
     messages.tabIndex = 0;
     this.guard(input);
+    this.suggest();
     return engine;
+  }
+
+  /** Before the first question, offer some that this page's record can answer. */
+  suggest() {
+    const messages = document.querySelector("#ns-msgs");
+    if (!messages) {
+      return;
+    }
+    messages.querySelector(".office-start")?.remove();
+    if (messages.querySelector(".ns-msg.user")) {
+      return;
+    }
+    const house = state.agency.find(state.current());
+    const questions = house ? house.questions.map(question => `About ${house.name}: ${question}`) : WEST ? ["Which ranches are open to cars all winter?", "Compare Hard Winter Ranch and The Old Place", "What does deeded land mean?"] : ["Which London houses have a garden?", "Compare Fallow Court and Sallow Hall", "What does Grade II* mean?"];
+    messages.append(el("ul", { class: "office-start" }, questions.map(question => el("li", {}, el("button", { type: "button", onclick: () => this.open(question) }, question.replace(/^About [^:]+: /, ""))))));
+    this.tidy ??= new MutationObserver(() => {
+      if (messages.querySelector(".ns-msg.user")) messages.querySelector(".office-start")?.remove();
+    });
+    this.tidy.observe(messages, { childList: true });
   }
 
   /** Stop a private figure at the door. Runs before the runtime's own listeners. */
@@ -97,6 +118,10 @@ export class Office {
     };
     this.panel.addEventListener("keydown", check, true);
     this.panel.addEventListener("click", check, true);
+    // Applying a key reloads the page. Come back to the open panel, where the visitor was.
+    this.panel.addEventListener("click", event => {
+      if (event.target.closest("#ns-apply")) sessionStorage.setItem("office-open", "1");
+    }, true);
   }
 
   ask(input, found) {
@@ -120,7 +145,7 @@ export class Office {
   }
 
   open(question) {
-    this.last = document.activeElement;
+    if (!this.panel.contains(document.activeElement)) this.last = document.activeElement;
     this.panel.hidden = false;
     document.documentElement.classList.add("office-open");
     requestAnimationFrame(() => this.panel.classList.add("on"));
@@ -129,6 +154,7 @@ export class Office {
       if (!engine || !input) {
         return;
       }
+      this.suggest();
       if (question) {
         input.value = question;
         document.querySelector("#ns-send").click();

@@ -1,0 +1,99 @@
+// The published files: truthful labels, honest credits, plain words, and no keys.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { checkPlan } from "../site/js/plan.js";
+
+const root = new URL("../", import.meta.url);
+const read = path => readFileSync(new URL(path, root), "utf8");
+const houses = readdirSync(new URL("data/houses/", root)).map(file => JSON.parse(read(`data/houses/${file}`)));
+const { photos } = JSON.parse(read("data/photos.json"));
+const pages = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "site"], { cwd: root, encoding: "utf8" }).split("\n").filter(file => file.endsWith(".html") && !file.includes("/bridge/") && existsSync(new URL(file, root)));
+const visible = html => html.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "’").replace(/\s+/g, " ");
+const count = text => text.trim().split(/\s+/).length;
+
+test("no API key is in any file git tracks or would add", () => {
+  const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
+  const key = /\b(?:sk-(?:ant-|or-|proj-)?[A-Za-z0-9_-]{20,}|otk_[A-Za-z0-9_-]{16,}|AIza[\w-]{30,}|gsk_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|xai-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[A-Z0-9]{16})|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
+  for (const file of files) {
+    assert.ok(!/(^|\/)(\.env(\..*)?|\.dev\.vars)$/.test(file), `${file} must not be committed`);
+    if (existsSync(new URL(file, root)) && !/\.(woff2|webp|jpg|m4a|png)$/.test(file)) {
+      assert.ok(!key.test(read(file)), `${file} looks like it holds a key`);
+    }
+  }
+});
+
+test("the pages match the records they were built from", () => {
+  execFileSync(process.execPath, ["scripts/pages.mjs", "--check"], { cwd: root });
+});
+
+test("twenty houses, each complete, with a plan that closes", () => {
+  assert.equal(houses.length, 20);
+  for (const house of houses) {
+    assert.deepEqual(checkPlan(house), [], house.id);
+    const words = count(house.intro);
+    assert.ok(words >= 40 && words <= 70, `${house.id}: the introduction has ${words} words`);
+    assert.ok(house.worth.length >= 3 && house.questions.length === 3, house.id);
+    assert.ok(house.photos.length >= 3, house.id);
+    assert.equal(house.price.currency, house.office === "west" ? "USD" : "GBP");
+    assert.ok(house.price.amount >= 4e6, "all are multi-million");
+    for (const [, , caption] of house.photos) assert.ok(count(caption) < 14, caption);
+    if (house.office === "west") {
+      for (const key of ["deeded", "leased", "water", "creek", "elevation", "winter", "town", "airstrip", "hospital", "stock", "fence", "wildlife", "buildings"]) {
+        assert.ok(house.facts.some(fact => fact.key === key), `${house.id} has no ${key}`);
+      }
+    }
+    for (const file of [`site/stills/${house.id}.webp`, `site/share/${house.id}.jpg`]) assert.ok(existsSync(new URL(file, root)), file);
+  }
+});
+
+test("each photograph is used by one house, credited, and loaded from the library itself", () => {
+  const used = houses.flatMap(house => house.photos.map(([id]) => id));
+  assert.equal(new Set(used).size, used.length, "a photograph appears in two houses");
+  for (const [id, photo] of Object.entries(photos)) {
+    assert.match(photo.url, /^https:\/\/images\.unsplash\.com\/photo-/, id);
+    assert.ok(photo.by && /^https:\/\/unsplash\.com\//.test(photo.credit) && photo.alt, id);
+  }
+  const credits = read("PHOTO_CREDITS.md");
+  used.forEach(id => assert.ok(credits.includes(photos[id].url), id));
+  for (const file of pages) {
+    for (const [tag] of read(file).matchAll(/<img [^>]+>/g)) {
+      assert.match(tag, /width="\d+"/, file);
+      assert.match(tag, /alt="/, file);
+    }
+  }
+});
+
+test("every house page carries its label, and nothing runs from another site", () => {
+  for (const file of pages) {
+    const html = read(file);
+    if (/houses\/[a-z-]+\/index/.test(file)) assert.ok(html.includes("Demonstration house, not for sale. Photographs show other real homes."), file);
+    assert.ok(!/<(script|link rel="stylesheet")[^>]+(src|href)="(https?:)?\/\//.test(html), file);
+    assert.match(html, /require-trusted-types-for 'script'/);
+    assert.equal((html.match(/<h1/g) ?? []).length, 1, file);
+  }
+});
+
+test("the words are plain", () => {
+  const banned = /\b(nestled?|boasts?|boasting|stunning|elevate[sd]?|seamless(ly)?|timeless|curated?|bespoke|unparalleled|oasis|sanctuary|testament|tapestry|discerning|exquisite|meticulously|fluff|luxurious|breathtaking|prestigious|iconic|captivating|sought-after)\b/i;
+  const formula = /\bnot (just|only|merely|simply)\b[^.]{0,80}\b(but|it is|it's)\b|\b(it|this)('s| is) not [^.]{1,40}[,;] (it|this)('s| is)\b/i;
+  const docs = ["README.md", "RESEARCH.md", "DECISIONS.md", "JUDGE_ANSWERS.md", "MORNING.md", "JUDGING.md", "PHOTO_CREDITS.md", "community/README.md"].filter(file => existsSync(new URL(file, root)));
+  for (const file of [...pages, ...docs]) {
+    const text = file.endsWith(".md") ? read(file) : visible(read(file));
+    assert.ok(!text.includes("—"), `${file} has an em dash`);
+    if (!file.endsWith(".md")) assert.equal(text.match(banned)?.[0], undefined, file);
+    assert.equal(text.match(formula)?.[0], undefined, file);
+  }
+});
+
+test("_headers opens the public agent files to other sites, and nothing else", () => {
+  const cors = [];
+  let path = null;
+  for (const line of read("site/_headers").split("\n")) {
+    if (line.startsWith("/")) path = line.trim();
+    else if (line.trim() === "Access-Control-Allow-Origin: *") cors.push(path);
+  }
+  assert.deepEqual(cors.sort(), ["/.well-known/nsdeploy-agent.json", "/.well-known/nsdeploy.json", "/agent-manifest.json", "/agent-mcp.json", "/droveway.network.json", "/links.json"]);
+  cors.forEach(file => JSON.parse(read(`site${file}`)));
+});

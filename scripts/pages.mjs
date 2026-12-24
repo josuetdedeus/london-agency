@@ -2,7 +2,7 @@
 // nobody needs this script to run the site. Run it with "npm run pages".
 //   node scripts/pages.mjs [--check]
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+
 import * as london from "./templates/london.mjs";
 import * as west from "./templates/west.mjs";
 import { esc, PHOTO_NOTE } from "./templates/shared.mjs";
@@ -23,7 +23,7 @@ function write(path, text) {
   }
   stale.push(path);
   if (!check) {
-    mkdirSync(dirname(url.pathname), { recursive: true });
+    mkdirSync(new URL(".", url), { recursive: true });
     writeFileSync(url, text);
   }
 }
@@ -117,6 +117,19 @@ function USED_POOL() {
   const html = [london, west].map(take => take.home({ houses, pools })).join("");
   return new Set(Object.values(pools).filter(item => html.includes(item.url)).map(item => item.url));
 }
+
+const creditFile = `# Photograph credits
+
+Every photograph on this site comes from Unsplash and is used under its free licence (https://unsplash.com/license).
+They show other real homes and places. None shows a house described here, because those houses are made up.
+They are cropped to fit and are otherwise unaltered. The site loads them from Unsplash's own servers.
+This file is written by scripts/pages.mjs from data/photos.json. The site's own credits page lists the same pictures.
+
+| Used for | Photographer | What it shows | File |
+|---|---|---|---|
+${photos.map(photo => `| ${photo.on ?? "Home pages"} | [${photo.by}](${photo.credit}) | ${photo.alt} | ${photo.url} |`).join("\n")}
+`;
+write("../PHOTO_CREDITS.md", creditFile);
 
 const PAGES = [
   ["", "home", `${site.name} ${site.descriptor}`, "Twenty demonstration houses in London, the English country, Montana and Wyoming, each with its drawbacks on record. Not for sale."],

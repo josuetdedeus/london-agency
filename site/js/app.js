@@ -556,6 +556,16 @@ $("#contents [data-peek-for]")?.classList.add("on");
 setUpPage();
 // The assistant waits until the page is quiet, then gets ready behind its button.
 const later = window.requestIdleCallback ?? (run => setTimeout(run, 1200));
+const reopen = (() => {
+  try {
+    const was = sessionStorage.getItem("office-open");
+    sessionStorage.removeItem("office-open");
+    return was;
+  } catch {
+    return null;
+  }
+})();
+if (reopen) office.open();
 const begin = () => later(() => office.start(), { timeout: 4000 });
 if (document.readyState === "complete") begin();
 else addEventListener("load", begin, { once: true });
