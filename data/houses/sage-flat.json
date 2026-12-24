@@ -12,7 +12,7 @@
   "price": {"amount": 46000000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "A log house on open sage, with the whole Teton range across the river.",
-  "intro": "The mountains start without any foothills, which surprises people every time. The house keeps low on the sage, and the library looks straight at them. The rooms have log walls, a stone hearth, a small stove in the bedroom and very little on the walls. A cloud can take an hour to cross.",
+  "intro": "The mountains start without any foothills, which surprises people every time. The house keeps low on the sage, and the library looks straight at them. The rooms have log walls, mostly bare, and there is a small stove in the bedroom. A cloud can take an hour to cross.",
   "history": "Grazed since the 1920s as part of a larger ranch. The log house was built in 1998 on the footings of an older one.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "312 acres. A conservation easement covers 270 of them.", "source": "Title file", "date": "2026-08"},
@@ -29,6 +29,7 @@
     {"key": "wildlife", "label": "Seen here", "value": "Elk, bison, pronghorn, moose, wolf, grizzly bear", "source": "Owner's statement", "date": "2026-08"},
     {"key": "buildings", "label": "Buildings", "value": "Hay barn, equipment shed, guest cabin, manager's house", "source": "Agency visit", "date": "2026-09"},
     {"key": "heating", "label": "Heating", "value": "Ground-source heat pump, masonry stove, propane generator", "source": "Agency visit", "date": "2026-09"},
+    {"key": "garden", "label": "Garden", "value": "A fenced vegetable plot behind the kitchen. The rest is sage.", "source": "Agency visit", "date": "2026-09"},
     {"key": "access", "label": "Level access", "value": "Level throughout the main floor, doors three feet wide", "source": "Measured survey", "date": "2026-09"}
   ],
   "worth": [
@@ -61,7 +62,7 @@
     "winter": {"text": "The spring creek does not freeze, so the ducks stay. The drive drifts shut several times and has to be opened with the loader.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The snow leaves the flat in April, some weeks before it leaves the mountains. The yearlings arrive at the end of May.", "source": "House diary", "date": "2026-06"},
     "summer": {"text": "Clouds build over the range by two in the afternoon. The storm usually reaches the porch at about five.", "source": "House diary", "date": "2026-07"},
-    "autumn": {"text": "The elk come down on to the flat. You can hear them from bed in September with the window open.", "source": "House diary", "date": "2025-10"}
+    "autumn": {"text": "The elk come down on to the flat in September and stay until there is snow.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "Jackson has galleries, a hospital and a busy airport. The national park begins across the river. The Shoshone name for the highest peaks is Teewinot, meaning many pinnacles, and Shoshone people summered in this valley for thousands of years.",
   "traits": {
@@ -82,6 +83,7 @@
     "stock": true
   },
   "questions": ["What does the easement stop me doing?", "How loud is the airport?", "Could my parents live here?"],
+  "answers": [["The easement is permanent", "Mineral rights:"], ["The airport is nine"], ["Level access:", "Hospital:"]],
   "photos": [
     ["1778704904143", "", "Grand Teton National Park at dusk. The barn belongs to the park."],
     ["1576536423721", "great", "The main room in December."],
@@ -97,7 +99,7 @@
         "height": 3.2,
         "rooms": [
           {"id": "great", "name": "Main room", "kind": "living", "at": [9, 3], "size": [9.6, 8], "note": "Log walls and a stone hearth, open to the ridge."},
-          {"id": "entry", "name": "Entry", "kind": "hall", "at": [9, 0], "size": [5, 3], "note": "Stone floor, a bench and a wall of coats."},
+          {"id": "entry", "name": "Entry", "kind": "hall", "at": [9, 0], "size": [5, 3], "note": "Stone floor and a wall of coats."},
           {"id": "wood", "name": "Wood room", "kind": "service", "at": [14, 0], "size": [4.6, 3], "note": "Two weeks of split fir, under cover."},
           {"id": "porch", "name": "Meadow porch", "kind": "outside", "at": [9, 11], "size": [9.6, 3.4], "note": "Looks over both meadows."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [18.6, 3], "size": [7.4, 8], "note": "A long table and a door to the porch."},

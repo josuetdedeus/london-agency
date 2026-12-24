@@ -11,7 +11,7 @@
   "price": {"amount": 7400000, "currency": "USD"},
   "view": 0.5,
   "line": "Three dark cabins on one deck, with a creek below.",
-  "intro": "In 1931 a pack string stopped here because one horse was lame, and the packer liked the place enough to build. There are three dark cabins on a deck above the creek. The rooms are lined with old barn boards and the stove is iron. In the evening someone lights the fire outside, and people sit round it in blankets.",
+  "intro": "In 1931 a pack string stopped here because one horse was lame, and the packer liked the place enough to build. What he built is still here, and you go from one cabin to the next over open boards. The rooms are lined with old barn boards and the stove is iron. In the evening someone lights the fire outside, and people sit round it in blankets.",
   "history": "Built in 1931 as an outfitter's camp. The cabins were joined by a deck in 1988 and rebuilt inside in 2020 with boards from a barn on the place.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "214 acres on both sides of the creek", "source": "Title file", "date": "2026-09"},
@@ -28,7 +28,7 @@
     {"key": "wildlife", "label": "Seen here", "value": "Elk, bighorn sheep, mule deer, wolf and grizzly bear", "source": "Owner's statement", "date": "2026-09"},
     {"key": "buildings", "label": "Buildings", "value": "Tack barn, corral, bunkhouse", "source": "Agency visit", "date": "2026-09"},
     {"key": "heating", "label": "Heating", "value": "Wood stoves in every cabin, propane behind them", "source": "Agency visit", "date": "2026-09"},
-    {"key": "access", "label": "Level access", "value": "Deck is level throughout. Three steps up from the drive.", "source": "Agency visit", "date": "2026-09"}
+    {"key": "access", "label": "Level access", "value": "The deck is level throughout. Three steps up from the drive.", "source": "Agency visit", "date": "2026-09"}
   ],
   "worth": [
     {"text": "Two of the three bedrooms are across the open deck. In February it is icy.", "source": "Agency visit", "date": "2026-09"},
@@ -64,7 +64,6 @@
   "neighbourhood": "The valley runs west from Cody to the park, with red rock on one side and sage on the other. There is a school with a handful of pupils, and one shop. The Apsáalooke and the Eastern Shoshone knew this road first, as a trail to the hot springs and the high country.",
   "traits": {
     "garden": false,
-    "quiet": true,
     "study": false,
     "parking": true,
     "land": true,
@@ -80,6 +79,7 @@
     "stock": true
   },
   "questions": ["Do I really cross the deck to go to bed?", "How close do the bears come?", "Do the horses come with it?"],
+  "answers": [["Two of the three bedrooms", "In winter."], ["Grizzly bears use"], ["Livestock:"]],
   "photos": [
     ["1697807650304", "", "The cabins at supper time."],
     ["1697807713050", "sitting", "Barn boards and the iron stove."],
@@ -94,10 +94,10 @@
         "height": 2.7,
         "rooms": [
           {"id": "deck", "name": "Deck", "kind": "outside", "at": [9.6, 0], "size": [6.4, 14], "note": "Joins the three cabins. Lamps on the posts."},
-          {"id": "sitting", "name": "Sitting room", "kind": "living", "at": [0, 0], "size": [9.6, 5.6], "note": "Barn boards, an iron stove and a deep sofa."},
+          {"id": "sitting", "name": "Sitting room", "kind": "living", "at": [0, 0], "size": [9.6, 5.6], "note": "Lined with barn boards, and warmed by an iron stove."},
           {"id": "dining", "name": "Dining corner", "kind": "living", "at": [0, 5.6], "size": [4.6, 4], "note": "A plank table that seats ten closely."},
-          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [4.6, 5.6], "size": [5, 4], "note": "A range, a window and a view of who is coming."},
-          {"id": "bed-1", "name": "Creek cabin", "kind": "bed", "at": [16, 0], "size": [6, 5.4], "note": "You hear the water all night."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [4.6, 5.6], "size": [5, 4], "note": "The window shows you who is coming up the drive."},
+          {"id": "bed-1", "name": "Creek cabin", "kind": "bed", "at": [16, 0], "size": [6, 5.4], "note": "The nearest of the three to the creek."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [22, 0], "size": [2.8, 5.4], "note": "A tin tub."},
           {"id": "bed-2", "name": "Pine cabin", "kind": "bed", "at": [16, 8], "size": [6, 6], "note": "Morning light through the pines."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [22, 8], "size": [2.8, 6], "note": "Shower and a very small stove."},

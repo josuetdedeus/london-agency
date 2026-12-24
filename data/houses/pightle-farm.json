@@ -10,7 +10,7 @@
   "type": "Farmhouse",
   "price": {"amount": 3650000, "currency": "GBP"},
   "view": 0.4,
-  "line": "Oak, white brick and an open fire, with 62 acres of Suffolk around it.",
+  "line": "An oak-framed farmhouse of about 1590, in 62 acres of Suffolk.",
   "intro": "The oak frame went up in about 1590, and few of its lines are straight now. A log basket the size of a cot sits by the hall fire. The kitchen has its own hearth, a bread oven and a pine table. In Suffolk a pightle is a small odd-shaped field, and there is one behind the barn.",
   "history": "Framed in oak in about 1590, with a brick chimney added in 1640. Farmed by one family from 1811 to 1996. The white brick infill is Victorian.",
   "facts": [
@@ -18,8 +18,9 @@
     {"key": "heating", "label": "Heating", "value": "Biomass boiler, 2017. Three open fires.", "source": "Agency visit", "date": "2026-06"},
     {"key": "listing", "label": "Listing", "value": "Grade II* listed", "source": "Owner's papers", "date": "2026-06"},
     {"key": "parking", "label": "Parking", "value": "Cart lodge for three, and a yard", "source": "Agency visit", "date": "2026-06"},
-    {"key": "barn", "label": "Barn", "value": "Timber-framed barn, 23 metres long, with consent for a studio, which lapses in May 2028", "source": "Planning file", "date": "2026-06"},
+    {"key": "barn", "label": "Barn", "value": "Timber-framed barn, 23 metres long. Consent for a studio lapses in May 2028.", "source": "Planning file", "date": "2026-06"},
     {"key": "rent", "label": "Farm rent", "value": "£7,400 a year from the arable land, on a tenancy to 2028", "source": "Tenancy agreement", "date": "2026-06"},
+    {"key": "garden", "label": "Garden", "value": "Half an acre of grass and old apple trees behind the house", "source": "Agency visit", "date": "2026-06"},
     {"key": "access", "label": "Level access", "value": "Level into the kitchen. Low beams and steep stairs after that.", "source": "Agency visit", "date": "2026-06"}
   ],
   "worth": [
@@ -58,7 +59,6 @@
   "neighbourhood": "Lavenham is a town of leaning timber houses. It has a guildhall, a large wool church and a good butcher. Bury St Edmunds has the hospital and the market. The London train leaves from Marks Tey, forty minutes away by car.",
   "traits": {
     "garden": true,
-    "quiet": true,
     "study": true,
     "parking": true,
     "land": true,
@@ -71,7 +71,8 @@
     "water": false,
     "winterRoad": false
   },
-  "questions": ["Will I hit my head?", "Who farms the land?", "What would the barn let me build?"],
+  "questions": ["Will I hit my head?", "Who farms the land?", "What could I build in the barn?"],
+  "answers": [["The beams are low"], ["Land:", "Farm rent:"], ["Barn:", "Rights and covenants:"]],
   "photos": [
     ["1693728587126", "hall", "The hall frame, and the log basket."],
     ["1676250747639", "kitchen", "The kitchen hearth, table half laid."],
@@ -90,7 +91,7 @@
           {"id": "stack", "name": "Lobby", "kind": "hall", "at": [5.4, 3], "size": [2, 2.8], "note": "Front door, facing the chimney."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [5.4, 0], "size": [2, 3], "note": "Solid oak treads, worn in the middle."},
           {"id": "hall", "name": "Old hall", "kind": "living", "at": [7.4, 0], "size": [6.8, 5.8], "note": "The frame at its best, white brick between the oak."},
-          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [14.2, 0], "size": [6.6, 5.8], "note": "Brick hearth, pine table, bread oven."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [14.2, 0], "size": [6.6, 5.8], "note": "The bread oven still works."},
           {"id": "dairy", "name": "Dairy", "kind": "service", "at": [14.2, -3.6], "size": [3.4, 3.6], "note": "North-facing and cold, as intended."},
           {"id": "boots", "name": "Boot room", "kind": "service", "at": [17.6, -3.6], "size": [3.2, 3.6], "note": "The door everyone uses."},
           {"id": "study", "name": "Farm office", "kind": "study", "at": [0, -3.6], "size": [5.4, 3.6], "note": "Two hundred years of cropping books."}
@@ -125,7 +126,7 @@
           {"id": "land", "name": "Landing", "kind": "hall", "at": [5.4, 3], "size": [2, 2.8], "note": "Around the chimney."},
           {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [5.4, 0], "size": [2, 3]},
           {"id": "bed-2", "name": "Hall chamber", "kind": "bed", "at": [7.4, 0], "size": [4.4, 5.8], "note": "A painted beam found in 1974."},
-          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [11.8, 0], "size": [2.4, 1.8], "note": "Small, low and green."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [11.8, 0], "size": [2.4, 1.8], "note": "Low, and painted green."},
           {"id": "pass", "name": "Passage", "kind": "hall", "at": [11.8, 1.8], "size": [2.4, 4], "note": "Mind the sill beam."},
           {"id": "bed-3", "name": "Kitchen chamber", "kind": "bed", "at": [14.2, 0], "size": [6.6, 3], "note": "Above the bread oven."},
           {"id": "bed-4", "name": "End bedroom", "kind": "bed", "at": [14.2, 3], "size": [4.2, 2.8], "note": "Small. Best for a child."},

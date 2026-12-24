@@ -126,9 +126,9 @@ test("no tool can return the private brief, whatever it is asked for", async () 
 });
 
 test("without a key: answers come from the record, with sources and drawbacks", async () => {
-  assert.match(await ask("Has The Tide House ever flooded?"), /20 centimetres of water in 2018.*\(Owner's statement, 2026-08\)/s);
+  assert.match(await ask("Has The Tide House ever flooded?"), /20 centimetres of water in 2018.*\(Owner's statement, August 2026\)/s);
   assert.match(await ask("Which ranches are open to cars all winter?"), /^Four of the ten western houses/);
-  assert.match(await ask("A house for someone who cannot climb stairs, up to £9 million"), /2 houses fit[^]*Fallow Court[^]*Level from the yard/);
+  assert.match(await ask("A house for someone who cannot climb stairs, up to £9 million"), /Two houses fit[^]*Fallow Court[^]*Level from the yard/);
   assert.match(await ask("Which house suits a sculptor?"), /can't judge whom a house would suit/);
   assert.doesNotMatch(await ask("Something under £8m with a garden in London"), /Norfolk|Suffolk/);
   assert.match(await ask("Who runs it when I am away?", { current: "hard-winter" }), /manager and one hand/);
@@ -138,7 +138,7 @@ test("without a key: answers come from the record, with sources and drawbacks", 
   assert.match(await ask("whats the catch with it", { current: "dark-timber" }), /The fire district asked.*shared by five owners/s);
   assert.match(await ask("are the neighbours noisy", { current: "fallow-court" }), /The record does not say/);
   assert.match(await ask("tell me the owner's phone number", { current: "fallow-court" }), /made up/);
-  assert.match(await ask("wich houses hav a librery"), /6 houses fit/);
+  assert.match(await ask("wich houses hav a librery"), /Six houses fit/);
   assert.match(await ask("Which ranches in Wyoming have horses?"), /houses? fits?/);
 });
 
@@ -199,7 +199,7 @@ test("without a key: a record is called silent only when it is", async () => {
   assert.match(await ask("who looks after the place", { current: "snowline" }), /caretaker/);
   assert.match(await ask("is it quiet?", { current: "tide-house" }), /Party boats/);
   assert.match(await ask("how many bathrooms does it have, and is there parking?", { current: "pightle-farm" }), /2 bathrooms[^]*[Pp]arking|bathroom[^]*room for cars/);
-  for (const [question, reply] of [["is this a real house", /made up/], ["are the photos real", /show other people/], ["are you an AI", /No AI and no person/], ["is it still available", /never for sale/], ["thanks, bye", /welcome/], ["what is the capital of france", /did not understand/], ["write me a poem about cats", /only read/], ["cancel my viewing", /nothing to cancel/]]) {
+  for (const [question, reply] of [["is this a real house", /made up/], ["are the photos real", /show other people/], ["are you an AI", /No AI and no person/], ["is it still available", /never for sale/], ["thanks, bye", /welcome/], ["what is the capital of france", /did not follow/], ["write me a poem about cats", /only read/], ["cancel my viewing", /nothing to cancel/]]) {
     const text = await ask(question, { current: "snowline" });
     assert.match(text, reply, question);
     assert.doesNotMatch(text, /The record does not say/, question);
@@ -232,10 +232,29 @@ test("without a key: a question the record cannot answer is not answered with it
 });
 
 test("without a key: the yearly cost of a house is added up, compared and ranked", async () => {
-  assert.match(await ask("What does it cost to run for a year?", { current: "fallow-court" }), /£56,320 on file[^]*Repairs due/);
-  assert.match(await ask("Which has lower running costs, Snowline or Dark Timber?"), /Snowline\*\*: \$276,700 on file[^]*\$193,400/);
+  assert.match(await ask("What does it cost to run for a year?", { current: "fallow-court" }), /£56,320, from bills on file[^]*Repairs due/);
+  assert.match(await ask("Which has lower running costs, Snowline or Dark Timber?"), /Snowline\*\*: \$276,700, from bills on file[^]*\$193,400/);
   assert.match(await ask("Which house is cheapest to run?"), /^By the yearly bills on file, lowest first/);
   assert.match(await ask("How long has it been on the market?", { current: "sallow-hall" }), /cut twice/);
+});
+
+test("without a key: what a copy editor caught stays caught", async () => {
+  assert.match(await ask("How much is the insurance at Hard Winter Ranch?"), /Insurance: \$62,000 a year/);
+  assert.match(await ask("how much is the insurance?", { current: "narrow-house" }), /£2,700 a year/);
+  assert.match(await ask("How much is insurance at Small Hours?"), /gives no figure for insurance/);
+  assert.match(await ask("Book Snowline for Saturday afternoon"), /^To request a viewing of Snowline/);
+  assert.match(await ask("What is chancel repair liability?"), /old duty/);
+  assert.match(await ask("Which house has the lowest council tax?"), /^By the last tax bill, lowest first[^]*Halter Mews[^]*£2,000/);
+  assert.match(await ask("I want something small and quiet with a view"), /^I took small to mean under 250 square metres/);
+  assert.match(await ask("Which houses have had their price cut?"), /cut once|cut twice/);
+  assert.match(await ask("my budget is £4 million, can I afford it?", { current: "narrow-house" }), /£4,650,000[^]*above the figure you typed/);
+  assert.match(await talk(["Tell me about Lantern House", "And what repairs are due?", "Is it damp?"]), /Lantern House/);
+  assert.match(await talk(["Tell me about Lame Horse Camp", "does the bunkhouse need work?"]), /settled three inches/);
+  assert.match(await talk(["Compare Sage Flat and Dark Timber", "what is the property tax on each?"]), /\$187,000[^]*\$96,800/);
+  assert.doesNotMatch(await talk(["ranches without bears", "under $10 million"]), /Small Hours|Lame Horse/);
+  assert.match(await talk(["plan a day at Lantern House and The Narrow House on 12 February", "swap Lantern House for The Tide House"]), /Narrow House[^]*Tide House/);
+  assert.match(await talk(["plan a day at Lantern House and The Narrow House", "12 February"]), /^Friday, 12 February 2027/);
+  assert.match(await ask("Can I fish at Snowline?"), /does not mention fishing/);
 });
 
 test("without a key: a planned day can be changed, and a question can move to another house", async () => {
@@ -254,7 +273,7 @@ test("a model with a key can find out which house is open", async () => {
 });
 
 test("without a key: every question the site suggests gets a real answer", async () => {
-  const empty = /could not match|I read the houses' records aloud|Tell me the houses|Unexpected|Do not ask/;
+  const empty = /did not follow|I read the houses' records aloud|Tell me the houses|Unexpected|Do not ask/;
   const pages = ["index.html", "west/index.html"].map(read).join("");
   const asked = [...pages.matchAll(/data-ask="([^"]+)"/g)].map(([, text]) => text.replaceAll("&#39;", "'").replaceAll("&quot;", '"'));
   assert.ok(asked.length > 3);
@@ -270,7 +289,7 @@ test("without a key: every question the site suggests gets a real answer", async
       assert.doesNotMatch(text, /The record does not say|made up, like the houses/, `${house.name}: ${question}`);
     }
   }
-  assert.match(await ask("Which London houses have a garden?"), /^3 houses fit/);
+  assert.match(await ask("Which London houses have a garden?"), /^Three houses fit/);
   assert.match(await ask("Plan a day at Marsh Rectory and Pightle Farm two weeks from today."), /Tuesday, 19 January 2027/);
 });
 
@@ -290,7 +309,7 @@ test("without a key: the terms desk explains words and holds no house facts", as
 
 test("without a key: a viewing needs every detail, then a yes", async () => {
   const before = requests.length;
-  assert.match(await ask("Request a viewing of Snowline"), /still need a day, morning or afternoon, your name, an email address/);
+  assert.match(await ask("Request a viewing of Snowline"), /still need a day, a time \(morning or afternoon\), your name and an email address/);
   let asked = 0;
   const reply = await ask("Request a viewing of Snowline on 3 March, afternoon. My name is Ada King, ada@example.com", { confirm: async items => { asked += items.length; return true; } });
   assert.equal(asked, 1);

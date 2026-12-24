@@ -18,7 +18,7 @@ const UK = [
   ["damp", "Is there damp, and what has been done about it?", "Ask for the report as well as the answer.", /damp/i, /\bdamp\b/i],
   ["listing", "Is it listed, or in a conservation area?", "You may need consent to change even the windows.", /listing|conservation/i],
   ["rights", "Who else has rights over it?", "A path, a shared wall or an old promise passes to you with the house.", /rights|covenant/i],
-  ["planning", "What has been given planning permission nearby?", "The view can change before you have unpacked.", /planning/i, /planning (permission|application)|permission (has|was) (been )?(given|granted)/i],
+  ["planning", "What has been given planning permission nearby?", "The view can change before you have unpacked.", /planning/i, /\bneighbour[^.]*\bconsent\b|planning (permission|application)|permission (has|was) (been )?(given|granted)/i],
   ["parking", "Where do you park?", "A permit is no promise of a space.", /parking/i, /\bpark(ing)?\b/i],
   ["broadband", "How fast is the broadband, measured?", "Ask for a test from the study, not the advertised speed.", /broadband|internet/i],
   ["sold", "When did it last sell, and for how much?", "It is a fair question about any price.", /last sold/i],
@@ -34,7 +34,7 @@ const US = [
   ["road", "Who ploughs the road, and how many days was it closed last winter?", "You may be the answer.", /winter road/i],
   ["well", "How deep is the well, and what does it yield?", "Ask for the driller's log and a water test.", /\bwell\b/i, /\bwell\b(?= (is|was|gives|yields|water|runs|froze|pump))/i],
   ["septic", "How old is the septic system, and is there a permit?", "A new one is costly, and a frozen one is worse.", /septic|drain/i],
-  ["fire", "Will an insurer cover it against wildfire, and at what price?", "Get the quotation before you make an offer.", /fire|insurance/i, /\b(wildfire|insur)/i],
+  ["fire", "Will an insurer cover it against wildfire, and at what price?", "Get the quotation before you make an offer.", /fire|insurance/i, /\b(wildfire|insurer|insurance)\b/i],
   ["tax", "What is the property tax, and would it change if the grazing stopped?", "Agricultural land is taxed at a lower rate.", /property tax/i],
   ["heating", "What heats it, and what did the fuel cost last winter?", "Propane comes by truck, when the truck can get in.", /^heating/i],
   ["power", "Is there a generator, and how long are the power cuts?", "The well pump stops when the power does.", /generator|power/i, /generator|power (goes|went|is|was) (out|off|cut)/i],
@@ -52,12 +52,15 @@ const FULL = {
 /** A line that only says nobody knows is no answer, whatever its label. */
 const UNKNOWN = /\b(not known|unknown|none on file|not on file|has been ordered|we have asked|nobody has searched|no (record|permit) has been found)\b/i;
 /** A second line of the record that can finish an answer: [question, the line's label, the part wanted]. */
-const ALSO = { why: [/on the market/i, /.+/], flood: [/./, /[^.]*\bcentimetres of water in \d{4}[^.]*/i], heating: [/yearly cost/i, /[^.;]*\b(propane|firewood|fuel|power)\b[^;]*?[$][\d,]+/i], fire: [/yearly cost/i, /\binsurance[^;]*?[$][\d,]+/i], bills: [] };
+const ALSO = { why: [/on the market/i, /.+/], flood: [/^against$/i, /[^.]*\bcentimetres of water in \d{4}[^.]*/i], heating: [/yearly cost/i, /[^.;]*\b(propane|firewood|fuel|power)\b[^;]*?[$][\d,]+/i], road: [/^against$/i, /[^.]*\b\d+ (days|mornings)\b[^.]*/i], fire: [/yearly cost/i, /\binsurance[^;]*?[$][\d,]+/i], bills: [] };
 
 const monthsOld = (date, today) => {
   const [year, month] = String(date ?? "").split("-").map(Number);
   return year ? (today.getFullYear() - year) * 12 + today.getMonth() + 1 - (month || 1) : null;
 };
+/** "None" answers a table. A person needs the rest of the sentence. */
+const NONE = { leases: "There are no grazing leases.", fences: "There are no fences.", minerals: "None come with the land." };
+const spoken = (id, value) => NONE[id] ? value.replace(/^None(?=\.|$)\.?/, NONE[id]) : value;
 /** The one sentence in a longer text that matches. */
 const sentence = (text, pattern) => (String(text ?? "").match(/[^.!?;]+[.!?;]?/g) ?? []).find(part => pattern.test(part))?.trim().replace(/;$/, ".");
 
@@ -71,14 +74,14 @@ export function secondReading(record, today = new Date()) {
     // The plainest label wins: "Grazing terms" before "Leased land".
     const fact = facts.find(item => label.test(item.label) && (id !== "leases" || /terms/i.test(item.label))) ?? facts.find(item => label.test(item.label));
     const [other, part] = ALSO[id] ?? [];
-    const pool = id === "flood" ? against.map(item => ({ label: "Flood", value: item.text })) : facts;
+    const pool = id === "flood" || id === "road" ? against.map(item => ({ label: "Against", value: item.text })) : facts;
     const found = other && pool.filter(item => other.test(item.label)).map(item => item.value.match(part)?.[0].trim()).find(Boolean);
     const more = found && (id === "why" ? `On the market ${found[0].toLowerCase()}${found.slice(1)}` : found[0].toUpperCase() + found.slice(1));
     if (fact && id === "bills") {
       const said = fact.value.match(/[^.;]*\b(gas|oil|electricity|pellets|heating|power)\b[^.;]*£[\d,]+/gi);
       if (said) return { id, ask, why, state: "answered", says: `${said.map(text => text.trim()).map(text => text[0].toUpperCase() + text.slice(1)).join(". ")}.`, source: fact.source, date: fact.date, old: monthsOld(fact.date, today) > 12 };
     } else if (fact) {
-      const says = [fact.value, more].filter(Boolean).map(text => text.replace(/[.;]?$/, ".")).join(" ");
+      const says = [spoken(id, fact.value), more].filter(Boolean).map(text => text.replace(/[.;]?$/, ".")).join(" ");
       const whole = !UNKNOWN.test(says) && (FULL[id] ?? /./).test(says);
       return { id, ask, why, state: whole ? "answered" : "touched", says, source: fact.source, date: fact.date, old: monthsOld(fact.date, today) > 12 };
     }
@@ -87,6 +90,10 @@ export function secondReading(record, today = new Date()) {
       if (near) return { id, ask, why, state: "touched", says: [sentence(near.text ?? near.value, passing), more && `${more}.`].filter(Boolean).join(" "), source: near.source, date: near.date, old: monthsOld(near.date, today) > 12 };
       const said = [record.description, record.history, record.summary].map(text => sentence(text, passing)).find(Boolean);
       if (said) return { id, ask, why, state: "touched", says: said, source: "The description" };
+    }
+    if (more) {
+      const from = pool.find(item => other.test(item.label) && part.test(item.value));
+      return { id, ask, why, state: "touched", says: `${more}.`, source: from.source, date: from.date, old: monthsOld(from.date, today) > 12 };
     }
     return { id, ask, why, state: "missing" };
   });

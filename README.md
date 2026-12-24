@@ -1,6 +1,6 @@
 # Droveway
 
-A demonstration estate agency with twenty made-up houses: ten in London and the English country, ten in Montana and Wyoming. Every house has its drawbacks written beside its price. Nothing is for sale.
+A demonstration estate agency with twenty made-up houses: ten in London and the English country, ten in Montana and Wyoming. Every house has its drawbacks written down. The first is under its price in the list of houses, and the rest are on its own page. Nothing is for sale.
 
 It is an entry for the Open Agentic Web Challenge.
 
@@ -23,7 +23,7 @@ The site opens in your browser. London is at the front door and The West is at `
 
 **Records that admit what they do not know.** Each fact has a source and a month. When a record is silent, the assistant says "The record does not say" and offers to have it asked at the viewing.
 
-**One set of measurements.** The floor plan, the room list, the floor area and the timber model of each house are drawn from the same numbers, so the sizes always agree.
+**One set of measurements.** The floor plan, the room list, the floor area and the timber model of each house are drawn from the same numbers, so they cannot disagree with one another.
 
 **Other sites' assistants can ask questions.** Three public reads are shared through the official bridge: search, read and compare. The page at `/agents/` lets you put those questions through the same bridge, along with two that it refuses.
 
@@ -47,7 +47,7 @@ npm test
 npm run test:browser
 ```
 
-The second needs Playwright. [conformance-report.txt](conformance-report.txt) is the output of the official conformance check. It passes. One step was skipped: a request to a real AI model, which needs a key and a network we did not have while building.
+The second needs Playwright. [conformance-report.txt](conformance-report.txt) is the output of the official conformance check. One step was skipped: a request to a real AI model, which needs a key and a network we did not have while building. Everything else passes.
 
 ## Where things are
 
@@ -63,10 +63,6 @@ The second needs Playwright. [conformance-report.txt](conformance-report.txt) is
 
 To keep one side only, set `"show"` in `settings.json` to `"london"` or `"west"` and run `npm run build`. That side moves to the front door and the switch goes.
 
-## Credits
-
-The photographs are from Unsplash and are credited in [PHOTO_CREDITS.md](PHOTO_CREDITS.md) and on the site. They show other real homes. The typefaces are under the SIL Open Font License, in `site/fonts/OFL.txt`. The models use [three.js](https://threejs.org), under the MIT licence. The music and the rain were made for this site by `scripts/sound.py`.
-
 ## Putting the three sites online
 
 `site/`, `adviser/` and `community/example-site/` each need an address of their own. The last two borrow `site/runtime` when run here, so copy that folder into each before you upload it. Then write the real addresses in three places:
@@ -74,3 +70,7 @@ The photographs are from Unsplash and are credited in [PHOTO_CREDITS.md](PHOTO_C
 - `site/neighbours.json`, as `{"adviser": "https://…/"}`. Leave it as `{}` and the links to the adviser stay hidden.
 - `adviser/agencies.json`, and `allowed_peers` in `adviser/agent-manifest.json`.
 - The partner addresses in `adviser/second_reading.hocon`. Then run `npm run adviser`.
+
+## Credits
+
+The photographs are from Unsplash and are credited in [PHOTO_CREDITS.md](PHOTO_CREDITS.md) and on the site. They show other real homes. The typefaces are under the SIL Open Font License, in `site/fonts/OFL.txt`. The models use [three.js](https://threejs.org), under the MIT licence. The music and the rain were made for this site by `scripts/sound.py`.

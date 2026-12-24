@@ -10,7 +10,7 @@
   "type": "Homestead",
   "price": {"amount": 8300000, "currency": "USD"},
   "view": 0.45,
-  "line": "A dark log homestead, 2,860 acres, and a cabin for whoever turns up.",
+  "line": "A dark log homestead of 1908, with a cabin for whoever turns up.",
   "intro": "Everyone within thirty miles calls it the old place, and they mean the house. It is dark, square and built of logs hauled by hand in 1908. Inside it is warm timber and a stove that hangs from the ceiling, with a string of small lights along the beam.",
   "history": "Homesteaded in 1908 by two sisters from Norway, who took adjoining claims and built the house on the line between them. Sold once since, in 1979. The inside was relined in timber in 2015.",
   "facts": [
@@ -28,6 +28,7 @@
     {"key": "wildlife", "label": "Seen here", "value": "Mule deer, elk, sharp-tailed grouse, coyote, golden eagle", "source": "Owner's statement", "date": "2026-10"},
     {"key": "buildings", "label": "Buildings", "value": "Hay barn, chicken house, guest cabin", "source": "Agency visit", "date": "2026-10"},
     {"key": "heating", "label": "Heating", "value": "Two wood stoves, electric heaters and a propane range. A third stove in the cabin.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "garden", "label": "Garden", "value": "A fenced kitchen garden by the porch, first dug by the sisters", "source": "Agency visit", "date": "2026-10"},
     {"key": "access", "label": "Level access", "value": "Two steps to the porch. One bedroom on the ground floor.", "source": "Agency visit", "date": "2026-10"}
   ],
   "worth": [
@@ -40,7 +41,7 @@
     {"label": "Property tax", "value": "$11,900 in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-07"},
     {"label": "Mineral rights", "value": "A quarter. The railroad kept the rest when it sold the land round the homestead.", "source": "Title file", "date": "2026-08"},
     {"label": "Grazing terms", "value": "State lease: 1,240 acres, about 310 animal unit months, to 2031. It can be assigned with the state's consent.", "source": "Lease file", "date": "2026-09"},
-    {"label": "Septic", "value": "One system, 1996. No permit has been found.", "source": "County permit", "date": "2026-06"},
+    {"label": "Septic", "value": "One system, 1996. No permit has been found.", "source": "County search", "date": "2026-06"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-07"},
     {"label": "Last sold", "value": "1979. Montana does not publish prices.", "source": "Title file", "date": "2026-08"},
     {"label": "Why it is for sale", "value": "The owner is 79 and wants to see it settled.", "source": "Owner's statement", "date": "2026-09"},
@@ -82,6 +83,7 @@
     "stock": true
   },
   "questions": ["What is wrong with the north wall?", "Who grazes the land?", "What was the sisters' story?"],
+  "answers": [["The logs on the north"], ["Livestock:", "Grazing terms:"], ["Homesteaded in 1908"]],
   "photos": [
     ["1611849793043", "", "The house in January."],
     ["1631630259742", "great", "The timber room and the hanging stove."],
@@ -99,7 +101,7 @@
         "rooms": [
           {"id": "porch", "name": "Porch", "kind": "outside", "at": [0, 8.4], "size": [11.6, 2.4], "note": "Two chairs and a boot scraper from 1908."},
           {"id": "great", "name": "Timber room", "kind": "living", "at": [0, 3.4], "size": [7, 5], "note": "A stove hung from the ceiling, and small lights along the beam."},
-          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [7, 3.4], "size": [4.6, 5], "note": "Wood stove, pine table, bread most days."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [7, 3.4], "size": [4.6, 5], "note": "The wood stove is lit most days for bread."},
           {"id": "bed-2", "name": "North room", "kind": "bed", "at": [0, 0], "size": [4.4, 3.4], "note": "The sisters' room. The coldest in the house."},
           {"id": "hall", "name": "Passage", "kind": "hall", "at": [4.4, 0], "size": [2.6, 3.4], "note": "Frames the stove when both doors are open."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [7, 0], "size": [2, 3.4]},

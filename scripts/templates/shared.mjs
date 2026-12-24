@@ -53,7 +53,7 @@ export const dl = (rows, cls = "") => `<dl class="pairs ${cls}">${rows.map(([lab
 
 /** Every fact with where it came from and when. */
 export const factTable = house => `<table class="facts"><caption class="sr">Facts from the record of ${esc(house.name)}</caption><thead><tr><th scope="col">Fact</th><th scope="col">What the record says</th><th scope="col">Source</th></tr></thead><tbody>${
-  [...house.facts, { label: "History", value: house.history, source: "House history", date: null }].map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}${item.date ? `, ${month(item.date)}` : ""}</td></tr>`).join("")}</tbody></table>`;
+  [...house.facts, { label: "History", value: house.history, source: "House history", date: house.facts.map(item => item.date).sort().at(-1) }].map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}${item.date ? `, ${month(item.date)}` : ""}</td></tr>`).join("")}</tbody></table>`;
 
 /** The first drawback of a house, as one sentence. */
 export const against = house => house.worth[0].text.match(/^.+?[.!?](?=\s|$)/)[0];
@@ -62,7 +62,7 @@ export const against = house => house.worth[0].text.match(/^.+?[.!?](?=\s|$)/)[0
 export function keeping(house) {
   const { total, lines, comesIn, notCounted, due } = yearly(house);
   const row = line => `<tr><th scope="row">${esc(line.label[0].toUpperCase() + line.label.slice(1))}</th><td class="sum">${line.amount}</td><td class="source">${esc(line.source)}, ${month(line.date)}</td></tr>`;
-  return `<div class="keeping"><div class="keeping-side"><h3>To keep it for a year</h3><p class="keeping-sum">${total}</p><p class="keeping-note">Every bill on file, added up.${comesIn ? ` Against that, ${comesIn.amount} comes in: ${esc(comesIn.label)}.` : ""}</p>${notCounted ? `<p class="keeping-note"><b>Not counted.</b> ${esc(notCounted)}</p>` : ""}<p class="keeping-note"><b>Repairs due.</b> ${esc(due.join(" "))}</p></div>
+  return `<div class="keeping"><div class="keeping-side"><h3>To keep it for a year</h3><p class="keeping-sum">${total}</p><p class="keeping-note">The total of every bill on file.${comesIn ? ` ${esc(comesIn.label[0].toUpperCase() + comesIn.label.slice(1))} brings in ${comesIn.amount}.` : ""}</p>${notCounted ? `<p class="keeping-note"><b>Not counted.</b> ${esc(notCounted)}</p>` : ""}<p class="keeping-note"><b>Repairs due.</b> ${esc(due.join(" "))} <small>Agency file, November 2026</small></p></div>
 <table class="facts"><caption class="sr">Yearly bills at ${esc(house.name)}</caption><thead class="sr"><tr><th scope="col">Bill</th><th scope="col">Amount</th><th scope="col">Source</th></tr></thead><tbody>${lines.map(row).join("")}</tbody></table></div>`;
 }
 
@@ -71,7 +71,7 @@ export const papers = house => `<details class="papers-fold"><summary>${house.of
   house.papers.map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}, ${month(item.date)}</td></tr>`).join("")}</tbody></table></details>${secondOpinion(house.id)}`;
 
 /** A way out to the buyer's adviser. It stays hidden unless this copy of the site has one. */
-export const secondOpinion = (id = "") => `<p class="second" data-second="${id}" hidden>${id ? "Would you like this read by somebody who does not work for us? " : "Second Reading is a small site on another address. It reads our records for buyers and lists what they leave out. "}<a href="/agents/">${id ? "See what the record leaves out" : "See it question these houses"}</a></p>`;
+export const secondOpinion = (id = "") => `<p class="second" data-second="${id}" hidden>${id ? "Would you like this read from the buyer’s side? " : "Second Reading is a separate site, made by the same people to show how this would work. It reads our records for buyers and lists what they leave out. "}<a href="/agents/">${id ? "See what the record leaves out" : "See it question these houses"}</a></p>`;
 
 export const worth = house => `<ul class="worth">${house.worth.map(item => `<li><p>${esc(item.text)}</p><p class="source">${esc(item.source)}, ${month(item.date)}</p></li>`).join("")}</ul>`;
 
@@ -124,7 +124,7 @@ export const briefForm = () => `<form class="brief form" data-brief autocomplete
   <label class="short">Fewest bedrooms<input name="bedrooms" type="number" min="0" max="12" inputmode="numeric"></label>
   <fieldset><legend>What you would like</legend>${ticks("wants", Object.fromEntries(Object.entries(WANTS).filter(([key]) => key !== "stepFree")))}</fieldset>
   <fieldset><legend>What would rule a house out</legend>${ticks("wants", { stepFree: "No level access" })}${ticks("avoid", AVOID)}</fieldset>
-  <p class="notes-only">The two boxes below are for your own notes. They do not change the matches. If you type any of it in the chat, the page stops and asks you first.</p>
+  <p class="notes-only">The two boxes below are for your own notes. They do not change the matches. If you connect your own AI, the page asks before it sends any of this. Without one, nothing is sent.</p>
   <label>Why you are moving<textarea name="reasons" rows="4" maxlength="1200" placeholder="Write it as you would say it to someone you trust. It is for you. Nobody else reads it."></textarea></label>
   <label>Anything else<textarea name="other" rows="2" maxlength="1200"></textarea></label>
   <label class="tick keep-brief"><input type="checkbox" name="remember"> Keep this on this device after I close the tab</label>
@@ -133,7 +133,7 @@ export const briefForm = () => `<form class="brief form" data-brief autocomplete
 </form>`;
 
 /** Four notes from the house diary. early.js marks the season, and CSS brings that one forward. */
-export const year = house => `<ul class="year">${Object.entries(house.seasons ?? {}).map(([season, note]) => `<li data-when="${season}"><h3>${season[0].toUpperCase()}${season.slice(1)}</h3><p>${esc(note.text)}</p></li>`).join("")}</ul>`;
+export const year = house => `<ul class="year">${Object.entries(house.seasons ?? {}).map(([season, note]) => `<li data-when="${season}"><h3>${season[0].toUpperCase()}${season.slice(1)}</h3><p>${esc(note.text)} <small>${month(note.date)}</small></p></li>`).join("")}</ul>`;
 /** One diary note on the home page. The page changes it every day. */
 export const today = (house, href) => `<p class="today" data-today><a href="${href}"><span>${esc(house.seasons.winter.text)}</span> <small>From the diary at ${esc(house.name)}, winter</small></a></p>`;
 

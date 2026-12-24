@@ -15,7 +15,7 @@ export function shell({ page, houses, site, twin }) {
   const link = (href, text) => `<a href="${href}"${page.path === href ? ' aria-current="page"' : ""}>${text}</a>`;
   return {
     before: `<header class="head">
-  <a class="brand" href="/" aria-label="${site.name} ${site.descriptor}, home">${mark(26)}<span class="word">${site.name}</span> <span class="descriptor">${site.descriptor}</span></a>
+  <a class="brand" href="/" aria-label="${site.name} ${site.descriptor.london}, home">${mark(26)}<span class="word">${site.name}</span> <span class="descriptor">${site.descriptor.london}</span></a>
   <nav class="bar" aria-label="Main">${link("/houses/", "Houses")}${link("/brief/", "Private brief")}${link("/day/", "A day of viewings")}<button type="button" data-open="contents" aria-haspopup="dialog">Contents</button></nav>
   <div class="tools">${twin ? `<nav class="switch" aria-label="Office"><a href="/" data-take="london" aria-current="true">London</a><a href="${twin}" data-take="west">The West</a></nav>` : ""}<button type="button" class="ask-open" data-open="office">Ask the office</button><span class="bar-note" aria-hidden="true">${DEMO_LABEL}</span></div>
 </header>
@@ -160,7 +160,7 @@ export function house({ house, houses, next }) {
   <div class="title-leaf">${running("Droveway", esc(house.place))}
     <h1>${esc(house.name)}</h1><p class="where">${esc(house.place)}</p>
     <p class="price">${money(house.price)}</p><p class="line">${esc(house.line)}</p>
-    <p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/compare/?a=${house.id}">Set beside another</a><button type="button" class="plain" data-print>Print it</button></p>
+    <p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/compare/?a=${house.id}">Compare with another house</a><button type="button" class="plain" data-print>Print it</button></p>
     <p class="demo">${PHOTO_NOTE}</p></div>
   ${plate(first, { cls: "lead", number: 1, eager: true, ratio: COVER[cover][0], sizes: `(max-width: 800px) 100vw, ${COVER[cover][1]}` })}
 </header>
@@ -192,12 +192,12 @@ export const kept = () => `<header class="page-head"><h1>Kept houses</h1><p>Kept
 
 export const left = () => `<header class="page-head"><h1>What has left this page</h1><p>Every request this page has made to another computer since you opened this tab, and what was in it.</p></header><div class="ledger" data-ledger aria-live="polite"></div>
 <section class="chapter how" aria-labelledby="how-title"><header><h2 id="how-title">How this is kept true</h2></header><div>
-<p>The page watches its own network calls and writes each one down here before it goes. It then searches the text for your ceiling and your reasons, and tells you if it finds them.</p>
+<p>The page watches its own network calls and writes each one down here before it goes. It then searches the text for your ceiling and your reasons, and tells you if it finds either.</p>
 <p>Without a key, the assistant reads the records on your own device and sends nothing. If you add your own AI key, your chat messages and the public records it reads go to the provider you chose. Nothing goes to us, because there is no server.</p>
-<p>One thing can still be inferred. If the assistant is told that three houses fit your brief, a careful reader could guess something about it. The names and their order are the only clues it gets.</p></div></section>`;
+<p>One thing can still be inferred. If the assistant is told that three houses fit your brief, a careful reader could guess something about it. The names, their order and public facts are all it gets.</p></div></section>`;
 
 export const agents = () => `<header class="page-head"><h1>For other assistants</h1><p>Another site’s assistant may put questions to these houses. It can search them, read one record and compare two. Every fact it gets is already on the public pages.</p></header>${knocking()}
-<section class="chapter how" aria-labelledby="door-title"><header><h2 id="door-title">What the door allows</h2></header><div><p>The last two are here because they fail. The private brief and the viewing request are never offered to another site.</p><p>An assistant elsewhere finds the door through <a href="/agent-manifest.json">the manifest</a> and <a href="/agent-mcp.json">the list of actions</a>. The records it reads are a fresh copy, so it cannot see what a visitor has typed or kept.</p>${secondOpinion()}</div></section>`;
+<section class="chapter how" aria-labelledby="door-title"><header><h2 id="door-title">What other sites can ask</h2></header><div><p>The last two are here because they fail. The private brief and the viewing request are never offered to another site.</p><p>An assistant elsewhere finds the door through <a href="/agent-manifest.json">the manifest</a> and <a href="/agent-mcp.json">the list of actions</a>. The records it reads are a fresh copy, so it cannot see what a visitor has typed or kept.</p>${secondOpinion()}</div></section>`;
 
 export const colophon = ({ houses, photos, site }) => `<header class="page-head"><h1>Colophon</h1><p>${site.name} is an entry for the Open Agentic Web Challenge. The agency, the houses and the records are invented.</p></header>
 <section class="chapter" aria-labelledby="made-title"><header><h2 id="made-title">How it is made</h2></header><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. <a href="/agents/">Try the questions they can ask.</a></p><p data-options></p></div></section>

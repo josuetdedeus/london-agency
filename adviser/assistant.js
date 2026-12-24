@@ -25,7 +25,7 @@ class AdviserReader extends RecordReader {
     }
     const answer = results[1];
     if (answer.missing) {
-      return { say: [`${answer.name}, ${answer.place}. ${answer.label}. The record answers ${answer.answered.length} of ${answer.questionsAsked} questions.`, list("It does not say:", answer.missing, line => line.ask), list("It half answers:", answer.touchedOn, line => `${line.ask} It says: “${line.recordSays}”`), "The report is on the page, ready to print."].filter(Boolean).join("\n\n") };
+      return { say: [`${answer.name}, ${answer.place}. ${answer.label}. The record answers ${answer.answered.length} of ${answer.questionsAsked} questions in full.`, list("It does not say:", answer.missing, line => line.ask), list("It answers in part:", answer.touchedOn, line => `${line.ask} It says: “${line.recordSays}”`), "The report is on the page, ready to print."].filter(Boolean).join("\n\n") };
     }
     const text = String(answer.text ?? answer.reason ?? "");
     if (/^The user declined/.test(text)) return { say: `Nothing was sent to ${at.name}. You can choose the house at the top of the page and look for the answer in its record.` };

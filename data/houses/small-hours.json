@@ -11,7 +11,7 @@
   "price": {"amount": 4800000, "currency": "USD"},
   "view": 0.6,
   "line": "Two bedrooms and one lit window in 420 acres of dark.",
-  "intro": "It is one of our two smallest houses. Two black cabins stand among the trees, with a glass corner and two wood stoves. On a night with fog you see a single window and nothing else for miles. It was built for a composer who wanted no neighbours. The stove in the main room heats the water as well.",
+  "intro": "Two black cabins stand among the trees, with a glass corner and two wood stoves. On a night with fog you see a single window and nothing else for miles. It was built for a composer who wanted no neighbours. The stove in the main room heats the water as well.",
   "history": "Built in 2016 for a composer. The second cabin followed in 2019.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "420 acres, mostly lodgepole pine and wet meadow", "source": "Title file", "date": "2026-08"},
@@ -57,7 +57,7 @@
     "due": ["The batteries date from 2017. New ones have not been priced."]
   },
   "seasons": {
-    "winter": {"text": "You bring in everything by snowmobile. The batteries last two cloudy days if you read by candles.", "source": "House diary", "date": "2026-01"},
+    "winter": {"text": "You bring in everything by snowmobile. The batteries last for two cloudy days, and then you read by candles.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The road opens in April, more or less. The cranes come back to the meadow and argue at five in the morning.", "source": "House diary", "date": "2026-04"},
     "summer": {"text": "The mosquitoes have the meadow until the end of July. August is clear of them.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The pronghorn go past on their way south. By the first of December the car is left at the other end of the road.", "source": "House diary", "date": "2025-10"}
@@ -81,6 +81,7 @@
     "stock": false
   },
   "questions": ["How do I get in during winter?", "Where does the power come from?", "Could someone stay here through the winter?"],
+  "answers": [["From December to April"], ["There is no grid power", "Heating:"], ["From December to April", "The nearest hospital is"]],
   "photos": [
     ["1794678926584", "", "One window, and fog."],
     ["1728649072511", "living", "The glass corner and the black stove."],
@@ -94,11 +95,11 @@
         "name": "The two cabins",
         "height": 2.8,
         "rooms": [
-          {"id": "living", "name": "Stove room", "kind": "living", "at": [0, 0], "size": [6.4, 6], "note": "A glass corner, a black stove and the forest."},
-          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 6], "size": [4, 3.4], "note": "A sink, a shelf and two good pans."},
+          {"id": "living", "name": "Stove room", "kind": "living", "at": [0, 0], "size": [6.4, 6], "note": "The glass corner looks into the forest."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 6], "size": [4, 3.4], "note": "One sink and one long shelf."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [4, 6], "size": [2.4, 3.4], "note": "Hot water from the stove."},
           {"id": "bed-1", "name": "Bedroom", "kind": "bed", "at": [6.4, 0], "size": [4.4, 4.6], "note": "One window. It frames a single tree."},
-          {"id": "entry", "name": "Entry", "kind": "hall", "at": [6.4, 4.6], "size": [4.4, 4.8], "note": "Boots, wood, a bench."},
+          {"id": "entry", "name": "Entry", "kind": "hall", "at": [6.4, 4.6], "size": [4.4, 4.8], "note": "A bench for taking off boots."},
           {"id": "walk", "name": "Covered walk", "kind": "outside", "at": [10.8, 5.4], "size": [5, 2], "note": "Between the cabins. Wood is stacked along it."},
           {"id": "snug", "name": "Fire room", "kind": "living", "at": [15.8, 3], "size": [5.4, 5.2], "note": "A log wall saved from an older cabin, and a fire."},
           {"id": "bed-2", "name": "Sleeping room", "kind": "bed", "at": [15.8, 8.2], "size": [5.4, 4], "note": "A bed and a lamp."},

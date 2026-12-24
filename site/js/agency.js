@@ -15,7 +15,7 @@ const CLOSED = ["12-25", "12-26", "01-01"];
 const WORDS = {
   garden: "a garden", quiet: "a quiet setting", study: "a room to work in", parking: "parking on the property",
   land: "land", stepFree: "level access", modern: "a modern house", water: "water on or beside the land",
-  listed: "a listed building, so changes need consent", attached: "shared walls", needsWork: "work to be done",
+  listed: "legal protection as a listed building", attached: "shared walls", needsWork: "work to be done",
   remote: "a remote setting", winterRoad: "a hard road in winter", predators: "wolf or bear country", stock: "working livestock",
 };
 
@@ -30,13 +30,13 @@ export function yearly(house) {
     comesIn: comesIn && { ...comesIn, amount: sum(comesIn.amount) }, notCounted, due,
   };
 }
-/** The same, as two lines of the record. The date is the oldest among the bills. */
+/** The same, as two lines of the record. The date is the newest among the bills. */
 function costs(house) {
   const { total, lines, comesIn, notCounted, due } = yearly(house);
-  const date = house.keeping.lines.map(line => line.date).sort()[0];
+  const date = house.keeping.lines.map(line => line.date).sort().at(-1);
   const low = text => text[0].toLowerCase() + text.slice(1);
   return [
-    { label: "Yearly cost", value: `${total} on file. ${lines.map((line, i) => `${i ? low(line.label) : line.label} ${line.amount}`).join("; ")}.${comesIn ? ` Coming in: ${comesIn.label}, ${comesIn.amount}.` : ""}${notCounted ? ` Not counted: ${low(notCounted)}` : ""}`, source: "Added up from the bills on file", date },
+    { label: "Yearly cost", value: `${total}, from bills on file. ${lines.map((line, i) => `${i ? low(line.label) : line.label}: ${line.amount}`).join("; ")}.${comesIn ? ` Coming in: ${comesIn.label}, ${comesIn.amount}.` : ""}${notCounted ? ` Not counted: ${low(notCounted)}` : ""}`, source: "Added up from the bills on file", date },
     { label: "Repairs due", value: due.join(" "), source: "Agency file", date: "2026-11" },
   ];
 }
@@ -54,6 +54,13 @@ export function addDays(day, count) {
 export function dayInWords(day) {
   return new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
 }
+/** Minutes as people say them: "45 minutes", "2 hours 5 minutes". */
+export function timeInWords(minutes) {
+  const [hours, rest] = [Math.floor(minutes / 60), minutes % 60];
+  return [hours && `${hours} ${hours === 1 ? "hour" : "hours"}`, rest && `${rest} minutes`].filter(Boolean).join(" ");
+}
+/** "2026-08" as "August 2026". */
+export const monthInWords = date => /^\d{4}-\d{2}/.test(date ?? "") ? new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date.slice(0, 7)}-15T12:00:00Z`)) : date;
 const realDay = day => typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) && addDays(day, 0) === day;
 
 /** Straight-line distance in miles. */
@@ -106,14 +113,16 @@ export class Agency {
       ...(house.acres && { acres: house.acres }), inOneLine: house.line,
       ...(house.office === "west" && { winterRoad: house.facts.find(fact => fact.key === "winter").value }),
       levelAccess: house.facts.find(fact => fact.key === "access")?.value ?? SILENT,
-      yearlyCost: `${yearly(house).total} on file${house.keeping.notCounted ? ", without insurance" : ""}`,
+      yearlyCost: `${yearly(house).total}, from bills on file${house.keeping.notCounted ? ". Insurance is not among them" : ""}`,
       drawback: house.worth[0].text,
     };
   }
 
   viewingDays() {
     const today = londonDate(this.now());
-    return { today, todayInWords: dayInWords(today), firstDay: addDays(today, 1), lastDay: addDays(today, LAST_DAY), slots: SLOTS };
+    let firstDay = addDays(today, 1);
+    while (CLOSED.includes(firstDay.slice(5))) firstDay = addDays(firstDay, 1);
+    return { today, todayInWords: dayInWords(today), firstDay, lastDay: addDays(today, LAST_DAY), slots: SLOTS };
   }
 
   search(filters = {}) {
@@ -172,7 +181,7 @@ export class Agency {
     // The papers a buyer sets side by side. The two countries keep different ones, so a pair may lack a line.
     const line = (house, test) => this.record(house.id).facts.find(fact => test.test(fact.label))?.value.replace(/\.$/, "") ?? SILENT;
     rows.push(...[
-      ["Tenure", house => house.tenure], ["To keep for a year", house => this.entry(house).yearlyCost], ["Repairs due", house => house.keeping.due.join(" ").replace(/\.$/, "")],
+      ["Tenure", house => house.tenure], ["Yearly cost", house => this.entry(house).yearlyCost], ["Repairs due", house => house.keeping.due.join(" ").replace(/\.$/, "")],
       ["Heating", house => line(house, /^heating/i)], ["Tax", house => line(house, /^(council|property) tax/i)], ["Level access", house => line(house, /^level access/i)],
       a.office === "london" && b.office === "london" && ["Listing", house => line(house, /^listing/i)], a.office === "london" && b.office === "london" && ["Energy rating", house => line(house, /^energy/i)],
       a.office === "west" && b.office === "west" && ["Winter road", house => line(house, /^winter road/i)], a.office === "west" && b.office === "west" && ["Water rights", house => line(house, /^water rights/i)],
@@ -288,13 +297,13 @@ export class Agency {
   checkDay(date) {
     const { firstDay, lastDay } = this.viewingDays();
     if (!realDay(date)) {
-      return refuse("Please choose a day, written as year, month and day.", "date");
+      return refuse("Please choose a day.", "date");
+    }
+    if (CLOSED.includes(date.slice(5)) && date <= lastDay && date >= this.viewingDays().today) {
+      return refuse(`${dayInWords(date)} is a public holiday and no viewings are held. Please choose another day.`, "date");
     }
     if (date < firstDay || date > lastDay) {
       return refuse(`Viewings can be requested from ${dayInWords(firstDay)} to ${dayInWords(lastDay)}.`, "date");
-    }
-    if (CLOSED.includes(date.slice(5))) {
-      return refuse(`${dayInWords(date)} is a public holiday and no viewings are held. Please choose another day.`, "date");
     }
     return { ok: true };
   }

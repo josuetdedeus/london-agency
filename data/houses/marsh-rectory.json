@@ -12,7 +12,7 @@
   "price": {"amount": 4850000, "currency": "GBP"},
   "acres": 5.6,
   "tenure": "Freehold",
-  "line": "Old brick, a dark green kitchen, and geese going over at dusk.",
+  "line": "An old brick rectory beside the marsh. The geese go over at dusk.",
   "intro": "Built for a clergyman with nine children, with tall sashes on the south front. The brick is soft red. Wind off the marsh keeps the blossom late. Most of life happens in the kitchen, which is dark green with a brass tap, and at the round table beside it. Geese pass over in their thousands from October. The lowest meadow runs down to the marsh.",
   "history": "Built in 1791 as the rectory. A north range was added in 1840 and altered in 1996. The church sold the house in 1958.",
   "facts": [
@@ -20,7 +20,7 @@
     {"key": "heating", "label": "Heating", "value": "Oil boiler, 2012. No gas in the village.", "source": "Agency visit", "date": "2026-10"},
     {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Title file", "date": "2026-08"},
     {"key": "parking", "label": "Parking", "value": "Coach house for three cars and a gravel sweep", "source": "Agency visit", "date": "2026-10"},
-    {"key": "flood", "label": "Flood record", "value": "House never flooded. The lowest meadow took sea water in 1953 and 2013.", "source": "Owner's statement", "date": "2026-08"},
+    {"key": "flood", "label": "Flood record", "value": "The house has never flooded. The lowest meadow took sea water in 1953 and 2013.", "source": "Owner's statement", "date": "2026-08"},
     {"key": "access", "label": "Level access", "value": "Ramp to the north door. All six bedrooms are upstairs.", "source": "Agency visit", "date": "2026-10"},
     {"key": "kitchen", "label": "Kitchen", "value": "Refitted in 2023 by a joiner in the next village", "source": "Owner's statement", "date": "2026-08"}
   ],
@@ -33,7 +33,7 @@
     {"label": "Council tax", "value": "Band H, about £4,600 this year", "source": "Council bill", "date": "2026-07"},
     {"label": "Energy rating", "value": "None. The owner relies on the listing, and your solicitor should test that.", "source": "Not on file", "date": "2026-08"},
     {"label": "Drainage", "value": "Private treatment plant, installed in 2019", "source": "Owner's statement", "date": "2026-09"},
-    {"label": "Broadband", "value": "Copper, about 30 megabits. A mast is planned and has no date.", "source": "Agency visit", "date": "2026-06"},
+    {"label": "Broadband", "value": "Copper, about 30 megabits a second. A mast is planned and has no date.", "source": "Agency visit", "date": "2026-06"},
     {"label": "Rights and covenants", "value": "The church kept a right of way to the churchyard along the east hedge.", "source": "Title file", "date": "2026-07"},
     {"label": "Last sold", "value": "2009, for £2,350,000", "source": "Title file", "date": "2026-08"},
     {"label": "Why it is for sale", "value": "The owners are moving nearer to a hospital.", "source": "Owner's statement", "date": "2026-09"},
@@ -72,12 +72,13 @@
     "winterRoad": false
   },
   "questions": ["Has it ever flooded?", "What is August like?", "How is it heated?"],
+  "answers": [["Flood record:", "The lower meadow is"], ["In August the coast", "In summer."], ["Heating:"]],
   "photos": [
     ["1790377749744", "", "The south front and the blossom."],
     ["1787755336845", "kitchen", "The kitchen, dark green and brass."],
     ["1787755464323", "kitchen", "The sink, with flowers from the garden."],
     ["1787755285035", "morning", "The breakfast table by the window."],
-    ["1787755144917", "morning", "The same table, a little later."]
+    ["1787755144917", "morning", "Breakfast at the rectory."]
   ],
   "plan": {
     "north": 0,
@@ -93,8 +94,8 @@
           {"id": "morning", "name": "Breakfast room", "kind": "living", "at": [9.6, 0], "size": [6, 4.4], "note": "A round table, cane chairs and the first sun of the day."},
           {"id": "study", "name": "Rector's study", "kind": "study", "at": [0, 0], "size": [6, 4.4], "note": "Where the sermons were written."},
           {"id": "back-hall", "name": "Back hall", "kind": "hall", "at": [6, 0], "size": [3.6, 4.4], "note": "Bells on springs, still in order."},
-          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [4, -6.6], "size": [7.6, 6.6], "note": "Dark green cupboards, a brass tap, a stone sink and an old cream fridge."},
-          {"id": "utility", "name": "Laundry", "kind": "service", "at": [11.6, -6.6], "size": [4, 3.4], "note": "And the north door, with its ramp."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [4, -6.6], "size": [7.6, 6.6], "note": "Refitted in 2023, with a stone sink and an old cream fridge."},
+          {"id": "utility", "name": "Laundry", "kind": "service", "at": [11.6, -6.6], "size": [4, 3.4], "note": "The north door is here, with its ramp."},
           {"id": "bath-g", "name": "Shower room", "kind": "bath", "at": [11.6, -3.2], "size": [4, 3.2], "note": "By the north door."}
         ],
         "doors": [

@@ -11,8 +11,8 @@
   "type": "Cattle ranch",
   "price": {"amount": 38500000, "currency": "USD"},
   "tenure": "Fee simple",
-  "line": "A working cattle ranch. 340 cows, seven water rights, one good chair.",
-  "intro": "The first winter here killed most of the herd, and they named the place for it. The work has not changed much. Black cattle, dust in August, snow by November, saddles on the wall. The house is pine inside, with a stone hearth. By four the snow goes pink, and then blue. The county plough stops at the second gate.",
+  "line": "A working ranch of 340 cows, where somebody is needed every day.",
+  "intro": "The first winter here killed most of the herd, and the homesteaders named the place for it. The work has not changed much. There is dust in August and snow by October. The house is pine inside, with a stone hearth. By four the snow goes pink, and then blue. The county plough stops at the second gate.",
   "history": "Homesteaded in the summer of 1886. The log house dates from 1911. The present owners bought in 1974 and added the south wing in 2008.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "4,180 acres", "source": "Title file", "date": "2026-05"},
@@ -45,7 +45,7 @@
     {"label": "Hay", "value": "820 tons in 2025, off 410 acres. All of it is fed here, and in a dry year they buy more.", "source": "Ranch log", "date": "2026-05"},
     {"label": "Cattle health", "value": "Inside Montana's brucellosis surveillance area. Breeding cattle are tested before they are sold.", "source": "Ranch log", "date": "2026-03"},
     {"label": "Public access", "value": "No public road or trail crosses the deeded land. Under Montana law anglers may use the creek up to its high-water mark, if they reach it from a public place.", "source": "Title file", "date": "2026-05"},
-    {"label": "Hunting", "value": "No outfitter and no lease. Three neighbours hunt cow elk in November, by a handshake that ends with the sale.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "Hunting", "value": "No outfitter and no hunting lease. Three neighbours hunt cow elk in November, by a handshake that ends with the sale.", "source": "Owner's statement", "date": "2026-06"},
     {"label": "Staff", "value": "The manager has been here for fourteen years and would stay. The hand has not been asked.", "source": "Owner's statement", "date": "2026-06"},
     {"label": "Septic", "value": "Three systems, all permitted. The one at the lower staff house is due for replacement.", "source": "County permit", "date": "2026-08"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-09"},
@@ -71,7 +71,6 @@
   },
   "neighbourhood": "The Absarokas stand to the east and the Yellowstone River runs down the middle. Livingston has a rail yard, good bookshops and a hardware store that opens at seven. This valley is homeland of the Apsáalooke, the Crow people, whose nation is east of here today.",
   "traits": {
-    "garden": true,
     "quiet": true,
     "study": true,
     "parking": true,
@@ -88,6 +87,7 @@
     "stock": true
   },
   "questions": ["Who runs it when I am away?", "How often do wolves take calves?", "What does the leased land mean?"],
+  "answers": [["Staff:", "Someone must be here"], ["Wolves took"], ["Leased land:", "Grazing terms:", "Herd without"]],
   "photos": [
     ["1705849441027", "", "Moving cattle in the dry end of summer."],
     ["1713270005379", "", "The long barn below the mountain."],
@@ -103,12 +103,12 @@
         "height": 3,
         "rooms": [
           {"id": "porch", "name": "Porch", "kind": "outside", "at": [0, -3], "size": [15, 3], "note": "Fifty feet of it, looking down the valley."},
-          {"id": "great", "name": "Main room", "kind": "living", "at": [0, 0], "size": [9.4, 7.4], "note": "Pine walls, a stone hearth and one leather chair."},
-          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [9.4, 0], "size": [5.6, 7.4], "note": "Wood stove, table for ten, and a window over the feed ground."},
-          {"id": "mud", "name": "Tack room", "kind": "service", "at": [15, 2.4], "size": [4, 5], "note": "Saddles on one wall, boots under them, and the back door."},
+          {"id": "great", "name": "Main room", "kind": "living", "at": [0, 0], "size": [9.4, 7.4], "note": "Pine walls, and one leather chair by the hearth."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [9.4, 0], "size": [5.6, 7.4], "note": "A table for ten, and a window over the feed ground."},
+          {"id": "mud", "name": "Tack room", "kind": "service", "at": [15, 2.4], "size": [4, 5], "note": "Saddles on one wall. The back door is here."},
           {"id": "hall", "name": "Passage", "kind": "hall", "at": [0, 7.4], "size": [11.6, 1.6], "note": "Joins the old house to the new wing."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [11.6, 7.4], "size": [3.4, 1.6]},
-          {"id": "office", "name": "Ranch office", "kind": "study", "at": [15, 7.4], "size": [4, 4.2], "note": "Maps, radio, brand book."},
+          {"id": "office", "name": "Ranch office", "kind": "study", "at": [15, 7.4], "size": [4, 4.2], "note": "Where the brand book is kept."},
           {"id": "bed-1", "name": "West bedroom", "kind": "bed", "at": [0, 9], "size": [5.6, 6], "note": "The last of the light, and the far mountains."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [5.6, 9], "size": [3.4, 3], "note": "Cast-iron tub."},
           {"id": "dress", "name": "Closet", "kind": "service", "at": [5.6, 12], "size": [3.4, 3], "note": "Cedar lined."},

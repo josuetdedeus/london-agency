@@ -67,6 +67,9 @@ for (const house of houses) {
   if (faults.length) {
     throw new Error(`${house.id}: ${faults.join("; ")}`);
   }
+  if (house.answers.length !== house.questions.length) {
+    throw new Error(`${house.id}: every question printed on the page needs its own lines in "answers".`);
+  }
 }
 const pools = Object.fromEntries(Object.entries(library).filter(([, item]) => !item.house).map(([id, item]) => [id, { id, ...item }]));
 
@@ -149,7 +152,7 @@ ${photos.map(photo => `| ${photo.on ?? "Home pages"} | [${photo.by}](${photo.cre
 write("../PHOTO_CREDITS.md", creditFile);
 
 const PAGES = [
-  ["", "home", `${site.name} ${site.descriptor}`, "Twenty demonstration houses in London, the English country, Montana and Wyoming, each with its drawbacks on record. Not for sale."],
+  ["", "home", null, "Twenty demonstration houses in London, the English country, Montana and Wyoming, each with its drawbacks on record. Not for sale."],
   ["houses/", "index", "The houses", "All twenty demonstration houses, with prices, places and plans."],
   ["compare/", "compare", "Two houses, side by side", "Compare two demonstration houses fact by fact, drawbacks included."],
   ["brief/", "brief", "The private brief", "Weigh the houses against your own terms. Your answers never leave your browser."],
@@ -164,7 +167,7 @@ for (const [take, other] of TAKES) {
   for (const [path, build, title, description] of PAGES) {
     pageAt(`${base}${path}index.html`, page(take, {
       path: `${take.root}${path}`, twin: `${other.root}${path}`, description,
-      title: build === "home" ? title : `${title}, ${site.name}`,
+      title: build === "home" ? `${site.name} ${site.descriptor[take === west ? "west" : "london"]}` : `${title}, ${site.name}`,
       main: take[build]({ houses, pools, photos, site }),
     }));
   }

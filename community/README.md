@@ -45,4 +45,4 @@ For more than one source per property, more pictures or longer records, write JS
 
 ## What it does not do
 
-It does not take enquiries, payments or bookings. The generated assistant needs the visitor's own AI key. The records, the comparison and the private brief work without one.
+It does not take enquiries, payments or bookings. Without a key the assistant reads the records by rule. A visitor's own AI key gives it fuller conversation.

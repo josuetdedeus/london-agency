@@ -119,6 +119,19 @@ test("the ledger finds the brief in what was typed, and is not fooled by a publi
   assert.deepEqual(Ledger.found(body("hello", "leaving after a long illness"), brief), ["your reasons"]);
 });
 
+test("every question printed on a house's page has its own lines, and each is really in the record", () => {
+  for (const house of houses) {
+    const record = agency.record(house.id);
+    const turn = [{ tool_calls: [{ function: { name: "website_read_house", arguments: "{}" } }] }];
+    const clerk = new ReadingClerk({ houses, today: () => "2027-01-05", current: () => house.id });
+    house.questions.forEach((question, i) => {
+      assert.ok(house.answers[i].length, question);
+      const reply = clerk.answer(`About ${house.name}: ${question}`, { content: JSON.stringify(record) }, turn);
+      assert.equal(reply.split("\n\n").length, house.answers[i].length + 1, `${house.name}: ${question}`);
+    });
+  }
+});
+
 test("the reading clerk answers every suggested question from the record, or says it is silent", () => {
   let silent = 0;
   for (const house of houses) {
@@ -139,7 +152,7 @@ test("a question with one right line gets that line, and nothing near it", () =>
     const turn = [{ tool_calls: [{ function: { name: "website_read_house", arguments: "{}" } }] }];
     return new ReadingClerk({ houses, today: () => "2027-01-05", current: () => id }).answer(question, { content: JSON.stringify(result) }, turn);
   };
-  assert.match(ask("fallow-court", "How much does it cost to heat?"), /wood pellets and electricity £16,300/);
+  assert.match(ask("fallow-court", "How much does it cost to heat?"), /Wood pellets and electricity: £16,300 a year/);
   assert.doesNotMatch(ask("fallow-court", "How much does it cost to heat?"), /guide price/);
   assert.match(ask("hard-winter", "Do the mineral rights convey?"), /Mineral rights: Half/);
   assert.match(ask("sallow-hall", "What did it sell for last time?"), /Last sold: 2008/);

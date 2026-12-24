@@ -23,11 +23,11 @@
     {"key": "town", "label": "Nearest town", "value": "Big Sky, 16 miles", "source": "Agency visit", "date": "2026-11"},
     {"key": "airstrip", "label": "Air", "value": "Bozeman airport, 38 miles", "source": "Agency visit", "date": "2026-11"},
     {"key": "hospital", "label": "Hospital", "value": "Big Sky, 16 miles, small. Bozeman, 34 miles.", "source": "Agency visit", "date": "2026-11"},
-    {"key": "stock", "label": "Livestock", "value": "Six horses. Barn space for ten.", "source": "Owner's statement", "date": "2026-11"},
+    {"key": "stock", "label": "Livestock", "value": "Six horses, not in the price. Barn space for ten.", "source": "Owner's statement", "date": "2026-11"},
     {"key": "fence", "label": "Fencing", "value": "4 miles of pole fence, rebuilt in 2019", "source": "Agency visit", "date": "2026-11"},
     {"key": "wildlife", "label": "Seen here", "value": "Elk, moose, mule deer, mountain lion, black and grizzly bear", "source": "Owner's statement", "date": "2026-11"},
     {"key": "buildings", "label": "Buildings", "value": "Horse barn, garage barn, guest cabin, caretaker's house", "source": "Agency visit", "date": "2026-11"},
-    {"key": "cabin", "label": "Beds", "value": "Three bedrooms in the lodge, and two more in the guest cabin 60 yards away. It is a small number for a house this size.", "source": "Agency visit", "date": "2026-11"},
+    {"key": "cabin", "label": "Beds", "value": "Three bedrooms in the lodge, and two more in the guest cabin 60 yards away.", "source": "Agency visit", "date": "2026-11"},
     {"key": "heating", "label": "Heating", "value": "Two propane boilers, a wood boiler, four fireplaces", "source": "Agency visit", "date": "2026-11"},
     {"key": "access", "label": "Level access", "value": "Level at the garden door and ground-floor bedroom. No lift.", "source": "Agency visit", "date": "2026-11"}
   ],
@@ -45,7 +45,7 @@
     {"label": "Internet", "value": "Fibre to the gate, radio link to the house", "source": "Agency visit", "date": "2026-06"},
     {"label": "Last sold", "value": "2005. Montana does not publish prices.", "source": "Title file", "date": "2026-07"},
     {"label": "Why it is for sale", "value": "The family no longer meets here at Christmas.", "source": "Owner's statement", "date": "2026-08"},
-    {"label": "On the market", "value": "Since February 2025. It was first offered at $29,000,000 and has been cut twice.", "source": "Agency file", "date": "2026-11"}
+    {"label": "On the market", "value": "Since February 2025. It was first offered at $29,000,000 and the price has been cut twice.", "source": "Agency file", "date": "2026-11"}
   ],
   "keeping": {
     "lines": [
@@ -80,13 +80,14 @@
     "predators": true,
     "stock": false
   },
-  "questions": ["Who clears the road?", "How cold does the house get?", "Is there somewhere for horses?"],
+  "questions": ["Who clears the road?", "How is it kept warm?", "Is there somewhere for horses?"],
+  "answers": [["The last mile of road"], ["Heating:", "In winter."], ["Livestock:", "Buildings:"]],
   "photos": [
     ["1765253702602", "", "The lodge in January, forest behind."],
-    ["1680703486830", "great", "The great room and the two-person fire."],
+    ["1680703486830", "great", "The great room and its fire."],
     ["1680703312305", "bed-1", "The arched window, upstairs."],
     ["1680703008401", "bed-2", "The log bedroom and its quilt."],
-    ["1616593724594", "", "One of the six, on the lower meadow."]
+    ["1616593724594", "", "One of the six horses, on the lower meadow."]
   ],
   "plan": {
     "north": 20,
@@ -96,7 +97,7 @@
         "height": 3.1,
         "rooms": [
           {"id": "porch", "name": "Porch", "kind": "outside", "at": [8, 9.6], "size": [14, 3], "note": "Chairs, a woodpile and a thermometer."},
-          {"id": "great", "name": "Great room", "kind": "living", "at": [8, 0], "size": [14, 9.6], "note": "Stone fireplace, leather sofas, timber to the ridge."},
+          {"id": "great", "name": "Great room", "kind": "living", "at": [8, 0], "size": [14, 9.6], "note": "Open to the ridge, with a stone fireplace."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [22, 1], "size": [8, 8], "note": "A long table, and a door straight to the woodpile."},
           {"id": "pantry", "name": "Pantry", "kind": "service", "at": [30, 1], "size": [4, 4], "note": "Shelved for a winter's food."},
           {"id": "mud", "name": "Mud room", "kind": "service", "at": [30, 5], "size": [4, 4], "note": "Racks for skis, hooks for everything else."},
@@ -134,8 +135,8 @@
         "height": 2.7,
         "rooms": [
           {"id": "void", "name": "Open to the great room", "kind": "void", "at": [8, 0], "size": [14, 6.2]},
-          {"id": "gallery", "name": "Gallery", "kind": "hall", "at": [8, 6.2], "size": [14, 3.4], "note": "Books, a long rail and the fire below."},
-          {"id": "bed-1", "name": "Arch bedroom", "kind": "bed", "at": [22, 1], "size": [8, 8], "note": "An arched window, a leather chair, a black cupboard."},
+          {"id": "gallery", "name": "Gallery", "kind": "hall", "at": [8, 6.2], "size": [14, 3.4], "note": "Lined with books, and open to the fire below."},
+          {"id": "bed-1", "name": "Arch bedroom", "kind": "bed", "at": [22, 1], "size": [8, 8], "note": "One leather chair, set to face the arched window."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [30, 1], "size": [4, 4], "note": "Copper tub."},
           {"id": "dress", "name": "Dressing room", "kind": "service", "at": [30, 5], "size": [4, 4], "note": "Cedar."},
           {"id": "bed-2", "name": "Log bedroom", "kind": "bed", "at": [0, 1], "size": [5.4, 5], "note": "Log walls and a quilt made in the valley."},

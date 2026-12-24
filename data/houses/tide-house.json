@@ -35,7 +35,7 @@
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-07"},
     {"label": "Rights and covenants", "value": "The Environment Agency may enter to inspect the wall. The parking lease runs with the house.", "source": "Title file", "date": "2026-08"},
     {"label": "Last sold", "value": "2013, for £1,950,000", "source": "Title file", "date": "2026-09"},
-    {"label": "Why it is for sale", "value": "The owner has bought a boat and means to live on it.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "Why it is for sale", "value": "The owner is leaving London.", "source": "Owner's statement", "date": "2026-06"},
     {"label": "On the market", "value": "Since May 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
   "keeping": {
@@ -48,10 +48,10 @@
     "due": ["Repointing the river wall within five years, at £60,000 to £80,000.", "Taking down the ivy has not been priced."]
   },
   "seasons": {
-    "winter": {"text": "This winter's highest tide came after the new year. The water stopped a few feet below the terrace.", "source": "House diary", "date": "2026-01"},
+    "winter": {"text": "Last winter's highest tide came in January. The water stopped about a metre below the terrace.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The swans build on an old barge upstream. The steps to the foreshore are scrubbed in April.", "source": "House diary", "date": "2026-04"},
     "summer": {"text": "The light comes off the river and moves about on the bedroom ceiling.", "source": "House diary", "date": "2026-07"},
-    "autumn": {"text": "Fog holds on the river until mid-morning. The boats sound close and cannot be seen.", "source": "House diary", "date": "2025-10"}
+    "autumn": {"text": "Fog holds on the river until mid-morning. The boats slow down and sound their horns.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "Rotherhithe has a church, a film archive, two pubs with river terraces and some long, empty streets. The Overground goes to Shoreditch in ten minutes. A path follows the river east past old wharves for several miles.",
   "traits": {
@@ -70,6 +70,7 @@
     "winterRoad": false
   },
   "questions": ["Has it ever flooded?", "Who pays for the river wall?", "How loud are the boats?"],
+  "answers": [["The cellar took in", "Flood:"], ["The river wall belongs"], ["Party boats"]],
   "photos": [
     ["1697615235353", "", "The river at dusk, looking to the City."],
     ["1580336590050", "", "The street door, and the ivy."],
@@ -96,9 +97,9 @@
         "height": 2.9,
         "rooms": [
           {"id": "terrace", "name": "River terrace", "kind": "outside", "at": [0, -3.3], "size": [14, 3.3], "note": "Old deck boards, and steps to the foreshore."},
-          {"id": "dining", "name": "Dining room", "kind": "living", "at": [0, 0], "size": [6.6, 5], "note": "Dark walls, tall windows, the river moving behind them."},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [0, 0], "size": [6.6, 5], "note": "Dark walls, and tall windows on the river."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [6.6, 0], "size": [7.4, 5], "note": "A scarred table, and a model ship that came with the house."},
-          {"id": "study", "name": "Captain's study", "kind": "study", "at": [0, 5], "size": [5.2, 4.8], "note": "Oak panelling, a sea chest and a brick hearth."},
+          {"id": "study", "name": "Captain's study", "kind": "study", "at": [0, 5], "size": [5.2, 4.8], "note": "Oak panelling and a brick hearth."},
           {"id": "hall", "name": "Hall", "kind": "hall", "at": [5.2, 5], "size": [3, 4.8], "note": "Stone floor, worn in the middle, two steps up from the street."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [8.2, 5], "size": [2.6, 4.8]},
           {"id": "boots", "name": "Boot room", "kind": "service", "at": [10.8, 5], "size": [3.2, 4.8], "note": "Drain in the floor."}

@@ -167,3 +167,19 @@ The first buyer gave 5. This one tested the records as a man who has bought land
 6. **Figures a buyer would not believe.** Three asking prices came down. A log lodge with three bedrooms says so. Hard Winter Ranch gained its hay, herd, hunting, public access and what the manager means to do.
 
 He asked for one thing: what each house costs to keep for a year, in one figure. Every house now has it, with each bill, its source, the repairs due, and what is left out. The assistant can add it up, compare it and rank by it.
+
+## Round 9: a second copy editor, 24 December 2026
+
+| Voice | Accuracy and consistency | Interface words | Assistant's prose | Documents | Overall |
+| --- | --- | --- | --- | --- | --- |
+| 6.3 | 5.7 | 6.6 | 4.4 | 6.1 | **5.8** |
+
+The first copy editor gave 6.5. This one read all twenty records and put more than 100 questions to the assistant without a key.
+
+1. **"How much is the insurance?" got the asking price.** Bills by name are now read from the yearly bills. The sixty questions printed on house pages have their lines chosen by hand, and a test checks every one. The thread is kept after a house is named, a list can be narrowed, houses can be swapped in a planned day, and "book" is understood.
+2. **Second Reading called a record silent when it was not.** It now knows that a neighbour's consent is a planning matter, and reads the insurance bill.
+3. **The site said untrue things about itself.** The brief page claimed a warning that comes only with an outside AI. That sentence, and five in the documents, now say what happens.
+4. **Records that disagreed with themselves.** Twenty-two visits to clear the snow, and not nineteen. Four houses have the garden they claimed, and Hard Winter Ranch no longer claims one. Pightle Farm and Lame Horse Camp are no longer called quiet. Viewings are never offered from a public holiday.
+5. **One manner in every house.** Most of the things "you can hear", nine of the lists of three and five of the sellers' punch lines are gone.
+
+We made about fifty of the smaller corrections. The history of each house and its diary now show their month.

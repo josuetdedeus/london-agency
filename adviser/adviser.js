@@ -51,7 +51,7 @@ async function show(agencyId, houseId) {
   report.replaceChildren(
     el("header", {},
       el("h2", {}, read.name), el("p", { class: "note" }, `${read.place}. ${read.price}. ${read.label}. Record read from ${at.name}.`),
-      el("p", { class: "sum" }, `We asked ${read.asked} questions. The record answers ${answered.length}${touched.length ? `, half answers ${touched.length}` : ""} and is silent on ${missing.length || "none"}.`)),
+      el("p", { class: "sum" }, `We asked ${read.asked} questions. The record answers ${answered.length} in full${touched.length ? ` and ${touched.length} in part` : ""}. ${missing.length ? `It says nothing on ${missing.length}.` : "It is silent on none."}`)),
     part("Ask these at the viewing", "The record does not say. That is not a fault in the house. It is a question nobody has written down.",
       missing.map(line => el("li", {}, mark("missing"), el("div", {}, el("strong", {}, line.ask), el("p", {}, line.why)))), "missing"),
     part("Ask for the rest of the answer", "The record mentions these, and stops.",
@@ -74,10 +74,17 @@ function fail(error, again) {
   report.replaceChildren(el("h2", {}, "No answer from the agency"), el("p", {}, error.message), el("p", {}, "If you are running this on your own computer, start it with “npm start”, which opens both sites."), el("p", { class: "acts" }, el("button", { type: "button", onclick: again }, "Ask again")));
 }
 
+/** What a call to another site's bridge asked for, in words. The action's own name is printed after it. */
+function inWords({ name, args }) {
+  const id = Object.values(args)[0];
+  const house = [...$("#house").options].find(option => option.value.endsWith(`/${id}`))?.textContent.split(",")[0];
+  return name.startsWith("search_") ? "Which houses do you have?" : name.startsWith("read_") ? `Read the record of ${house ?? id}.` : name === "match_brief" ? "What is in this visitor's private brief?" : "";
+}
+
 onCall(() => {
   $("#calls").replaceChildren(...log.map(entry => el("li", {},
     el("strong", {}, `${entry.agency} ${entry.answer === "refused" ? "refused" : entry.answer === "answered" ? "answered" : "is reading"}`), " ",
-    el("code", {}, `${entry.name}(${Object.values(entry.args).join(", ")})`), " ",
+    inWords(entry), " ", el("code", {}, entry.name), " ",
     el("span", {}, `${entry.at.toLocaleTimeString("en-GB")}${entry.size ? `. ${Math.max(1, Math.round(entry.size / 1024))} KB of public record came back` : ""}`))).reverse());
 });
 

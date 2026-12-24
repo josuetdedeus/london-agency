@@ -27,7 +27,7 @@ figure > img, .peek-item img { width: 100%; }
 figcaption { font-size: var(--small); color: var(--dim); padding-top: 10px; }
 .credit { color: var(--dim); white-space: nowrap; }
 img.lost { visibility: hidden; }
-figure:has(img.lost)::before { content: "The photograph has not arrived. The words are all here."; position: absolute; padding: 24px; font-size: var(--small); color: var(--ink); max-width: 28ch; z-index: 1; }
+figure:has(img.lost)::before { content: "The photograph did not load."; position: absolute; padding: 24px; font-size: var(--small); color: var(--ink); max-width: 28ch; z-index: 1; }
 figure { position: relative; }
 :not(.snow) > figure:has(img.lost):not(.mount) { background: var(--raised); }
 
@@ -270,6 +270,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 
 /* Four seasons from the house diary. The current one comes first. */
 .year { list-style: none; padding: 0; margin: 0; display: grid; }
+.year small { font-size: var(--small); font-weight: 400; letter-spacing: 0; color: var(--dim); white-space: nowrap; }
 [data-season="winter"] [data-when="winter"], [data-season="spring"] [data-when="spring"], [data-season="summer"] [data-when="summer"], [data-season="autumn"] [data-when="autumn"] { order: -1; }
 .today a { text-decoration: none; display: grid; gap: 14px; }
 .today a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }

@@ -36,7 +36,7 @@
     {"label": "Rights and covenants", "value": "The water company may enter the park to reach its main.", "source": "Title file", "date": "2026-09"},
     {"label": "Last sold", "value": "2008, for £5,200,000", "source": "Title file", "date": "2026-06"},
     {"label": "Why it is for sale", "value": "The owners are 74 and 77 and would like to live on one floor.", "source": "Owner's statement", "date": "2026-07"},
-    {"label": "On the market", "value": "Since October 2025. It was first offered at £8,750,000 and has been cut twice.", "source": "Agency file", "date": "2026-11"}
+    {"label": "On the market", "value": "Since October 2025. It was first offered at £8,750,000 and the price has been cut twice.", "source": "Agency file", "date": "2026-11"}
   ],
   "keeping": {
     "lines": [
@@ -73,6 +73,7 @@
     "winterRoad": false
   },
   "questions": ["What does it cost to heat?", "Would the staff stay?", "Is the ivy a problem?"],
+  "answers": [["Oil for the winter"], ["Staff:"], ["The Boston ivy is lifting"]],
   "photos": [
     ["1763976434973", "", "The west front in the third week of October."],
     ["1777896067223", "library", "The library, late in the day."],
@@ -88,7 +89,7 @@
         "height": 3.5,
         "rooms": [
           {"id": "hall", "name": "Hall", "kind": "hall", "at": [8, 6.4], "size": [6, 6.6], "note": "Stone flags and a fire for wet dogs."},
-          {"id": "sitting", "name": "Sitting room", "kind": "living", "at": [0, 6.4], "size": [8, 6.6], "note": "A black mantel, the tea table, and the tall window that gets the last sun."},
+          {"id": "sitting", "name": "Sitting room", "kind": "living", "at": [0, 6.4], "size": [8, 6.6], "note": "A black mantel, and the tall window that gets the last sun."},
           {"id": "morning", "name": "Morning room", "kind": "living", "at": [14, 6.4], "size": [8, 6.6], "note": "Two south windows and the day's papers."},
           {"id": "library", "name": "Library", "kind": "study", "at": [0, 0], "size": [8, 6.4], "note": "Red-brown shelves, and two ladders."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [8, 0], "size": [6, 6.4], "note": "Oak, carved with leaves and one small dog."},

@@ -283,7 +283,7 @@ test("another site reads a house through the bridge, asks its assistant after a 
     await link.click();
     await page.waitForFunction(() => document.querySelector("#report h2")?.textContent === "Snowline");
     assert.ok(page.url().startsWith(all.adviser), "the adviser is on another address");
-    assert.match(await page.locator("#report").innerText(), /silent on 5[\s\S]*How deep is the well/);
+    assert.match(await page.locator("#report").innerText(), /says nothing on 4[\s\S]*How deep is the well/);
     await page.click("#try");
     await page.locator("#tried", { hasText: "Refused" }).waitFor();
     assert.match(await page.locator("#tried").innerText(), /not exposed to this caller/);
@@ -331,7 +331,7 @@ test("a comparison says nothing false, and the yearly cost is the sum of its bil
   const out = page.locator("[data-compared]");
   await out.locator("table").waitFor();
   assert.doesNotMatch(await out.innerText(), /nothing the other lacks/i);
-  for (const label of ["Tenure", "To keep for a year", "Repairs due", "Last sold", "Why it is for sale"]) assert.equal(await out.locator("th", { hasText: label }).count(), 1, label);
+  for (const label of ["Tenure", "Yearly cost", "Repairs due", "Last sold", "Why it is for sale"]) assert.equal(await out.locator("th", { hasText: label }).count(), 1, label);
   await page.goto(`${url}houses/fallow-court/`);
   const sum = text => Number(text.replace(/\D/g, ""));
   const bills = (await page.locator(".keeping .sum").allInnerTexts()).map(sum);

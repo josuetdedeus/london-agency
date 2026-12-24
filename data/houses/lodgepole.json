@@ -83,6 +83,7 @@
     "stock": false
   },
   "questions": ["How do we get there in January?", "What happened in the 2021 fire?", "Can we keep horses?"],
+  "answers": [["Winter road:", "For four months"], ["Lodgepole pine burns"], ["Livestock:", "Fencing:"]],
   "photos": [
     ["1787674860115", "", "The lodge, the spruce and the water."],
     ["1757023177496", "great", "The great room under its timber ceiling."],
@@ -98,16 +99,16 @@
         "rooms": [
           {"id": "great", "name": "Great room", "kind": "living", "at": [10, 0], "size": [13, 9], "note": "Timber ceiling, stone fire, and a log five feet long."},
           {"id": "porch", "name": "Lake porch", "kind": "outside", "at": [10, 9], "size": [13, 3.4], "note": "Screened, with a row of chairs."},
-          {"id": "kitchen", "name": "Camp kitchen", "kind": "living", "at": [10, -5.4], "size": [8, 5.4], "note": "A range, a kettle, and pines at the window."},
-          {"id": "gear", "name": "Gear room", "kind": "service", "at": [18, -5.4], "size": [5, 5.4], "note": "Rods, skis, snowshoes, drying racks."},
+          {"id": "kitchen", "name": "Camp kitchen", "kind": "living", "at": [10, -5.4], "size": [8, 5.4], "note": "The range runs on wood, with propane for the summer."},
+          {"id": "gear", "name": "Gear room", "kind": "service", "at": [18, -5.4], "size": [5, 5.4], "note": "Drying racks for skis and waders."},
           {"id": "hall-w", "name": "West passage", "kind": "hall", "at": [0, 3.6], "size": [10, 1.6], "note": "Pine boards, one lamp."},
           {"id": "bed-1", "name": "Lake bedroom", "kind": "bed", "at": [0, 5.2], "size": [5, 5], "note": "Water on two sides."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [5, 5.2], "size": [5, 3], "note": "Tub, and a view of the dock."},
-          {"id": "bed-2", "name": "Pine bedroom", "kind": "bed", "at": [0, -0.6], "size": [5, 4.2], "note": "Dark, quiet, faces the trees."},
+          {"id": "bed-2", "name": "Pine bedroom", "kind": "bed", "at": [0, -0.6], "size": [5, 4.2], "note": "Faces the trees, so it is dark."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [5, 0.6], "size": [5, 3], "note": "Shower."},
           {"id": "hall-e", "name": "East passage", "kind": "hall", "at": [23, 3.6], "size": [10, 1.6], "note": "Leads to the bunks."},
-          {"id": "bed-3", "name": "Bunk room", "kind": "bed", "at": [23, -0.6], "size": [5, 4.2], "note": "Four bunks, wool blankets."},
-          {"id": "bed-4", "name": "Bunk room two", "kind": "bed", "at": [28, -0.6], "size": [5, 4.2], "note": "Four more."},
+          {"id": "bed-3", "name": "Bunk room", "kind": "bed", "at": [23, -0.6], "size": [5, 4.2], "note": "Four bunks with wool blankets."},
+          {"id": "bed-4", "name": "Bunk room two", "kind": "bed", "at": [28, -0.6], "size": [5, 4.2], "note": "Four more bunks."},
           {"id": "bath-3", "name": "Wash room", "kind": "bath", "at": [23, 5.2], "size": [5, 3], "note": "Three basins in a row."},
           {"id": "bed-5", "name": "East bedroom", "kind": "bed", "at": [28, 5.2], "size": [5, 5], "note": "First sun, then the lake."}
         ],

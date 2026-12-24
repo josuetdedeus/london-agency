@@ -1,7 +1,7 @@
 // Everything the page does. Each page is complete HTML on its own; this file adds the
 // forms, the model, the assistant and page turns that keep the assistant's chat alive.
 import { Ledger } from "./ledger.js";
-import { addDays, DEMO_LABEL, money } from "./agency.js";
+import { addDays, DEMO_LABEL, money, timeInWords } from "./agency.js";
 import { isEmpty, leaks, readAmount, weigh, WANTS } from "./brief.js";
 import { EXAMPLES, toldSide } from "./sides.js";
 import { askToConfirm, VIEWING_WORDS, viewingDetails } from "./confirm-dialog.js";
@@ -333,9 +333,9 @@ function setUpDay(form) {
     out.replaceChildren(
       el("div", { class: "day-map" }, dayMap(plan.stops.filter(stop => stop.kind === "house").map(stop => by(stop.id)))),
       el("div", { class: "day-list" }, el("h2", {}, plan.day), el("ol", {}, plan.stops.map(stop => stop.kind === "snow"
-        ? el("li", { class: "drive" }, stop.way === "in" ? `Leave the car. ${stop.miles} miles in by snowmobile, about ${stop.minutes} minutes` : `Back out by snowmobile, about ${stop.minutes} minutes`)
+        ? el("li", { class: "drive" }, stop.way === "in" ? `Leave the car. ${stop.miles} miles in by snowmobile, about ${timeInWords(stop.minutes)}` : `Back out by snowmobile, about ${timeInWords(stop.minutes)}`)
         : stop.kind === "drive"
-        ? el("li", { class: "drive" }, `About ${stop.miles} ${stop.miles === 1 ? "mile" : "miles"}, roughly ${stop.minutes} minutes by car`)
+        ? el("li", { class: "drive" }, `${stop.miles} ${stop.miles === 1 ? "mile" : "miles"}, about ${timeInWords(stop.minutes)} by car`)
         : el("li", { class: "stop" }, el("span", { class: "time" }, `${stop.from} to ${stop.to}`), el("h3", {}, link(by(stop.id))), el("p", {}, stop.place), el("p", {}, stop.bring), el("p", { class: "against" }, `Check on the visit: ${by(stop.id).worth[0].text}`)))),
       plan.warning && el("p", { class: "warning" }, plan.warning),
       el("p", { class: "source" }, `Ends about ${plan.ends}. ${plan.note} ${DEMO_LABEL}.`),

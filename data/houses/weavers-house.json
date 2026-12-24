@@ -11,7 +11,7 @@
   "type": "Terraced house",
   "price": {"amount": 6450000, "currency": "GBP"},
   "tenure": "Freehold",
-  "line": "Five floors, a gilded library, and a loft built for silk.",
+  "line": "A silk merchant's house of 1724, with the weaving loft still at the top.",
   "intro": "A black door, sooty brick, and a stair of dark timber climbing between walls of deep green. Silk was woven under this roof for a century, and the loft windows were cut for it. The library is gilded and slightly absurd. Everything else is plain. At night the street is quiet enough to hear a bicycle. There are 71 stairs and no lift.",
   "history": "Built in 1724 as a silk merchant's house and workshop. Divided into rooms in the 1880s. Restored as one house between 1983 and 1987.",
   "facts": [
@@ -70,6 +70,7 @@
     "winterRoad": false
   },
   "questions": ["How bad is the damp?", "Can a grand piano get in?", "Why is the library gilded?"],
+  "answers": [["The basement has a damp"], ["The stairs are steep"], ["Panelling:", "Library, "]],
   "photos": [
     ["1776117745242", "", "The front door on a winter evening."],
     ["1797324565079", "stair-1", "The stair, dark timber against green."],
@@ -132,8 +133,8 @@
         "rooms": [
           {"id": "bed-1", "name": "Front bedroom", "kind": "bed", "at": [0, 0], "size": [6, 4.6], "note": "Panelled in blue-grey, with a powder closet."},
           {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4]},
-          {"id": "bed-2", "name": "Yard bedroom", "kind": "bed", "at": [2, 4.6], "size": [4, 5.6], "note": "Over the yard. Some evenings you hear next door's piano."},
-          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [0, 7], "size": [2, 3.2], "note": "Between the two bedrooms."}
+          {"id": "bed-2", "name": "Yard bedroom", "kind": "bed", "at": [2, 4.6], "size": [4, 5.6], "note": "Over the yard, against the shared wall."},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [0, 7], "size": [2, 3.2], "note": "Off the stair, beside the yard bedroom."}
         ],
         "doors": [["bed-1", "stair-2", 0.5], ["stair-2", "bed-2", 0.4], ["stair-2", "bath-2", 0.5]],
         "windows": [["bed-1", "N", 0.06, 1.1], ["bed-1", "N", 0.5, 1.1], ["bed-1", "N", 0.94, 1.1], ["bed-2", "S", 0.5, 1.4], ["bath-2", "S", 0.5, 0.8]]

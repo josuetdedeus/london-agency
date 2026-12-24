@@ -11,8 +11,8 @@
   "type": "Studio house",
   "price": {"amount": 9750000, "currency": "GBP"},
   "tenure": "Freehold",
-  "line": "A painter's house with a green room, a lit stove and north light.",
-  "intro": "Built in 1884 by a landscape painter who wanted north light. The door is green, arched, and set back up dark steps between clipped trees. Inside, the main room is painted the green of moss and has a stove that stays lit from October. Upstairs is the studio, with north light and bare boards. You can hear rain on the lantern from every floor.",
+  "line": "A painter's house of 1884, built round a studio with north light.",
+  "intro": "Built in 1884 by a landscape painter who wanted north light. The door is green, arched, and set back up dark steps between clipped trees. Inside, the main room is painted the green of moss and has a stove that stays lit from October. Upstairs is the studio, with north light and bare boards. A glass lantern in the roof lights the stair.",
   "history": "Built in 1884 as a house and studio for a landscape painter. Used as a school from 1941 to 1946. The lantern was releaded in 2011.",
   "facts": [
     {"key": "plot", "label": "Garden", "value": "0.42 acres, falling west", "source": "Measured survey", "date": "2026-09"},
@@ -70,6 +70,7 @@
     "winterRoad": false
   },
   "questions": ["What is wrong with the lantern?", "Could I replace the windows?", "When is the light good in the studio?"],
+  "answers": [["The lantern leaks", "Repairs due:"], ["Listed building consent"], ["In winter.", "Studio, "]],
   "photos": [
     ["1689784606948", "", "The green door, up dark steps."],
     ["1671966550483", "drawing", "The green room with the stove lit."],
@@ -84,14 +85,14 @@
         "name": "Ground floor",
         "height": 3.1,
         "rooms": [
-          {"id": "drawing", "name": "Green room", "kind": "living", "at": [0, 0], "size": [6.2, 7.4], "note": "Moss-green walls, a lit stove and a window seat facing west."},
+          {"id": "drawing", "name": "Green room", "kind": "living", "at": [0, 0], "size": [6.2, 7.4], "note": "Moss-green walls, and a window seat facing west."},
           {"id": "hall", "name": "Stair hall", "kind": "hall", "at": [6.2, 0], "size": [4.6, 4.8], "note": "Open to the lantern two floors above."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [6.2, 4.8], "size": [4.6, 1.3]},
           {"id": "dining", "name": "Dining room", "kind": "living", "at": [10.8, 0], "size": [5.4, 6.1], "note": "A long dark table under a shallow vault."},
           {"id": "library", "name": "Library", "kind": "study", "at": [0, 7.4], "size": [6.2, 4.4], "note": "Shelves on three walls and a door to the garden."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [6.2, 6.1], "size": [6.8, 5.7], "note": "One big window over the garden, seen from the whole room."},
           {"id": "larder", "name": "Larder", "kind": "service", "at": [13, 6.1], "size": [3.2, 2.6], "note": "Slate shelves and an east window."},
-          {"id": "boot", "name": "Boot room", "kind": "service", "at": [13, 8.7], "size": [3.2, 3.1], "note": "Side door, stone sink, hooks for a large family."}
+          {"id": "boot", "name": "Boot room", "kind": "service", "at": [13, 8.7], "size": [3.2, 3.1], "note": "The side door, with hooks for a large family."}
         ],
         "doors": [
           ["hall", "N", 0.5, 1.2],
@@ -161,7 +162,7 @@
         "name": "Under the roof",
         "height": 2.6,
         "rooms": [
-          {"id": "painting", "name": "Studio", "kind": "study", "at": [2, 2], "size": [6.2, 7.8], "note": "North light, bare boards, and paint still on the floor."},
+          {"id": "painting", "name": "Studio", "kind": "study", "at": [2, 2], "size": [6.2, 7.8], "note": "North light. The first owner's paint is still on the boards."},
           {"id": "landing-2", "name": "Lantern landing", "kind": "hall", "at": [8.2, 2], "size": [2.6, 5.4], "note": "Directly beneath the glass."},
           {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [8.2, 7.4], "size": [2.6, 2.4]},
           {"id": "bed-5", "name": "Attic bedroom", "kind": "bed", "at": [10.8, 2], "size": [3.8, 5.2], "note": "Sloping ceiling and a low window."},

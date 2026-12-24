@@ -1,6 +1,6 @@
 {
   "name": "Droveway",
-  "descriptor": "Real Estate",
+  "descriptor": {"london": "Estate Agents", "west": "Real Estate"},
   "show": "both",
   "otherTypeAndColour": true
 }

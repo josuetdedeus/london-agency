@@ -54,7 +54,7 @@
     "summer": {"text": "The blinds in the library stay down in the afternoon to protect the bindings. The terrace catches the sun until five.", "source": "House diary", "date": "2026-07"},
     "autumn": {"text": "The museums are quiet for three weeks in September. It is the best time to live on this street.", "source": "House diary", "date": "2025-10"}
   },
-  "neighbourhood": "Three great museums stand within ten minutes' walk, and their crowds reach this street in August. The square has plane trees, a gravel path and no ball games. The French bakery opens at seven.",
+  "neighbourhood": "Three great museums stand within ten minutes' walk, and their crowds reach this street in August. The square has plane trees, a gravel path and no ball games. There is a French bakery on the corner, open from seven.",
   "traits": {
     "garden": true,
     "quiet": false,
@@ -71,6 +71,7 @@
     "winterRoad": false
   },
   "questions": ["Do the books come with it?", "Is the lift any good?", "Can I hear the Underground?"],
+  "answers": [["Books:"], ["The lift dates from 1961 and holds"], ["The Underground runs"]],
   "photos": [
     ["1689784613047", "", "The porch, on a dry morning."],
     ["1739918075668", "library", "The long library and its green ceiling."],
@@ -138,7 +139,7 @@
         "rooms": [
           {"id": "drawing", "name": "Drawing room", "kind": "living", "at": [0, 0], "size": [8, 6], "note": "Panelled, with a carved fireplace from the first owner."},
           {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [2.6, 4], "note": "Iron balustrade, amber glass above."},
-          {"id": "library", "name": "Long library", "kind": "study", "at": [2.6, 6], "size": [5.4, 9], "note": "Green ceiling, nine thousand books, one red sofa."},
+          {"id": "library", "name": "Long library", "kind": "study", "at": [2.6, 6], "size": [5.4, 9], "note": "Nine thousand books under a green ceiling."},
           {"id": "closet", "name": "Map room", "kind": "study", "at": [0, 11.5], "size": [2.6, 3.5], "note": "Drawers for maps, and a table to open them on."},
           {"id": "lobby-2", "name": "Lift lobby", "kind": "hall", "at": [1.3, 10], "size": [1.3, 1.5]},
           {"id": "lift-2", "name": "Lift", "kind": "service", "at": [0, 10], "size": [1.3, 1.5]}

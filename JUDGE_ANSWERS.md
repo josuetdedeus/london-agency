@@ -1,6 +1,6 @@
 # Ten hard questions, answered
 
-**1. Rivals already sell property reports. Is this another one?** No. There is no report to buy or generate. Droveway is an agency's own site, and its assistant answers from the agency's own records. It adds two things for the buyer: a private brief that the agency never reads, and drawbacks written down before anyone asks.
+**1. Rivals already sell property reports. Is this another one?** No. It sells no reports. Droveway is an agency's own site, and its assistant answers from the agency's own records. It adds two things for the buyer: a private brief that the agency never reads, and drawbacks written down before anyone asks. Second Reading, the small buyer's site beside it, does print a list of questions, and it is free.
 
 **2. Does it need a building manager, a surveyor or anyone else to reply?** No. Every answer comes from a record that ships with the site. When the record is silent, the assistant says "The record does not say" and offers to add the question to a viewing request. In this demonstration that request goes nowhere, and the page says so.
 
@@ -10,7 +10,7 @@
 
 **5. Where are the market numbers?** There are none. We make no claim about the size of a market, the time saved or the number of users. Every price, size and distance belongs to a house labelled "Demo, not for sale".
 
-**6. How do I know a fact is current, and what is wrong with the house?** Each fact carries its source and month, on the page and in the assistant's answers. Each house has a section of drawbacks beside its price. The assistant is told to include one whenever it recommends a house. The sources are made up along with the houses. They show how a real record would be kept.
+**6. How do I know a fact is current, and what is wrong with the house?** Each fact carries its source and month, on the page and in the assistant's answers. A room size cites the plan. Each house has a section of drawbacks, and the first of them is under its price in the list of houses. The assistant is told to include one whenever it recommends a house. The sources are made up along with the houses. They show how a real record would be kept.
 
 **7. What does the assistant do that filters cannot?** The page weighs a private brief, and the assistant is told only what fits. It explains what one house gives up against another. It puts up to three houses into a sensible day, with drives and the state of the winter road. It explains words that change meaning between countries, through a second agent. And it answers other sites' assistants. A buyer's site can ask it about a house, once the buyer has agreed to the exact words. Filtering is still there, as ordinary boxes, because that is the better tool for it.
 

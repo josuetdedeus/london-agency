@@ -40,8 +40,16 @@ test("a line that says nobody knows, or covers half of the question, is not tick
   assert.equal(on("hard-winter", "road"), "touched", "Nobody has counted the days it was closed.");
   const ranch = secondReading(agency.record("hard-winter")).answered;
   assert.match(ranch.find(line => line.id === "leases").says, /does not pass with the ranch/);
-  assert.match(ranch.find(line => line.id === "heating").says, /Propane and power \$19,400/);
+  assert.match(ranch.find(line => line.id === "heating").says, /Propane and power: \$19,400/);
   assert.match(ranch.find(line => line.id === "why").says, /On the market since June 2026/);
+});
+
+test("a gap is only called a gap when the record has nothing on it", () => {
+  const line = (id, key) => { const read = secondReading(agency.record(id)); return [...read.answered, ...read.touched, ...read.missing].find(item => item.id === key); };
+  assert.match(line("narrow-house", "planning").says, /consent for a basement/);
+  assert.match(line("snowline", "fire").says, /\$71,000/);
+  assert.match(line("snowline", "road").says, /61 mornings/);
+  assert.match(line("dark-timber", "leases").says, /^There are no grazing leases\./);
 });
 
 test("western houses are asked western questions, and old answers are marked", () => {
