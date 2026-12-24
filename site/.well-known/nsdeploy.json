@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "london_agency",
+      "front_man": "homes_assistant",
+      "aliases": [
+        "london_agency",
+        "homes_assistant"
+      ],
+      "url": "london_agency"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

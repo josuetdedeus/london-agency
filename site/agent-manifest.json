@@ -1,0 +1,78 @@
+{
+  "brand": "Placeholder Estates Assistant",
+  "networks": [
+    {
+      "name": "london_agency",
+      "front_man": "homes_assistant",
+      "hocon": "./london_agency.network.json",
+      "description": "Search our three demo homes, compare two of them, and request a demo viewing. Every home is a demo and not for sale.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which homes have at least two bedrooms and cost under £600,000?",
+        "Show me every home with outdoor space.",
+        "Compare the Hackney flat with the Greenwich flat.",
+        "Request a morning viewing of the Walthamstow house two weeks from today. My name is Sam Lee and my email is sam@example.com.",
+        "Can you value my flat or arrange a mortgage?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "london_agency",
+    "front_man": "homes_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#374151"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "london_agency",
+        "front_man": "homes_assistant",
+        "aliases": [
+          "london_agency",
+          "homes_assistant"
+        ],
+        "url": "london_agency"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_homes",
+      "compare_homes",
+      "request_viewing"
+    ]
+  }
+}

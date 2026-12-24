@@ -1,0 +1,24 @@
+# Cloudflare Pages reads this file. Other sites' browsers must be able to read the public
+# agent files, so those send Access-Control-Allow-Origin: *.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/london_agency.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+
+# Required by the official runtime.
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+# The visitor's AI key lives in this page's browser storage, so only this site's own scripts
+# may run here. connect-src stays open to https because visitors choose their AI provider.
+# If the site ever calls a partner site, add that partner's origin to frame-src.
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Placeholder Estates, London (demo)</title>
+    <meta name="description" content="A demo site for a made-up London estate agency. No home here is real or for sale.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Placeholder Estates</h1>
+      <p>A demo site for a made-up London estate agency. No home here is real or for sale.</p>
+      <nav aria-label="Main"><a href="#homes">Homes</a> <a href="#compare">Compare</a> <a href="#viewing">Request a viewing</a> <a href="#assistant">Assistant</a></nav>
+    </header>
+    <main>
+      <noscript><p>This site needs JavaScript to show its demo homes.</p></noscript>
+
+      <section id="homes" aria-labelledby="homes-heading">
+        <h2 id="homes-heading">Homes</h2>
+        <form id="search-form" class="site-form">
+          <label>Area <select id="search-area"><option value="">Any</option></select></label>
+          <label>Highest price (£) <input id="search-max-price" type="number" min="0" step="1"></label>
+          <label>Fewest bedrooms <input id="search-bedrooms" type="number" min="0" max="20" step="1"></label>
+          <button>Search</button>
+        </form>
+        <p id="search-status" role="status"></p>
+        <div id="home-list" class="home-list"></div>
+      </section>
+
+      <section id="compare" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Compare two homes</h2>
+        <form id="compare-form" class="site-form">
+          <label>First home <select id="compare-first" required><option value="">Choose</option></select></label>
+          <label>Second home <select id="compare-second" required><option value="">Choose</option></select></label>
+          <button>Compare</button>
+        </form>
+        <p id="compare-status" role="status"></p>
+        <div id="compare-result"></div>
+      </section>
+
+      <section id="viewing" aria-labelledby="viewing-heading">
+        <h2 id="viewing-heading">Request a viewing</h2>
+        <p>Demo only: nothing is sent to anyone and no real viewing is booked. Requests disappear when you reload the page.</p>
+        <form id="viewing-form" class="site-form">
+          <label>Home <select id="viewing-home" required><option value="">Choose</option></select></label>
+          <label>Day <input id="viewing-date" type="date" required></label>
+          <label>Time <select id="viewing-slot" required><option value="">Choose</option></select></label>
+          <label>Name <input id="viewing-name" autocomplete="name" maxlength="80" required></label>
+          <label>Email <input id="viewing-email" type="email" autocomplete="email" maxlength="120" required></label>
+          <button>Review request</button>
+        </form>
+        <p id="viewing-status" role="status"></p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Placeholder Estates</h2>
+        <p>The assistant can search the demo homes, compare two, and request a demo viewing.</p>
+        <p class="assistant-note">Your messages and the home details the assistant reads go to the AI provider you choose in the settings below, including any name and email you type in the chat. You confirm every viewing request before it is made.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
