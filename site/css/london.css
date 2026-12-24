@@ -14,6 +14,20 @@
 }
 .paper { --ground: var(--sheet); --ink: var(--sheet-ink); --dim: var(--sheet-dim); --rule: var(--sheet-rule); --rule-strong: var(--sheet-rule-strong); --ember: #7a2f10; --focus: #1d140c; --scheme: light; background: var(--sheet); color: var(--ink); }
 
+/* The other setting: Caslon, on dark moss and stone paper */
+@font-face { font-family: "Caslon Condensed"; src: url("/fonts/london-alternate-display.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Caslon Text"; src: url("/fonts/london-alternate-text.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caslon Text"; src: url("/fonts/london-alternate-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+[data-setting="alternate"] {
+  --text: "Caslon Text", Georgia, serif; --size: clamp(17px, 0.3vw + 13px, 19px);
+  --ground: #10140e; --raised: #1a2017; --plinth: #0e120c;
+  --ink: #d3d2bf; --dim: #969a84; --rule: #d3d2bf2b; --rule-strong: #d3d2bf6e;
+  --moss: #93a06c; --ember: #d9966a; --focus: #d8d08f;
+  --sheet: #b8b7a5; --sheet-ink: #151a11; --sheet-dim: #3f4535; --sheet-rule: #151a1138; --sheet-rule-strong: #151a1185;
+  --plan-floor: #1e251b; --plan-hover: #2c3527; --plan-on: #6e5a34; --plan-out: #141910;
+}
+[data-setting="alternate"] :is(h1, h2, h3, .entry-name, .wall-name, .brand .word, .next strong) { font-family: "Caslon Condensed", Georgia, serif; font-weight: 400; letter-spacing: -0.005em; }
+
 /* Running head */
 .head { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--head); padding: 0 var(--margin); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 28px; background: linear-gradient(var(--ground) 62%, transparent); font-size: 0.92em; }
 .brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; min-height: 48px; }
@@ -93,6 +107,7 @@
 .spread-c { padding-top: clamp(100px, 13vw, 220px); row-gap: 40px; }
 .spread-c .leaf { grid-column: 1 / 5; align-self: end; }
 .spread-c .plate:not(.inset) { grid-column: 5 / 13; margin-right: calc(var(--margin) * -1); }
+.spread-c .plate:not(.inset) figcaption { text-align: right; padding-right: var(--margin); }
 .spread-c .inset { grid-column: 3 / 8; margin-top: -4vw; }
 
 /* The brief, on its own leaf of paper */
@@ -164,7 +179,7 @@
 .room-card > div:only-child { grid-column: 1 / -1; }
 .room-card figcaption { padding: 8px 14px 12px; }
 .room-card h3 { font-size: 1.7em; line-height: 1.1; }
-.plans { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 60px var(--gap); border-top: 1px solid var(--rule); padding-top: 44px; }
+.plans { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); align-items: end; gap: 60px var(--gap); border-top: 1px solid var(--rule); padding-top: 44px; }
 .plan-figure { max-width: 760px; }
 .plan-figure figcaption { padding-top: 14px; }
 .worth { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--gap) * 1.4); }

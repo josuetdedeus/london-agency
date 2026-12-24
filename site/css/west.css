@@ -3,7 +3,7 @@
 @font-face { font-family: "Schibsted"; src: url("/fonts/west-text.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 :root {
   --text: "Schibsted", "Helvetica Neue", Arial, sans-serif; --black: 800; --track: -0.05em;
-  --ground: #0b0f11; --raised: #151b1e; --plinth: #0c1012;
+  --ground: #0b0f11; --shade: 11 15 17; --raised: #151b1e; --plinth: #0c1012;
   --ink: #d3d7d5; --dim: #929c9e; --rule: #d3d7d524; --rule-strong: #d3d7d566;
   --moss: #87936a; --ember: #dc7a4e; --focus: #f0b08e;
   --sheet: #1a2124; --sheet-ink: #dde0de; --sheet-dim: #9fa9ab; --sheet-rule: #dde0de26; --sheet-rule-strong: #dde0de6b;
@@ -11,15 +11,24 @@
   --size: clamp(17px, 0.22vw + 14.8px, 20px); --small: 0.84rem; --tiny: 14px; --head: 72px;
   --margin: clamp(18px, 2.4vw, 48px); --gap: clamp(18px, 2vw, 40px);
 }
+/* The other setting: a wide Archivo, at dusk */
+@font-face { font-family: "Archivo"; src: url("/fonts/west-alternate.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+[data-setting="alternate"] {
+  --text: "Archivo", "Helvetica Neue", Arial, sans-serif; --black: 760; --track: -0.045em;
+  --ground: #151013; --shade: 21 16 19; --raised: #211a1e; --plinth: #171215;
+  --ink: #e0d3d1; --dim: #a59395; --rule: #e0d3d124; --rule-strong: #e0d3d166;
+  --moss: #8b9470; --ember: #e08a72; --focus: #f2b5a4;
+  --sheet: #251c21; --sheet-ink: #e8dbd9; --sheet-dim: #b3a1a2; --sheet-rule: #e8dbd926; --sheet-rule-strong: #e8dbd96b;
+  --plan-floor: #261d22; --plan-hover: #382b31; --plan-on: #74433b; --plan-out: #1b1518;
+}
+[data-setting="alternate"] :is(h1, .scene h2, .heights h2, .winter h2, .far h2, .wild h2, .brief-call h2, .land > h2, .inside > h2, .hard h2, .near > h2, .asking > h2, .visit h2, .wall-name, .next strong, .menu-big a, .foot-word, .keepsake h2, .office h2) { font-stretch: 125%; zoom: 0.76; }
 body { line-height: 1.5; }
 .tiny { font-size: var(--tiny); line-height: 1.5; color: var(--dim); max-width: 34ch; }
 figcaption, .credit { font-size: var(--tiny); }
 
 .head { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; justify-content: space-between; align-items: center; height: var(--head); padding: 0 var(--margin); pointer-events: none; }
-.head::before { content: ""; position: absolute; inset: 0 0 -46px; background: linear-gradient(#0b0f11d9, #0b0f1100); z-index: -1; }
 .head::after { content: ""; position: absolute; inset: 0; background: var(--ground); opacity: 0; transition: opacity 0.5s; z-index: -1; }
 .scrolled .head::after { opacity: 1; }
-.scrolled .head::before { opacity: 0; }
 .head > * { pointer-events: auto; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; text-decoration: none; }
 .brand .word { font-weight: 700; letter-spacing: -0.035em; font-size: 23px; }
@@ -27,14 +36,14 @@ figcaption, .credit { font-size: var(--tiny); }
 .tools button { min-height: 48px; padding: 0 14px; font-weight: 600; }
 .tools button:hover { color: var(--focus); }
 .switch { position: fixed; z-index: 41; top: calc(var(--head) / 2); left: 50%; transform: translate(-50%, -50%); display: flex; gap: 20px; }
-.switch a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; color: var(--dim); font-size: 15px; }
-.switch a:hover, .switch [aria-current] { color: var(--ink); }
+.switch a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); font-size: 15px; }
+.scrolled .switch a:not([aria-current]):not(:hover) { color: var(--dim); }
 .switch [aria-current] { box-shadow: inset 0 -11px 0 -10px var(--ink); }
 
 /* Menu: the houses, very large, over their photographs */
 .contents { width: 100%; height: 100%; background: var(--ground); overflow: auto; }
 .contents[open] { animation: arrive 0.7s; }
-.menu-photos { position: fixed; inset: 0; opacity: 0.5; }
+.menu-photos { position: fixed; inset: 0; opacity: 0.38; }
 .menu-photos div { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s; }
 .menu-photos .on { opacity: 1; }
 .menu-photos img { width: 100%; height: 100%; object-fit: cover; }
@@ -54,6 +63,7 @@ figcaption, .credit { font-size: var(--tiny); }
 .opener-photo, .hero-photo { position: absolute; inset: 0; }
 .opener-photo img, .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 .opener::after, .hero::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--ground)); pointer-events: none; }
+.opener::before, .hero::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 250px; background: linear-gradient(rgb(var(--shade) / 0.77), rgb(var(--shade) / 0.72) 42%, rgb(var(--shade) / 0.00)); pointer-events: none; }
 .opener h1 { position: absolute; z-index: 2; left: calc(var(--margin) - 0.05em); bottom: clamp(20px, 3.4vw, 60px); font-weight: var(--black); letter-spacing: var(--track); font-size: clamp(52px, 10.4vw, 210px); line-height: 0.86; }
 .opener-note { position: absolute; z-index: 2; right: var(--margin); bottom: clamp(28px, 4vw, 70px); max-width: 24ch; color: var(--ink); }
 .opener-photo figcaption, .hero-photo figcaption { position: absolute; z-index: 2; right: var(--margin); top: calc(var(--head) + 14px); color: var(--ink); text-align: right; max-width: 30ch; }
@@ -72,7 +82,7 @@ figcaption, .credit { font-size: var(--tiny); }
 .scene.low .frame img { max-height: 104svh; object-fit: cover; }
 .scene.low h2 { margin-top: calc(-0.52em - 33px); position: relative; z-index: 1; margin-left: -0.05em; }
 .scene.low .frame { position: relative; }
-.scene.low .frame::after { content: ""; position: absolute; inset: auto 0 33px; height: 46%; background: linear-gradient(transparent, #0b0f11d9); pointer-events: none; }
+.scene.low .frame::after { content: ""; position: absolute; inset: auto 0 30px; height: 46%; background: linear-gradient(transparent, var(--ground) 96%); pointer-events: none; }
 .scene.low .frame figcaption { text-align: right; }
 .scene.low .tiny { grid-column: 1 / 4; padding-top: 26px; }
 .scene.low .say { grid-column: 7 / 13; }
@@ -98,7 +108,7 @@ figcaption, .credit { font-size: var(--tiny); }
 .ridge .flip a { left: auto; right: 0; border-left: 0; border-right: 1px solid var(--dim); padding: 0 10px 20px 0; text-align: right; }
 .ridge a:hover { padding-bottom: 36px; color: var(--focus); }
 .ridge-name { font-weight: 700; letter-spacing: -0.02em; font-size: clamp(14px, 1.15vw, 21px); }
-.ridge-feet { font-size: var(--tiny); color: var(--dim); font-variant-numeric: tabular-nums; }
+.ridge-feet { font-size: var(--tiny); color: var(--dim); }
 
 .wild { display: grid; grid-template-columns: 8fr 5fr; gap: var(--gap); padding-top: clamp(120px, 16vw, 290px); align-items: end; }
 .wild-text { padding: 0 var(--margin) 40px var(--gap); }
@@ -289,6 +299,20 @@ main:has(.house) + .foot { padding-bottom: 110px; padding-top: 90px; }
 @keyframes leave { to { opacity: 0; } }
 @keyframes come { from { opacity: 0; } }
 
+@media (max-width: 1240px) {
+  .opener h1 { bottom: 130px; }
+  .opener-note { left: var(--margin); right: auto; bottom: 34px; max-width: 58ch; }
+  .scene.low .frame figcaption { margin-left: auto; max-width: 28ch; position: relative; z-index: 1; }
+}
+@media (max-width: 1000px) {
+  /* A narrow window cannot hold ten names on a skyline, so the heights become a list. */
+  .ridge { margin-top: 30px; }
+  .ridge svg { height: 130px; }
+  .ridge ol { position: static; background: var(--raised); padding: 8px var(--margin) 20px; }
+  .ridge li { position: static; }
+  .ridge li a, .ridge li.flip a { position: static; text-align: left; display: flex; justify-content: space-between; border: 0; border-top: 1px solid var(--rule); padding: 13px 0; }
+  .ridge-name { font-size: 21px; }
+}
 @media (max-width: 800px) {
   .contents .close { right: 4px; }
   :root { --head: 62px; --margin: 18px; }
@@ -314,16 +338,9 @@ main:has(.house) + .foot { padding-bottom: 110px; padding-top: 90px; }
   .scene .scene-text, .scene.tall .scene-text { order: 1; display: block; position: relative; padding-bottom: 0; }
   .scene .scene-text::before { content: ""; position: absolute; inset: auto 0 100%; height: 38vh; background: linear-gradient(transparent, var(--ground)); }
   .scene.low h2, .scene.tall h2 { width: auto; margin: -0.95em 0 0 -0.05em; padding-bottom: 0.16em; position: relative; z-index: 1; }
-  .scene .frame figcaption { order: 2; text-align: left !important; padding-top: 18px; }
+  .scene.low .frame figcaption, .scene .frame figcaption { order: 2; margin-left: 0; max-width: none; text-align: left !important; padding-top: 18px; }
   .heights header, .winter header, .far header, .hard header { display: block; }
   :is(.heights, .winter, .far, .hard) header .tiny { padding-top: 16px; }
-  /* A tall narrow window cannot hold ten names on a skyline, so the heights become a list. */
-  .ridge { margin-top: 30px; }
-  .ridge svg { height: 110px; }
-  .ridge ol { position: static; background: var(--raised); padding: 8px var(--margin) 20px; }
-  .ridge li { position: static; }
-  .ridge li a, .ridge li.flip a { position: static; text-align: left; display: flex; justify-content: space-between; border: 0; border-top: 1px solid var(--rule); padding: 13px 0; }
-  .ridge-name { font-size: 21px; }
   .wild, .brief-call, .opening, .near, .asking, .visit, .page-head, .brief-spread, .how, .foot-cols, .room-card, .worth li, .versus-pair, .versus-plans, .day-plan, .pick, .keepsake li > div { grid-template-columns: minmax(0, 1fr); }
   .wild-text { padding: 0 var(--margin); }
   .winter-table thead { position: absolute; clip-path: inset(50%); }
@@ -351,6 +368,7 @@ main:has(.house) + .foot { padding-bottom: 110px; padding-top: 90px; }
   .tabs ul { overflow: auto; gap: 26px; scrollbar-width: none; justify-content: flex-start; }
   .tabs a { white-space: nowrap; }
   .next img { height: 66svh; }
+  .versus thead th { text-align: left; }
   .sift { grid-template-columns: 1fr 1fr; }
   .sift label:nth-of-type(3), .sift .ticks, .sift > button { grid-column: 1 / -1; }
   .wall, .wall:has([hidden]) { grid-template-columns: 1fr; gap: 54px; }
