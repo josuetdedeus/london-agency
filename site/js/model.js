@@ -10,9 +10,9 @@ import { bounds, layout, OUTER, INNER, roomsOf } from "./plan.js";
 import { sheet, Solid } from "./solids.js";
 
 const LIGHT = {
-  dusk: { key: "#ffd2ae", keyPower: 2.3, dome: "#8fa3b8", domePower: 1.15, sky: "#8296a8", ground: "#3a2f26", fill: 0.62, glow: 1.5, sun: [-0.74, 0.5, 0.5] },
-  day: { key: "#fff0e0", keyPower: 2.5, dome: "#c3ced8", domePower: 1.5, sky: "#b9c6d2", ground: "#4a4038", fill: 0.8, glow: 0.1, sun: [-0.45, 0.9, 0.5] },
-  night: { key: "#9db7d8", keyPower: 0.7, dome: "#4d6480", domePower: 0.7, sky: "#40546c", ground: "#15110d", fill: 0.42, glow: 2.6, sun: [0.5, 0.75, -0.3] },
+  dusk: { key: "#ffd2ae", keyPower: 2.3, dome: "#8fa3b8", domePower: 1.5, sky: "#8296a8", ground: "#3a2f26", fill: 0.85, glow: 1.5, sun: [-0.74, 0.5, 0.5], round: 0.8 },
+  day: { key: "#fff0e0", keyPower: 2.5, dome: "#c3ced8", domePower: 1.5, sky: "#b9c6d2", ground: "#4a4038", fill: 0.8, glow: 0.1, sun: [-0.45, 0.9, 0.5], round: 0.8 },
+  night: { key: "#9db7d8", keyPower: 0.7, dome: "#4d6480", domePower: 0.7, sky: "#40546c", ground: "#15110d", fill: 0.42, glow: 2.6, sun: [0.5, 0.75, -0.3], round: 0.8 },
 };
 // The sun is four lamps a little apart, and the sky is five from all round. Their shadow
 // maps are drawn once, so soft shadows cost nothing while the model turns.
@@ -98,10 +98,10 @@ export class HouseModel {
     this.oak = new MeshStandardMaterial({ color: "#a58a68", roughness: 0.78, map: grain() });
     this.floorOak = new MeshStandardMaterial({ color: "#8a7050", roughness: 0.82, map: this.oak.map });
     this.moss = new MeshStandardMaterial({ color: "#58633f", roughness: 0.95 });
-    this.chosen = new MeshStandardMaterial({ color: "#6f7b48", roughness: 0.9, emissive: "#2c3416", emissiveIntensity: 0.6 });
+    this.chosen = new MeshStandardMaterial({ color: "#6b7449", roughness: 0.9, emissive: "#262c16", emissiveIntensity: 0.5 });
     this.char = new MeshStandardMaterial({ color: "#17130f", roughness: 0.62, metalness: 0.05 });
-    this.smoke = new MeshStandardMaterial({ color: "#54473a", roughness: 0.85, map: this.oak.map });
-    this.water = new MeshStandardMaterial({ color: "#0d1012", roughness: 0.16, metalness: 0.35 });
+    this.smoke = new MeshStandardMaterial({ color: "#6a5a49", roughness: 0.85, map: this.oak.map });
+    this.water = new MeshStandardMaterial({ color: "#10161a", roughness: 0.42, metalness: 0.1 });
     this.glow = new MeshBasicMaterial({ color: "#ffb066" });
     this.base = [0];
     const sunk = house.plan.sunk ?? 0;
@@ -171,8 +171,8 @@ export class HouseModel {
       const height = (x, y) => {
         const raw = site.hills.reduce((sum, [hx, hy, r, h]) => sum + h * Math.exp(-(((x - hx) ** 2 + (y - hy) ** 2) / (r * r)) * 1.6), 0);
         const clear = Math.min(...flat.map(b => smooth(3, 17, outsideBox(x, y, b))));
-        const bank = smooth(0.4, 11, dry(x, y) >= 1 ? (creek ? distanceToLine(x, y, creek) - site.creek.width / 2 : inLake(x, y)) : dry(x, y));
-        return (raw + wave(x, y) * smooth(1, 5, raw)) * clear * (creek || lake ? bank : 1) - 0.35;
+        const bank = !creek && !lake ? 1 : smooth(0.4, 11, dry(x, y) >= 1 ? (creek ? distanceToLine(x, y, creek) - site.creek.width / 2 : inLake(x, y)) : dry(x, y));
+        return (raw + wave(x, y) * smooth(1, 5, raw)) * clear * bank - 0.35;
       };
       const top = Math.max(...site.hills.map(h => h[3])) * 1.5;
       for (let y = 0; y < top; y += step) {
@@ -204,8 +204,9 @@ export class HouseModel {
         clip(Math.min(x0, x1) - t, edge[0], edge[2]), 0, clip(Math.min(y0, y1) - t, edge[1], edge[3]),
         clip(Math.max(x0, x1) + t, edge[0], edge[2]), h, clip(Math.max(y0, y1) + t, edge[1], edge[3]));
     }
+    const next = new Solid();
     for (const [x, y, sx, sy, h, rise] of site.neighbours ?? []) {
-      smoke.box(x, 0, y, x + sx, h, y + sy).gable(x, y, x + sx, y + sy, h, rise, "x");
+      next.box(x, 0, y, x + sx, h, y + sy).gable(x, y, x + sx, y + sy, h, rise, "x");
     }
     for (const [x, y, r] of site.stones ?? []) {
       smoke.box(x - r * 0.6, 0.1, y - r * 0.4, x + r * 0.6, 0.1 + r * 0.9, y + r * 0.4);
@@ -240,6 +241,12 @@ export class HouseModel {
           oak.box(Math.max(edge[0], Math.min(ax, bx) - 0.05), y, Math.min(ay, by) - 0.05, Math.min(edge[2], Math.max(ax, bx) + 0.05), y + 0.1, Math.max(ay, by) + 0.05);
         }
       }
+    }
+    // The houses next door step aside when this one is opened.
+    this.next = new Group();
+    this.group.add(this.next);
+    if (!next.empty) {
+      this.add(next, this.smoke, this.next);
     }
     for (const [solid, material] of [[oak, this.oak], [moss, this.moss], [smoke, this.smoke]]) {
       if (!solid.empty) {
@@ -423,6 +430,20 @@ export class HouseModel {
             }
           }
         }
+        if (roof.glazed) {
+          // An A-frame's glass end: one lit triangle behind its timbers.
+          const [m, foot, z2] = [x + w / 2, y + 0.25, z1 + 0.03];
+          const half = share => (w / 2 + over) * (1 - share) - 0.55;
+          const rise = roof.rise * (half(0.25 / roof.rise) / (w / 2 + over));
+          panes.face([m - half(0), foot, z2], [m + half(0), foot, z2], [m, foot + rise, z2]);
+          for (const up of [0.24, 0.52]) {
+            const reach = half(0) * (1 - up);
+            solid.box(m - reach, foot + rise * up - 0.09, z2 - 0.02, m + reach, foot + rise * up + 0.09, z2 + 0.1);
+          }
+          for (const across of [-0.5, 0, 0.5]) {
+            solid.box(m + half(0) * across - 0.07, foot, z2 - 0.02, m + half(0) * across + 0.07, foot + rise * (1 - Math.abs(across)), z2 + 0.1);
+          }
+        }
       } else if (roof.type === "hip") {
         solid.gable(x0, z0, x1, z1, y, roof.rise, w >= d ? "x" : "z", Math.min(w, d) / 2 + over - 0.001);
       } else if (roof.type === "shed") {
@@ -449,7 +470,7 @@ export class HouseModel {
 
   /** Show the house whole (level null), or lifted open at one floor. */
   open(level) {
-    this.roof.visible = level === null;
+    this.roof.visible = this.next.visible = level === null;
     this.levels.forEach((item, index) => {
       item.group.visible = level === null ? index < this.under : index <= level;
       const cut = index === level;
@@ -596,10 +617,16 @@ export class Stage {
   light(name) {
     const set = LIGHT[name];
     this.lit = name;
+    // The lamp stands to one side of the front the visitor sees first, whichever way it faces.
+    const view = this.model.house.view ?? 0.45;
+    const front = Math.round(view / Math.PI) * Math.PI;
+    const side = front + (front < view ? -1 : 1) * set.round;
+    const flat = Math.hypot(set.sun[0], set.sun[2]);
+    const sun = [Math.sin(side) * flat, set.sun[1], Math.cos(side) * flat];
     this.sun.forEach((light, i) => {
       light.color.set(set.key);
       light.intensity = set.keyPower / SUN.length;
-      light.position.set(set.sun[0] + SUN[i][0], set.sun[1] + SUN[i][1] * 0.5, set.sun[2] + SUN[i][1]).normalize().multiplyScalar(this.reach * 2.4);
+      light.position.set(sun[0] + SUN[i][0], sun[1] + SUN[i][1] * 0.5, sun[2] + SUN[i][1]).normalize().multiplyScalar(this.reach * 2.4);
     });
     this.dome.forEach((light, i) => {
       light.color.set(set.dome);

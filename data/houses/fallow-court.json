@@ -11,8 +11,8 @@
   "type": "Manor house",
   "price": {"amount": 8900000, "currency": "GBP"},
   "tenure": "Freehold",
-  "line": "A pale stone manor with tapestry, a carved stair, and forty acres of grass.",
-  "intro": "In winter the railings go white and the house floats a little behind them. Inside it is all stone and dark timber, with one bright window in the hall. You eat under beams, beside a hearth you could stand in, with tapestry on the walls. The bed upstairs has blue hangings. It is cold in February and perfect in June.",
+  "line": "A pale stone manor with woven walls, a carved stair, and forty acres of grass.",
+  "intro": "In winter the railings go white and the house floats a little behind them. Inside it is all stone and dark timber, with one bright window in the hall. You eat under beams, beside a hearth you could stand in, with woven hangings on the walls. The bed upstairs has blue hangings. It is cold in February and perfect in June.",
   "history": "Built in 1634 for a wool family, with parts of an earlier farmhouse in the kitchen wing. Two families have owned it since 1802.",
   "facts": [
     {"key": "plot", "label": "Land", "value": "41 acres of pasture and orchard", "source": "Title file", "date": "2026-06"},
@@ -21,7 +21,7 @@
     {"key": "parking", "label": "Parking", "value": "Yard for eight cars and a cart shed", "source": "Agency visit", "date": "2026-09"},
     {"key": "barn", "label": "Barn", "value": "Threshing barn, 24 by 7 metres, unconverted", "source": "Measured survey", "date": "2026-06"},
     {"key": "access", "label": "Level access", "value": "Level from the yard to the ground floor, with one bedroom down", "source": "Agency visit", "date": "2026-09"},
-    {"key": "tapestry", "label": "Tapestries", "value": "Three Flemish hangings, fixed to the walls and sold with the house", "source": "Owner's papers", "date": "2026-06"}
+    {"key": "hangings", "label": "Wall hangings", "value": "Three Flemish hangings, fixed to the walls and sold with the house", "source": "Owner's papers", "date": "2026-06"}
   ],
   "worth": [
     {"text": "Heating it properly costs a great deal. The owner heats six rooms in winter and shuts the rest.", "source": "Owner's statement", "date": "2026-05"},
@@ -45,8 +45,8 @@
     "water": false,
     "winterRoad": false
   },
-  "questions": ["What does winter feel like here?", "Do the tapestries stay?", "Where does the footpath run?"],
-  "photos": [["1768761442173", "", "The manor behind its railings in winter mist."], ["1707789350609", "great-hall", "The hall, stone and dark timber."], ["1640276751820", "parlour", "The tapestry room and its hearth."], ["1784239374960", "stair-g", "The carved stair in green light."], ["1727633091121", "bed-1", "The four-poster in the state bedroom."]],
+  "questions": ["What does winter feel like here?", "Do the wall hangings stay?", "Where does the footpath run?"],
+  "photos": [["1768761442173", "", "The manor behind its railings in winter mist."], ["1707789350609", "great-hall", "The hall, stone and dark timber."], ["1640276751820", "parlour", "The woven room and its hearth."], ["1784239374960", "stair-g", "The carved stair in green light."], ["1727633091121", "bed-1", "The four-poster in the state bedroom."]],
   "plan": {
     "north": 180,
     "levels": [
@@ -56,7 +56,7 @@
         "rooms": [
           {"id": "great-hall", "name": "Great hall", "kind": "living", "at": [6.4, 0], "size": [12, 6.6], "note": "Stone floor, dark timber, and one tall window that does most of the work."},
           {"id": "porch", "name": "Porch", "kind": "hall", "at": [13.8, 6.6], "size": [2.6, 2.4], "note": "Stone benches and a date over the door."},
-          {"id": "parlour", "name": "Tapestry room", "kind": "living", "at": [0, 0], "size": [6.4, 6.6], "note": "The dining room. Beams, a great hearth, and tapestries that belong to the walls."},
+          {"id": "parlour", "name": "Woven room", "kind": "living", "at": [0, 0], "size": [6.4, 6.6], "note": "The dining room. Beams, a great hearth, and woven hangings that belong to the walls."},
           {"id": "library", "name": "Library", "kind": "study", "at": [0, 6.6], "size": [6.4, 5.8], "note": "Built-in shelves and a window to the yard."},
           {"id": "bed-6", "name": "Ground bedroom", "kind": "bed", "at": [0, 12.4], "size": [6.4, 4.6], "note": "Used by grandparents. Level from the yard."},
           {"id": "bath-g", "name": "Bathroom", "kind": "bath", "at": [0, 17], "size": [6.4, 2.6], "note": "Walk-in shower."},

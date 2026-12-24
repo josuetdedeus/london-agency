@@ -1,0 +1,103 @@
+{
+  "id": "small-hours",
+  "name": "Small Hours",
+  "office": "west",
+  "place": "Upper Green River, Wyoming",
+  "region": "Wyoming",
+  "coords": [43.12, -110.02],
+  "built": 2016,
+  "period": "Contemporary, 2016",
+  "type": "Forest cabin",
+  "price": {"amount": 4800000, "currency": "USD"},
+  "view": 0.6,
+  "line": "Two bedrooms and one lit window in 420 acres of dark.",
+  "intro": "It is the smallest house we have and the hardest to leave. Two black cabins stand among the trees, with one glass corner and one stove. On a night with fog you see a single window and nothing else for miles. People buy it to finish a book, or to stop talking for a while. The coffee is made on the stove because the stove is always on.",
+  "history": "Built in 2016 for a composer who wanted no neighbours and got none. The second cabin followed in 2019.",
+  "facts": [
+    {"key": "deeded", "label": "Deeded land", "value": "420 acres, mostly lodgepole pine and wet meadow", "source": "Title file", "date": "2026-08"},
+    {"key": "leased", "label": "Leased land", "value": "None", "source": "Title file", "date": "2026-08"},
+    {"key": "water", "label": "Water rights", "value": "One domestic well and one spring right, dated 1948", "source": "Water file", "date": "2026-08"},
+    {"key": "creek", "label": "Creek", "value": "0.8 miles of a feeder creek to the Green River", "source": "Measured survey", "date": "2026-08"},
+    {"key": "elevation", "label": "Elevation", "value": "7,890 feet", "source": "Measured survey", "date": "2026-08"},
+    {"key": "winter", "label": "Winter road", "value": "Not ploughed. The last 5 miles are by snowmobile from December to April.", "source": "Owner's statement", "date": "2026-08"},
+    {"key": "town", "label": "Nearest town", "value": "Pinedale, 41 miles", "source": "Agency visit", "date": "2026-08"},
+    {"key": "airstrip", "label": "Air", "value": "Pinedale airfield, 46 miles. Jackson Hole airport, 71 miles.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "hospital", "label": "Hospital", "value": "Pinedale, 41 miles", "source": "Agency visit", "date": "2026-08"},
+    {"key": "stock", "label": "Livestock", "value": "None", "source": "Owner's statement", "date": "2026-08"},
+    {"key": "fence", "label": "Fencing", "value": "None", "source": "Agency visit", "date": "2026-08"},
+    {"key": "wildlife", "label": "Seen here", "value": "Moose, elk, pronghorn, sandhill crane, wolf, grizzly bear", "source": "Owner's statement", "date": "2026-08"},
+    {"key": "buildings", "label": "Buildings", "value": "Wood store, snowmobile shed", "source": "Agency visit", "date": "2026-08"},
+    {"key": "heating", "label": "Heating", "value": "Two wood stoves. Solar panels, batteries and a small propane heater.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "access", "label": "Level access", "value": "Level between the car and the main room in summer", "source": "Agency visit", "date": "2026-08"}
+  ],
+  "worth": [
+    {"text": "For four months you arrive by snowmobile, five miles, with your groceries.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "The nearest hospital is 41 miles away on a summer road. In winter you should think of it as three hours.", "source": "Agency visit", "date": "2026-08"},
+    {"text": "There is no grid power. A cloudy week in December means candles and less music.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "Mosquitoes own the meadow from mid-June to late July.", "source": "Agency visit", "date": "2026-07"}
+  ],
+  "neighbourhood": "There is no neighbourhood. Pinedale has a museum, a brewery and a good vet. The Wind River peaks stand to the east. Pronghorn still walk past here each spring and autumn, on a route older than any person's memory of it. Shoshone hunters followed the same animals for generations.",
+  "traits": {
+    "garden": false,
+    "quiet": true,
+    "study": true,
+    "parking": true,
+    "land": true,
+    "stepFree": false,
+    "listed": false,
+    "attached": false,
+    "needsWork": false,
+    "remote": true,
+    "modern": true,
+    "water": true,
+    "winterRoad": true,
+    "predators": true,
+    "stock": false
+  },
+  "questions": ["How do I get in during winter?", "Where does the power come from?", "Could someone live here all year?"],
+  "photos": [["1794678926584", "", "One window, and fog."], ["1728649072511", "living", "The glass corner and the black stove."], ["1712669869857", "snug", "Coffee by the fire, second cabin."], ["1708567512379", "", "The black cabin among its trees."]],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "The two cabins",
+        "height": 2.8,
+        "rooms": [
+          {"id": "living", "name": "Stove room", "kind": "living", "at": [0, 0], "size": [6.4, 6], "note": "A glass corner, a black stove and the forest."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 6], "size": [4, 3.4], "note": "A sink, a shelf and two good pans."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [4, 6], "size": [2.4, 3.4], "note": "Hot water from the stove."},
+          {"id": "bed-1", "name": "Bedroom", "kind": "bed", "at": [6.4, 0], "size": [4.4, 4.6], "note": "One window. It frames a single tree."},
+          {"id": "entry", "name": "Entry", "kind": "hall", "at": [6.4, 4.6], "size": [4.4, 4.8], "note": "Boots, wood, a bench."},
+          {"id": "walk", "name": "Covered walk", "kind": "outside", "at": [10.8, 5.4], "size": [5, 2], "note": "Between the cabins. Wood is stacked along it."},
+          {"id": "snug", "name": "Fire room", "kind": "living", "at": [15.8, 3], "size": [5.4, 5.2], "note": "A log wall saved from an older cabin, and a fire."},
+          {"id": "bed-2", "name": "Sleeping room", "kind": "bed", "at": [15.8, 8.2], "size": [5.4, 4], "note": "A bed, a lamp, and quiet you can hear."},
+          {"id": "bath-2", "name": "Wash room", "kind": "bath", "at": [21.2, 3], "size": [2.4, 3.4], "note": "Small and warm."},
+          {"id": "desk", "name": "Writing room", "kind": "study", "at": [21.2, 6.4], "size": [2.4, 5.8], "note": "A desk facing a wall, by request."}
+        ],
+        "doors": [["living", "kitchen", 0.3], ["living", "bath-1", 0.8], ["living", "bed-1", 0.5], ["living", "entry", 0.5], ["entry", "walk", 0.7, 1.0], ["entry", "S", 0.5, 1.0], ["walk", "snug", 0.5, 1.0], ["snug", "bed-2", 0.5], ["snug", "bath-2", 0.5], ["bed-2", "desk", 0.5]],
+        "windows": [["living", "N", 0.02, 4.4], ["living", "W", 0.02, 4.0], ["bed-1", "N", 0.5, 1.6], ["kitchen", "W", 0.5, 1.2], ["snug", "N", 0.5, 2.0], ["bed-2", "S", 0.5, 1.8], ["desk", "E", 0.5, 1.6]]
+      }
+    ],
+    "roofs": [
+      {"type": "shed", "at": [0, 0], "size": [10.8, 9.4], "level": 1, "rise": 1.7, "high": "N", "over": 0.5},
+      {"type": "gable", "axis": "y", "at": [15.8, 3], "size": [7.8, 9.2], "level": 1, "rise": 3, "over": 0.5},
+      {"type": "flat", "at": [10.8, 5.4], "size": [5, 2], "level": 1}
+    ],
+    "chimneys": [[1.4, 5.2, 3.4], [20.6, 3.8, 4.2]],
+    "site": {
+      "size": [84, 72],
+      "centre": [12, 6],
+      "step": 1.0,
+      "hills": [[-24, -34, 28, 7], [50, -36, 30, 9], [60, 34, 22, 4]],
+      "creek": {"width": 2.2, "points": [[-32, 30], [-14, 27], [4, 32], [22, 28], [40, 33], [56, 29]]},
+      "pines": [[-14, -8, 9, 26], [14, -20, 13, 36], [36, -4, 9, 26], [-16, 16, 6, 14], [34, 20, 7, 16]],
+      "barns": [
+        {"name": "Wood store", "at": [2, 18], "size": [7, 3.4], "height": 2.3, "rise": 1.2, "axis": "x"},
+        {"name": "Snowmobile shed", "at": [27, 18], "size": [5, 6], "height": 2.4, "rise": 2, "axis": "y"}
+      ]
+    }
+  },
+  "country": "United States",
+  "tenure": "Fee simple",
+  "acres": 420
+}

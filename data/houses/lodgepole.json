@@ -56,7 +56,7 @@
     "stock": false
   },
   "questions": ["How do we get there in January?", "What happened in the 2021 fire?", "Can we keep horses?"],
-  "photos": [["1787674860115", "", "The lodge, the spruce and the water."], ["1757023177496", "great", "The great room under its timber ceiling."], ["1761657456935", "kitchen", "The range and the pines."], ["1604087472033", "", "The river below the lake in late fall."]],
+  "photos": [["1787674860115", "", "The lodge, the spruce and the water."], ["1757023177496", "great", "The great room under its timber ceiling."], ["1761657456935", "kitchen", "The range and the pines."], ["1604087472033", "", "The river below the lake in late autumn."]],
   "plan": {
     "north": 0,
     "levels": [
@@ -106,5 +106,6 @@
       "fences": []
     }
   },
-  "view": 0.35
+  "view": 0.35,
+  "acres": 312
 }

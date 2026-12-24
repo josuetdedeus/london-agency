@@ -1,0 +1,138 @@
+{
+  "id": "long-library",
+  "name": "The Long Library",
+  "office": "london",
+  "place": "South Kensington, London",
+  "region": "London",
+  "coords": [51.4935, -0.178],
+  "built": 1868,
+  "period": "Victorian, 1868",
+  "type": "Townhouse",
+  "price": {"amount": 14500000, "currency": "GBP"},
+  "view": 2.7,
+  "line": "A red-brick townhouse arranged around nine thousand books.",
+  "intro": "White porch, stone steps, railings, red brick. The street gives nothing away. Then you reach the first floor, where the library runs fifteen paces under a green ceiling, and there is a red velvet sofa in the middle for giving up on. The drawing room is panelled and formal. A key on the hall table opens the garden in the square.",
+  "history": "Built in 1868. The library was made in 1902 by knocking two rooms into one. It was a language school from 1951 to 1974, then a house again.",
+  "facts": [
+    {"key": "plot", "label": "Garden", "value": "Rear terrace of 41 square metres, and a key to the square", "source": "Measured survey", "date": "2026-09"},
+    {"key": "heating", "label": "Heating", "value": "Gas boilers, 2021. Four working fireplaces.", "source": "Agency visit", "date": "2026-09"},
+    {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Owner's papers", "date": "2026-09"},
+    {"key": "parking", "label": "Parking", "value": "Residents' permit only", "source": "Owner's statement", "date": "2026-09"},
+    {"key": "books", "label": "Books", "value": "About 9,000. They can stay, by separate agreement.", "source": "Owner's statement", "date": "2026-09"},
+    {"key": "square", "label": "Garden square", "value": "Annual charge of 940 pounds for the key and the gardener", "source": "Owner's papers", "date": "2026-09"},
+    {"key": "access", "label": "Level access", "value": "Six stone steps to the door. A small lift from the ground to the third floor.", "source": "Agency visit", "date": "2026-09"}
+  ],
+  "worth": [
+    {"text": "The library floor carries about four tonnes of paper. An engineer passed it in 2022 and asked that no more shelves are added in the middle.", "source": "Engineer's letter", "date": "2022-11"},
+    {"text": "The lift is from 1961 and takes two people who like each other. It is serviced twice a year and stops working about as often.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "The Underground runs beneath the street. You can feel it in the kitchen, late, when the house is still.", "source": "Agency visit", "date": "2026-09"},
+    {"text": "Museum crowds fill the pavements in school holidays.", "source": "Agency visit", "date": "2026-09"}
+  ],
+  "neighbourhood": "Three great museums stand within ten minutes' walk, which is a good thing in January and a mixed one in August. The square has plane trees, a gravel path and a rule about ball games. The French bakery opens at seven.",
+  "traits": {
+    "garden": true,
+    "quiet": false,
+    "study": true,
+    "parking": false,
+    "land": false,
+    "stepFree": false,
+    "listed": true,
+    "attached": true,
+    "needsWork": false,
+    "remote": false,
+    "modern": false,
+    "water": false,
+    "winterRoad": false
+  },
+  "questions": ["Do the books come with it?", "Is the lift any good?", "Can I hear the Underground?"],
+  "photos": [["1689784613047", "", "The porch, on a dry morning."], ["1739918075668", "library", "The long library and its green ceiling."], ["1739918069081", "library", "The red sofa, halfway along."], ["1617972582658", "drawing", "The drawing room fireplace."], ["1767436620092", "stair-1", "The iron balustrade at lamp time."]],
+  "plan": {
+    "north": 0,
+    "sunk": 1,
+    "levels": [
+      {
+        "name": "Lower ground",
+        "height": 2.6,
+        "rooms": [
+          {"id": "area", "name": "Front area", "kind": "outside", "at": [0, -2], "size": [8, 2], "note": "Steps down from the street."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [2.6, 6], "size": [5.4, 9], "note": "Opens to the terrace. The warmest room."},
+          {"id": "staff", "name": "Housekeeper's room", "kind": "bed", "at": [2.6, 0], "size": [5.4, 6], "note": "Its own door to the area."},
+          {"id": "stair-b", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [2.6, 4]},
+          {"id": "wash", "name": "Laundry", "kind": "service", "at": [0, 0], "size": [2.6, 6], "note": "Two sinks and a pulley airer."},
+          {"id": "bath-b", "name": "Shower room", "kind": "bath", "at": [0, 10], "size": [2.6, 5], "note": "Off the kitchen passage."}
+        ],
+        "doors": [["area", "staff", 0.4, 1.0], ["staff", "wash", 0.5], ["stair-b", "kitchen", 0.5], ["wash", "stair-b", 0.5], ["bath-b", "stair-b", 0.5], ["kitchen", "S", 0.5, 2.4], ["staff", "kitchen", 0.5]],
+        "windows": [["staff", "N", 0.8, 1.4]]
+      },
+      {
+        "name": "Ground floor",
+        "height": 3.4,
+        "rooms": [
+          {"id": "porch", "name": "Porch", "kind": "outside", "at": [0.2, -2], "size": [2.4, 2], "note": "Two white columns."},
+          {"id": "hall", "name": "Hall", "kind": "hall", "at": [0, 0], "size": [2.6, 6], "note": "Black and white stone."},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [2.6, 0], "size": [5.4, 6], "note": "Seats fourteen. The hatch still works."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [2.6, 4]},
+          {"id": "morning", "name": "Morning room", "kind": "living", "at": [2.6, 6], "size": [5.4, 6], "note": "South light and the newspapers."},
+          {"id": "cloaks", "name": "Cloakroom", "kind": "service", "at": [0, 10], "size": [2.6, 5], "note": "Coats, hats and the lift door."},
+          {"id": "terrace-room", "name": "Garden room", "kind": "living", "at": [2.6, 12], "size": [5.4, 3], "note": "Glass on two sides."}
+        ],
+        "doors": [["hall", "N", 0.5, 1.1], ["hall", "dining", 0.7, 1.2], ["hall", "stair-g", 0.5], ["stair-g", "morning", 0.5], ["stair-g", "cloaks", 0.5], ["dining", "morning", 0.5, 1.8], ["morning", "terrace-room", 0.5, 1.6], ["terrace-room", "S", 0.5, 1.6]],
+        "windows": [["dining", "N", 0.15, 1.3], ["dining", "N", 0.85, 1.3]]
+      },
+      {
+        "name": "First floor",
+        "height": 3.6,
+        "rooms": [
+          {"id": "drawing", "name": "Drawing room", "kind": "living", "at": [0, 0], "size": [8, 6], "note": "Panelled, with a carved fireplace from the first owner."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [2.6, 4], "note": "Iron balustrade, amber glass above."},
+          {"id": "library", "name": "Long library", "kind": "study", "at": [2.6, 6], "size": [5.4, 9], "note": "Green ceiling, nine thousand books, one red sofa."},
+          {"id": "closet", "name": "Map room", "kind": "study", "at": [0, 10], "size": [2.6, 5], "note": "Drawers for maps, and a table to open them on."}
+        ],
+        "doors": [["drawing", "stair-1", 0.5], ["drawing", "library", 0.6, 1.4], ["stair-1", "library", 0.6], ["closet", "library", 0.5], ["stair-1", "closet", 0.5]],
+        "windows": [["drawing", "N", 0.08, 1.3], ["drawing", "N", 0.5, 1.3], ["drawing", "N", 0.92, 1.3], ["library", "S", 0.5, 3.0], ["closet", "S", 0.5, 1.0]]
+      },
+      {
+        "name": "Second floor",
+        "height": 3.0,
+        "rooms": [
+          {"id": "bed-1", "name": "Front bedroom", "kind": "bed", "at": [0, 0], "size": [8, 6], "note": "Three windows into the plane trees."},
+          {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [2.6, 4]},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 10], "size": [2.6, 5], "note": "A bath with a view of chimneys."},
+          {"id": "dress", "name": "Dressing room", "kind": "service", "at": [2.6, 6], "size": [5.4, 3], "note": "Mahogany, floor to ceiling."},
+          {"id": "bed-2", "name": "Garden bedroom", "kind": "bed", "at": [2.6, 9], "size": [5.4, 6], "note": "Quiet, and warm by midday."}
+        ],
+        "doors": [["bed-1", "stair-2", 0.5], ["bed-1", "dress", 0.6], ["dress", "bed-2", 0.5], ["stair-2", "bath-1", 0.5], ["bath-1", "bed-2", 0.5]],
+        "windows": [["bed-1", "N", 0.08, 1.2], ["bed-1", "N", 0.5, 1.2], ["bed-1", "N", 0.92, 1.2], ["bed-2", "S", 0.5, 2.4], ["bath-1", "S", 0.5, 1.0]]
+      },
+      {
+        "name": "Third floor",
+        "height": 2.6,
+        "rooms": [
+          {"id": "bed-3", "name": "North bedroom", "kind": "bed", "at": [0, 0], "size": [4, 6], "note": "The best view of the square."},
+          {"id": "bed-4", "name": "Nursery", "kind": "bed", "at": [4, 0], "size": [4, 6], "note": "Bars on the window since 1868."},
+          {"id": "stair-3", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [2.6, 4]},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [0, 10], "size": [2.6, 5], "note": "Shared by the top floor."},
+          {"id": "bed-5", "name": "South bedroom", "kind": "bed", "at": [2.6, 6], "size": [5.4, 9], "note": "Runs the depth of the back of the house."}
+        ],
+        "doors": [["bed-3", "stair-3", 0.5], ["stair-3", "bed-5", 0.5], ["bath-2", "stair-3", 0.5], ["bed-4", "bed-5", 0.5], ["bed-3", "bed-4", 0.8]],
+        "windows": [["bed-3", "N", 0.5, 1.2], ["bed-4", "N", 0.5, 1.2], ["bed-5", "S", 0.5, 2.4], ["bath-2", "S", 0.5, 1.0]]
+      }
+    ],
+    "roofs": [
+      {"type": "hip", "at": [0, 0], "size": [8, 15], "level": 5, "rise": 2.6, "over": 0.2},
+      {"type": "flat", "at": [0.2, -2], "size": [2.4, 2], "level": 2}
+    ],
+    "chimneys": [[7.5, 3, 3.6], [7.5, 10, 3.6]],
+    "site": {
+      "size": [36, 40],
+      "centre": [4, 5.4],
+      "neighbours": [[-7.6, 0, 7.6, 14, 14, 2.4], [8, 0, 7.8, 14.4, 14.6, 2.4]],
+      "terraces": [[0, 15, 8, 5.4]],
+      "paths": [[-14, -6.4, 36, 4.2]],
+      "hedges": [[0, 20.4, 8, 20.4, 2.2, "wall"], [0, 15.2, 0, 20.4, 2.2, "wall"], [8, 15.2, 8, 20.4, 2.2, "wall"], [-14, -11.6, 22, -11.6, 1.1]],
+      "trees": [[-6, -13, 5], [2, -13.4, 5.4], [11, -13, 5], [18, -13, 4.4], [6.4, 19, 3]]
+    }
+  },
+  "country": "United Kingdom",
+  "tenure": "Freehold"
+}

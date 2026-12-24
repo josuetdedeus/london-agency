@@ -1,220 +1,239 @@
-// The agency's rules: searching, comparing and requesting a viewing. No page code here,
-// so the page, the assistant and the tests all share one set of rules. An operation that
-// refuses returns {ok: false, reason, field} and changes nothing.
-import { DEMO_LABEL, HOMES } from "./homes.js";
+// The agency's rules. No page code here, so the tests, the assistant, the shared bridge
+// and the page itself all run the same thing.
+import { measure, roomsOf, roomSize } from "./plan.js";
 
+export const DEMO_LABEL = "Demo, not for sale";
 export const SLOTS = ["morning", "afternoon"];
-export const VIEWING_NOTE = "Demo only: nothing is sent to anyone and no real viewing is booked.";
-const LAST_VIEWING_DAY = 90;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const SILENT = "The record does not say";
+export const VIEWING_NOTE = "This is a demonstration, so nothing is sent and no viewing is booked.";
+/** A fixed demonstration rate, used only to sort houses priced in two currencies. */
+export const DOLLARS_PER_POUND = 1.3;
+export const OFFICES = { london: "London", west: "The West" };
 
-const refuse = (reason, field) => ({ ok: false, reason, field });
-const isGiven = value => value !== undefined && value !== null && value !== "";
-
-export function money(pounds) {
-  return new Intl.NumberFormat("en-GB", {
-    style: "currency",
-    currency: "GBP",
-    maximumFractionDigits: 0,
-  }).format(pounds);
-}
-
-/** Today's date in London as YYYY-MM-DD, wherever the visitor is. */
-export function londonDate(now) {
-  const parts = {};
-  for (const { type, value } of new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit",
-  }).formatToParts(now)) {
-    parts[type] = value;
-  }
-  return `${parts.year}-${parts.month}-${parts.day}`;
-}
-
-/** Add days to a YYYY-MM-DD date. It works in UTC, so clock changes cannot shift the day. */
-export function addDays(date, days) {
-  const day = new Date(`${date}T00:00:00Z`);
-  day.setUTCDate(day.getUTCDate() + days);
-  return day.toISOString().slice(0, 10);
-}
-
-/** True for a real calendar date written as YYYY-MM-DD, so 2027-02-30 is refused. */
-function isDate(text) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) {
-    return false;
-  }
-  const day = new Date(`${text}T00:00:00Z`);
-  return !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === text;
-}
-
-/** Write a YYYY-MM-DD date in words, such as "Monday, 15 February 2027". */
-export function dayInWords(date) {
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric",
-  }).format(new Date(`${date}T00:00:00Z`));
-}
-
-/** One home as plain data, always with its demo label. */
-export function describeHome(home) {
-  return {
-    id: home.id,
-    label: DEMO_LABEL,
-    name: home.name,
-    area: home.area,
-    type: home.type,
-    price: money(home.price),
-    bedrooms: home.bedrooms,
-    bathrooms: home.bathrooms,
-    floorArea: `${home.floorAreaSqM} sq m`,
-    outdoorSpace: home.outdoorSpace,
-    stepFreeAccess: home.stepFree ? "Yes" : "No",
-    summary: home.summary,
-  };
-}
-
-const COMPARED = {
-  price: "Price",
-  area: "Area",
-  type: "Type",
-  bedrooms: "Bedrooms",
-  bathrooms: "Bathrooms",
-  floorArea: "Floor area",
-  outdoorSpace: "Outdoor space",
-  stepFreeAccess: "Step-free access",
+const LAST_DAY = 90;
+const WORDS = {
+  garden: "a garden", quiet: "a quiet setting", study: "a room to work in", parking: "parking on the property",
+  land: "land", stepFree: "level access", modern: "a modern house", water: "water on or beside the land",
+  listed: "listed, so changes need consent", attached: "joined to its neighbours", needsWork: "in need of some work",
+  remote: "remote", winterRoad: "hard to reach in winter", predators: "wolf or bear country", stock: "working livestock",
 };
 
+export const money = ({ amount, currency }) => new Intl.NumberFormat(currency === "GBP" ? "en-GB" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
+export const inPounds = ({ amount, currency }) => currency === "GBP" ? amount : amount / DOLLARS_PER_POUND;
+
+/** Today's date in London as YYYY-MM-DD, whatever the visitor's own clock says. */
+export function londonDate(now) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+export function addDays(day, count) {
+  const date = new Date(`${day}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + count);
+  return date.toISOString().slice(0, 10);
+}
+export function dayInWords(day) {
+  return new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
+}
+const realDay = day => typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) && addDays(day, 0) === day;
+
+/** Straight-line distance in miles. */
+export function miles([lat1, lon1], [lat2, lon2]) {
+  const rad = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * rad) / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
+  return 7917.5 * Math.asin(Math.sqrt(a));
+}
+
+const refuse = (reason, field) => ({ ok: false, reason, ...(field && { field }) });
+
 export class Agency {
-  /**
-   * :param now: Returns the current time. Tests pass a fixed one.
-   */
-  constructor(now = () => new Date()) {
+  constructor(houses, now = () => new Date()) {
+    this.houses = houses;
     this.now = now;
     this.requests = [];
   }
 
-  static find(id) {
-    return HOMES.find(home => home.id === id) || null;
+  find(id) {
+    return this.houses.find(house => house.id === id);
   }
 
-  static areas() {
-    return [...new Set(HOMES.map(home => home.area))];
+  /** The short public entry for a house. */
+  entry(house) {
+    const size = measure(house);
+    return {
+      id: house.id, name: house.name, label: DEMO_LABEL, office: OFFICES[house.office], place: house.place,
+      type: house.type, period: house.period, price: money(house.price), bedrooms: size.bedrooms,
+      bathrooms: size.bathrooms, floorArea: house.office === "west" ? `${size.squareFeet.toLocaleString("en-US")} sq ft` : `${size.squareMetres} sq m`,
+      ...(house.acres && { acres: house.acres }), inOneLine: house.line,
+    };
   }
 
-  /** The days a viewing can be requested for, worked out fresh each time. */
   viewingDays() {
     const today = londonDate(this.now());
-    return {
-      today,
-      todayInWords: dayInWords(today),
-      firstDay: addDays(today, 1),
-      lastDay: addDays(today, LAST_VIEWING_DAY),
-      slots: [...SLOTS],
-    };
+    return { today, todayInWords: dayInWords(today), firstDay: addDays(today, 1), lastDay: addDays(today, LAST_DAY), slots: SLOTS };
   }
 
-  /** Find homes. Every filter is optional; with none, all homes match. */
   search(filters = {}) {
-    const { area, type, minPrice, maxPrice, minBedrooms, outdoorSpace, stepFree } = filters;
-    if (isGiven(minPrice) && isGiven(maxPrice) && minPrice > maxPrice) {
+    const { office, region, minBedrooms, minAcres, maxPrice, minPrice, currency = "GBP" } = filters;
+    if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
       return refuse("The lowest price is above the highest price.", "minPrice");
     }
-    const homes = HOMES.filter(home =>
-      (!isGiven(area) || home.area === area)
-      && (!isGiven(type) || home.type === type)
-      && (!isGiven(minPrice) || home.price >= minPrice)
-      && (!isGiven(maxPrice) || home.price <= maxPrice)
-      && (!isGiven(minBedrooms) || home.bedrooms >= minBedrooms)
-      && (!outdoorSpace || home.outdoorSpace !== "None")
-      && (!stepFree || home.stepFree));
-    return { ok: true, count: homes.length, totalHomes: HOMES.length, homes: homes.map(describeHome) };
+    const pounds = amount => inPounds({ amount, currency });
+    const houses = this.houses.filter(house =>
+      (!office || house.office === office)
+      && (!region || house.region === region)
+      && (minBedrooms === undefined || measure(house).bedrooms >= minBedrooms)
+      && (minAcres === undefined || (house.acres ?? 0) >= minAcres)
+      && (maxPrice === undefined || inPounds(house.price) <= pounds(maxPrice))
+      && (minPrice === undefined || inPounds(house.price) >= pounds(minPrice))
+      && ["garden", "quiet", "study", "parking", "land", "stepFree", "modern", "water", "stock"].every(key => !filters[key] || house.traits[key])
+      && ["listed", "attached", "needsWork", "remote", "winterRoad", "predators"].every(key => filters[key] !== false || !house.traits[key]));
+    return { ok: true, count: houses.length, houses: houses.map(house => this.entry(house)) };
   }
 
-  /** Compare two different homes, one row per fact. */
+  /** Everything the agency holds on one house. */
+  record(id) {
+    const house = this.find(id);
+    if (!house) {
+      return refuse("There is no house with that id.", "houseId");
+    }
+    const imperial = house.office === "west";
+    return {
+      ok: true,
+      ...this.entry(house),
+      tenure: house.tenure,
+      description: house.intro,
+      history: house.history,
+      facts: house.facts.map(({ label, value, source, date }) => ({ label, value, source, date })),
+      worthKnowing: house.worth.map(({ text, source, date }) => ({ text, source, date })),
+      rooms: roomsOf(house).filter(room => !["stair", "void"].includes(room.kind)).map(room => ({ id: room.id, name: room.name, floor: room.level, size: roomSize(room, imperial), note: room.note })),
+      neighbourhood: house.neighbourhood,
+      ifNotHere: `${SILENT}. Offer to ask at the viewing.`,
+    };
+  }
+
   compare(firstId, secondId) {
-    const first = Agency.find(firstId);
-    const second = Agency.find(secondId);
-    if (!first || !second) {
-      return refuse("Choose two homes from the list.", first ? "secondId" : "firstId");
+    const [a, b] = [this.find(firstId), this.find(secondId)];
+    if (!a || !b) {
+      return refuse("There is no house with that id.", a ? "secondId" : "firstId");
     }
-    if (first === second) {
-      return refuse("Choose two different homes to compare.", "secondId");
+    if (a === b) {
+      return refuse("Choose two different houses.", "secondId");
     }
-    const homes = [describeHome(first), describeHome(second)];
-    const gap = second.price - first.price;
+    const [x, y] = [this.entry(a), this.entry(b)];
+    const rows = [["Price", "price"], ["Place", "place"], ["Built", "period"], ["Type", "type"], ["Bedrooms", "bedrooms"], ["Bathrooms", "bathrooms"], ["Floor area", "floorArea"], ["Acres", "acres"]]
+      .map(([label, key]) => ({ label, first: String(x[key] ?? SILENT), second: String(y[key] ?? SILENT), same: x[key] === y[key] }));
+    const only = (one, other) => Object.keys(WORDS).filter(key => one.traits[key] && !other.traits[key]).map(key => WORDS[key]);
     return {
-      ok: true,
-      homes,
-      rows: Object.entries(COMPARED).map(([key, label]) => ({
-        label,
-        first: String(homes[0][key]),
-        second: String(homes[1][key]),
-        same: homes[0][key] === homes[1][key],
-      })),
-      priceDifference: gap === 0
-        ? "Both homes have the same price."
-        : `${gap > 0 ? second.name : first.name} costs ${money(Math.abs(gap))} more.`,
+      ok: true, houses: [x, y], rows,
+      onlyFirst: only(a, b), onlySecond: only(b, a),
+      firstDrawbacks: a.worth.map(item => item.text), secondDrawbacks: b.worth.map(item => item.text),
     };
   }
 
-  /**
-   * Check a viewing request without making it. The confirmation dialog shows this result,
-   * so the visitor sees exactly what would be stored.
-   */
-  checkViewing(details) {
-    const home = Agency.find(details.homeId);
-    if (!home) {
-      return refuse("Choose a home from the list.", "homeId");
+  /** Put up to three houses of one office into a sensible order for one day. */
+  planDay(ids, date, start = "09:30") {
+    const houses = [...new Set(ids)].map(id => this.find(id));
+    if (houses.includes(undefined)) {
+      return refuse("There is no house with that id.", "houseIds");
     }
-    const date = String(details.date ?? "").trim();
-    if (!isDate(date)) {
-      return refuse("Give the date as a real day, written YYYY-MM-DD.", "date");
+    if (houses.length < 1 || houses.length > 3) {
+      return refuse("Choose between one and three houses for a day.", "houseIds");
     }
-    const days = this.viewingDays();
-    if (date < days.firstDay || date > days.lastDay) {
-      return refuse(`Choose a day from ${dayInWords(days.firstDay)} to ${dayInWords(days.lastDay)}.`, "date");
+    if (new Set(houses.map(house => house.office)).size > 1) {
+      return refuse("London and The West need separate trips.", "houseIds");
     }
-    if (!SLOTS.includes(details.slot)) {
-      return refuse("Choose morning or afternoon.", "slot");
+    const day = this.checkDay(date);
+    if (!day.ok) {
+      return day;
     }
-    const name = String(details.name ?? "").trim();
-    if (!name || name.length > 80) {
-      return refuse("Give a name of up to 80 characters.", "name");
-    }
-    const email = String(details.email ?? "").trim();
-    if (!EMAIL.test(email) || email.length > 120) {
-      return refuse("Give an email address, such as name@example.com.", "email");
-    }
-    const repeat = this.requests.some(request => request.homeId === home.id && request.date === date
-      && request.slot === details.slot && request.email.toLowerCase() === email.toLowerCase());
-    if (repeat) {
-      return refuse("You have already requested this viewing.", "date");
-    }
+    const orders = houses.length < 3 ? [houses, [...houses].reverse()] : [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map(o => o.map(i => houses[i]));
+    const length = order => order.slice(1).reduce((sum, house, i) => sum + miles(order[i].coords, house.coords), 0);
+    const best = orders.reduce((a, b) => length(b) < length(a) ? b : a);
+    const [hour, minute] = start.split(":").map(Number);
+    let clock = hour * 60 + minute;
+    const time = value => `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(Math.round(value % 60)).padStart(2, "0")}`;
+    const stops = [];
+    best.forEach((house, i) => {
+      if (i) {
+        // Roads bend, so a third is added to the straight line. City miles are slow miles.
+        const far = miles(best[i - 1].coords, house.coords) * 1.33;
+        const city = best[i - 1].region === "London" && house.region === "London";
+        const drive = Math.ceil((city ? 12 + far * 4.5 : 8 + far * 1.45) / 5) * 5;
+        stops.push({ kind: "drive", from: time(clock), minutes: drive, miles: Math.round(far) });
+        clock += drive;
+      }
+      const stay = house.office === "west" ? 120 : 60;
+      stops.push({ kind: "house", from: time(clock), to: time(clock + stay), id: house.id, name: house.name, label: DEMO_LABEL, place: house.place, bring: this.bring(house, date) });
+      clock += stay;
+    });
+    const tooLong = clock > 18 * 60;
     return {
-      ok: true,
-      viewing: {
-        homeId: home.id,
-        home: home.name,
-        label: DEMO_LABEL,
-        date,
-        day: dayInWords(date),
-        slot: details.slot,
-        name,
-        email,
-      },
+      ok: true, date, day: dayInWords(date), stops, ends: time(clock),
+      warning: tooLong ? "This runs past six in the evening. Consider a second day." : null,
+      note: "Driving times are estimates worked out from straight-line distances, not from a live map.",
     };
   }
 
-  /** Store a viewing request in page memory. Call it only after the visitor confirms. */
-  requestViewing(details) {
-    const check = this.checkViewing(details);
+  /** One practical thing to know before a visit, from the house's own record. */
+  bring(house, date) {
+    const month = Number(date.slice(5, 7));
+    if (house.traits.winterRoad && (month >= 11 || month <= 4)) {
+      return `Winter road: ${house.facts.find(fact => fact.key === "winter").value}`;
+    }
+    if (house.office === "west") {
+      return "Boots. Most of the visit is outdoors.";
+    }
+    return house.traits.attached ? "Flat shoes for the stairs." : "Allow time for the garden.";
+  }
+
+  checkDay(date) {
+    const { firstDay, lastDay } = this.viewingDays();
+    if (!realDay(date)) {
+      return refuse("Please choose a day, written as year, month and day.", "date");
+    }
+    if (date < firstDay || date > lastDay) {
+      return refuse(`Viewings can be requested from ${dayInWords(firstDay)} to ${dayInWords(lastDay)}.`, "date");
+    }
+    return { ok: true };
+  }
+
+  /** Check a viewing request in full without storing it. */
+  checkViewing({ houseId, date, slot, name, email, question } = {}) {
+    const house = this.find(houseId);
+    if (!house) {
+      return refuse("Please choose a house.", "houseId");
+    }
+    const day = this.checkDay(date);
+    if (!day.ok) {
+      return day;
+    }
+    if (!SLOTS.includes(slot)) {
+      return refuse("Please choose morning or afternoon.", "slot");
+    }
+    const who = String(name ?? "").trim();
+    if (!who || who.length > 80) {
+      return refuse(who ? "That name is too long. Please use 80 characters or fewer." : "Please give your name.", "name");
+    }
+    const address = String(email ?? "").trim();
+    if (address.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      return refuse("Please give an email address, such as name@example.com.", "email");
+    }
+    const ask = String(question ?? "").trim();
+    if (ask.length > 400) {
+      return refuse("Please keep the question under 400 characters.", "question");
+    }
+    if (this.requests.some(item => item.houseId === houseId && item.date === date && item.slot === slot && item.email.toLowerCase() === address.toLowerCase())) {
+      return refuse("You have already requested this viewing.");
+    }
+    return { ok: true, viewing: { houseId, house: house.name, label: DEMO_LABEL, date, day: dayInWords(date), slot, name: who, email: address, ...(ask && { question: ask }) } };
+  }
+
+  requestViewing(input) {
+    const check = this.checkViewing(input);
     if (!check.ok) {
       return check;
     }
-    const request = {
-      reference: `DEMO-${String(this.requests.length + 1).padStart(3, "0")}`,
-      ...check.viewing,
-      note: VIEWING_NOTE,
-    };
+    const request = { reference: `DEMO-${String(this.requests.length + 1).padStart(3, "0")}`, ...check.viewing, note: VIEWING_NOTE };
     this.requests.push(request);
-    return { ok: true, request: { ...request } };
+    return { ok: true, request };
   }
 }

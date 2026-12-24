@@ -12,7 +12,7 @@
   "price": {"amount": 38500000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "A working cattle ranch. 340 cows, seven water rights, one good chair.",
-  "intro": "The first winter here killed most of the herd, and they named the place for it. The work has not changed much. Black cattle, dust in August, snow by November, saddles on the wall. The house is pine inside, with a stone hearth and one good leather chair. By four the snow goes pink, and then blue. The county plow stops at the second gate.",
+  "intro": "The first winter here killed most of the herd, and they named the place for it. The work has not changed much. Black cattle, dust in August, snow by November, saddles on the wall. The house is pine inside, with a stone hearth and one good leather chair. By four the snow goes pink, and then blue. The county plough stops at the second gate.",
   "history": "Homesteaded in 1887. The log house dates from 1911. The present owners bought in 1974 and added the south wing in 2008.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "4,180 acres", "source": "Title file", "date": "2026-05"},
@@ -20,7 +20,7 @@
     {"key": "water", "label": "Water rights", "value": "Seven irrigation rights, the oldest dated 1889, for 410 acres of hay", "source": "Water file", "date": "2026-04"},
     {"key": "creek", "label": "Creek", "value": "2.3 miles of Widow Creek, both banks", "source": "Measured survey", "date": "2026-06"},
     {"key": "elevation", "label": "Elevation", "value": "5,240 feet at the house, 8,100 at the top fence", "source": "Measured survey", "date": "2026-06"},
-    {"key": "winter", "label": "Winter road", "value": "County plows to the second gate. The last 1.4 miles are yours.", "source": "Owner's statement", "date": "2026-06"},
+    {"key": "winter", "label": "Winter road", "value": "County ploughs to the second gate. The last 1.4 miles are yours.", "source": "Owner's statement", "date": "2026-06"},
     {"key": "town", "label": "Nearest town", "value": "Livingston, 31 miles", "source": "Agency visit", "date": "2026-06"},
     {"key": "airstrip", "label": "Air", "value": "Livingston airfield, 38 miles. Bozeman airport, 62 miles.", "source": "Agency visit", "date": "2026-06"},
     {"key": "hospital", "label": "Hospital", "value": "Livingston, 32 miles", "source": "Agency visit", "date": "2026-06"},
@@ -116,5 +116,6 @@
       "fences": [[34, -4, 72, -4, 72, 25, 34, 25], [-26, -8, 28, -8, 28, 22, -26, 22]]
     }
   },
-  "view": 0.45
+  "view": 0.45,
+  "acres": 4180
 }

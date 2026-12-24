@@ -1,0 +1,109 @@
+{
+  "id": "pightle-farm",
+  "name": "Pightle Farm",
+  "office": "london",
+  "place": "Lavenham, Suffolk",
+  "region": "English countryside",
+  "coords": [52.12, 0.79],
+  "built": 1590,
+  "period": "Tudor, about 1590",
+  "type": "Farmhouse",
+  "price": {"amount": 4250000, "currency": "GBP"},
+  "view": 0.4,
+  "line": "Oak, white brick and an open fire, with 62 acres of Suffolk around it.",
+  "intro": "Nothing here is straight. The frame went up in about 1590 and has been leaning comfortably ever since. A log basket the size of a cot sits by the hall fire. The kitchen has its own hearth and a pine table that is always half laid. In Suffolk a pightle is a small odd-shaped field, and there is one behind the barn.",
+  "history": "Framed in oak in about 1590, with a brick chimney added in 1640. Farmed by one family from 1811 to 1996. The white brick infill is Victorian.",
+  "facts": [
+    {"key": "plot", "label": "Land", "value": "62 acres: 41 arable, let to a neighbour, the rest grass and wood", "source": "Title plan", "date": "2026-06"},
+    {"key": "heating", "label": "Heating", "value": "Biomass boiler, 2017. Three open fires.", "source": "Agency visit", "date": "2026-06"},
+    {"key": "listing", "label": "Listing", "value": "Grade II* listed", "source": "Owner's papers", "date": "2026-06"},
+    {"key": "parking", "label": "Parking", "value": "Cart lodge for three, and a yard", "source": "Agency visit", "date": "2026-06"},
+    {"key": "barn", "label": "Barn", "value": "Timber-framed barn, 23 metres long, with consent for a studio", "source": "Planning file", "date": "2026-06"},
+    {"key": "rent", "label": "Farm rent", "value": "7,400 pounds a year from the arable land, on a tenancy to 2028", "source": "Tenancy agreement", "date": "2026-06"},
+    {"key": "access", "label": "Level access", "value": "Level into the kitchen. Low beams and steep stairs after that.", "source": "Agency visit", "date": "2026-06"}
+  ],
+  "worth": [
+    {"text": "The beams are low. The lowest is 1.78 metres, across the door from the hall to the parlour.", "source": "Measured survey", "date": "2026-05"},
+    {"text": "The thatch on the barn has perhaps six years left in it.", "source": "Thatcher's letter", "date": "2025-09"},
+    {"text": "A public footpath crosses the pightle and passes 40 metres from the kitchen.", "source": "Definitive map", "date": "2026-05"},
+    {"text": "Harvest is loud, dusty and ends at midnight for about ten days in August.", "source": "Owner's statement", "date": "2026-06"}
+  ],
+  "neighbourhood": "Lavenham leans in every direction and is proud of it. It has a guildhall, a big wool church and a butcher worth the queue. Bury St Edmunds has the hospital and the market. The London train leaves from Marks Tey, forty minutes away by car.",
+  "traits": {
+    "garden": true,
+    "quiet": true,
+    "study": true,
+    "parking": true,
+    "land": true,
+    "stepFree": false,
+    "listed": true,
+    "attached": false,
+    "needsWork": true,
+    "remote": false,
+    "modern": false,
+    "water": false,
+    "winterRoad": false
+  },
+  "questions": ["Will I hit my head?", "Who farms the land?", "What would the barn let me build?"],
+  "photos": [["1790685648198", "", "The farm from above, in June haze."], ["1693728587126", "hall", "The hall frame, and the log basket."], ["1676250747639", "kitchen", "The kitchen hearth, table half laid."], ["1783799651593", "stair-g", "The oak stair."], ["1597076845776", "parlour", "The copper table by the parlour fire."]],
+  "plan": {
+    "north": 180,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 2.3,
+        "rooms": [
+          {"id": "parlour", "name": "Parlour", "kind": "living", "at": [0, 0], "size": [5.4, 5.8], "note": "A copper table and the smaller of the fires."},
+          {"id": "stack", "name": "Lobby", "kind": "hall", "at": [5.4, 3], "size": [2, 2.8], "note": "Front door, facing the chimney."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [5.4, 0], "size": [2, 3], "note": "Solid oak treads, worn in the middle."},
+          {"id": "hall", "name": "Old hall", "kind": "living", "at": [7.4, 0], "size": [6.8, 5.8], "note": "The frame at its best, white brick between the oak."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [14.2, 0], "size": [6.6, 5.8], "note": "Brick hearth, pine table, bread oven."},
+          {"id": "dairy", "name": "Dairy", "kind": "service", "at": [14.2, -3.6], "size": [3.4, 3.6], "note": "North-facing and cold, as intended."},
+          {"id": "boots", "name": "Boot room", "kind": "service", "at": [17.6, -3.6], "size": [3.2, 3.6], "note": "The door everyone uses."},
+          {"id": "study", "name": "Farm office", "kind": "study", "at": [0, -3.6], "size": [5.4, 3.6], "note": "Two hundred years of cropping books."}
+        ],
+        "doors": [["stack", "S", 0.5, 1.1], ["stack", "parlour", 0.5], ["stack", "hall", 0.5], ["stack", "stair-g", 0.5], ["hall", "kitchen", 0.5], ["kitchen", "dairy", 0.5], ["kitchen", "boots", 0.5], ["boots", "N", 0.5, 1.0], ["parlour", "study", 0.5], ["kitchen", "S", 0.8, 1.2]],
+        "windows": [["parlour", "S", 0.5, 2.0], ["parlour", "W", 0.5, 1.2], ["hall", "S", 0.25, 1.8], ["hall", "S", 0.8, 1.4], ["kitchen", "S", 0.2, 1.8], ["kitchen", "E", 0.5, 1.4], ["study", "N", 0.5, 1.4]]
+      },
+      {
+        "name": "First floor",
+        "height": 2.2,
+        "rooms": [
+          {"id": "bed-1", "name": "Parlour chamber", "kind": "bed", "at": [0, 0], "size": [5.4, 5.8], "note": "Wide boards that roll a marble to the window."},
+          {"id": "land", "name": "Landing", "kind": "hall", "at": [5.4, 3], "size": [2, 2.8], "note": "Around the chimney."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [5.4, 0], "size": [2, 3]},
+          {"id": "bed-2", "name": "Hall chamber", "kind": "bed", "at": [7.4, 0], "size": [4.4, 5.8], "note": "A painted beam found in 1974."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [11.8, 0], "size": [2.4, 3.4], "note": "Long, low and green."},
+          {"id": "pass", "name": "Passage", "kind": "hall", "at": [11.8, 3.4], "size": [2.4, 2.4], "note": "Mind the sill beam."},
+          {"id": "bed-3", "name": "Kitchen chamber", "kind": "bed", "at": [14.2, 0], "size": [6.6, 3], "note": "Always warm, above the oven."},
+          {"id": "bed-4", "name": "End bedroom", "kind": "bed", "at": [14.2, 3], "size": [4.2, 2.8], "note": "A child's room, by scale."},
+          {"id": "bath-2", "name": "Shower room", "kind": "bath", "at": [18.4, 3], "size": [2.4, 2.8], "note": "Under the slope."}
+        ],
+        "doors": [["bed-1", "land", 0.5], ["land", "stair-1", 0.5], ["land", "bed-2", 0.5], ["bed-2", "pass", 0.8], ["pass", "bath-1", 0.5], ["pass", "bed-4", 0.5], ["bed-3", "bed-4", 0.3], ["bed-3", "bath-2", 0.5]],
+        "windows": [["bed-1", "S", 0.5, 1.6], ["bed-1", "W", 0.5, 1.0], ["bed-2", "S", 0.5, 1.6], ["bed-4", "S", 0.5, 1.2], ["bed-3", "E", 0.5, 1.2], ["bath-1", "N", 0.5, 0.8], ["bath-2", "S", 0.5, 0.8]]
+      }
+    ],
+    "roofs": [
+      {"type": "gable", "axis": "x", "at": [0, 0], "size": [20.8, 5.8], "level": 2, "rise": 4.4, "over": 0.45},
+      {"type": "shed", "at": [14.2, -3.6], "size": [6.6, 3.6], "level": 1, "rise": 1.5, "high": "S"},
+      {"type": "shed", "at": [0, -3.6], "size": [5.4, 3.6], "level": 1, "rise": 1.5, "high": "S"}
+    ],
+    "chimneys": [[6.4, 1.6, 5.8], [20, 2.9, 5.6]],
+    "site": {
+      "size": [74, 60],
+      "centre": [14, 4],
+      "step": 0.7,
+      "hills": [[-26, -34, 34, 3], [56, -30, 30, 2.4], [60, 40, 30, 2]],
+      "barns": [
+        {"name": "Great barn", "at": [34, -10], "size": [7, 23], "height": 4, "rise": 4.4, "axis": "y"},
+        {"name": "Cart lodge", "at": [20, -19], "size": [11, 5], "height": 2.4, "rise": 2.4, "axis": "x"}
+      ],
+      "terraces": [[7.4, 5.8, 13.4, 3]],
+      "paths": [[5.6, 5.8, 1.6, 22]],
+      "hedges": [[-14, 18, 5, 18, 1.3], [8, 18, 31, 18, 1.3], [-14, 18, -14, -14, 1.3]],
+      "trees": [[-8, 10, 6], [-9, -6, 7], [26, 14, 5], [0, -13, 4], [5, -14, 4], [10, -13, 4], [-3, 24, 5]]
+    }
+  },
+  "country": "United Kingdom",
+  "tenure": "Freehold"
+}

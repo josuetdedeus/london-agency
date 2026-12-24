@@ -1,0 +1,122 @@
+{
+  "id": "sallow-hall",
+  "name": "Sallow Hall",
+  "office": "london",
+  "place": "near Oakham, Rutland",
+  "region": "English countryside",
+  "coords": [52.66, -0.68],
+  "built": 1698,
+  "period": "William and Mary, 1698",
+  "type": "Country house",
+  "price": {"amount": 11800000, "currency": "GBP"},
+  "view": 0.42,
+  "line": "A red-brick hall that is at its best in the third week of October.",
+  "intro": "For fifty weeks this is a handsome brick house. For the other two the ivy turns and people stop their cars. Tea still happens at four, in silver, at the tall window that gets the last sun. The library is the colour of old bindings. Upstairs a carved landing runs under beams, with a chandelier that takes real candles.",
+  "history": "Built in 1698 around the frame of an older house, which is why the landing has beams. A hospital in both wars. Reroofed in 2009.",
+  "facts": [
+    {"key": "plot", "label": "Land", "value": "96 acres of parkland, wood and one walled garden", "source": "Title plan", "date": "2026-10"},
+    {"key": "heating", "label": "Heating", "value": "Two oil boilers, 2012, and seven working fireplaces", "source": "Agency visit", "date": "2026-10"},
+    {"key": "listing", "label": "Listing", "value": "Grade II* listed", "source": "Owner's papers", "date": "2026-10"},
+    {"key": "parking", "label": "Parking", "value": "Stable yard, eight cars under cover", "source": "Agency visit", "date": "2026-10"},
+    {"key": "staff", "label": "Staff", "value": "A gardener and a housekeeper, both willing to stay", "source": "Owner's statement", "date": "2026-10"},
+    {"key": "cottages", "label": "Cottages", "value": "Two, one let and one empty", "source": "Owner's papers", "date": "2026-10"},
+    {"key": "access", "label": "Level access", "value": "A ramp to the garden door. No lift. One ground-floor bedroom.", "source": "Agency visit", "date": "2026-10"}
+  ],
+  "worth": [
+    {"text": "Oil for the winter of 2025 came to 14,800 pounds with the top floor shut.", "source": "Owner's papers", "date": "2026-04"},
+    {"text": "The ivy is beautiful and it is lifting the gutters on the west side.", "source": "Agency visit", "date": "2026-10"},
+    {"text": "The nearest secondary school with a bus is nine miles away.", "source": "Agency visit", "date": "2026-10"},
+    {"text": "An underground water main crosses the park. Nothing can be built within six metres of it.", "source": "Title plan", "date": "2026-06"}
+  ],
+  "neighbourhood": "Rutland is England's smallest county and enjoys mentioning it. Oakham has a market on Wednesdays and Saturdays, and a hall hung with horseshoes. The lake is ten minutes away, with ospreys from April. Peterborough has the fast trains to London.",
+  "traits": {
+    "garden": true,
+    "quiet": true,
+    "study": true,
+    "parking": true,
+    "land": true,
+    "stepFree": true,
+    "listed": true,
+    "attached": false,
+    "needsWork": false,
+    "remote": false,
+    "modern": false,
+    "water": false,
+    "winterRoad": false
+  },
+  "questions": ["What does it cost to heat?", "Would the staff stay?", "Is the ivy a problem?"],
+  "photos": [["1763976434973", "", "The west front in the third week of October."], ["1777896067223", "library", "The library, late in the day."], ["1790163088010", "sitting", "The armchair, the tea table, the black mantel."], ["1657639404987", "landing", "The carved landing by candlelight."], ["1657639398998", "morning", "Tea at the tall window."]],
+  "plan": {
+    "north": 180,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 3.5,
+        "rooms": [
+          {"id": "hall", "name": "Hall", "kind": "hall", "at": [8, 6.4], "size": [6, 6.6], "note": "Stone flags and a fire for wet dogs."},
+          {"id": "sitting", "name": "Sitting room", "kind": "living", "at": [0, 6.4], "size": [8, 6.6], "note": "A black mantel, an old armchair and the tea table."},
+          {"id": "morning", "name": "Morning room", "kind": "living", "at": [14, 6.4], "size": [8, 6.6], "note": "The tall window that gets the last sun."},
+          {"id": "library", "name": "Library", "kind": "study", "at": [0, 0], "size": [8, 6.4], "note": "Red-brown shelves, two ladders, one good lamp."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [8, 0], "size": [6, 6.4], "note": "Oak, carved with leaves and one small dog."},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [14, 0], "size": [8, 6.4], "note": "Seats eighteen without squeezing."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [22, -1], "size": [7, 8], "note": "In the old service wing. A range and a sofa."},
+          {"id": "pantry", "name": "Butler's pantry", "kind": "service", "at": [22, 7], "size": [3, 4], "note": "Where the silver lives."},
+          {"id": "guest", "name": "Garden bedroom", "kind": "bed", "at": [25, 7], "size": [4, 4], "note": "The ground-floor bedroom, by the ramp."},
+          {"id": "bath-g", "name": "Bathroom", "kind": "bath", "at": [22, 11], "size": [7, 2], "note": "Level shower."}
+        ],
+        "doors": [["hall", "S", 0.5, 1.4], ["hall", "sitting", 0.5], ["hall", "morning", 0.5], ["hall", "stair-g", 0.5, 2.4], ["stair-g", "library", 0.5], ["stair-g", "dining", 0.5], ["sitting", "library", 0.5, 1.4], ["dining", "morning", 0.5, 1.4], ["dining", "kitchen", 0.5], ["kitchen", "pantry", 0.5], ["kitchen", "guest", 0.5], ["guest", "bath-g", 0.5], ["kitchen", "N", 0.5, 1.2]],
+        "windows": [["sitting", "S", 0.2, 1.3], ["sitting", "S", 0.8, 1.3], ["sitting", "W", 0.5, 1.3], ["morning", "S", 0.2, 1.3], ["morning", "S", 0.8, 1.3], ["library", "W", 0.25, 1.3], ["library", "W", 0.75, 1.3], ["library", "N", 0.5, 1.3], ["dining", "N", 0.25, 1.3], ["dining", "N", 0.75, 1.3], ["kitchen", "E", 0.4, 2.0], ["guest", "E", 0.5, 1.4]]
+      },
+      {
+        "name": "First floor",
+        "height": 3.1,
+        "rooms": [
+          {"id": "landing", "name": "Carved landing", "kind": "hall", "at": [8, 6.4], "size": [6, 6.6], "note": "Beams from the older house, and a chandelier for real candles."},
+          {"id": "bed-1", "name": "West bedroom", "kind": "bed", "at": [0, 6.4], "size": [8, 6.6], "note": "Framed by ivy. It taps in the wind."},
+          {"id": "bed-2", "name": "South bedroom", "kind": "bed", "at": [14, 6.4], "size": [8, 6.6], "note": "Two windows down the avenue."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [8, 0], "size": [6, 6.4]},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 3.2], "size": [8, 3.2], "note": "Big enough for a chair and an argument."},
+          {"id": "dress", "name": "Dressing room", "kind": "service", "at": [0, 0], "size": [8, 3.2], "note": "Fitted for a man with forty coats."},
+          {"id": "bed-3", "name": "North bedroom", "kind": "bed", "at": [14, 0], "size": [5, 6.4], "note": "Cool in summer, honest in winter."},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [19, 0], "size": [3, 6.4], "note": "Tall and narrow."}
+        ],
+        "doors": [["landing", "bed-1", 0.5], ["landing", "bed-2", 0.5], ["landing", "stair-1", 0.5, 2.4], ["bed-1", "bath-1", 0.5], ["bath-1", "dress", 0.5], ["stair-1", "bed-3", 0.5], ["bed-3", "bath-2", 0.5], ["bed-2", "bed-3", 0.2]],
+        "windows": [["landing", "S", 0.5, 1.3], ["bed-1", "S", 0.2, 1.3], ["bed-1", "S", 0.8, 1.3], ["bed-1", "W", 0.5, 1.3], ["bed-2", "S", 0.2, 1.3], ["bed-2", "S", 0.8, 1.3], ["bed-3", "N", 0.5, 1.3], ["bath-1", "W", 0.5, 1.1], ["bath-2", "N", 0.5, 1.1], ["dress", "N", 0.5, 1.1]]
+      },
+      {
+        "name": "Attic floor",
+        "height": 2.4,
+        "rooms": [
+          {"id": "bed-4", "name": "Attic bedroom, west", "kind": "bed", "at": [0, 3], "size": [8, 7], "note": "Four beds left from the hospital years."},
+          {"id": "hall-2", "name": "Attic landing", "kind": "hall", "at": [8, 3], "size": [6, 3.4], "note": "Trunks and a rocking horse."},
+          {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [8, 6.4], "size": [6, 3.6]},
+          {"id": "bed-5", "name": "Attic bedroom, east", "kind": "bed", "at": [14, 3], "size": [8, 4], "note": "Round window over the avenue."},
+          {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [14, 7], "size": [8, 3], "note": "Boarded in pine."}
+        ],
+        "doors": [["hall-2", "bed-4", 0.5], ["hall-2", "stair-2", 0.5], ["hall-2", "bed-5", 0.5], ["bath-3", "bed-5", 0.5]],
+        "windows": [["bed-4", "W", 0.5, 1.4], ["bed-5", "E", 0.5, 1.4], ["bath-3", "E", 0.5, 0.9]]
+      }
+    ],
+    "roofs": [
+      {"type": "hip", "at": [0, 0], "size": [22, 13], "level": 2, "rise": 5.2, "over": 0.45},
+      {"type": "gable", "axis": "y", "at": [22, -1], "size": [7, 14], "level": 1, "rise": 3, "over": 0.3}
+    ],
+    "chimneys": [[1.2, 6.4, 6], [20.8, 6.4, 6], [25.5, 3, 4]],
+    "site": {
+      "size": [84, 70],
+      "centre": [13, 10],
+      "step": 0.8,
+      "hills": [[-30, -34, 34, 3.4], [64, -26, 30, 3]],
+      "terraces": [[-1, 13, 24, 4]],
+      "paths": [[9.8, 17, 2.4, 26]],
+      "barns": [
+        {"name": "Stables", "at": [36, -14], "size": [7, 20], "height": 3.4, "rise": 2.8, "axis": "y"},
+        {"name": "Coach house", "at": [22, -18], "size": [13, 6], "height": 3.4, "rise": 2.8, "axis": "x"}
+      ],
+      "hedges": [[-22, -20, -4, -20, 2.6, "wall"], [-22, -20, -22, 2, 2.6, "wall"], [-22, 2, -4, 2, 2.6, "wall"], [-4, -20, -4, 2, 2.6, "wall"]],
+      "trees": [[4, 22, 5], [18, 22, 5], [4, 29, 5], [18, 29, 5], [4, 36, 5], [18, 36, 5], [-16, 14, 9], [36, 18, 9], [44, 30, 8], [-17, -15, 3], [-12, -15, 3], [-9, -9, 3], [-17, -6, 3], [-20, 32, 7]]
+    }
+  },
+  "country": "United Kingdom",
+  "tenure": "Freehold"
+}

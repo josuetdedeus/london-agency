@@ -20,7 +20,7 @@
     {"key": "water", "label": "Water rights", "value": "Two spring rights, dated 1934 and 1971, for the house and stock", "source": "Water file", "date": "2026-07"},
     {"key": "creek", "label": "Creek", "value": "0.9 miles of Tin Cup Creek", "source": "Measured survey", "date": "2026-08"},
     {"key": "elevation", "label": "Elevation", "value": "7,140 feet at the house", "source": "Measured survey", "date": "2026-08"},
-    {"key": "winter", "label": "Winter road", "value": "Shared private road, plowed daily by the road association", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "winter", "label": "Winter road", "value": "Shared private road, ploughed daily by the road association", "source": "Owner's statement", "date": "2026-07"},
     {"key": "town", "label": "Nearest town", "value": "Big Sky, 9 miles", "source": "Agency visit", "date": "2026-08"},
     {"key": "airstrip", "label": "Air", "value": "Bozeman airport, 54 miles. No strip on the land.", "source": "Agency visit", "date": "2026-08"},
     {"key": "hospital", "label": "Hospital", "value": "Big Sky, 8 miles, small. Bozeman, 48 miles.", "source": "Agency visit", "date": "2026-08"},
@@ -35,7 +35,7 @@
     {"text": "The house sits in thick timber, which is the point and also the risk. Fire crews asked for 30 metres of clearing. Twenty have been done.", "source": "Fire district letter", "date": "2026-05"},
     {"text": "The road is shared by five owners. The association fee was 18,400 dollars last year and it is not optional.", "source": "Owner's papers", "date": "2026-07"},
     {"text": "Winter sun leaves the main room at half past two.", "source": "Agency visit", "date": "2026-08"},
-    {"text": "Bears come through in fall. The trash is locked up and the dogs come in at dusk.", "source": "Owner's statement", "date": "2026-07"}
+    {"text": "Bears come through in autumn. Rubbish is locked up and the dogs come in at dusk.", "source": "Owner's statement", "date": "2026-07"}
   ],
   "neighbourhood": "Big Sky is a ski town that has grown quickly, with good food and slow traffic on Saturdays. The Gallatin River is ten minutes down the hill. This was travelled and hunted by many nations, among them the Apsáalooke, Shoshone and Salish, long before it had a road.",
   "traits": {
@@ -105,5 +105,6 @@
       "fences": [[62, 22, 98, 22, 98, 34]]
     }
   },
-  "view": 0.5
+  "view": 0.5,
+  "acres": 380
 }

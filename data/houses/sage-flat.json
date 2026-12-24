@@ -16,15 +16,15 @@
   "history": "Grazed since the 1920s as part of a larger ranch. The log house was built in 1998 on the footings of an older one.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "312 acres. A conservation easement covers 270 of them.", "source": "Title file", "date": "2026-08"},
-    {"key": "leased", "label": "Leased land", "value": "None. Two neighbors graze by agreement.", "source": "Lease file", "date": "2026-08"},
+    {"key": "leased", "label": "Leased land", "value": "None. Two neighbours graze by agreement.", "source": "Lease file", "date": "2026-08"},
     {"key": "water", "label": "Water rights", "value": "Three ditch rights, dated 1909 to 1921, for 120 acres of hay", "source": "Water file", "date": "2026-08"},
     {"key": "creek", "label": "Creek", "value": "0.7 miles of a spring creek that does not freeze", "source": "Measured survey", "date": "2026-09"},
     {"key": "elevation", "label": "Elevation", "value": "6,480 feet", "source": "Measured survey", "date": "2026-09"},
-    {"key": "winter", "label": "Winter road", "value": "County road plowed to the gate. 500 yards of private drive.", "source": "Owner's statement", "date": "2026-08"},
+    {"key": "winter", "label": "Winter road", "value": "County road ploughed to the gate. 500 yards of private drive.", "source": "Owner's statement", "date": "2026-08"},
     {"key": "town", "label": "Nearest town", "value": "Jackson, 14 miles", "source": "Agency visit", "date": "2026-09"},
     {"key": "airstrip", "label": "Air", "value": "Jackson Hole airport, 9 miles", "source": "Agency visit", "date": "2026-09"},
     {"key": "hospital", "label": "Hospital", "value": "Jackson, 14 miles", "source": "Agency visit", "date": "2026-09"},
-    {"key": "stock", "label": "Livestock", "value": "60 yearlings each summer, owned by a neighbor", "source": "Lease file", "date": "2026-08"},
+    {"key": "stock", "label": "Livestock", "value": "60 yearlings each summer, owned by a neighbour", "source": "Lease file", "date": "2026-08"},
     {"key": "fence", "label": "Fencing", "value": "5 miles, all lowered for elk and pronghorn", "source": "Agency visit", "date": "2026-09"},
     {"key": "wildlife", "label": "Seen here", "value": "Elk, bison, pronghorn, moose, wolf, grizzly bear", "source": "Owner's statement", "date": "2026-08"},
     {"key": "buildings", "label": "Buildings", "value": "Hay barn, equipment shed, guest cabin, manager's house", "source": "Agency visit", "date": "2026-09"},
@@ -119,5 +119,6 @@
       "rounds": [[-20, 28, 6], [-10, 24, 5], [24, 28, 6], [44, 30, 6]]
     }
   },
-  "view": 0.45
+  "view": 0.45,
+  "acres": 312
 }
