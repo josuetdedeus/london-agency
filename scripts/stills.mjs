@@ -28,13 +28,18 @@ async function card(page, take, name, line, still) {
     box.style.cssText = `position:fixed;inset:0;z-index:999;background:${west ? "#0b0f11" : "#17110c"};color:${west ? "#d3d7d5" : "#dccbae"};font-family:${face}`;
     if (still) {
       const image = Object.assign(new Image(), { src: still });
-      image.style.cssText = "position:absolute;right:-150px;top:-20px;width:1080px;max-width:none";
-      box.append(image);
+      image.style.cssText = "position:absolute;right:-90px;top:-34px;width:980px;max-width:none";
+      const shade = document.createElement("div");
+      const ground = west ? "11 15 17" : "23 17 12";
+      shade.style.cssText = `position:absolute;inset:0;background:linear-gradient(20deg,rgb(${ground}) 26%,rgb(${ground} / 0) 62%)`;
+      box.append(image, shade);
       await image.decode();
     }
     const title = document.createElement("p");
     title.textContent = name;
-    title.style.cssText = `position:absolute;left:56px;bottom:${west ? 88 : 98}px;max-width:900px;line-height:.92;${west ? "font-weight:800;letter-spacing:-.05em;font-size:118px" : "font-size:104px;letter-spacing:-.01em"}`;
+    const long = name.length > 26;
+    const type = west ? `font-weight:800;letter-spacing:-.05em;font-size:${long ? 96 : 112}px` : `letter-spacing:-.01em;font-size:${long ? 84 : 104}px`;
+    title.style.cssText = `position:absolute;left:56px;bottom:${west ? 88 : 98}px;max-width:900px;line-height:.92;${type}`;
     const small = document.createElement("p");
     small.textContent = line;
     small.style.cssText = "position:absolute;left:60px;bottom:46px;font-size:25px;opacity:.85";

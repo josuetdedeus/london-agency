@@ -1,0 +1,17 @@
+# Good morning
+
+**To start:** double-click `Start site.bat`. It needs Node 22 or later. The pull request is [here](https://github.com/josuetdedeus/london-agency/pull/1).
+
+**Finished.** Both designs, all twenty houses, with plans, timber models, records, drawbacks and viewing forms. The private brief, comparison, day planner, kept houses and the record of what has left the page. The assistant, with and without a key. The official check passes. Sound for both sides, off until pressed. A kit for other agencies in `community/`.
+
+**Not finished.** No real AI model has answered a question yet, because this machine had no key and no route to one.
+
+**Please check on your computer**
+1. The photographs. This machine could not load them, so every crop was judged with a plain stand-in. Look at the first picture on each house page, and at words that sit on pictures in The West.
+2. The assistant with your own key. Try "What is wrong with Lantern House?" and "Match my private brief".
+3. **The music is a draft.** It is original, made by code: a slow guitar, wind and a stove. Listen before you keep it. To replace it, put another file at `site/sound/west.m4a`.
+
+**Three decisions for you**
+1. The name. **Droveway** is in place: the green road for walking cattle to market, which both countries had. **Harthold** and **Fallowmere** are the runners-up; both sound like old places and both were clear in a web search. None has had a proper trademark check.
+2. Which design to lead with, or whether to keep both. Set `"show"` in `settings.json`.
+3. Whether to keep the second type and colour setting on each side. It is in the menu. Set `otherTypeAndColour` to `false` to remove it.
