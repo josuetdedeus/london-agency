@@ -197,3 +197,20 @@ test("days are read the usual ways", () => {
   assert.equal(findDay("on 2 January", "2027-01-05"), "2028-01-02");
   assert.equal(findDay("soon", "2027-01-05"), null);
 });
+
+test("the sentence on both home pages is true of told()", () => {
+  const words = "Your budget and your reasons stay on your own device, and the assistant is told only which houses match.";
+  for (const page of ["index.html", "west/index.html"]) assert.ok(read(page).includes(words), page);
+  const brief = readBrief({ ceiling: "9,123,456", currency: "GBP", places: ["country"], reasons: "The lease on Orchard Street ends in June", other: "My sister has the dog" });
+  const given = told(brief, houses);
+  assert.deepEqual(Object.keys(given).sort(), ["matches", "note", "ok"]);
+  assert.ok(given.matches.length > 0 && given.matches.length <= 4);
+  for (const match of given.matches) {
+    const house = houses.find(item => item.id === match.id);
+    // Each match is the same whoever asks: a public record, and nothing about the visitor.
+    assert.deepEqual(Object.keys(match).sort(), ["about", "drawback", "facts", "id", "label", "name", "place"]);
+    assert.deepEqual([match.about, match.drawback, match.place], [house.line, house.worth[0].text, house.place]);
+  }
+  assert.deepEqual(leaks(JSON.stringify(given), brief), []);
+  assert.doesNotMatch(JSON.stringify(given), /9.?123|Orchard|sister/);
+});

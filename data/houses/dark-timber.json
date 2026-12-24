@@ -12,7 +12,7 @@
   "price": {"amount": 27500000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "A black house on 380 acres. At dusk it is only its windows.",
-  "intro": "Dark timber is what elk hunters call the thick woods where the animals go to be left alone. The house does the same job. It is black, long and gabled, and all on one floor. Inside, a stone chimney rises through the main room between dark walls and pale linen. In winter it is very quiet.",
+  "intro": "Dark timber is what elk hunters call the thick woods where the animals go to be left alone. The house does the same job. It is black, long and gabled, and all on one floor. A stone chimney rises through the main room between dark walls and pale linen. You can go from the car to every room without a step.",
   "history": "Built in 2021 on land that was logged until 1988. The present owners planned it as a winter house and now stay most of the year.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "380 acres, most of it standing timber", "source": "Title file", "date": "2026-07"},

@@ -306,6 +306,31 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
   .keeping .facts .source { grid-column: 1 / -1; }
 }
 .slide-hint, .bar-note { display: none; }
+/* The place and the visit stand side by side on a wide page, and share one tab. */
+@media (min-width: 801px) {
+  .there { display: grid; grid-template-columns: 5fr 6fr; gap: calc(var(--gap) * 2); align-items: start; }
+  .there > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 0; }
+  .tabs .narrow { display: none; }
+}
+@media (max-width: 800px) { .year.one-season li:not(.now) { display: none; } }
+.year-more { margin-top: 10px; }
+/* One floor at a time: its plan, then its rooms. An upright plan stands beside the model. */
+.js .shut, html:not(.js) .floors { display: none; }
+@media (min-width: 801px) { .fold > summary { display: none; } }
+@media (min-width: 1200px) {
+  .js .upright .pair { grid-template-rows: auto 1fr; }
+  .js .upright .stage { grid-row: 1 / 3; }
+  .js .upright .plans { grid-column: -2 / -1; grid-row: 1; border: 0; padding: 0; display: block; }
+  .js .upright .room-list { grid-row: 2; max-height: none; }
+  .js .upright .room-list li:not(:has(.on)) p { display: none; }
+  .js .upright .room-list li { padding-bottom: 0; }
+  .js .rooms:not(.upright) .plans { grid-template-columns: 1fr; }
+  .js .rooms:not(.upright) .plan-figure { max-width: none; }
+  .js .rooms:not(.upright) .plan { width: auto; max-width: 100%; }
+  .js .rooms:not(.upright) .plan { max-height: 46svh; }
+}
+.history small { font: 400 var(--small)/1.5 var(--text); letter-spacing: 0; color: var(--dim); white-space: nowrap; }
+@media (max-width: 800px) { .plans { order: 1; } .room-list { order: 2; } }
 @media (max-width: 800px) {
   .plans.long .slide-hint { display: inline; }
   .plans.long .plan-figure { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }

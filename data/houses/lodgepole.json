@@ -12,7 +12,7 @@
   "price": {"amount": 14200000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "A timber lodge on a lake, reached over snow from December to April.",
-  "intro": "Spruce, then the lodge, then grey water with hardly a mark on it. It was built in 1936 as a private fishing camp. The great room is tall and has one large fire. The kettle lives on the range, with pines at the window behind it. From mid-December to April the road closes and you come in over the snow.",
+  "intro": "This was a private fishing camp, built in 1936 beside a lake. The great room is tall and has one large fire. The kettle lives on the range, with pines at the window behind it. All the bedrooms are on one floor. There is a boathouse, and a cabin for the caretaker. From mid-December to mid-April the road is closed, and you come in over four miles of snow.",
   "history": "Built in 1936 as a private fishing camp. The two sleeping wings were insulated in 1999. It has changed hands three times.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "296 acres, with national forest on three sides", "source": "Title file", "date": "2026-07"},
@@ -85,7 +85,6 @@
   "questions": ["How do we get there in January?", "What happened in the 2021 fire?", "Can we keep horses?"],
   "answers": [["Winter road:", "For four months"], ["Lodgepole pine burns"], ["Livestock:", "Fencing:"]],
   "photos": [
-    ["1787674860115", "", "The lodge, the spruce and the water."],
     ["1757023177496", "great", "The great room under its timber ceiling."],
     ["1761657456935", "kitchen", "The range and the pines."],
     ["1604087472033", "", "The river below the lake in late autumn."]

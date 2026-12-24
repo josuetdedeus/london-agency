@@ -183,3 +183,13 @@ The first copy editor gave 6.5. This one read all twenty records and put more th
 5. **One manner in every house.** Most of the things "you can hear", nine of the lists of three and five of the sellers' punch lines are gone.
 
 We made about fifty of the smaller corrections. The history of each house and its diary now show their month.
+
+## A second outside review with the real photographs, 24 December 2026
+
+Made from the version before Round 9. No scores were given. Five faults, worst first:
+
+1. **Names in The West crossed the lit windows, the water and the rider.** Every house there now shows its picture whole, with the name on the dark page below it. The home page does the same.
+2. **Lodgepole Camp opened on what looked like a public building.** It opens on its great room. The other picture is out.
+3. **The introductions shared one shape.** Fifteen have been rewritten. Two end on a hushed line and eighteen on a fact. A test checks it.
+4. **The pages were too long.** On average a house page is 23 per cent shorter at 1440 on both sides. On a phone it is 33 per cent shorter in London and 25 per cent in The West. The Tide House on a phone went from 15,011 pixels to 9,764.
+5. **A newcomer could not tell what was new.** Both home pages now open with the private brief in one sentence, and a test holds it against what the assistant is given.

@@ -12,7 +12,7 @@
   "price": {"amount": 9750000, "currency": "GBP"},
   "tenure": "Freehold",
   "line": "A painter's house of 1884, built round a studio with north light.",
-  "intro": "Built in 1884 by a landscape painter who wanted north light. The door is green, arched, and set back up dark steps between clipped trees. Inside, the main room is painted the green of moss and has a stove that stays lit from October. Upstairs is the studio, with north light and bare boards. A glass lantern in the roof lights the stair.",
+  "intro": "A landscape painter wanted north light, and in 1884 built a house to get it. The door is green, arched, and set back up dark steps. The main room is the green of moss, with a stove that stays lit from October. Upstairs is the studio, and a glass lantern in the roof lights the stair. Four bedrooms are on the first floor and a fifth is in the attic.",
   "history": "Built in 1884 as a house and studio for a landscape painter. Used as a school from 1941 to 1946. The lantern was releaded in 2011.",
   "facts": [
     {"key": "plot", "label": "Garden", "value": "0.42 acres, falling west", "source": "Measured survey", "date": "2026-09"},

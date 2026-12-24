@@ -11,7 +11,7 @@
   "price": {"amount": 5900000, "currency": "USD"},
   "view": 0.55,
   "line": "A black A-frame with a green door, alone in 640 acres of pine.",
-  "intro": "Land here was drawn on the map in squares, one mile to a side, and each square was called a section. This one is nearly all trees. The house stands somewhere near the middle, and you do not see it until the last bend. Inside it is all pale timber, with a kitchen island sixteen feet long. The private road in is 1.8 miles long.",
+  "intro": "Land here was drawn on the map in squares, one mile to a side, and each square was called a section. This one is nearly all trees. The house stands somewhere near the middle, and you do not see it until the last bend. The rooms are pale timber, and the kitchen island is sixteen feet long. A neighbour ploughs the 1.8 miles of private road for $95 a time.",
   "history": "The section was logged in 1961 and left to grow back. The house was built in 2018, with the timber milled eleven miles away.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "640 acres, one full section", "source": "Title file", "date": "2026-10"},

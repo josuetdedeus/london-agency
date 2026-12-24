@@ -1,6 +1,6 @@
 // Draws the still pictures of the timber models, and the link-preview cards that use them.
 // Only needed after a plan changes. It needs Playwright and ffmpeg, which the site does not:
-//   node scripts/stills.mjs [house-id ...]
+//   node scripts/stills.mjs [house-id ...]   ("home" draws the two home cards)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -68,9 +68,9 @@ for (const house of houses.filter(item => !wanted.length || wanted.includes(item
   await page.close();
   console.log(house.id);
 }
-if (!wanted.length) {
+if (!wanted.length || wanted.includes("home")) {
   const page = await browser.newPage();
-  for (const [take, name, still] of [["london", "Twenty houses, written down plainly", "fallow-court"], ["west", "Ten houses at the end of the road", "hard-winter"]]) {
+  for (const [take, name, still] of [["london", "Find a house without telling us your budget", "fallow-court"], ["west", "Find a ranch. Keep your budget to yourself", "hard-winter"]]) {
     await card(page, take, name, "London, Montana and Wyoming. Demo, not for sale.", `/stills/${still}.webp`);
     await page.screenshot({ path: "/tmp/card.png" });
     encode("/tmp/card.png", join(site, `share/${take}.jpg`), "-q:v", "4");

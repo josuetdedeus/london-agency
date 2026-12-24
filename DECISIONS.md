@@ -18,7 +18,13 @@ These were made without the owner, who was asleep. Each can be undone.
 
 **House pages do not share one order.** A house with a hard drawback opens its chapters with that. One whose value is in its land opens the record. The rest open their rooms. The list is `FIRST` in `scripts/templates/london.mjs`, and both designs use it.
 
-**Shorter pages, with every picture kept.** The gaps and the forms gave way instead.
+**House pages are about a quarter shorter.** The model, the plan and the list of rooms show one floor at a time. The record and the bills fold on a phone. The price and the land are said once. Two western houses show five of their six pictures on the London side.
+
+**No name is printed over a picture.** The house pages in The West show the whole picture first and the name on the dark page below. So does the home page.
+
+**The home pages open with the promise.** "Your budget and your reasons stay on your own device, and the assistant is told only which houses match." A test holds that sentence against what the assistant is given.
+
+**Introductions end on a fact.** Eighteen of the twenty do. No two start with the same words, and none has a sentence that opens with "Inside".
 
 **Each house has its own order of pictures and one drawing** made from a single exact fact in its record, so twenty pages do not read as one.
 
@@ -41,6 +47,8 @@ These were made without the owner, who was asleep. Each can be undone.
 **Very dark photographs get a pale ground.** Nothing is done to the picture. London uses its paper and The West uses the colour of snow. The build decides from each photograph's average tone, so a new picture is treated the same way.
 
 **A national park barn is not the ranch's barn.** Two of Sage Flat's pictures show Grand Teton National Park, and both captions say so.
+
+**Lodgepole Camp opens on its great room.** The picture of the lodge by the water showed flagpoles and a paved path, so it looked like a public building. We could not see the picture here to crop it, so it is out. The timber model shows the outside.
 
 ## The records
 

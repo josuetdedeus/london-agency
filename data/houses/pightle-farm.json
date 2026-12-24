@@ -11,7 +11,7 @@
   "price": {"amount": 3650000, "currency": "GBP"},
   "view": 0.4,
   "line": "An oak-framed farmhouse of about 1590, in 62 acres of Suffolk.",
-  "intro": "The oak frame went up in about 1590, and few of its lines are straight now. A log basket the size of a cot sits by the hall fire. The kitchen has its own hearth, a bread oven and a pine table. In Suffolk a pightle is a small odd-shaped field, and there is one behind the barn.",
+  "intro": "The oak frame went up in about 1590, and few of its lines are straight now. A log basket the size of a cot sits by the hall fire. The kitchen has its own hearth, a bread oven and a pine table. In Suffolk a pightle is a small odd-shaped field, and there is one behind the barn. A neighbour rents the 41 acres that are ploughed.",
   "history": "Framed in oak in about 1590, with a brick chimney added in 1640. Farmed by one family from 1811 to 1996. The white brick infill is Victorian.",
   "facts": [
     {"key": "plot", "label": "Land", "value": "62 acres: 41 arable, let to a neighbour, the rest grass and wood", "source": "Title plan", "date": "2026-06"},

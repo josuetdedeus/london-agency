@@ -11,7 +11,7 @@
   "price": {"amount": 14500000, "currency": "GBP"},
   "view": 2.7,
   "line": "A red-brick townhouse arranged around nine thousand books.",
-  "intro": "White porch, stone steps, railings, red brick. The street gives nothing away. Then you reach the first floor, where the library runs twelve paces under a green ceiling, with a red velvet sofa halfway along. The drawing room is panelled and formal. A key on the hall table opens the garden in the square.",
+  "intro": "From the street you see a white porch and red brick, and nothing of what is upstairs. On the first floor the library runs twelve paces under a green ceiling, with a red velvet sofa halfway along. The drawing room is panelled and formal. A small lift goes up as far as the third floor. The key to the garden square costs £940 a year.",
   "history": "Built in 1868. The library was made in 1902 by knocking two rooms into one. It was a language school from 1951 to 1974, then a house again.",
   "facts": [
     {"key": "plot", "label": "Garden", "value": "Rear terrace of 41 square metres, and a key to the square", "source": "Measured survey", "date": "2026-09"},

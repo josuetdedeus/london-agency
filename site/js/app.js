@@ -39,6 +39,8 @@ function setUpRooms(holder) {
 
   function open(level) {
     view.open(level);
+    const shown = String(level ?? holder.dataset.first);
+    $$("[data-floor]", holder).forEach(item => item.classList.toggle("shut", item.dataset.floor !== shown));
     $$("[data-level]", holder).forEach(button => button.setAttribute("aria-pressed", String(button.dataset.level === String(level ?? ""))));
     if (hint) hint.textContent = level === null ? "Drag to turn it. Open a floor, then choose a room." : `${levels[level].name}. Choose a room.`;
     if (level === null) choose(null);
@@ -89,6 +91,17 @@ function setUpRooms(holder) {
     view.light(at);
   });
   return { house, choose, levels };
+}
+
+/** A phone gets the totals and this season. The lines behind them open with a tap. */
+function shorten() {
+  $$("[data-fold]", main()).forEach(item => { item.open = false; });
+  $$(".year", main()).forEach(list => {
+    $(`[data-when="${root.dataset.season}"]`, list)?.classList.add("now");
+    list.classList.add("one-season");
+    const more = el("button", { type: "button", class: "plain year-more", onclick: () => { list.classList.remove("one-season"); more.hidden = true; } }, "The other three seasons");
+    list.after(more);
+  });
 }
 
 /** For the assistant: turn to the house, open the floor and light the room. */
@@ -562,6 +575,7 @@ function setUpPage() {
   models = [];
   rooms = null;
   root.classList.remove("past-title");
+  if (innerWidth <= 800) shorten();
   setUpTabs();
   setUpReveals();
   setUpPeeks(main());

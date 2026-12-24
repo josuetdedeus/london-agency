@@ -2,16 +2,27 @@
 
 **To start:** double-click `Start site.bat`. It needs Node 22 or later. The pull request is [here](https://github.com/josuetdedeus/london-agency/pull/1).
 
-**Finished.** Both designs and all twenty houses, with plans, timber models, records, drawbacks, a diary for each season, a page for the solicitor and viewing forms. The private brief, live on both home pages. Comparison, day planner, kept houses, and the record of what has left the page. The assistant, with and without a key. A page where anyone can try the questions other sites may ask. The official check passes. Sound for both sides, off until pressed. A kit for other agencies in `community/`. New: *Second Reading*, a small site for buyers on its own address. It lists what a house's record leaves out, asks Droveway's assistant your question after a yes, and is refused your private brief. The start window prints its address. Every house also shows what it costs to keep for a year, bill by bill.
+**Finished.** Both designs and all twenty houses, with plans, timber models, records, drawbacks and yearly costs. The private brief, live on both home pages. Comparison, day planner, kept houses and the record of what has left the page. The assistant, with and without a key, which passes the official check. Sound for both sides, off until pressed. A kit for other agencies in `community/`. *Second Reading*, a small buyer's site on its own address, which lists what a record leaves out and is refused your private brief. The start window prints its address.
 
-**Scores so far, as given.** Newest design juror, from scratch: London 7.2, The West 7.5. The first gave 6.7 and 6.9. Challenge judge: 7.6, up from 6.1. That was before Second Reading. Buyer with old money: 6.7, up from 5. Copy editor: 6.5. Security, accessibility and speed: 8. Your nine points with the real photographs are done. The full log is in `JUDGING.md`.
+**Both of your reviews are done.** After the second: every picture in The West stands clear of its name, Lodgepole Camp opens on its great room, the introductions are rewritten, house pages are about a quarter shorter, and both home pages say what is new in one sentence.
+
+| Newest reviewer | Score | Before |
+|---|---|---|
+| Design juror, London | 7.2 | 6.7 |
+| Design juror, The West | 7.5 | 6.9 |
+| Challenge judge | 7.6 | 6.1 |
+| Wealthy buyer | 6.7 | 5 |
+| Copy editor | 5.8 | 6.5 |
+| Security, accessibility and speed | 8 | |
+
+All of these came before the newest fixes. The full log is in `JUDGING.md`.
 
 **The stronger design: The West,** narrowly. Its large type and empty space are harder to mistake for another agency's site, and it depends less on ornament. London reads better on a long page.
 
 **Not finished.** No real AI model has answered a question yet, because this machine had no key and no route to one.
 
 **Please check on your computer**
-1. The photographs. This machine cannot load them, so crops were set from your notes. Look first at both home pages, then Dark Timber, Small Hours, Lodgepole Camp and Timber Section in The West, where the name still crosses the foot of the picture. I also took out a second picture of The Narrow House (`1643233948547`), because its description names a landscape painting.
+1. The photographs. This machine cannot load them, so crops were set from your notes. Look first at the West home page and at Dark Timber, Small Hours, Lodgepole Camp and Timber Section, which all have new openings. I took the lake picture out of Lodgepole Camp, because I could not see where the flags and the path were. I also took out a second picture of The Narrow House (`1643233948547`), because its description names a landscape painting.
 2. The assistant with your own key. Try "What is wrong with Lantern House?" and "Match my private brief".
 3. **The music is a draft.** It is original, made by code: a slow guitar, wind and a stove. Listen before you keep it. To replace it, put another file at `site/sound/west.m4a`.
 

@@ -1,6 +1,6 @@
 // Take two, The High Country: large quiet photographs, blunt type beside very small type,
 // and an elevation line along the foot of each house that is also its navigation.
-import { against, askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isNight, isWest, keeping, keyFacts, knocking, mark, money, options, papers, PHOTO_NOTE, rooms, secondOpinion, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { against, askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isNight, isWest, keeping, keyFacts, knocking, mark, money, options, papers, past, PHOTO_NOTE, PRIVATE, rooms, secondOpinion, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { figure, openGate, roadEnds } from "./figures.mjs";
 import { chapterOrder } from "./london.mjs";
 
@@ -64,12 +64,13 @@ export function home({ houses, pools }) {
   const scene = (house, photo, cls, ratio) => `<article class="scene ${cls}">${frame(photo, { ratio, sizes: "100vw" })}<div class="scene-text"><h2><a href="${url(house)}">${esc(house.name)}</a></h2><p class="big">${house.acres.toLocaleString("en-US")} acres<br>${money(house.price)}</p><p class="tiny">${esc(house.place)}<br>${feet(house).toLocaleString("en-US")} feet above the sea</p><p class="say">${esc(house.line)}</p></div></article>`;
   const opener = pools["1622797377969"];
   return `<section class="opener" aria-labelledby="opener-title">
-  <figure class="opener-photo">${img(opener, { eager: true, sizes: "100vw" })}${poolCaption(opener, "First light.")}</figure>
-  <h1 id="opener-title">Ten houses at <span>the end of the road.</span></h1>
-  <p class="tiny opener-note">Tell the page what you can pay and what you cannot live with. It finds the houses that fit. Our assistant is told neither. ${DEMO_LABEL}. Every house is made up, and every drawback is written down.</p>
+  <figure class="opener-photo">${img(opener, { eager: true, sizes: "(max-width: 1000px) 100vw, 72vw" })}${poolCaption(opener, "First light.")}</figure>
+  <h1 id="opener-title">Find a ranch. <span>Keep your budget to yourself.</span></h1>
+  <div class="opener-words"><p class="opener-note">${PRIVATE}</p>
   <p class="opener-acts"><a class="act" href="/west/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask about a house</button></p>
+  <p class="tiny demo">${DEMO_LABEL}. Every house is made up, and every record lists what is wrong with it.</p></div>
 </section>
-${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "Your price and your reasons stay on this device. The assistant gets only the names of the houses that fit, with public facts about them." })}
+${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "Try it here. Write on the left, and read on the right every word that the assistant is given." })}
 ${scene(hard, hard.photos[1], "low", 1.6)}
 ${today(get("cottonwood"), "/west/houses/cottonwood/")}
 <section class="heights" aria-labelledby="heights-title"><header><h2 id="heights-title">Where they stand</h2><p class="tiny">Height above the sea, west to east. The higher it is, the longer the winter.</p></header>${ridge(houses)}</section>
@@ -115,7 +116,7 @@ const REEL = {
   "old-place": ["1wide", "drawn", "3bleed", "4tall", "2right", "5beside"],
   "lame-horse": ["drawn", "2snow", "1wide", "3bleed"],
   cottonwood: ["2bleed", "drawn", "1tall", "3right", "5beside", "4wide"],
-  lodgepole: ["1wide", "drawn", "2bleed", "3beside"],
+  lodgepole: ["2bleed", "drawn", "1beside"],
   "timber-section": ["1wide", "drawn", "2bleed", "3snow"],
   "sage-flat": ["2bleed", "drawn", "1wide", "3snow", "4bleed"],
 };
@@ -134,16 +135,12 @@ function english(house) {
   else rows.push(...last);
   return rest.length ? rows : ["drawn", "history"];
 }
-const SHAPE = { bleed: [2.1, "100vw"], wide: [1.6, "75vw"], mid: [1.5, "60vw"], right: [1.25, "44vw"], tall: [0.8, "44vw"], beside: [1.25, "50vw"], snow: [1.4, "38vw"] };
-
-/** The four openings with quiet, dark ground at the foot of the picture, where a name can stand. */
-const QUIET = ["dark-timber", "small-hours", "lodgepole", "timber-section"];
+const SHAPE = { bleed: [2.6, "100vw"], wide: [2.1, "75vw"], mid: [1.7, "60vw"], right: [1.35, "44vw"], tall: [0.9, "44vw"], beside: [1.4, "50vw"], snow: [1.4, "38vw"] };
 
 export function house({ house, houses, next }) {
   const [first] = house.photos;
-  const quiet = QUIET.includes(house.id);
   const west = isWest(house);
-  const history = `<p class="history">${esc(house.history)}</p>`;
+  const history = past(house);
   const reel = (west ? REEL[house.id] : english(house)).map(row => {
     if (row === "drawn") return figure(house);
     if (row === "history") return history;
@@ -154,30 +151,30 @@ export function house({ house, houses, next }) {
     return /snow|beside/.test(row) ? `<div class="with-words${row.endsWith("snow") ? " snow" : ""}">${history}${shown}</div>` : shown;
   });
   const lead = west
-    ? [["Deeded", "deeded"], ["Leased", "leased"], ["Water", "water"], ["Winter road", "winter"]]
-    : house.facts.slice(0, 4).map(item => [item.label, item.key]);
+    ? [["Leased", "leased"], ["Water", "water"], ["Winter road", "winter"]]
+    : house.facts.slice(0, 3).map(item => [item.label, item.key]);
   const far = west ? [["Town", "town"], ["Air", "airstrip"], ["Hospital", "hospital"]] : [];
   const chapters = {
     record: `<section class="land" id="land" aria-labelledby="land-title"><h2 id="land-title">${west ? "The land" : "The record"}</h2><dl class="blunt">${lead.map(([label, key]) => `<div><dt>${esc(label)}</dt><dd>${esc(fact(house, key))}</dd></div>`).join("")}</dl>
-<details class="all-facts"><summary>Everything on record<small>${house.facts.length + 1} lines, each with its source and month</small></summary>${factTable(house)}</details>
+<details class="all-facts"><summary>Everything on record<small>${house.facts.length} lines, each with its source and month</small></summary>${factTable(house)}</details>
 ${keeping(house)}${papers(house)}</section>`,
     rooms: `<section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "The house in timber"}</h2>${rooms(house)}</section>`,
     worth: `<section class="hard snow" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">What is hard about it</h2><p class="tiny">Worth knowing before you travel.</p></header>${worth(house)}</section>`,
   };
   const names = { record: ["land", west ? "Land" : "Record"], rooms: ["rooms", "Rooms"], worth: ["worth", "What is hard"] };
   return `<article class="house" data-house-page="${house.id}">
-<header class="hero ${quiet ? "over" : west ? "beside" : `beside left${isNight(first) ? " snow" : ""}`}">
-  <figure class="hero-photo">${img(first, { eager: true, sizes: quiet ? "100vw" : "(max-width: 1000px) 100vw, 68vw" })}<figcaption>${esc(first.caption)} ${by(first)}</figcaption></figure>
+<header class="hero ${west ? "beside" : `beside left${isNight(first) ? " snow" : ""}`}">
+  <figure class="hero-photo">${img(first, { eager: true, sizes: "(max-width: 1000px) 100vw, 68vw" })}<figcaption>${esc(first.caption)} ${by(first)}</figcaption></figure>
   <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length), house.name.length * 0.62).toFixed(1)};--len:${Math.max(house.name.length, 7)}">${esc(house.name)}</h1>
   <div class="hero-foot"><p class="big">${house.acres ? `${house.acres.toLocaleString("en-US")} acres<br>` : ""}${money(house.price)}</p><p class="tiny">${esc(house.place)}${house.acres ? "" : `<br>${esc(house.period)}`}</p><p class="tiny demo">${PHOTO_NOTE}</p></div>
 </header>
-<nav class="tabs" aria-label="On this page"><svg class="tabs-line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="land-fill" d="${profile(house)}V60H0z"/><path class="land-far" d="${profile(house)}"/><path class="land-walked" d="${profile(house)}"/></svg><ul>${[["intro", "House"], ...chapterOrder(house.id).map(name => names[name]), ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
+<nav class="tabs" aria-label="On this page"><svg class="tabs-line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="land-fill" d="${profile(house)}V60H0z"/><path class="land-far" d="${profile(house)}"/><path class="land-walked" d="${profile(house)}"/></svg><ul>${[["intro", "House"], ...chapterOrder(house.id).map(name => names[name]), ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li${to === "near" ? ' class="narrow"' : ""}><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
 <section class="opening" id="intro" aria-label="Description"><p class="line">${esc(house.line)}</p><div><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}<p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/west/compare/?a=${house.id}">Compare it</a><button type="button" class="plain" data-print>Print it</button></p></div></section>
 <div class="reel">${reel.join("")}</div>
 ${chapterOrder(house.id).map(name => chapters[name]).join("\n")}
-<section class="near" id="near" aria-labelledby="near-title"><div><h2 id="near-title">Nearby</h2><p class="near-words">${esc(house.neighbourhood)}</p>${far.length ? dl(far.map(([label, key]) => [label, fact(house, key)]), "miles") : ""}</div><div class="diary"><h2 id="year-title">From the house diary</h2>${year(house)}</div></section>
-<section class="visit" id="view" aria-labelledby="view-title"><div class="asking"><h2 id="ask-title">Ask about it</h2>${askList(house)}</div><div><h2 id="view-title">Go and see it</h2>${viewingForm(house)}</div></section>
-<nav class="next" aria-label="Next house"><a href="${url(next)}">${img(next.photos[0], { ratio: 2, sizes: "100vw", alt: "" })}<span class="tiny">Next</span><strong>${esc(next.name)}</strong></a></nav>
+<div class="there"><section class="near" id="near" aria-labelledby="near-title"><div><h2 id="near-title">Nearby</h2><p class="near-words">${esc(house.neighbourhood)}</p>${far.length ? dl(far.map(([label, key]) => [label, fact(house, key)]), "miles") : ""}</div><div class="diary"><h2 id="year-title">From the house diary</h2>${year(house)}</div></section>
+<section class="visit" id="view" aria-labelledby="view-title"><div><h2 id="view-title">Go and see it</h2>${viewingForm(house)}</div><div class="asking"><h2 id="ask-title">Ask about it</h2>${askList(house)}</div></section></div>
+<nav class="next" aria-label="Next house"><a href="${url(next)}">${img(next.photos[0], { ratio: 2.9, sizes: "100vw", alt: "" })}<span class="tiny">Next</span><strong>${esc(next.name)}</strong></a></nav>
 </article>`;
 }
 

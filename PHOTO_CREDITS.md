@@ -76,7 +76,6 @@ This file is written by scripts/pages.mjs from data/photos.json. The site's own 
 | Lame Horse Camp | [@claybanks](https://unsplash.com/@claybanks) | Fire outside, windows lit. | https://images.unsplash.com/photo-1697807646004-31ae73a1a625 |
 | Lame Horse Camp | [@claybanks](https://unsplash.com/@claybanks) | Barnwood wall and iron stove. | https://images.unsplash.com/photo-1697807713050-b0e7d00956a2 |
 | Lame Horse Camp | [@claybanks](https://unsplash.com/@claybanks) | Plank table in a dark timber corner. | https://images.unsplash.com/photo-1697807713040-b5fb60d6f012 |
-| Lodgepole Camp | [@gennady107](https://unsplash.com/@gennady107) | Spruce and a timber lodge on still grey water. | https://images.unsplash.com/photo-1787674860115-90601376ece0 |
 | Lodgepole Camp | [@natalienicks](https://unsplash.com/@natalienicks) | River bending through brown country under heavy cloud. | https://images.unsplash.com/photo-1604087472033-cae0bd418fec |
 | Lodgepole Camp | [@claybanks](https://unsplash.com/@claybanks) | High timber ceiling and stone fire. | https://images.unsplash.com/photo-1757023177496-131ded651c01 |
 | Lodgepole Camp | [@claybanks](https://unsplash.com/@claybanks) | Range, kettle and pines through the window. | https://images.unsplash.com/photo-1761657456935-2e9fcb390cf3 |

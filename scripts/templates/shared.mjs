@@ -40,20 +40,28 @@ export const isNight = photo => {
 };
 export const by = photo => `<a class="credit" href="${photo.credit}" rel="noopener">${esc(photo.by)}</a>`;
 
-/** The facts every house opens with. */
+/** What is new here, in one sentence. A test holds it against told(). */
+export const PRIVATE = "Your budget and your reasons stay on your own device, and the assistant is told only which houses match.";
+
+/** The facts every house opens with. Its price and its land already stand under its name. */
 export function keyFacts(house) {
   const size = measure(house);
   return [
-    [house.office === "west" ? "Asking price" : "Guide price", money(house.price)], ["Bedrooms", size.bedrooms], ["Bathrooms", size.bathrooms], ["Floor area", area(house)],
-    ...(house.acres ? [[house.office === "west" ? "Deeded land" : "Land", `${house.acres.toLocaleString("en-US")} acres`]] : []),
+    ["Bedrooms", size.bedrooms], ["Bathrooms", size.bathrooms], ["Floor area", area(house)],
     ["Built", house.built === 1590 ? "About 1590" : house.built], ["Tenure", house.tenure],
   ];
 }
 export const dl = (rows, cls = "") => `<dl class="pairs ${cls}">${rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`;
 
+/** The house's past, with the month it was checked. It is printed once, beside a photograph. */
+export const past = house => `<p class="history">${esc(house.history)} <small>House history, ${month(house.facts.map(item => item.date).sort().at(-1))}</small></p>`;
+/** Open on a wide window. app.js closes it on a phone, and without a script it stays open. */
+const fold = (title, note, inside) => `<details class="fold" data-fold open><summary>${title}<small>${note}</small></summary>${inside}</details>`;
+export const factFold = house => fold("Line by line", `${house.facts.length} facts, each with its source and month`, house.facts.length > 10 ? `<div class="two-tables">${factTable(house, 0, 2)}${factTable(house, 1, 2)}</div>` : factTable(house));
+
 /** Every fact with where it came from and when. */
-export const factTable = house => `<table class="facts"><caption class="sr">Facts from the record of ${esc(house.name)}</caption><thead><tr><th scope="col">Fact</th><th scope="col">What the record says</th><th scope="col">Source</th></tr></thead><tbody>${
-  [...house.facts, { label: "History", value: house.history, source: "House history", date: house.facts.map(item => item.date).sort().at(-1) }].map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}${item.date ? `, ${month(item.date)}` : ""}</td></tr>`).join("")}</tbody></table>`;
+export const factTable = (house, part = 0, of = 1) => `<table class="facts"><caption class="sr">Facts from the record of ${esc(house.name)}${of > 1 ? `, part ${part + 1} of ${of}` : ""}</caption><thead><tr><th scope="col">Fact</th><th scope="col">What the record says</th><th scope="col">Source</th></tr></thead><tbody>${
+  house.facts.slice(Math.ceil((house.facts.length * part) / of), Math.ceil((house.facts.length * (part + 1)) / of)).map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}${item.date ? `, ${month(item.date)}` : ""}</td></tr>`).join("")}</tbody></table>`;
 
 /** The first drawback of a house, as one sentence. */
 export const against = house => house.worth[0].text.match(/^.+?[.!?](?=\s|$)/)[0];
@@ -63,7 +71,7 @@ export function keeping(house) {
   const { total, lines, comesIn, notCounted, due } = yearly(house);
   const row = line => `<tr><th scope="row">${esc(line.label[0].toUpperCase() + line.label.slice(1))}</th><td class="sum">${line.amount}</td><td class="source">${esc(line.source)}, ${month(line.date)}</td></tr>`;
   return `<div class="keeping"><div class="keeping-side"><h3>To keep it for a year</h3><p class="keeping-sum">${total}</p><p class="keeping-note">The total of every bill on file.${comesIn ? ` ${esc(comesIn.label[0].toUpperCase() + comesIn.label.slice(1))} brings in ${comesIn.amount}.` : ""}</p>${notCounted ? `<p class="keeping-note"><b>Not counted.</b> ${esc(notCounted)}</p>` : ""}<p class="keeping-note"><b>Repairs due.</b> ${esc(due.join(" "))} <small>Agency file, November 2026</small></p></div>
-<table class="facts"><caption class="sr">Yearly bills at ${esc(house.name)}</caption><thead class="sr"><tr><th scope="col">Bill</th><th scope="col">Amount</th><th scope="col">Source</th></tr></thead><tbody>${lines.map(row).join("")}</tbody></table></div>`;
+${fold("Bill by bill", `${lines.length} bills, each with its source and month`, `<table class="facts"><caption class="sr">Yearly bills at ${esc(house.name)}</caption><thead class="sr"><tr><th scope="col">Bill</th><th scope="col">Amount</th><th scope="col">Source</th></tr></thead><tbody>${lines.map(row).join("")}</tbody></table>`)}</div>`;
 }
 
 /** What a solicitor or a land agent asks on the first call, including what nobody knows yet. */
@@ -80,15 +88,19 @@ export function rooms(house, base) {
   const levels = house.plan.levels;
   const first = levels.findIndex(level => level.name.startsWith("Ground")) < 0 ? 0 : levels.findIndex(level => level.name.startsWith("Ground"));
   const imperial = isWest(house);
-  return `<div class="rooms" data-rooms="${house.id}">
+  const wide = planWidth(bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0], imperial);
+  // One floor is shown at a time, its plan above its rooms. Without a script, and in print, every floor is there.
+  const floor = i => `data-floor="${i}"${i === first ? "" : ' class="shut"'}`;
+  const plans = `<div class="plans${wide > 330 ? " long" : ""}" style="--wide:${wide}px">${levels.map((level, i) => `<figure class="plan-figure${i === first ? "" : " shut"}" data-floor="${i}">${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}<span class="slide-hint">. Slide the plan to see the rest.</span></figcaption></figure>`).join("")}</div>`;
+  return `<div class="rooms${wide > 560 ? "" : " upright"}" data-rooms="${house.id}" data-first="${first}">
   <div class="pair">
   <div class="stage">
     <div class="model" data-model="${house.id}"><img src="/stills/${house.id}.webp" width="1400" height="850" loading="lazy" decoding="async" alt="Timber model of ${esc(house.name)} and its land, lit at dusk."></div>
     <div class="room-card" data-room-card aria-live="polite" hidden></div>
+    <div class="floors" role="group" aria-label="Choose a floor">
+      <button type="button" data-level="" aria-pressed="true">Whole house</button>${levels.map((level, i) => `<button type="button" data-level="${i}" aria-pressed="false">${esc(level.name)}</button>`).join("")}
+    </div>
     <div class="stage-bar" data-model-bar hidden>
-      <div class="floors" role="group" aria-label="Open the model at a floor">
-        <button type="button" data-level="" aria-pressed="true">Whole house</button>${levels.map((level, i) => `<button type="button" data-level="${i}" aria-pressed="false">${esc(level.name)}</button>`).join("")}
-      </div>
       <label class="hour"><span>Day</span><input type="range" min="0" max="2" step="0.05" value="1" data-hour aria-label="Light on the model" aria-valuetext="Dusk"><span>Night</span></label>
       <div class="turns" role="group" aria-label="Move the model">
         <button type="button" data-turn="-1" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><button type="button" data-turn="1" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button><button type="button" data-zoom="-1" aria-label="Move closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" data-zoom="1" aria-label="Move back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
@@ -96,9 +108,10 @@ export function rooms(house, base) {
     </div>
     <p class="stage-hint" data-model-hint>Drag to turn it. Open a floor, then choose a room.</p>
   </div>
-  <div class="room-list">${levels.map(level => `<section><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button>${room.note ? `<p>${esc(room.note)}</p>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>
+  ${wide > 560 ? "" : plans}
+  <div class="room-list">${levels.map((level, i) => `<section ${floor(i)}><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button>${room.note ? `<p>${esc(room.note)}</p>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>
   </div>
-  <div class="plans${planWidth(bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0], imperial) > 330 ? " long" : ""}" style="--wide:${planWidth(bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0], imperial)}px">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}<span class="slide-hint">. Slide the plan to see the rest.</span></figcaption></figure>`).join("")}</div>
+${wide > 560 ? plans : ""}
 </div>`;
 }
 

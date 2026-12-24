@@ -12,7 +12,7 @@
   "price": {"amount": 6450000, "currency": "GBP"},
   "tenure": "Freehold",
   "line": "A silk merchant's house of 1724, with the weaving loft still at the top.",
-  "intro": "A black door, sooty brick, and a stair of dark timber climbing between walls of deep green. Silk was woven under this roof for a century, and the loft windows were cut for it. The library is gilded and slightly absurd. Everything else is plain. At night the street is quiet enough to hear a bicycle. There are 71 stairs and no lift.",
+  "intro": "A black door, sooty brick, and a stair of dark timber climbing between walls of deep green. Silk was woven under this roof for a century, and the loft windows were cut for it. The library is gilded and slightly absurd. The other rooms are plain. There are five working fireplaces, 71 stairs and no lift.",
   "history": "Built in 1724 as a silk merchant's house and workshop. Divided into rooms in the 1880s. Restored as one house between 1983 and 1987.",
   "facts": [
     {"key": "plot", "label": "Garden", "value": "Paved yard, 38 square metres, with a fig", "source": "Measured survey", "date": "2026-07"},

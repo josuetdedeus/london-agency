@@ -116,3 +116,18 @@ test("every house has one drawing made from a sourced line of its own record", a
   }
   assert.equal(titles.size, 20);
 });
+
+test("introductions do not share one shape", () => {
+  const all = houses.map(house => house.intro);
+  assert.equal(new Set(all.map(intro => intro.split(" ").slice(0, 2).join(" "))).size, all.length, "two introductions start alike");
+  for (const intro of all) assert.doesNotMatch(intro, /(?:^|\. )Inside\b/, intro);
+  const last = all.map(intro => intro.match(/[^.]+\.$/)[0]);
+  const hushed = last.filter(line => /\b(?:hear|quiet|silen\w+|still|hour to cross|last light)\b/.test(line));
+  assert.ok(hushed.length <= 2, hushed.join(" / "));
+});
+
+test("no word is printed over an opening picture in The West", () => {
+  const css = read("site/css/west.css");
+  assert.doesNotMatch(css, /\.(?:hero|opener)[^{]*::after/);
+  for (const house of houses) assert.match(read(`site/west/houses/${house.id}/index.html`), /<header class="hero beside/);
+});

@@ -11,7 +11,7 @@
   "price": {"amount": 7400000, "currency": "USD"},
   "view": 0.5,
   "line": "Three dark cabins on one deck, with a creek below.",
-  "intro": "In 1931 a pack string stopped here because one horse was lame, and the packer liked the place enough to build. What he built is still here, and you go from one cabin to the next over open boards. The rooms are lined with old barn boards and the stove is iron. In the evening someone lights the fire outside, and people sit round it in blankets.",
+  "intro": "In 1931 a pack string stopped here because one horse was lame, and the packer liked the place enough to build. What he built is still here, and you go from one cabin to the next over open boards. In the evening someone lights the fire outside, and people sit round it in blankets. Every cabin has a wood stove, with propane behind it.",
   "history": "Built in 1931 as an outfitter's camp. The cabins were joined by a deck in 1988 and rebuilt inside in 2020 with boards from a barn on the place.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "214 acres on both sides of the creek", "source": "Title file", "date": "2026-09"},
