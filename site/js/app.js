@@ -15,7 +15,7 @@ const ledger = new Ledger(() => state.brief);
 ledger.watch();
 const root = document.documentElement;
 const west = root.dataset.take === "west";
-const base = west ? "/west/" : "/";
+const { base } = root.dataset;
 const $ = (selector, from = document) => from.querySelector(selector);
 const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
 const main = () => $("#main");
@@ -495,9 +495,8 @@ async function go(href, { back = false } = {}) {
 document.addEventListener("click", event => {
   const link = event.target.closest("a[href]");
   if (link && !event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && link.origin === location.origin && !link.target && !link.closest(".switch")) {
-    const west_ = link.pathname === "/west" || link.pathname.startsWith("/west/");
     if (link.pathname === location.pathname && link.hash) return;
-    if (west_ === west && (link.pathname.endsWith("/"))) {
+    if (link.pathname.startsWith(base) && (base !== "/" || !link.pathname.startsWith("/west/")) && link.pathname.endsWith("/")) {
       event.preventDefault();
       go(link.href);
       return;

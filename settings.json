@@ -1,7 +1,6 @@
 {
   "name": "Droveway",
   "descriptor": "Real Estate",
-  "switch": true,
-  "front": "london",
-  "options": true
+  "show": "both",
+  "otherTypeAndColour": true
 }

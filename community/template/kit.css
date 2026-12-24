@@ -1,0 +1,21 @@
+:root { color-scheme: light dark; --ink: #1c1b19; --ground: #f4f2ed; --dim: #5b574f; --rule: #1c1b1933; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e6e2d8; --ground: #161513; --dim: #a8a297; --rule: #e6e2d833; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.55 Georgia, serif; }
+.page { max-width: 1120px; margin: 0 auto; padding: 40px 24px 90px; }
+h1 { font-weight: 400; font-size: clamp(38px, 6vw, 72px); line-height: 1.05; margin: 0 0 12px; }
+h2 { font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0; }
+h3 { font-size: 18px; margin: 28px 0 4px; }
+.property { border-top: 1px solid var(--rule); padding: 34px 0 50px; }
+.property img { width: 100%; height: auto; margin-bottom: 18px; }
+.dim, cite { color: var(--dim); font-size: 16px; font-style: normal; }
+dl { margin: 18px 0 0; }
+dl div { display: grid; grid-template-columns: 1fr 2fr 1.3fr; gap: 16px; border-top: 1px solid var(--rule); padding: 8px 0; }
+dd { margin: 0; }
+form { border-top: 1px solid var(--rule); padding: 30px 0; }
+fieldset { border: 0; padding: 0; margin: 20px 0 0; }
+input:not([type=checkbox]), select { font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 6px 0; min-height: 44px; max-width: 100%; }
+form label { display: inline-flex; gap: 8px; align-items: center; margin: 8px 22px 0 0; min-height: 44px; }
+#assistant { border: 1px solid var(--rule); min-height: 480px; margin-top: 30px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 640px) { dl div { grid-template-columns: 1fr; gap: 2px; } }

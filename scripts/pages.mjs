@@ -1,7 +1,7 @@
 // Builds every page of both takes from data/ and the templates. The pages are committed, so
 // nobody needs this script to run the site. Run it with "npm run pages".
 //   node scripts/pages.mjs [--check]
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import * as london from "./templates/london.mjs";
 import * as west from "./templates/west.mjs";
@@ -29,6 +29,22 @@ function write(path, text) {
 }
 
 const site = read("settings.json");
+if (!["both", "london", "west"].includes(site.show)) {
+  throw new Error('settings.json: "show" must be "both", "london" or "west".');
+}
+// With one side only, that side takes the front door and the other is not built.
+const TAKES = { both: [[london, west], [west, london]], london: [[london, west]], west: [[west, london]] }[site.show];
+const pageAt = (path, html) => {
+  let text = site.otherTypeAndColour ? html : html.replaceAll("<span data-options></span>", "");
+  if (site.show === "west") {
+    path = path.replace(/^west\//, "");
+    text = text.replace(/(href|data-twin)="\/west\//g, '$1="/');
+  }
+  write(path, text);
+};
+if (site.show !== "both" && !check) {
+  rmSync(new URL("site/west/", root), { recursive: true, force: true });
+}
 const library = read("data/photos.json").photos;
 const photo = ([id, room, caption]) => {
   const found = library[id];
@@ -63,9 +79,9 @@ const CSP = [
 ].join("; ");
 
 function page(take, { path, title, description, main, twin, status, image }) {
-  const { before, after } = take.shell({ page: { path }, houses, site, twin: site.switch ? twin : null });
+  const { before, after } = take.shell({ page: { path }, houses, site, twin: site.show === "both" ? twin : null });
   return `<!doctype html>
-<html lang="en-GB" data-take="${take.id}">
+<html lang="en-GB" data-take="${take.id}" data-base="${site.show === "west" ? "/" : take.root}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
@@ -141,10 +157,10 @@ const PAGES = [
   ["left/", "left", "What has left this page", "Every request this page has made to another computer, and what was in it."],
   ["colophon/", "colophon", "Colophon and credits", "How the site is made, and who took the photographs."],
 ];
-for (const [take, other] of [[london, west], [west, london]]) {
+for (const [take, other] of TAKES) {
   const base = take.root.slice(1);
   for (const [path, build, title, description] of PAGES) {
-    write(`${base}${path}index.html`, page(take, {
+    pageAt(`${base}${path}index.html`, page(take, {
       path: `${take.root}${path}`, twin: `${other.root}${path}`, description,
       title: build === "home" ? title : `${title}, ${site.name}`,
       main: take[build]({ houses, pools, photos, site }),
@@ -153,15 +169,15 @@ for (const [take, other] of [[london, west], [west, london]]) {
   houses.forEach((house, i) => {
     const same = houses.filter(item => item.office === house.office);
     const next = same[(same.indexOf(house) + 1) % same.length];
-    write(`${base}houses/${house.id}/index.html`, page(take, {
+    pageAt(`${base}houses/${house.id}/index.html`, page(take, {
       path: `${take.root}houses/${house.id}/`, twin: `${other.root}houses/${house.id}/`,
       title: `${house.name}, ${house.place}. ${site.name}`, description: `${house.line} ${PHOTO_NOTE}`, image: house.id,
       main: take.house({ house, houses, next }),
     }));
   });
 }
-write("404.html", page(london, { path: "/404", twin: "/west/", title: `Page missing, ${site.name}`, description: "This page does not exist.", main: london.missing(), status: 404 }));
-write("west/404.html", page(west, { path: "/west/404", twin: "/", title: `No road here, ${site.name}`, description: "This page does not exist.", main: west.missing(), status: 404 }));
+if (site.show !== "west") pageAt("404.html", page(london, { path: "/404", twin: "/west/", title: `Page missing, ${site.name}`, description: "This page does not exist.", main: london.missing(), status: 404 }));
+if (site.show !== "london") pageAt("west/404.html", page(west, { path: "/west/404", twin: "/", title: `No road here, ${site.name}`, description: "This page does not exist.", main: west.missing(), status: 404 }));
 
 if (check && stale.length) {
   console.error(`Out of date: ${stale.join(", ")}. Run "npm run pages".`);

@@ -1,13 +1,14 @@
 // Serves site/ on this computer and opens it. Node is all it needs: no install, no build.
 //   npm start            opens the browser
 //   npm start -- --quiet prints the address only
+//   npm start -- --site <folder> serves another folder, such as one made by community/make-site.mjs
 import { spawn } from "node:child_process";
 import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, join, normalize, sep } from "node:path";
+import { extname, join, normalize, resolve as full, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const site = fileURLToPath(new URL("../site", import.meta.url));
+const SITE = fileURLToPath(new URL("../site", import.meta.url));
 const types = {
   ".css": "text/css; charset=utf-8", ".hocon": "text/plain; charset=utf-8", ".html": "text/html; charset=utf-8",
   ".jpg": "image/jpeg", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -16,7 +17,7 @@ const types = {
 };
 
 /** The same headers the host sends, read from site/_headers, so both behave alike. */
-async function headerRules() {
+async function headerRules(site) {
   const rules = [];
   for (const line of (await readFile(join(site, "_headers"), "utf8").catch(() => "")).split("\n")) {
     if (/^\s*(#|$)/.test(line)) continue;
@@ -26,8 +27,8 @@ async function headerRules() {
   return rules.map(rule => ({ ...rule, test: new RegExp(`^${rule.path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".*")}$`) }));
 }
 
-export async function serve({ port = 4173, host = "127.0.0.1" } = {}) {
-  const rules = await headerRules();
+export async function serve({ port = 4173, host = "127.0.0.1", site = SITE } = {}) {
+  const rules = await headerRules(site);
   const server = createServer(async (request, response) => {
     let path;
     try {
@@ -65,7 +66,7 @@ export async function serve({ port = 4173, host = "127.0.0.1" } = {}) {
       status = 404;
       file = join(site, path.startsWith("/west/") ? "west" : "", "404.html");
     }
-    const body = await readFile(file);
+    const body = await readFile(file).catch(() => Buffer.from("Page missing"));
     // Safari will not play a sound file unless it can ask for part of it.
     const range = status === 200 && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
     response.setHeader("Content-Type", types[extname(file)] ?? "application/octet-stream");
@@ -97,7 +98,9 @@ function openBrowser(url) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const wanted = Number(process.env.PORT);
-  const { url } = await serve(wanted ? { port: wanted } : {});
-  console.log(`\n  The site is running at ${url}\n  The West is at ${url}west/\n\n  Keep this window open while you look round. Close it to stop.\n`);
+  const other = process.argv[process.argv.indexOf("--site") + 1];
+  const chosen = process.argv.includes("--site") && other ? full(other) : null;
+  const { url } = await serve({ ...(wanted && { port: wanted }), ...(chosen && { site: chosen }) });
+  console.log(`\n  The site is running at ${url}\n${chosen ? "" : `  The West is at ${url}west/\n`}\n  Keep this window open while you look round. Close it to stop.\n`);
   if (!process.argv.includes("--quiet")) openBrowser(url);
 }

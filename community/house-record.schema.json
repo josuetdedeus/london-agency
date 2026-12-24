@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "House record",
+  "description": "One property, written so that a person or an assistant can answer from it and can tell when it is silent.",
+  "type": "object",
+  "required": ["id", "name", "place", "price", "facts", "worth"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]{1,60}$", "description": "Stays the same for as long as the property is listed." },
+    "name": { "type": "string", "maxLength": 80 },
+    "place": { "type": "string", "maxLength": 80, "description": "A town or district. Leave the street out if the owner wants privacy." },
+    "price": {
+      "type": "object", "required": ["amount", "currency"],
+      "properties": { "amount": { "type": "number", "exclusiveMinimum": 0 }, "currency": { "type": "string", "pattern": "^[A-Z]{3}$" } }
+    },
+    "bedrooms": { "type": "integer", "minimum": 0 },
+    "summary": { "type": "string", "maxLength": 600 },
+    "status": { "type": "string", "description": "Such as For sale, Under offer or Demo, not for sale. It is repeated wherever the property is named." },
+    "has": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "description": "Short features a buyer may want or refuse, such as garden, level access or shared wall. A private brief is matched against these." },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["label", "value", "source"],
+        "properties": {
+          "label": { "type": "string" }, "value": { "type": "string" },
+          "source": { "type": "string", "description": "Who says so: a survey, the title, the owner, an agency visit." },
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$", "description": "When it was last checked." }
+        }
+      }
+    },
+    "worth": {
+      "type": "array",
+      "description": "Worth knowing. What a careful friend would point out before a visit. An empty list is shown to buyers as nothing recorded.",
+      "items": { "type": "object", "required": ["text"], "properties": { "text": { "type": "string" }, "source": { "type": "string" }, "date": { "type": "string" } } }
+    },
+    "photos": {
+      "type": "array",
+      "items": { "type": "object", "required": ["url", "alt"], "properties": { "url": { "type": "string", "pattern": "^https://" }, "alt": { "type": "string" }, "by": { "type": "string" }, "credit": { "type": "string", "pattern": "^https://" } } }
+    },
+    "link": { "type": "string", "pattern": "^https://", "description": "The property's own page." }
+  }
+}

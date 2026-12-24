@@ -1,0 +1,33 @@
+# Decisions
+
+Made without the owner, who was asleep. Each can be undone.
+
+**Name: Droveway.** A droveway is the wide green road along which cattle were walked to market. English droves ended in London, and the West has the same roads under another name. One word, two syllables, and it ties the two offices together. It takes the words *Real Estate* beneath it. A web search found one British company with the word in its name, Droveway Services Limited of Welling, Kent, and several streets. That is a search and not a trademark check. The two runners-up are **Harthold** and **Fallowmere**. We dropped others because the search found a trademark or a similar business.
+
+**Logo.** Two fields with the road running between them. It is drawn from two shapes and still reads at 16 pixels. It was the third of twelve directions; the sheet is `design/logo-directions.jpg`.
+
+**Two takes, one set of facts.** The London take is a printed house book: an index, plates with captions, a thumb index down the edge and a page that turns. The western take is a horizon: photographs the width of the window, very large plain names, and a line of land along the foot that is also the way through the page. Both read the same records.
+
+**Twenty houses, ten a side.** Each was shaped to fit its photographs, and no photograph appears in two houses.
+
+**No key needed.** Most visitors have no AI key, and a judge may not want to type one. Without a key, a reader written for this site stands where the model would. It runs inside the official runtime, so the same tools and the same confirmation apply. The page says which of the two is answering.
+
+**Two agents.** The second, the terms desk, explains words such as *fee simple* or *Grade II\**. It has no house facts and no tools, so it cannot be used to make a claim about a house.
+
+**The brief can still be guessed at.** The assistant is told which houses fit. Someone could work out a range from that list. We say so on the page *What has left this page*, because hiding it would be dishonest.
+
+**Level access is a hard requirement and is not repeated.** If a visitor ticks it, houses without it are removed. The assistant is not told why, because the reason may be about health.
+
+**Viewings are recorded and go nowhere.** The page says so before and after.
+
+**The rate of 1.30 dollars to the pound** is fixed for the demonstration and used only to sort houses priced in two currencies.
+
+**No photograph is altered.** They are cropped through the address and shown at full colour. Where words sit on a picture, the page darkens the edge behind them with a gradient, as a caption bar would.
+
+**Sound is off until pressed.** The music, the rain and the clock were made from scratch by `scripts/sound.py`.
+
+**One other type and colour setting on each side,** under the menu. To remove the choice, set `otherTypeAndColour` to `false`.
+
+**The site is plain files.** Pages are built ahead of time and committed, so nobody needs to build anything to look.
+
+**A dark site that prints.** Each house page has a print layout on white.

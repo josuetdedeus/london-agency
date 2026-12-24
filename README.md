@@ -1,1 +1,65 @@
-# london-agency
+# Droveway
+
+A demonstration estate agency with twenty made-up houses: ten in London and the English country, ten in Montana and Wyoming. Every house has its drawbacks written beside its price. Nothing is for sale.
+
+It is an entry for the Open Agentic Web Challenge.
+
+## Look at it
+
+You need [Node](https://nodejs.org) 22 or later. There is nothing to install or build.
+
+- **Windows:** double-click `Start site.bat`.
+- **Anything else:** run this in the folder.
+
+```bash
+npm start
+```
+
+The site opens in your browser. London is at the front door and The West is at `/west/`. A small switch at the top of every page moves between them and keeps you on the same house.
+
+## What is unusual about it
+
+**The private brief.** You tell the page what you could pay, why you are moving and what you will not put up with. Code in the page weighs the houses. The assistant is told only which houses fit, with public facts about them. If you type a private figure into the chat, the page stops you before it is sent. A page called *What has left this page* lists every request made to another computer.
+
+**Records that admit what they do not know.** Each fact has a source and a month. When a record is silent, the assistant says "The record does not say" and offers to have it asked at the viewing.
+
+**One set of measurements.** The floor plan, the room list, the floor area and the timber model of each house are drawn from the same numbers, so they cannot disagree.
+
+**Other sites' assistants can ask questions.** Three public reads are shared through the official bridge: search, read and compare. Nothing private can be reached that way.
+
+**Another agency can use it.** [community/](community/) turns any listings spreadsheet into a working site with the same honesty rules.
+
+## The assistant
+
+It runs on the official Agentic Web runtime, copied without changes into `site/runtime`. The network is written in [site/droveway.hocon](site/droveway.hocon). It has two agents: the office, and a terms desk that explains words such as *freehold* and *water right* to buyers from another country.
+
+It works without a key. In that mode a small reader written for this site stands in for the AI model, inside the same runtime, and answers from the records. It handles ordinary questions and no more. With your own key it uses the model you choose. The key goes only to that provider.
+
+## Checks
+
+```bash
+npm test
+```
+
+```bash
+npm run test:browser
+```
+
+The second needs Playwright. [conformance-report.txt](conformance-report.txt) is the output of the official conformance check. It passes. One step was skipped: a request to a real AI model, which needs a key and a network we did not have while building.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `data/houses/` | The twenty records. Edit these, then run `npm run build`. |
+| `data/photos.json` | The photographs, with credits. |
+| `settings.json` | The name, and whether to show both sides or one. |
+| `site/` | The finished site. Any static host can serve it. |
+| `scripts/` | Builds the pages, starts the local server, makes the stills and the sound. |
+| `community/` | The record format and the script for other agencies. |
+
+To keep one side only, set `"show"` in `settings.json` to `"london"` or `"west"` and run `npm run build`. That side moves to the front door and the switch goes.
+
+## Credits
+
+The photographs are from Unsplash and are credited in [PHOTO_CREDITS.md](PHOTO_CREDITS.md) and on the site. They show other real homes. The typefaces are under the SIL Open Font License, in `site/fonts/OFL.txt`. The models use [three.js](https://threejs.org), under the MIT licence. The music and the rain were made for this site by `scripts/sound.py`.

@@ -137,7 +137,7 @@ export class Office {
       el("p", { id: "warn-text" }, `Your message mentions ${found.slice(0, 3).map(part => `“${part}”`).join(", ")}. ${where} The private brief can use it without anyone reading it.`),
       el("p", { class: "warn-buttons" },
         el("button", { type: "button", onclick: () => done() }, "Go back and edit"),
-        el("a", { href: `${document.documentElement.dataset.take === "west" ? "/west" : ""}/brief/`, onclick: () => done(() => { input.value = ""; }) }, "Use the private brief"),
+        el("a", { href: `${document.documentElement.dataset.base}brief/`, onclick: () => done(() => { input.value = ""; }) }, "Use the private brief"),
         el("button", { type: "button", class: "plain", onclick: () => done(() => { this.cleared = input.value; document.querySelector("#ns-send").click(); }) }, "Send it anyway")),
     );
     this.warn.hidden = false;
