@@ -41,11 +41,28 @@
     {"label": "Property tax", "value": "$41,300 in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-09"},
     {"label": "Mineral rights", "value": "Half. A former owner kept the other half in 1953. No lease is recorded.", "source": "Title file", "date": "2026-06"},
     {"label": "Grazing terms", "value": "Forest Service: 250 pairs, 1 June to 15 October. The permit does not pass with the ranch, so a buyer applies for it. State lease: to 2033.", "source": "Lease file", "date": "2026-07"},
+    {"label": "Herd without the leases", "value": "340 pairs with the leased ground. The manager's own figure for the deeded land alone is 210.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "Hay", "value": "820 tons in 2025, off 410 acres. All of it is fed here, and in a dry year they buy more.", "source": "Ranch log", "date": "2026-05"},
+    {"label": "Cattle health", "value": "Inside Montana's brucellosis surveillance area. Breeding cattle are tested before they are sold.", "source": "Ranch log", "date": "2026-03"},
+    {"label": "Public access", "value": "No public road or trail crosses the deeded land. Under Montana law anglers may use the creek up to its high-water mark, if they reach it from a public place.", "source": "Title file", "date": "2026-05"},
+    {"label": "Hunting", "value": "No outfitter and no lease. Three neighbours hunt cow elk in November, by a handshake that ends with the sale.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "Staff", "value": "The manager has been here for fourteen years and would stay. The hand has not been asked.", "source": "Owner's statement", "date": "2026-06"},
     {"label": "Septic", "value": "Three systems, all permitted. The one at the lower staff house is due for replacement.", "source": "County permit", "date": "2026-08"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-09"},
     {"label": "Last sold", "value": "1974. Montana does not publish prices.", "source": "Title file", "date": "2026-06"},
-    {"label": "Why it is for sale", "value": "The owners have three children, and none wants to run cattle.", "source": "Owner's statement", "date": "2026-07"}
+    {"label": "Why it is for sale", "value": "The owners have three children, and none wants to run cattle.", "source": "Owner's statement", "date": "2026-07"},
+    {"label": "On the market", "value": "Since June 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 41300, "source": "County bill", "date": "2026-09"},
+      {"label": "Manager and one hand", "amount": 148000, "source": "Owner's statement", "date": "2026-06"},
+      {"label": "Insurance", "amount": 62000, "source": "Insurance letter", "date": "2026-02"},
+      {"label": "Propane and power", "amount": 19400, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Grazing fees", "amount": 4300, "source": "Lease file", "date": "2026-03"}
+    ],
+    "due": ["New posts for about five miles of fence.", "A cleared strip above the house by 2027, for the insurer.", "A new septic system at the lower staff house. None of the three has been priced."]
+  },
   "seasons": {
     "winter": {"text": "The cattle are fed hay every morning, Christmas Day included. It takes two people about three hours.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "Calving starts in March and nobody sleeps much. The creek is highest at the end of May.", "source": "House diary", "date": "2026-06"},

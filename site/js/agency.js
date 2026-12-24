@@ -20,6 +20,26 @@ const WORDS = {
 };
 
 export const money = ({ amount, currency }) => new Intl.NumberFormat(currency === "GBP" ? "en-GB" : "en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
+/** What a house costs to keep for a year: the lines on file, their sum, and what is left out of it. */
+export function yearly(house) {
+  const { lines, comesIn, notCounted, due } = house.keeping;
+  const sum = amount => money({ amount, currency: house.price.currency });
+  return {
+    total: sum(lines.reduce((all, line) => all + line.amount, 0)),
+    lines: lines.map(line => ({ ...line, amount: sum(line.amount) })),
+    comesIn: comesIn && { ...comesIn, amount: sum(comesIn.amount) }, notCounted, due,
+  };
+}
+/** The same, as two lines of the record. The date is the oldest among the bills. */
+function costs(house) {
+  const { total, lines, comesIn, notCounted, due } = yearly(house);
+  const date = house.keeping.lines.map(line => line.date).sort()[0];
+  const low = text => text[0].toLowerCase() + text.slice(1);
+  return [
+    { label: "Yearly cost", value: `${total} on file. ${lines.map((line, i) => `${i ? low(line.label) : line.label} ${line.amount}`).join("; ")}.${comesIn ? ` Coming in: ${comesIn.label}, ${comesIn.amount}.` : ""}${notCounted ? ` Not counted: ${low(notCounted)}` : ""}`, source: "Added up from the bills on file", date },
+    { label: "Repairs due", value: due.join(" "), source: "Agency file", date: "2026-11" },
+  ];
+}
 export const inPounds = ({ amount, currency }) => currency === "GBP" ? amount : amount / DOLLARS_PER_POUND;
 
 /** Today's date in London as YYYY-MM-DD, whatever the visitor's own clock says. */
@@ -86,6 +106,7 @@ export class Agency {
       ...(house.acres && { acres: house.acres }), inOneLine: house.line,
       ...(house.office === "west" && { winterRoad: house.facts.find(fact => fact.key === "winter").value }),
       levelAccess: house.facts.find(fact => fact.key === "access")?.value ?? SILENT,
+      yearlyCost: `${yearly(house).total} on file${house.keeping.notCounted ? ", without insurance" : ""}`,
       drawback: house.worth[0].text,
     };
   }
@@ -127,7 +148,7 @@ export class Agency {
       tenure: house.tenure,
       description: house.intro,
       history: house.history,
-      facts: [...house.facts, ...(house.papers ?? [])].map(({ label, value, source, date }) => ({ label, value, source, date })),
+      facts: [...house.facts, ...(house.papers ?? []), ...costs(house)].map(({ label, value, source, date }) => ({ label, value, source, date })),
       worthKnowing: house.worth.map(({ text, source, date }) => ({ text, source, date })),
       rooms: roomsOf(house).filter(room => !["stair", "void"].includes(room.kind)).map(room => ({ id: room.id, name: room.name, floor: room.level, size: roomSize(room, imperial), note: room.note })),
       neighbourhood: house.neighbourhood,
@@ -148,6 +169,16 @@ export class Agency {
     const plain = (value, key) => typeof value === "number" ? value.toLocaleString("en-GB") : value ?? (key === "acres" ? "Under an acre" : SILENT);
     const rows = [["Price", "price"], ["Place", "place"], ["Built", "period"], ["Type", "type"], ["Bedrooms", "bedrooms"], ["Bathrooms", "bathrooms"], ["Floor area", "floorArea"], ["Acres", "acres"]]
       .map(([label, key]) => ({ label, first: plain(x[key], key), second: plain(y[key], key), same: x[key] === y[key] }));
+    // The papers a buyer sets side by side. The two countries keep different ones, so a pair may lack a line.
+    const line = (house, test) => this.record(house.id).facts.find(fact => test.test(fact.label))?.value.replace(/\.$/, "") ?? SILENT;
+    rows.push(...[
+      ["Tenure", house => house.tenure], ["To keep for a year", house => this.entry(house).yearlyCost], ["Repairs due", house => house.keeping.due.join(" ").replace(/\.$/, "")],
+      ["Heating", house => line(house, /^heating/i)], ["Tax", house => line(house, /^(council|property) tax/i)], ["Level access", house => line(house, /^level access/i)],
+      a.office === "london" && b.office === "london" && ["Listing", house => line(house, /^listing/i)], a.office === "london" && b.office === "london" && ["Energy rating", house => line(house, /^energy/i)],
+      a.office === "west" && b.office === "west" && ["Winter road", house => line(house, /^winter road/i)], a.office === "west" && b.office === "west" && ["Water rights", house => line(house, /^water rights/i)],
+      a.office === "west" && b.office === "west" && ["Mineral rights", house => line(house, /^mineral/i)],
+      ["Drainage", house => line(house, /^(drainage|septic)/i)], ["Last sold", house => line(house, /^last sold/i)], ["Why it is for sale", house => line(house, /^why it is/i)],
+    ].filter(Boolean).map(([label, get]) => ({ label, first: get(a), second: get(b), same: get(a) === get(b), paper: true })));
     const only = (one, other) => Object.keys(WORDS).filter(key => one.traits[key] && !other.traits[key]).map(key => WORDS[key]);
     return {
       ok: true, houses: [x, y], rows,
@@ -181,6 +212,7 @@ export class Agency {
     const stops = [];
     const snowy = houses.filter(house => overSnow(house, date));
     const late = [];
+    const dark = [];
     best.forEach((house, i) => {
       if (i) {
         // Roads bend, so a third is added to the straight line. City miles are slow miles.
@@ -197,6 +229,9 @@ export class Agency {
         clock += snow.minutes;
       }
       const stay = house.office === "west" ? 120 : 60;
+      if (clock > sunset(house.coords, date, ZONES[house.office])) {
+        dark.push({ house, at: clock });
+      }
       stops.push({ kind: "house", from: time(clock), to: time(clock + stay), id: house.id, name: house.name, label: DEMO_LABEL, place: house.place, bring: this.bring(house, date) });
       clock += stay;
       if (clock > sunset(house.coords, date, ZONES[house.office]) + 15) {
@@ -207,6 +242,16 @@ export class Agency {
         clock += snow.minutes;
       }
     });
+    if (dark.length) {
+      const { house, at } = dark.at(-1);
+      const down = sunset(house.coords, date, ZONES[house.office]);
+      // The latest start that reaches the last house in daylight, if anybody would get up for it.
+      const soonest = Math.floor((hour * 60 + minute - (at - down)) / 15) * 15;
+      const early = soonest >= 7 * 60 && `start by ${time(soonest)}`;
+      const leave = houses.length > 1 && `leave ${dark.map(item => item.house.name).join(" and ")} for another day`;
+      const advice = [leave, early].filter(Boolean).join(", or ") || "choose a longer day";
+      return refuse(`The sun sets at about ${time(down)} that day, and you would not reach ${house.name} until ${time(at)}. ${advice[0].toUpperCase()}${advice.slice(1)}.`, "houseIds");
+    }
     const warnings = [
       snowy.length > 1 && `${snowy.map(house => house.name).join(" and ")} both need a snowmobile on that day. See them on separate days.`,
       late.length && `The sun sets at about ${time(sunset(late[0].coords, date, ZONES[late[0].office]))}, so part of ${late[0].name} would be seen in the dark. Start earlier, or leave a house out.`,

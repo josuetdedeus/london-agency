@@ -8,9 +8,9 @@
   "built": 1996,
   "period": "Log lodge, 1996",
   "type": "Mountain lodge",
-  "price": {"amount": 32000000, "currency": "USD"},
+  "price": {"amount": 24500000, "currency": "USD"},
   "view": 0.4,
-  "line": "A great log lodge where the ploughed road ends and the forest goes white.",
+  "line": "A large log lodge where the ploughed road ends and the forest goes white.",
   "intro": "Snow arrives in October and the house was built for it. The roofs are steep, the logs are as thick as a man, and the fire in the great room takes a log you need two people to carry. The leather sofas are well worn. Upstairs an arched window looks at white forest and nothing else. Mostly you hear the fire.",
   "history": "Built between 1994 and 1996 from standing dead spruce, by a crew of nine who lived on the site. The east wing was added in 2007.",
   "facts": [
@@ -27,6 +27,7 @@
     {"key": "fence", "label": "Fencing", "value": "4 miles of pole fence, rebuilt in 2019", "source": "Agency visit", "date": "2026-11"},
     {"key": "wildlife", "label": "Seen here", "value": "Elk, moose, mule deer, mountain lion, black and grizzly bear", "source": "Owner's statement", "date": "2026-11"},
     {"key": "buildings", "label": "Buildings", "value": "Horse barn, garage barn, guest cabin, caretaker's house", "source": "Agency visit", "date": "2026-11"},
+    {"key": "cabin", "label": "Beds", "value": "Three bedrooms in the lodge, and two more in the guest cabin 60 yards away. It is a small number for a house this size.", "source": "Agency visit", "date": "2026-11"},
     {"key": "heating", "label": "Heating", "value": "Two propane boilers, a wood boiler, four fireplaces", "source": "Agency visit", "date": "2026-11"},
     {"key": "access", "label": "Level access", "value": "Level at the garden door and ground-floor bedroom. No lift.", "source": "Agency visit", "date": "2026-11"}
   ],
@@ -43,8 +44,18 @@
     {"label": "Septic", "value": "Two systems, 1995 and 2007", "source": "County permit", "date": "2026-09"},
     {"label": "Internet", "value": "Fibre to the gate, radio link to the house", "source": "Agency visit", "date": "2026-06"},
     {"label": "Last sold", "value": "2005. Montana does not publish prices.", "source": "Title file", "date": "2026-07"},
-    {"label": "Why it is for sale", "value": "The family no longer meets here at Christmas.", "source": "Owner's statement", "date": "2026-08"}
+    {"label": "Why it is for sale", "value": "The family no longer meets here at Christmas.", "source": "Owner's statement", "date": "2026-08"},
+    {"label": "On the market", "value": "Since February 2025. It was first offered at $29,000,000 and has been cut twice.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 88200, "source": "County bill", "date": "2026-06"},
+      {"label": "Caretaker", "amount": 86000, "source": "Owner's statement", "date": "2026-11"},
+      {"label": "Insurance", "amount": 71000, "source": "Renewal letter", "date": "2026-05"},
+      {"label": "Propane, power and firewood", "amount": 31500, "source": "Bills for 2025", "date": "2026-01"}
+    ],
+    "due": ["The porch rail, bent again by snow. It has not been priced."]
+  },
   "seasons": {
     "winter": {"text": "The great room uses about a cord of wood a week.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The south roof lets go of its snow all through March. Nobody walks on that side.", "source": "House diary", "date": "2026-04"},

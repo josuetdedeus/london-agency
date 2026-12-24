@@ -36,8 +36,19 @@
     {"label": "Broadband", "value": "Copper, about 30 megabits. A mast is planned and has no date.", "source": "Agency visit", "date": "2026-06"},
     {"label": "Rights and covenants", "value": "The church kept a right of way to the churchyard along the east hedge.", "source": "Title file", "date": "2026-07"},
     {"label": "Last sold", "value": "2009, for £2,350,000", "source": "Title file", "date": "2026-08"},
-    {"label": "Why it is for sale", "value": "The owners are moving nearer to a hospital.", "source": "Owner's statement", "date": "2026-09"}
+    {"label": "Why it is for sale", "value": "The owners are moving nearer to a hospital.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since August 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 4600, "source": "Council bill", "date": "2026-07"},
+      {"label": "Oil and electricity", "amount": 9700, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance, with flood cover", "amount": 5900, "source": "Renewal letter", "date": "2026-05"},
+      {"label": "Gardener, two days a week", "amount": 15600, "source": "Owner's statement", "date": "2026-08"},
+      {"label": "Treatment plant service", "amount": 380, "source": "Owner's papers", "date": "2026-03"}
+    ],
+    "due": ["None on record."]
+  },
   "seasons": {
     "winter": {"text": "The geese go inland at first light and come back at dusk. The north shutters are kept closed.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "Blossom comes about ten days later here than in the next village. The walled garden is warm enough to sit in by April.", "source": "House diary", "date": "2026-04"},

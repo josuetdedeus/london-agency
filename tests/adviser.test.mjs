@@ -30,9 +30,23 @@ test("a passing mention is only half an answer, and a figure of speech is none",
   assert.equal(state(secondReading(agency.record("sage-flat")), "conservation"), "touched");
 });
 
+test("a line that says nobody knows, or covers half of the question, is not ticked", () => {
+  const on = (id, line) => state(secondReading(agency.record(id)), line);
+  assert.equal(on("lame-horse", "minerals"), "touched", "Not known. A search has been ordered.");
+  assert.equal(on("snowline", "minerals"), "touched", "Nobody has searched further back than 1948.");
+  assert.equal(on("fallow-court", "energy"), "touched", "None on file.");
+  assert.equal(on("fallow-court", "broadband"), "touched", "Fibre to the yard is not a speed.");
+  assert.equal(on("marsh-rectory", "broadband"), "answered", "About 30 megabits is.");
+  assert.equal(on("hard-winter", "road"), "touched", "Nobody has counted the days it was closed.");
+  const ranch = secondReading(agency.record("hard-winter")).answered;
+  assert.match(ranch.find(line => line.id === "leases").says, /does not pass with the ranch/);
+  assert.match(ranch.find(line => line.id === "heating").says, /Propane and power \$19,400/);
+  assert.match(ranch.find(line => line.id === "why").says, /On the market since June 2026/);
+});
+
 test("western houses are asked western questions, and old answers are marked", () => {
-  assert.ok(secondReading(agency.record("snowline")).answered.some(line => line.id === "minerals"));
-  const report = secondReading({ name: "A", place: "B", price: "£1", label: "Demo", facts: [{ label: "Heating", value: "Gas", source: "Owner", date: "2024-01" }] }, new Date(2026, 11, 1));
+  assert.equal(state(secondReading(agency.record("hard-winter")), "minerals"), "answered");
+  const report = secondReading({ name: "A", place: "B", price: "£1", label: "Demo", facts: [{ label: "Drainage", value: "Mains", source: "Owner", date: "2024-01" }] }, new Date(2026, 11, 1));
   assert.equal(report.answered[0].old, true);
   assert.deepEqual(report.against, []);
 });

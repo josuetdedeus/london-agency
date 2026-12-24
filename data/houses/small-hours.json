@@ -43,9 +43,19 @@
     {"label": "Septic", "value": "One system, 2016", "source": "County permit", "date": "2026-08"},
     {"label": "Internet", "value": "Satellite, when the batteries allow", "source": "Agency visit", "date": "2026-09"},
     {"label": "Last sold", "value": "It has not been sold since it was built.", "source": "Title file", "date": "2026-06"},
-    {"label": "Why it is for sale", "value": "The composer has finished the piece.", "source": "Owner's statement", "date": "2026-07"}
+    {"label": "Why it is for sale", "value": "The composer has finished the piece.", "source": "Owner's statement", "date": "2026-07"},
+    {"label": "On the market", "value": "Since August 2025. It was first offered at $5,400,000 and cut once, in May.", "source": "Agency file", "date": "2026-11"}
   ],
   "overSnow": {"from": "12-01", "to": "04-30", "miles": 5},
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 9800, "source": "County bill", "date": "2026-09"},
+      {"label": "Snowmobile and fuel", "amount": 2400, "source": "Owner's papers", "date": "2026-04"},
+      {"label": "Propane and firewood", "amount": 1900, "source": "Bills for 2025", "date": "2026-01"}
+    ],
+    "notCounted": "Insurance. The owner's policy does not pass with the house, and nobody has quoted for a new one.",
+    "due": ["The batteries date from 2017. New ones have not been priced."]
+  },
   "seasons": {
     "winter": {"text": "You bring in everything by snowmobile. The batteries last two cloudy days if you read by candles.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The road opens in April, more or less. The cranes come back to the meadow and argue at five in the morning.", "source": "House diary", "date": "2026-04"},

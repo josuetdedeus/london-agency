@@ -98,3 +98,5 @@ td, th { padding-top: 1.5mm !important; padding-bottom: 1.5mm !important; line-h
 .worth-knowing { padding-top: 12mm !important; }
 .house .inside { break-before: page; }
 .chapter#worth h2, .hard h2 { margin-top: 0 !important; }
+.keeping { break-inside: avoid; margin: 6mm 0 !important; gap: 8mm !important; grid-template-columns: 2fr 3fr !important; }
+.keeping-sum { font-size: 26pt !important; }

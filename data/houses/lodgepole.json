@@ -44,9 +44,20 @@
     {"label": "Septic", "value": "Two systems, one replaced in 2016", "source": "County permit", "date": "2026-06"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-07"},
     {"label": "Last sold", "value": "1998. Montana does not publish prices.", "source": "Title file", "date": "2026-08"},
-    {"label": "Why it is for sale", "value": "The caretaker is retiring, and the owners say they would rather sell than replace him.", "source": "Owner's statement", "date": "2026-09"}
+    {"label": "Why it is for sale", "value": "The caretaker is retiring, and the owners say they would rather sell than replace him.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since July 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
   "overSnow": {"from": "12-15", "to": "04-15", "miles": 4},
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 52600, "source": "County bill", "date": "2026-07"},
+      {"label": "Caretaker", "amount": 78000, "source": "Owner's statement", "date": "2026-07"},
+      {"label": "Insurance", "amount": 46000, "source": "Renewal letter", "date": "2026-05"},
+      {"label": "Propane, firewood and generator", "amount": 17300, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Snowmobiles", "amount": 9200, "source": "Owner's papers", "date": "2026-04"}
+    ],
+    "due": ["None on record. A new caretaker has to be found."]
+  },
   "seasons": {
     "winter": {"text": "You leave the car at the end of the ploughed road and come in by snowmobile. The lake carries weight by January.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The road opens around the middle of April and is mud until May. The ice goes off the lake in a single night, with a noise like furniture.", "source": "House diary", "date": "2026-06"},

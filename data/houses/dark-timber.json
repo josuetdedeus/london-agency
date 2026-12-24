@@ -44,8 +44,18 @@
     {"label": "Septic", "value": "One system, 2021. It is permitted for five bedrooms and the house has four.", "source": "County permit", "date": "2026-08"},
     {"label": "Internet", "value": "Fibre along the shared road", "source": "Agency visit", "date": "2026-09"},
     {"label": "Last sold", "value": "The land, in 2018. Montana does not publish prices.", "source": "Title file", "date": "2026-06"},
-    {"label": "Why it is for sale", "value": "The owners are building something smaller.", "source": "Owner's statement", "date": "2026-07"}
+    {"label": "Why it is for sale", "value": "The owners are building something smaller.", "source": "Owner's statement", "date": "2026-07"},
+    {"label": "On the market", "value": "Since July 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 96800, "source": "County bill", "date": "2026-09"},
+      {"label": "Insurance", "amount": 64000, "source": "Renewal letter", "date": "2026-06"},
+      {"label": "Road association", "amount": 18400, "source": "Owner's papers", "date": "2026-07"},
+      {"label": "Power and firewood", "amount": 14200, "source": "Bills for 2025", "date": "2026-01"}
+    ],
+    "due": ["Clearing the last 40 feet of trees that the fire district asked for. It has not been priced."]
+  },
   "seasons": {
     "winter": {"text": "The sun leaves the main room at half past two. The lamps are lit by three.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "Snow comes off the roof in one piece, usually at breakfast. The meadow shows green by the second week of May.", "source": "House diary", "date": "2026-06"},

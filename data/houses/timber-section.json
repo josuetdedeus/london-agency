@@ -43,8 +43,19 @@
     {"label": "Septic", "value": "One system, 2018", "source": "County permit", "date": "2026-07"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-08"},
     {"label": "Last sold", "value": "The land, in 2016. Montana does not publish prices.", "source": "Title file", "date": "2026-09"},
-    {"label": "Why it is for sale", "value": "The owners have moved to the coast for work.", "source": "Owner's statement", "date": "2026-06"}
+    {"label": "Why it is for sale", "value": "The owners have moved to the coast for work.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "On the market", "value": "Since May 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 19400, "source": "County bill", "date": "2026-08"},
+      {"label": "Insurance", "amount": 21800, "source": "Insurance letter", "date": "2026-06"},
+      {"label": "Power and firewood", "amount": 3600, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Ploughing, 22 visits at $95", "amount": 2090, "source": "Owner's papers", "date": "2026-04"},
+      {"label": "Sprinkler test", "amount": 650, "source": "Owner's papers", "date": "2026-06"}
+    ],
+    "due": ["None on record."]
+  },
   "seasons": {
     "winter": {"text": "The neighbour ploughs the road when it is needed, which was nineteen times last winter. The owl sits on the garage.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The stream runs from March. The solar panels need sweeping until about the middle of April.", "source": "House diary", "date": "2026-04"},

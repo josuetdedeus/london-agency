@@ -73,3 +73,11 @@ Made without the owner, who was asleep. Each can be undone.
 **Three houses are no longer called quiet.** Their own drawbacks said otherwise.
 
 **Every message to a visitor's AI passes one check on its way out.** The first version watched the text box, and a form drawn by the assistant went round it.
+
+**Silence beats a near answer.** The reader without a key needs a line that holds the subject of the question. It will sometimes say that a record is silent when a clever reader would have found something. That is the better mistake.
+
+**The yearly cost is only what is on file.** Two houses have no price for insurance, and the page says so under the total. A tidy estimate would look better and be worth less.
+
+**Each house says when it came to market and whether its price was cut.** Agencies seldom print it. Buyers always ask.
+
+**The first drawback is on the list of houses,** under each picture. A visitor should not have to open a page to find it.

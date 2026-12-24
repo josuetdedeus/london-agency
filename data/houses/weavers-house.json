@@ -35,8 +35,18 @@
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-06"},
     {"label": "Rights and covenants", "value": "The restoration trust that sold the house can object to changes in the panelled rooms.", "source": "Title file", "date": "2026-07"},
     {"label": "Last sold", "value": "1987. The price is not on the public register.", "source": "Title file", "date": "2026-08"},
-    {"label": "Why it is for sale", "value": "The owner is 81 and can no longer manage the stairs.", "source": "Owner's statement", "date": "2026-09"}
+    {"label": "Why it is for sale", "value": "The owner is 81 and can no longer manage the stairs.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since June 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 3900, "source": "Council bill", "date": "2026-07"},
+      {"label": "Gas and electricity", "amount": 7400, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 5200, "source": "Renewal letter", "date": "2026-03"},
+      {"label": "Sweep and boiler service", "amount": 680, "source": "Owner's papers", "date": "2026-02"}
+    ],
+    "due": ["The lime repair to the basement wall has not been priced."]
+  },
   "seasons": {
     "winter": {"text": "Five fires can be lit, and most evenings two are. The loft is cold and very bright.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The fig in the yard comes into leaf in April. The loft windows are washed from the inside.", "source": "House diary", "date": "2026-04"},

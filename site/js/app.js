@@ -180,6 +180,11 @@ function setUpSift(form) {
   form.addEventListener("submit", event => event.preventDefault());
 }
 
+// A plan too wide for a phone fades at its edge, until it has been slid.
+document.addEventListener("scroll", event => {
+  if (event.target.classList?.contains("plan-figure")) event.target.classList.add("slid");
+}, { capture: true, passive: true });
+
 const table = (head, rows, caption) => el("table", { class: "facts versus" }, el("caption", { class: "sr" }, caption), el("thead", {}, el("tr", {}, head.map(text => el("th", { scope: "col" }, text || el("span", { class: "sr" }, "Fact"))))), el("tbody", {}, rows.map(([label, ...cells]) => el("tr", {}, el("th", { scope: "row" }, label), cells.map(text => el("td", {}, text))))));
 
 async function setUpCompare(form) {
@@ -206,11 +211,12 @@ async function setUpCompare(form) {
       const svg = parse(planSvg(house, level, { imperial: house.office === "west", frame: [cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2] })).body.firstChild;
       return el("figure", { class: "plan-figure" }, svg, el("figcaption", {}, `${house.name}, ${level.name.toLowerCase()}`));
     };
-    const list = items => el("ul", {}, (items.length ? items : ["nothing the other lacks"]).map(text => el("li", {}, text[0].toUpperCase() + text.slice(1))));
+    const list = items => el("ul", {}, items.map(text => el("li", {}, text[0].toUpperCase() + text.slice(1))));
+    const only = [result.onlyFirst, result.onlySecond];
     out.replaceChildren(
       el("div", { class: "versus-photos" }, pair.map(house => el("figure", {}, picture(house.photos[0], 1.5, "50vw", [480, 800, 1200]), el("figcaption", {}, link(house), `, ${house.place}`)))),
       table(["", ...result.houses.map(house => house.name)], result.rows.map(row => [row.label, row.first, row.second]), "The two houses, fact by fact"),
-      el("div", { class: "versus-pair" }, pair.map((house, i) => el("section", {}, el("h2", {}, `Only at ${house.name}`), list(i ? result.onlySecond : result.onlyFirst)))),
+      only.some(items => items.length) ? el("div", { class: "versus-pair" }, pair.map((house, i) => only[i].length ? el("section", {}, el("h2", {}, `Only at ${house.name}`), list(only[i])) : null)) : "",
       el("div", { class: "versus-pair hard" }, pair.map((house, i) => el("section", {}, el("h2", {}, `Against ${house.name}`), el("ul", {}, (i ? result.secondDrawbacks : result.firstDrawbacks).map(text => el("li", {}, text)))))),
       el("h2", {}, "At the same scale"),
       el("div", { class: "versus-plans" }, pair.map((house, i) => plan(house, boxes[i]))),
@@ -279,8 +285,8 @@ function setUpBrief(form) {
     const shut = all.filter(item => item.out);
     const by = id => state.agency.find(id);
     fits.replaceChildren(...[
-      el("p", { class: "count" }, open.length ? `${open.length === 1 ? "One house passes" : `${open.length} houses pass`} everything you asked for.` : "No house passes all of it. Each is listed below with the reason."),
-      open.length && el("ol", { class: "fits" }, open.slice(0, 6).map(item => el("li", {}, picture(by(item.id).photos[0], 1.5, "220px", [220, 440, 660]), el("div", {}, el("h3", {}, link(by(item.id))), el("p", {}, `${by(item.id).place}. ${money(by(item.id).price)}.`), item.met.length ? el("p", {}, `Has: ${listed(item.met.map(want => WANTS[want].toLowerCase()))}.`) : null, item.missed.length ? el("p", {}, `Lacks: ${listed(item.missed.map(want => WANTS[want].toLowerCase()))}.`) : null, el("p", { class: "against" }, by(item.id).worth[0].text))))),
+      el("p", { class: "count" }, open.length ? `${open.length === 1 ? "One house is" : `${open.length} houses are`} within your limits. Those with most of what you like come first.` : "No house is within all of your limits. Each is listed below with the reason."),
+      open.length && el("ol", { class: "fits" }, open.slice(0, 6).map(item => el("li", {}, picture(by(item.id).photos[0], 1.5, "220px", [220, 440, 660]), el("div", {}, el("h3", {}, link(by(item.id))), el("p", {}, `${by(item.id).place}. ${money(by(item.id).price)}.`), item.met.length || now.wants.includes("stepFree") ? el("p", {}, `Has: ${listed([...(now.wants.includes("stepFree") ? ["stepFree"] : []), ...item.met].map(want => WANTS[want].toLowerCase()))}.`) : null, item.missed.length ? el("p", {}, `Lacks: ${listed(item.missed.map(want => WANTS[want].toLowerCase()))}.`) : null, el("p", { class: "against" }, by(item.id).worth[0].text))))),
       el("details", { open: !open.length }, el("summary", {}, `${shut.length} ruled out, and why`), el("ul", { class: "shut" }, shut.map(item => el("li", {}, link(by(item.id)), `: ${listed(item.against)}.`)))),
       open.length && el("p", {}, el("button", { type: "button", class: "act", "data-ask": "Match my private brief" }, "Ask the office to match it")),
     ].filter(Boolean));
@@ -564,7 +570,11 @@ function setUpPage() {
   setUpOptions();
   $$("[data-second]", main()).forEach(setUpSecond);
   $$("[data-knock]", main()).forEach(setUpKnock);
-  $$("img", main()).forEach(image => image.addEventListener("error", () => image.classList.add("lost"), { once: true }));
+  $$("img", main()).forEach(image => {
+    // The first picture can fail before this script runs.
+    if (image.complete && image.currentSrc && !image.naturalWidth) image.classList.add("lost");
+    else image.addEventListener("error", () => image.classList.add("lost"), { once: true });
+  });
   const needs = $("[data-rooms], [data-viewing], [data-sift], [data-compare], [data-brief], [data-sides], [data-today], [data-day], [data-kept], [data-ledger]", main());
   ready = needs ? state.load().then(() => {
     const run = (selector, set) => { const node = $(selector, main()); if (node) return set(node); };

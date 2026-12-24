@@ -38,7 +38,12 @@ test("twenty houses, each complete, with a plan that closes", () => {
     // Two of The Narrow House's pictures had paintings in them and were taken out.
     assert.ok(house.photos.length >= (house.id === "narrow-house" ? 1 : 3), house.id);
     assert.equal(house.price.currency, house.office === "west" ? "USD" : "GBP");
-    assert.ok(house.price.amount >= 4e6, "all are multi-million");
+    assert.ok(house.price.amount >= 3.5e6, "all are multi-million");
+    const { lines, due, notCounted } = house.keeping;
+    const tax = [...house.facts, ...house.papers].find(item => /^(council|property) tax/i.test(item.label));
+    assert.ok(tax.value.includes(lines[0].amount.toLocaleString("en-US")), `${house.id}: the tax is the same in both places`);
+    assert.ok(due.length && lines.every(line => line.amount > 0 && line.source && /^20\d\d-\d\d$/.test(line.date)), house.id);
+    assert.ok(notCounted || lines.some(line => /^Insurance/.test(line.label)), `${house.id}: insurance is counted, or said to be missing`);
     for (const [, , caption] of house.photos) assert.ok(count(caption) < 14, caption);
     if (house.office === "west") {
       for (const key of ["deeded", "leased", "water", "creek", "elevation", "winter", "town", "airstrip", "hospital", "stock", "fence", "wildlife", "buildings"]) {

@@ -150,3 +150,20 @@ The first challenge judge gave 6.1. This one had not seen that report, and asked
 8. **Sharing was a demonstration to itself.** There is now a second site on its own address, Second Reading, that works for the buyer. It reads any house through the bridge, lists what the record leaves out, puts questions to Droveway's assistant after a yes, and is refused the private brief on screen. The community kit now answers without a key, and the site it makes is one of the two agencies that Second Reading asks.
 
 The judge also asked for the second setting of type and colour to go. It stays for now. It is one small link in the menu, and `settings.json` turns it off.
+
+## Round 8: a second buyer with old money, 24 December 2026
+
+| Trust | Taste | Usefulness | Houses as houses | The West | Overall |
+| --- | --- | --- | --- | --- | --- |
+| 7.1 | 7.8 | 5.6 | 7.3 | 6.4 | **6.7** |
+
+The first buyer gave 5. This one tested the records as a man who has bought land before, and used the assistant without a key.
+
+1. **It answered the question next door.** Asked about public access at a ranch, it read out the winter road. A line now has to hold the subject of the question. If none does, the answer is "The record does not say". If the subject is there and the figure is not, it says that first.
+2. **Second Reading ticked questions nobody had answered.** "Not known" is no longer an answer, and a question in two parts is half answered by one of them.
+3. **The brief asked for reasons and did nothing with them.** The form now says that they are for your own notes. Level access has moved to the list of things that rule a house out, because it always did.
+4. **The comparison said "Nothing the other lacks".** That line has gone. It now sets the lawyer's papers side by side: tenure, tax, heating, repairs due, last sale and why it is for sale.
+5. **The day planner sent people to a ranch after dark.** It refuses, names the house to leave out, and gives a start that would work if there is one.
+6. **Figures a buyer would not believe.** Three asking prices came down. A log lodge with three bedrooms says so. Hard Winter Ranch gained its hay, herd, hunting, public access and what the manager means to do.
+
+He asked for one thing: what each house costs to keep for a year, in one figure. Every house now has it, with each bill, its source, the repairs due, and what is left out. The assistant can add it up, compare it and rank by it.

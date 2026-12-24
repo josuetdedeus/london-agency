@@ -128,8 +128,8 @@ test("no tool can return the private brief, whatever it is asked for", async () 
 test("without a key: answers come from the record, with sources and drawbacks", async () => {
   assert.match(await ask("Has The Tide House ever flooded?"), /20 centimetres of water in 2018.*\(Owner's statement, 2026-08\)/s);
   assert.match(await ask("Which ranches are open to cars all winter?"), /^Four of the ten western houses/);
-  assert.match(await ask("A house for someone who cannot climb stairs, up to £9 million"), /One house fits[^]*Fallow Court[^]*Level from the yard/);
-  assert.match(await ask("Which house suits a sculptor?"), /could not match that/);
+  assert.match(await ask("A house for someone who cannot climb stairs, up to £9 million"), /2 houses fit[^]*Fallow Court[^]*Level from the yard/);
+  assert.match(await ask("Which house suits a sculptor?"), /can't judge whom a house would suit/);
   assert.doesNotMatch(await ask("Something under £8m with a garden in London"), /Norfolk|Suffolk/);
   assert.match(await ask("Who runs it when I am away?", { current: "hard-winter" }), /manager and one hand/);
   assert.match(await ask("What did Hard Winter Ranch sell for in 1987?"), /The record does not say|From the record/);
@@ -218,13 +218,34 @@ test("without a key: a viewing survives a change of mind, and a day is never a n
   assert.match(await talk(["Book a viewing of Snowline", "never mind"]), /Dropped/);
 });
 
+test("without a key: a question the record cannot answer is not answered with its neighbour", async () => {
+  const silent = [
+    ["snowline", "Is there public stream access?"], ["snowline", "Is it in the brucellosis surveillance area?"], ["dark-timber", "Can I hunt elk here?"],
+    ["weavers-house", "Which way does the garden face?"], ["dark-timber", "Can I land a helicopter?"], ["lodgepole", "Where is the nearest vet?"], ["weavers-house", "When was the roof last repaired?"],
+  ];
+  for (const [current, question] of silent) assert.match(await ask(question, { current }), /^The record does not say/, question);
+  assert.match(await ask("How fast is the broadband?", { current: "fallow-court" }), /^The record gives no speed[^]*Fibre to the yard/);
+  assert.match(await ask("What would it cost to replace the roof?", { current: "fallow-court" }), /^The record gives no figure/);
+  assert.match(await ask("Is the price right for Burford?", { current: "fallow-court" }), /can't value a house/);
+  assert.match(await ask("Which ranch would suit a man of 62 from London who has never owned cattle?"), /^I can't judge whom a house would suit[^]*Four of the ten western houses/);
+  assert.match(await ask("Is there public access?", { current: "hard-winter" }), /high-water mark/);
+});
+
+test("without a key: the yearly cost of a house is added up, compared and ranked", async () => {
+  assert.match(await ask("What does it cost to run for a year?", { current: "fallow-court" }), /£56,320 on file[^]*Repairs due/);
+  assert.match(await ask("Which has lower running costs, Snowline or Dark Timber?"), /Snowline\*\*: \$276,700 on file[^]*\$193,400/);
+  assert.match(await ask("Which house is cheapest to run?"), /^By the yearly bills on file, lowest first/);
+  assert.match(await ask("How long has it been on the market?", { current: "sallow-hall" }), /cut twice/);
+});
+
 test("without a key: a planned day can be changed, and a question can move to another house", async () => {
   const plan = "Plan a day at Marsh Rectory and Pightle Farm on 14 January";
   assert.match(await talk([plan, "can we start at 8am"]), /\*\*08:00/);
-  assert.match(await talk([plan, "add fallow court"]), /Fallow Court[^]*Pightle Farm|Pightle Farm[^]*Fallow Court/);
+  assert.match(await talk([plan, "add fallow court"]), /would not reach Fallow Court until 17:10/);
+  assert.match(await talk(["Plan a day at Marsh Rectory and Pightle Farm on 14 March", "add fallow court"]), /Fallow Court[^]*Pightle Farm|Pightle Farm[^]*Fallow Court/);
   assert.doesNotMatch(await talk([plan, "drop marsh rectory"]), /Marsh Rectory/);
   assert.match(await talk([plan, "make it the 15 January instead"]), /^Friday, 15 January 2027/);
-  assert.match(await talk(["How much is Dark Timber?", "and Snowline?"]), /Snowline[^]*\$32,000,000/);
+  assert.match(await talk(["How much is Dark Timber?", "and Snowline?"]), /Snowline[^]*\$24,500,000/);
   assert.match(await talk(["Compare Fallow Court and Sallow Hall", "is the second one quiet"]), /Sallow Hall/);
 });
 

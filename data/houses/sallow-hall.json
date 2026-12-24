@@ -8,7 +8,7 @@
   "built": 1698,
   "period": "William and Mary, 1698",
   "type": "Country house",
-  "price": {"amount": 11800000, "currency": "GBP"},
+  "price": {"amount": 7900000, "currency": "GBP"},
   "view": 0.42,
   "line": "A red-brick hall that is at its best in the third week of October.",
   "intro": "For fifty weeks this is a plain red-brick house. For the other two the Boston ivy on the west front turns, and people stop their cars. Tea is at four, at the tall window that gets the last sun. The library is the colour of old bindings. Upstairs a carved landing runs under beams, with a chandelier that takes real candles.",
@@ -35,8 +35,21 @@
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-08"},
     {"label": "Rights and covenants", "value": "The water company may enter the park to reach its main.", "source": "Title file", "date": "2026-09"},
     {"label": "Last sold", "value": "2008, for £5,200,000", "source": "Title file", "date": "2026-06"},
-    {"label": "Why it is for sale", "value": "The owners are 74 and 77 and would like to live on one floor.", "source": "Owner's statement", "date": "2026-07"}
+    {"label": "Why it is for sale", "value": "The owners are 74 and 77 and would like to live on one floor.", "source": "Owner's statement", "date": "2026-07"},
+    {"label": "On the market", "value": "Since October 2025. It was first offered at £8,750,000 and has been cut twice.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 5100, "source": "Council bill", "date": "2026-09"},
+      {"label": "Heating oil", "amount": 14800, "source": "Owner's papers", "date": "2026-04"},
+      {"label": "Electricity", "amount": 6900, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 13200, "source": "Renewal letter", "date": "2026-06"},
+      {"label": "Gardener and housekeeper", "amount": 71000, "source": "Owner's statement", "date": "2026-10"},
+      {"label": "Treatment plant service", "amount": 540, "source": "Owner's papers", "date": "2026-03"}
+    ],
+    "comesIn": {"label": "rent from one cottage", "amount": 10800, "source": "Owner's papers", "date": "2026-04"},
+    "due": ["Freeing the gutters from the ivy has not been priced."]
+  },
   "seasons": {
     "winter": {"text": "The top floor is shut and tea moves to the library. The chandelier is lit for Christmas Eve and no other night.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The ospreys are back at Rutland Water by April. The gardener opens the walled garden at the same time.", "source": "House diary", "date": "2026-04"},

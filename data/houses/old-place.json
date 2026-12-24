@@ -43,8 +43,20 @@
     {"label": "Septic", "value": "One system, 1996. No permit has been found.", "source": "County permit", "date": "2026-06"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-07"},
     {"label": "Last sold", "value": "1979. Montana does not publish prices.", "source": "Title file", "date": "2026-08"},
-    {"label": "Why it is for sale", "value": "The owner is 79 and wants to see it settled.", "source": "Owner's statement", "date": "2026-09"}
+    {"label": "Why it is for sale", "value": "The owner is 79 and wants to see it settled.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since September 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 11900, "source": "County bill", "date": "2026-07"},
+      {"label": "Insurance", "amount": 14600, "source": "Renewal letter", "date": "2026-04"},
+      {"label": "Power, propane and firewood", "amount": 6800, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Rent on the state lease", "amount": 5600, "source": "Lease file", "date": "2026-03"},
+      {"label": "Fence repairs", "amount": 4000, "source": "Ranch log", "date": "2026-06"}
+    ],
+    "comesIn": {"label": "grazing rent from a neighbour", "amount": 28000, "source": "Lease file", "date": "2026-06"},
+    "due": ["New logs at the foot of the north wall, at $48,000.", "The septic system may need a permit. Nobody has priced that."]
+  },
   "seasons": {
     "winter": {"text": "After a storm the road is ploughed second, so nobody comes for a day. The hanging stove is fed every four hours.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The neighbour's cattle arrive in May. The wind drops for about a week and everyone remarks on it.", "source": "House diary", "date": "2026-06"},

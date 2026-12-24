@@ -38,7 +38,7 @@ test("a record carries sources, dates and drawbacks, and says what to do when si
 });
 
 test("a day of viewings is ordered, timed and kept to one office", () => {
-  const plan = agency.planDay(["old-place", "hard-winter", "timber-section"], "2027-02-10", "08:00");
+  const plan = agency.planDay(["old-place", "hard-winter", "timber-section"], "2027-03-10", "08:00");
   assert.equal(plan.ok, true);
   assert.equal(plan.stops.filter(stop => stop.kind === "house").length, 3);
   assert.match(plan.stops[0].bring, /road/i);
@@ -139,7 +139,7 @@ test("a question with one right line gets that line, and nothing near it", () =>
     const turn = [{ tool_calls: [{ function: { name: "website_read_house", arguments: "{}" } }] }];
     return new ReadingClerk({ houses, today: () => "2027-01-05", current: () => id }).answer(question, { content: JSON.stringify(result) }, turn);
   };
-  assert.match(ask("fallow-court", "How much does it cost to heat?"), /heats six rooms/);
+  assert.match(ask("fallow-court", "How much does it cost to heat?"), /wood pellets and electricity £16,300/);
   assert.doesNotMatch(ask("fallow-court", "How much does it cost to heat?"), /guide price/);
   assert.match(ask("hard-winter", "Do the mineral rights convey?"), /Mineral rights: Half/);
   assert.match(ask("sallow-hall", "What did it sell for last time?"), /Last sold: 2008/);
@@ -150,17 +150,22 @@ test("a question with one right line gets that line, and nothing near it", () =>
 
 test("every house has the page a solicitor asks for, with a source and a date on each line", () => {
   for (const house of houses) {
-    assert.equal(house.papers.length, 7, house.name);
+    assert.equal(house.papers.length, house.id === "hard-winter" ? 14 : 8, house.name);
     house.papers.forEach(item => assert.ok(item.value && item.source && /^2026-\d\d$/.test(item.date), `${house.name}: ${item.label}`));
   }
 });
 
 test("a day of viewings knows the light and the roads", () => {
   const at = new Agency(houses, () => new Date("2027-01-05T10:00:00Z"));
-  const winter = at.planDay(["lodgepole", "small-hours"], "2027-01-14");
+  const winter = at.planDay(["lodgepole", "small-hours"], "2027-03-10", "08:00");
   assert.match(winter.warning, /both need a snowmobile/);
   assert.equal(winter.stops.filter(stop => stop.kind === "snow").length, 4);
-  assert.match(at.planDay(["sallow-hall", "marsh-rectory", "pightle-farm"], "2027-01-14", "11:00").warning, /The sun sets at about 1[56]:/);
+  const dark = at.planDay(["sallow-hall", "marsh-rectory", "pightle-farm"], "2027-01-14", "11:00");
+  assert.equal(dark.ok, false);
+  assert.match(dark.reason, /The sun sets at about 1[56]:\d\d that day, and you would not reach .* until 1[678]:\d\d\. Leave .* for another day, or start by \d\d:\d\d\.$/);
+  const by = dark.reason.match(/start by (\d\d:\d\d)/)[1];
+  assert.equal(at.planDay(["sallow-hall", "marsh-rectory", "pightle-farm"], "2027-01-14", by).ok, true, "the start it offers must work");
+  assert.doesNotMatch(at.planDay(["hard-winter", "lodgepole", "cottonwood"], "2027-01-14").reason, /start by/);
   assert.equal(at.planDay(["marsh-rectory"], "2027-01-14").warning, null);
   const asked = { slot: "morning", name: "Ada Bell", email: "ada@example.com" };
   assert.match(at.checkViewing({ ...asked, houseId: "lodgepole", date: "2027-01-14" }).viewing.travel, /closed to cars/);

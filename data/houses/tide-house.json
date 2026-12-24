@@ -35,8 +35,18 @@
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-07"},
     {"label": "Rights and covenants", "value": "The Environment Agency may enter to inspect the wall. The parking lease runs with the house.", "source": "Title file", "date": "2026-08"},
     {"label": "Last sold", "value": "2013, for £1,950,000", "source": "Title file", "date": "2026-09"},
-    {"label": "Why it is for sale", "value": "The owner has bought a boat and means to live on it.", "source": "Owner's statement", "date": "2026-06"}
+    {"label": "Why it is for sale", "value": "The owner has bought a boat and means to live on it.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "On the market", "value": "Since May 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 3900, "source": "Council bill", "date": "2026-08"},
+      {"label": "Gas and electricity", "amount": 4600, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance, with flood cover", "amount": 7900, "source": "Renewal letter", "date": "2026-06"},
+      {"label": "Sump and alarm service", "amount": 420, "source": "Owner's papers", "date": "2026-03"}
+    ],
+    "due": ["Repointing the river wall within five years, at £60,000 to £80,000.", "Taking down the ivy has not been priced."]
+  },
   "seasons": {
     "winter": {"text": "This winter's highest tide came after the new year. The water stopped a few feet below the terrace.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The swans build on an old barge upstream. The steps to the foreshore are scrubbed in April.", "source": "House diary", "date": "2026-04"},

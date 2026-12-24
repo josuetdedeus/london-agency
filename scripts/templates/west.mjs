@@ -1,6 +1,6 @@
 // Take two, The High Country: large quiet photographs, blunt type beside very small type,
 // and an elevation line along the foot of each house that is also its navigation.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isNight, isWest, keyFacts, knocking, mark, money, options, papers, PHOTO_NOTE, rooms, secondOpinion, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { against, askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isNight, isWest, keeping, keyFacts, knocking, mark, money, options, papers, PHOTO_NOTE, rooms, secondOpinion, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { figure, openGate, roadEnds } from "./figures.mjs";
 import { chapterOrder } from "./london.mjs";
 
@@ -66,7 +66,7 @@ export function home({ houses, pools }) {
   return `<section class="opener" aria-labelledby="opener-title">
   <figure class="opener-photo">${img(opener, { eager: true, sizes: "100vw" })}${poolCaption(opener, "First light.")}</figure>
   <h1 id="opener-title">Ten houses at <span>the end of the road.</span></h1>
-  <p class="tiny opener-note">Tell the page what you can pay and why you are moving. It finds the houses that fit, and our assistant is told neither. ${DEMO_LABEL}. Every house is made up, and every drawback is written down.</p>
+  <p class="tiny opener-note">Tell the page what you can pay and what you cannot live with. It finds the houses that fit. Our assistant is told neither. ${DEMO_LABEL}. Every house is made up, and every drawback is written down.</p>
   <p class="opener-acts"><a class="act" href="/west/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask about a house</button></p>
 </section>
 ${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "Your price and your reasons stay on this device. The assistant gets only the names of the houses that fit, with public facts about them." })}
@@ -95,7 +95,7 @@ export function index({ houses }) {
     }
     return list;
   };
-  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="wall">${hung(office).map((house, i) => `<li class="w${i % 5}" data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: i % 5 === 0 ? 2.1 : 1.45, sizes: i % 5 === 0 ? "100vw" : "(max-width: 700px) 100vw, 50vw", widths: [480, 800, 1200, 1800] })}<span class="wall-name">${esc(house.name)}</span></a><p class="big">${money(house.price)}${house.acres ? `, ${house.acres.toLocaleString("en-US")} acres` : ""}</p><p class="tiny">${esc(house.place)}</p></li>`).join("")}</ul></section>`;
+  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="wall">${hung(office).map((house, i) => `<li class="w${i % 5}" data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: i % 5 === 0 ? 2.1 : 1.45, sizes: i % 5 === 0 ? "100vw" : "(max-width: 700px) 100vw, 50vw", widths: [480, 800, 1200, 1800] })}<span class="wall-name">${esc(house.name)}</span></a><p class="big">${money(house.price)}${house.acres ? `, ${house.acres.toLocaleString("en-US")} acres` : ""}</p><p class="tiny">${esc(house.place)}</p><p class="tiny against">${esc(against(house))}</p></li>`).join("")}</ul></section>`;
   return `<header class="page-head"><h1>All twenty</h1><p class="tiny">${DEMO_LABEL}. The prices are made up, like the houses. The photographs are real, and show other places.</p></header>
 <form class="sift form" data-sift aria-label="Sift the houses"><label>Bedrooms, at least<input type="number" name="minBedrooms" min="0" max="12"></label><label>Acres, at least<input type="number" name="minAcres" min="0"></label><label>Price, at most<input name="maxPrice" inputmode="numeric" placeholder="Dollars"></label><input type="hidden" name="currency" value="USD">
 <div class="ticks"><label class="tick"><input type="checkbox" name="water"> Water</label><label class="tick"><input type="checkbox" name="stock"> Livestock</label><label class="tick"><input type="checkbox" name="stepFree"> Level access</label><label class="tick"><input type="checkbox" name="openRoad"> Open road all winter</label></div><button type="reset" class="plain">Clear</button></form>
@@ -160,7 +160,7 @@ export function house({ house, houses, next }) {
   const chapters = {
     record: `<section class="land" id="land" aria-labelledby="land-title"><h2 id="land-title">${west ? "The land" : "The record"}</h2><dl class="blunt">${lead.map(([label, key]) => `<div><dt>${esc(label)}</dt><dd>${esc(fact(house, key))}</dd></div>`).join("")}</dl>
 <details class="all-facts"><summary>Everything on record<small>${house.facts.length + 1} lines, each with its source and month</small></summary>${factTable(house)}</details>
-${papers(house)}</section>`,
+${keeping(house)}${papers(house)}</section>`,
     rooms: `<section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "The house in timber"}</h2>${rooms(house)}</section>`,
     worth: `<section class="hard snow" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">What is hard about it</h2><p class="tiny">Worth knowing before you travel.</p></header>${worth(house)}</section>`,
   };

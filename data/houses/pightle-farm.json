@@ -8,7 +8,7 @@
   "built": 1590,
   "period": "Tudor, about 1590",
   "type": "Farmhouse",
-  "price": {"amount": 4250000, "currency": "GBP"},
+  "price": {"amount": 3650000, "currency": "GBP"},
   "view": 0.4,
   "line": "Oak, white brick and an open fire, with 62 acres of Suffolk around it.",
   "intro": "The oak frame went up in about 1590, and few of its lines are straight now. A log basket the size of a cot sits by the hall fire. The kitchen has its own hearth, a bread oven and a pine table. In Suffolk a pightle is a small odd-shaped field, and there is one behind the barn.",
@@ -35,8 +35,20 @@
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-09"},
     {"label": "Rights and covenants", "value": "The arable tenancy runs to 2028. Half of any rise in value from building on the barn field goes to the former owner until 2031.", "source": "Title file", "date": "2026-06"},
     {"label": "Last sold", "value": "2011, for £1,750,000", "source": "Title file", "date": "2026-07"},
-    {"label": "Why it is for sale", "value": "The owner has taken a job in Edinburgh.", "source": "Owner's statement", "date": "2026-08"}
+    {"label": "Why it is for sale", "value": "The owner has taken a job in Edinburgh.", "source": "Owner's statement", "date": "2026-08"},
+    {"label": "On the market", "value": "Since May 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 3700, "source": "Council bill", "date": "2026-06"},
+      {"label": "Wood pellets and electricity", "amount": 7200, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 8900, "source": "Renewal letter", "date": "2026-03"},
+      {"label": "Hedges and ditches", "amount": 1800, "source": "Owner's papers", "date": "2026-02"},
+      {"label": "Emptying the septic tank", "amount": 290, "source": "Owner's papers", "date": "2026-03"}
+    ],
+    "comesIn": {"label": "rent from the arable land", "amount": 7400, "source": "Tenancy file", "date": "2026-04"},
+    "due": ["New thatch for the barn, within about six years. It has not been priced."]
+  },
   "seasons": {
     "winter": {"text": "Two of the fires are lit every day. The dairy is unheated.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The pightle is full of cowslips in April. The footpath is muddy and people walk round the edge.", "source": "House diary", "date": "2026-04"},

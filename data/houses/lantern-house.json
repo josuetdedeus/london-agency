@@ -35,8 +35,18 @@
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-06"},
     {"label": "Rights and covenants", "value": "No second house may be built in the garden, under a covenant of 1884.", "source": "Title file", "date": "2026-07"},
     {"label": "Last sold", "value": "2010, for £4,600,000", "source": "Title file", "date": "2026-08"},
-    {"label": "Why it is for sale", "value": "The children have left and three bedrooms are used for boxes.", "source": "Owner's statement", "date": "2026-09"}
+    {"label": "Why it is for sale", "value": "The children have left and three bedrooms are used for boxes.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since March 2026. One sale was agreed in July and fell through after a survey.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 4300, "source": "Council bill", "date": "2026-07"},
+      {"label": "Gas and electricity", "amount": 8200, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 6100, "source": "Renewal letter", "date": "2026-02"},
+      {"label": "Gardener, one day a week", "amount": 7800, "source": "Owner's statement", "date": "2026-08"}
+    ],
+    "due": ["The lead of the lantern, within two years. There is no quotation yet."]
+  },
   "seasons": {
     "winter": {"text": "The stove is lit all day. The studio is best between eleven and two, when there is enough light to paint by.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The magnolia over the wall belongs to next door and flowers mostly on this side. The bowl is taken off the landing in May.", "source": "House diary", "date": "2026-06"},

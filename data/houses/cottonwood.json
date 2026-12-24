@@ -6,8 +6,8 @@
   "region": "Wyoming",
   "country": "United States",
   "coords": [43.6, -109.75],
-  "built": 1894,
-  "period": "Homestead 1894, house 2003",
+  "built": 2003,
+  "period": "House 2003, homestead cabin 1894",
   "type": "Horse ranch",
   "price": {"amount": 11900000, "currency": "USD"},
   "tenure": "Fee simple",
@@ -44,8 +44,19 @@
     {"label": "Septic", "value": "Two systems. The one at the cabin is a tank only.", "source": "County permit", "date": "2026-07"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-08"},
     {"label": "Last sold", "value": "1978. Wyoming does not publish prices.", "source": "Title file", "date": "2026-09"},
-    {"label": "Why it is for sale", "value": "The owners have ridden for forty-eight years and have four new knees between them.", "source": "Owner's statement", "date": "2026-06"}
+    {"label": "Why it is for sale", "value": "The owners have ridden for forty-eight years and have four new knees between them.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "On the market", "value": "Since July 2025. It was first offered at $12,900,000 and cut once, in April.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 32700, "source": "County bill", "date": "2026-08"},
+      {"label": "Hired hand, April to November", "amount": 38000, "source": "Owner's statement", "date": "2026-07"},
+      {"label": "Hay and feed for 31 horses", "amount": 34000, "source": "Ranch log", "date": "2026-05"},
+      {"label": "Insurance", "amount": 28500, "source": "Renewal letter", "date": "2026-03"},
+      {"label": "Propane and power", "amount": 9900, "source": "Bills for 2025", "date": "2026-01"}
+    ],
+    "due": ["The septic tank at the cabin has no drain field. A new one has not been priced."]
+  },
   "seasons": {
     "winter": {"text": "The horses are fed at seven and again before dark. You break the ice on the trough with the back of an axe.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The river goes brown and loud in late May. The lower pasture is left empty until it drops.", "source": "House diary", "date": "2026-06"},

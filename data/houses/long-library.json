@@ -35,8 +35,19 @@
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-09"},
     {"label": "Rights and covenants", "value": "The garden square committee sets rules on parties and dogs.", "source": "Title file", "date": "2026-06"},
     {"label": "Last sold", "value": "2004, for £5,100,000", "source": "Title file", "date": "2026-07"},
-    {"label": "Why it is for sale", "value": "The owner is moving abroad and cannot take the books.", "source": "Owner's statement", "date": "2026-08"}
+    {"label": "Why it is for sale", "value": "The owner is moving abroad and cannot take the books.", "source": "Owner's statement", "date": "2026-08"},
+    {"label": "On the market", "value": "Since April 2026. It was first offered at £15,250,000 and cut once, in September.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 3100, "source": "Council bill", "date": "2026-06"},
+      {"label": "Gas and electricity", "amount": 11900, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance, without the books", "amount": 9800, "source": "Renewal letter", "date": "2026-05"},
+      {"label": "Lift service", "amount": 1450, "source": "Owner's papers", "date": "2026-02"},
+      {"label": "Garden square", "amount": 940, "source": "Owner's papers", "date": "2026-04"}
+    ],
+    "due": ["The lift dates from 1961. Nobody has priced a new one."]
+  },
   "seasons": {
     "winter": {"text": "All four fires are laid. By January the library smells of old paper and orange peel.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The plane trees in the square come into leaf late, in the first half of May. Until then you can see right across.", "source": "House diary", "date": "2026-06"},

@@ -29,7 +29,7 @@ figcaption { font-size: var(--small); color: var(--dim); padding-top: 10px; }
 img.lost { visibility: hidden; }
 figure:has(img.lost)::before { content: "The photograph has not arrived. The words are all here."; position: absolute; padding: 24px; font-size: var(--small); color: var(--ink); max-width: 28ch; z-index: 1; }
 figure { position: relative; }
-figure:has(img.lost) { background: var(--raised); }
+:not(.snow) > figure:has(img.lost):not(.mount) { background: var(--raised); }
 
 .pairs div { display: grid; grid-template-columns: minmax(7em, 0.8fr) 2fr; gap: 4px 24px; padding: 11px 0; border-top: 1px solid var(--rule); }
 .pairs dt { color: var(--dim); }
@@ -288,3 +288,29 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 #agent-app .ns-rich a { color: inherit; text-underline-offset: 0.2em; }
 .second { padding-top: 26px; max-width: 60ch; }
 .second[hidden] { display: none; }
+
+/* A year of bills: the sum on one side, the bills that make it on the other. */
+.keeping { display: grid; grid-template-columns: 5fr 7fr; gap: calc(var(--gap) * 1.6); align-items: start; margin: clamp(56px, 6vw, 110px) 0 clamp(48px, 5vw, 90px); }
+.keeping-sum { font-variant-numeric: lining-nums; line-height: 1; }
+.keeping-note { max-width: 30em; padding-top: 14px; }
+.keeping .sum { text-align: right; font-variant-numeric: lining-nums; white-space: nowrap; }
+.keeping tbody th { width: auto; }
+.notes-only { max-width: 34em; padding-top: 10px; }
+.sides .side label small { display: block; font-size: inherit; }
+@media (max-width: 800px) {
+  .keeping { grid-template-columns: 1fr; gap: 34px; }
+  .keeping .facts tr { grid-template-columns: minmax(0, 1fr) auto; }
+  .keeping .facts .source { grid-column: 1 / -1; }
+}
+.slide-hint, .bar-note { display: none; }
+@media (max-width: 800px) {
+  .plans.long .slide-hint { display: inline; }
+  .plans.long .plan-figure { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
+  .plans.long .plan-figure.slid { -webkit-mask-image: none; mask-image: none; }
+  .versus tbody tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); padding: 12px 0; }
+  .versus tbody :is(th, td) { display: block; width: auto; border: 0; padding: 0 12px 0 0; }
+  .versus tbody th { grid-column: 1 / -1; font-size: var(--small); padding-bottom: 4px; }
+  .versus thead tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .versus thead th:first-child { position: absolute; clip-path: inset(50%); }
+}
+@media (min-width: 801px) { .versus { table-layout: fixed; } .versus :is(th, td):first-child { width: 20%; } }

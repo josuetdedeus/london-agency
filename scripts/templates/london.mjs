@@ -1,5 +1,5 @@
 // Take one, The Private Office: a printed house book. Spreads, plates, captions, folios.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isNight, isWest, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, secondOpinion, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { against, askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isNight, isWest, keeping, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, secondOpinion, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { blankLeaves, figure, tornLeaf } from "./figures.mjs";
 
 export const id = "london";
@@ -17,7 +17,7 @@ export function shell({ page, houses, site, twin }) {
     before: `<header class="head">
   <a class="brand" href="/" aria-label="${site.name} ${site.descriptor}, home">${mark(26)}<span class="word">${site.name}</span> <span class="descriptor">${site.descriptor}</span></a>
   <nav class="bar" aria-label="Main">${link("/houses/", "Houses")}${link("/brief/", "Private brief")}${link("/day/", "A day of viewings")}<button type="button" data-open="contents" aria-haspopup="dialog">Contents</button></nav>
-  <div class="tools">${twin ? `<nav class="switch" aria-label="Office"><a href="/" data-take="london" aria-current="true">London</a><a href="${twin}" data-take="west">The West</a></nav>` : ""}<button type="button" class="ask-open" data-open="office">Ask the office</button></div>
+  <div class="tools">${twin ? `<nav class="switch" aria-label="Office"><a href="/" data-take="london" aria-current="true">London</a><a href="${twin}" data-take="west">The West</a></nav>` : ""}<button type="button" class="ask-open" data-open="office">Ask the office</button><span class="bar-note" aria-hidden="true">${DEMO_LABEL}</span></div>
 </header>
 <dialog class="contents" id="contents" aria-labelledby="contents-title">
   <div class="contents-top"><h2 id="contents-title">Contents</h2><button type="button" class="plain" data-close>Close</button></div>
@@ -48,13 +48,13 @@ export function home({ houses, lead, pools }) {
   return `<section class="cover" aria-labelledby="cover-title">
   <div class="cover-text">
     <h1 id="cover-title">Twenty<br class="tall-only"> houses,<br> written down<br> plainly</h1>
-    <p class="cover-note">Tell the page your price and your reasons. It finds the houses that fit, and our assistant is told neither.</p>
+    <p class="cover-note">Tell the page your price and what you cannot live with. It finds the houses that fit. Our assistant is told neither.</p>
     <p class="cover-acts"><a class="act" href="/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask the office</button></p>
-    <p class="demo">${DEMO_LABEL}. Every house is made up, with its drawbacks printed beside its price.</p>
+    <p class="demo">${DEMO_LABEL}. Every house is made up, and every record lists what is wrong with it.</p>
   </div>
   ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 0.9, sizes: "(max-width: 800px) 100vw, 50vw" })}
 </section>
-${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Tell the page what you could pay and why you are moving. It weighs the houses here, on your device. The assistant hears only which ones fit." })}
+${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Tell the page what you could pay and what would rule a house out. It weighs the houses here, on your device. The assistant hears only which ones fit." })}
 <article class="spread spread-a">
   <div class="leaf"><h2><a href="${url(weavers)}">${esc(weavers.name)}</a></h2><p class="where">${esc(weavers.place)}</p><p>${esc(weavers.intro)}</p><p class="more"><a href="${url(weavers)}">Turn to the house</a></p></div>
   ${plate(weavers.photos[3], { ratio: 0.84, sizes: "(max-width: 800px) 100vw, 46vw" })}
@@ -84,7 +84,7 @@ ${today(ours.find(house => house.id === "tide-house"), "/houses/tide-house/")}
 }
 
 export function index({ houses }) {
-  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="gallery">${houses.filter(house => house.office === office).map(house => `<li data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: 1.5, sizes: "(max-width: 700px) 100vw, 40vw", widths: [480, 720, 960, 1280], cls: isNight(house.photos[0]) ? "tipped" : "" })}<span class="entry-name">${esc(house.name)}</span></a><p>${esc(house.place)}. ${money(house.price)}.</p><p class="line">${esc(house.line)}</p></li>`).join("")}</ul></section>`;
+  const group = (office, title) => `<section aria-labelledby="g-${office}"><h2 id="g-${office}">${title}</h2><ul class="gallery">${houses.filter(house => house.office === office).map(house => `<li data-house="${house.id}"><a href="${url(house)}">${img(house.photos[0], { ratio: 1.5, sizes: "(max-width: 700px) 100vw, 40vw", widths: [480, 720, 960, 1280], cls: isNight(house.photos[0]) ? "tipped" : "" })}<span class="entry-name">${esc(house.name)}</span></a><p>${esc(house.place)}. ${money(house.price)}.</p><p class="line">${esc(house.line)}</p><p class="against">Against it: ${esc(against(house))}</p></li>`).join("")}</ul></section>`;
   return `<header class="page-head"><h1>The houses</h1><p>${DEMO_LABEL}. Prices are made up, like the houses. The photographs are real, and show other homes.</p></header>
 <form class="sift form" data-sift aria-label="Sift the houses"><label>Bedrooms, at least<input type="number" name="minBedrooms" min="0" max="12"></label><label>Price, at most<input name="maxPrice" inputmode="numeric" placeholder="Pounds"></label>
 <div class="ticks"><label class="tick"><input type="checkbox" name="garden"> Garden</label><label class="tick"><input type="checkbox" name="stepFree"> Level access</label><label class="tick"><input type="checkbox" name="water"> Water</label><label class="tick"><input type="checkbox" name="quiet"> Quiet</label></div><button type="reset" class="plain">Clear</button></form>
@@ -151,7 +151,7 @@ export function house({ house, houses, next }) {
   const size = measure(house);
   const chapters = {
     rooms: `<section class="chapter" id="rooms" aria-labelledby="rooms-title"><header><h2 id="rooms-title">Rooms</h2><p>${size.floors === 1 ? "One floor" : `${["", "", "Two", "Three", "Four", "Five"][size.floors]} floors`}, ${roomCount(house)} rooms. The model and the plans are drawn from the same measurements.</p></header>${rooms(house)}</section>`,
-    record: `<section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}${papers(house)}</section>`,
+    record: `<section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}${keeping(house)}${papers(house)}</section>`,
     worth: `<section class="chapter worth-knowing" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">Worth knowing</h2><p>What we would want to know before we set out.</p></header>${worth(house)}</section>`,
   };
   const names = { rooms: "Rooms", record: "Record", worth: "Worth knowing" };

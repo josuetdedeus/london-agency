@@ -44,8 +44,19 @@
     {"label": "Septic", "value": "Two systems, 1998 and 2011", "source": "County permit", "date": "2026-06"},
     {"label": "Internet", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-07"},
     {"label": "Last sold", "value": "2011. Wyoming does not publish prices.", "source": "Title file", "date": "2026-08"},
-    {"label": "Why it is for sale", "value": "It is held in a family trust that is being wound up.", "source": "Owner's statement", "date": "2026-09"}
+    {"label": "Why it is for sale", "value": "It is held in a family trust that is being wound up.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since July 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 187000, "source": "County bill", "date": "2026-07"},
+      {"label": "Manager", "amount": 92000, "source": "Owner's statement", "date": "2026-08"},
+      {"label": "Insurance", "amount": 83000, "source": "Renewal letter", "date": "2026-04"},
+      {"label": "Power and propane", "amount": 16800, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Ploughing the drive", "amount": 7500, "source": "Owner's papers", "date": "2026-04"}
+    ],
+    "due": ["None on record."]
+  },
   "seasons": {
     "winter": {"text": "The spring creek does not freeze, so the ducks stay. The drive drifts shut several times and has to be opened with the loader.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The snow leaves the flat in April, some weeks before it leaves the mountains. The yearlings arrive at the end of May.", "source": "House diary", "date": "2026-06"},

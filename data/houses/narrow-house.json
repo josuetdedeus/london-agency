@@ -23,7 +23,7 @@
     {"key": "access", "label": "Level access", "value": "Three steps to the door and 58 stairs above it", "source": "Agency visit", "date": "2026-11"}
   ],
   "worth": [
-    {"text": "Nothing in the house is wider than 4.8 metres. A large sofa will need to come in pieces.", "source": "Measured survey", "date": "2026-11"},
+    {"text": "The stair is 90 centimetres wide and turns at every floor. A large sofa has to come apart, or stay on the ground floor.", "source": "Measured survey", "date": "2026-11"},
     {"text": "The neighbour to the east has consent for a basement. Work could begin at any time before March 2028.", "source": "Planning file", "date": "2026-10"},
     {"text": "The dark colours will not suit everyone. Repainting the panelled rooms was quoted at £19,000.", "source": "Decorator's quote", "date": "2026-09"},
     {"text": "The single-glazed sash windows cannot be changed without listed building consent.", "source": "Owner's papers", "date": "2026-09"}
@@ -35,8 +35,17 @@
     {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-09"},
     {"label": "Rights and covenants", "value": "No covenants found. The wall to the east is shared, and the basement works would need a party wall award.", "source": "Title file", "date": "2026-06"},
     {"label": "Last sold", "value": "2019, for £4,150,000", "source": "Title file", "date": "2026-07"},
-    {"label": "Why it is for sale", "value": "A second child, and 58 stairs.", "source": "Owner's statement", "date": "2026-08"}
+    {"label": "Why it is for sale", "value": "A second child, and 58 stairs.", "source": "Owner's statement", "date": "2026-08"},
+    {"label": "On the market", "value": "Since October 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 4000, "source": "Council bill", "date": "2026-06"},
+      {"label": "Gas and electricity", "amount": 2900, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 2700, "source": "Renewal letter", "date": "2026-09"}
+    ],
+    "due": ["None on record. Repainting the panelled rooms is a choice, at £19,000."]
+  },
   "seasons": {
     "winter": {"text": "The black dining room is used most in winter. The picture lights go on at three in the afternoon.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The yard faces south and is out of the wind. Lunch outside is possible on some days in March.", "source": "House diary", "date": "2026-04"},

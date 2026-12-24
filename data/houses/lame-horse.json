@@ -43,8 +43,18 @@
     {"label": "Septic", "value": "One system for the camp, 1989. It has passed inspection.", "source": "County permit", "date": "2026-07"},
     {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-08"},
     {"label": "Last sold", "value": "2019. Wyoming does not publish prices.", "source": "Title file", "date": "2026-09"},
-    {"label": "Why it is for sale", "value": "The owners are going back to teaching.", "source": "Owner's statement", "date": "2026-06"}
+    {"label": "Why it is for sale", "value": "The owners are going back to teaching.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "On the market", "value": "Since August 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 24100, "source": "County bill", "date": "2026-08"},
+      {"label": "Propane, power and firewood", "amount": 8700, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Clearing the drive", "amount": 1800, "source": "Owner's papers", "date": "2026-04"}
+    ],
+    "notCounted": "Insurance. The owners are waiting for this year's renewal.",
+    "due": ["A foundation for the bunkhouse. It has not been priced."]
+  },
   "seasons": {
     "winter": {"text": "The highway into the park is shut and the valley road is quiet. The path across the deck is swept twice a day.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The east gate opens in early May. The creek is too high to cross on foot until the middle of June.", "source": "House diary", "date": "2026-06"},

@@ -1,6 +1,6 @@
 // Pieces both takes use. Each returns HTML; the takes arrange them and their stylesheets
 // dress them. Nothing here decides what a take looks like.
-import { DEMO_LABEL, dayInWords, money, OFFICES, VIEWING_NOTE } from "../../site/js/agency.js";
+import { DEMO_LABEL, dayInWords, money, OFFICES, VIEWING_NOTE, yearly } from "../../site/js/agency.js";
 import { AVOID, PLACES, WANTS } from "../../site/js/brief.js";
 import { EXAMPLES, toldSide } from "../../site/js/sides.js";
 import { bounds, measure, planSvg, planWidth, roomSize, roomsOf } from "../../site/js/plan.js";
@@ -55,6 +55,17 @@ export const dl = (rows, cls = "") => `<dl class="pairs ${cls}">${rows.map(([lab
 export const factTable = house => `<table class="facts"><caption class="sr">Facts from the record of ${esc(house.name)}</caption><thead><tr><th scope="col">Fact</th><th scope="col">What the record says</th><th scope="col">Source</th></tr></thead><tbody>${
   [...house.facts, { label: "History", value: house.history, source: "House history", date: null }].map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}${item.date ? `, ${month(item.date)}` : ""}</td></tr>`).join("")}</tbody></table>`;
 
+/** The first drawback of a house, as one sentence. */
+export const against = house => house.worth[0].text.match(/^.+?[.!?](?=\s|$)/)[0];
+
+/** A year of the house's bills, their sum, and the repairs nobody has paid for yet. */
+export function keeping(house) {
+  const { total, lines, comesIn, notCounted, due } = yearly(house);
+  const row = line => `<tr><th scope="row">${esc(line.label[0].toUpperCase() + line.label.slice(1))}</th><td class="sum">${line.amount}</td><td class="source">${esc(line.source)}, ${month(line.date)}</td></tr>`;
+  return `<div class="keeping"><div class="keeping-side"><h3>To keep it for a year</h3><p class="keeping-sum">${total}</p><p class="keeping-note">Every bill on file, added up.${comesIn ? ` Against that, ${comesIn.amount} comes in: ${esc(comesIn.label)}.` : ""}</p>${notCounted ? `<p class="keeping-note"><b>Not counted.</b> ${esc(notCounted)}</p>` : ""}<p class="keeping-note"><b>Repairs due.</b> ${esc(due.join(" "))}</p></div>
+<table class="facts"><caption class="sr">Yearly bills at ${esc(house.name)}</caption><thead class="sr"><tr><th scope="col">Bill</th><th scope="col">Amount</th><th scope="col">Source</th></tr></thead><tbody>${lines.map(row).join("")}</tbody></table></div>`;
+}
+
 /** What a solicitor or a land agent asks on the first call, including what nobody knows yet. */
 export const papers = house => `<details class="papers-fold"><summary>${house.office === "west" ? "For your lawyer" : "For your solicitor"}<small>${esc(house.papers.map((item, i) => i ? item.label[0].toLowerCase() + item.label.slice(1) : item.label).join(", "))}</small></summary><table class="facts papers"><caption class="sr">${house.office === "west" ? "For your lawyer" : "For your solicitor"}</caption><thead class="sr"><tr><th scope="col">Question</th><th scope="col">What we have</th><th scope="col">Source</th></tr></thead><tbody>${
   house.papers.map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}, ${month(item.date)}</td></tr>`).join("")}</tbody></table></details>${secondOpinion(house.id)}`;
@@ -87,7 +98,7 @@ export function rooms(house, base) {
   </div>
   <div class="room-list">${levels.map(level => `<section><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button>${room.note ? `<p>${esc(room.note)}</p>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>
   </div>
-  <div class="plans" style="--wide:${planWidth(bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0], imperial)}px">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}</figcaption></figure>`).join("")}</div>
+  <div class="plans${planWidth(bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0], imperial) > 330 ? " long" : ""}" style="--wide:${planWidth(bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0], imperial)}px">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}<span class="slide-hint">. Slide the plan to see the rest.</span></figcaption></figure>`).join("")}</div>
 </div>`;
 }
 
@@ -111,8 +122,9 @@ export const briefForm = () => `<form class="brief form" data-brief autocomplete
   <fieldset class="money"><legend>The most you would pay</legend><div class="row"><label><span class="sr">Amount</span><input name="ceiling" inputmode="numeric" placeholder="For example 6,000,000"></label><label class="tick"><input type="radio" name="currency" value="GBP" checked> Pounds</label><label class="tick"><input type="radio" name="currency" value="USD"> Dollars</label></div></fieldset>
   <fieldset><legend>Where</legend>${ticks("places", PLACES)}</fieldset>
   <label class="short">Fewest bedrooms<input name="bedrooms" type="number" min="0" max="12" inputmode="numeric"></label>
-  <fieldset><legend>What you would like</legend>${ticks("wants", WANTS)}</fieldset>
-  <fieldset><legend>What would rule a house out</legend>${ticks("avoid", AVOID)}</fieldset>
+  <fieldset><legend>What you would like</legend>${ticks("wants", Object.fromEntries(Object.entries(WANTS).filter(([key]) => key !== "stepFree")))}</fieldset>
+  <fieldset><legend>What would rule a house out</legend>${ticks("wants", { stepFree: "No level access" })}${ticks("avoid", AVOID)}</fieldset>
+  <p class="notes-only">The two boxes below are for your own notes. They do not change the matches. If you type any of it in the chat, the page stops and asks you first.</p>
   <label>Why you are moving<textarea name="reasons" rows="4" maxlength="1200" placeholder="Write it as you would say it to someone you trust. It is for you. Nobody else reads it."></textarea></label>
   <label>Anything else<textarea name="other" rows="2" maxlength="1200"></textarea></label>
   <label class="tick keep-brief"><input type="checkbox" name="remember"> Keep this on this device after I close the tab</label>
@@ -135,7 +147,7 @@ export function sides({ houses, take, title, words, base }) {
   <form class="side side-yours form" autocomplete="off">
     <h3>Your side. It stays on this device.</h3>
     <label class="figure">The most you would pay, in ${example.currency === "USD" ? "dollars" : "pounds"}<input name="ceiling" inputmode="numeric" maxlength="13" value="${money({ amount: example.ceiling, currency: example.currency })}"></label>
-    <label>Why you are looking<textarea name="reasons" rows="3" maxlength="400">${esc(example.reasons)}</textarea></label>
+    <label>Why you are looking <small>For your own notes. It does not change the matches.</small><textarea name="reasons" rows="3" maxlength="400">${esc(example.reasons)}</textarea></label>
     <fieldset><legend>What decides it</legend><div class="ticks">${tick("wants", "stepFree", "Level access")}${tick("wants", "quiet", "Quiet")}${take === "west" ? tick("avoid", "winterRoad", "No road that closes in winter") + tick("avoid", "predators", "No wolves or bears") : tick("avoid", "attached", "No shared walls") + tick("avoid", "listed", "Not listed")}</div></fieldset>
     <p class="side-note" data-sides-note>This is an example. Write over it.</p>
   </form>

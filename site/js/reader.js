@@ -14,15 +14,18 @@ const ALIKE = [
   ["level", "steps", "stairs", "wheelchair", "lift", "step", "parents", "elderly", "accessible"], ["flood", "flooded", "floods", "flooding", "sump", "cellar", "flooded"], ["fire", "wildfire", "smoke", "burn", "evacuated"],
   ["cattle", "cows", "livestock", "herd", "horses", "stock", "grazing"], ["fence", "fencing", "fences"], ["wildlife", "elk", "moose", "bison", "animals", "seen"],
   ["town", "shops", "village", "nearest", "neighbourhood", "area"], ["staff", "manager", "caretaker", "runs", "away", "hand", "wages"], ["neighbours", "neighbors", "neighbour", "shared", "piano", "noise", "noisy", "quiet"],
-  ["bedroom", "bedrooms", "bed", "sleep"], ["kitchen", "cook"], ["history", "built", "old", "age", "owner", "owners"], ["price", "cost", "costs", "asking"],
-  ["easement", "build", "building", "restrict", "stop", "rules"], ["school", "schools"], ["tube", "station", "stations", "train", "trains", "overground", "underground", "railway"], ["wifi", "internet", "broadband", "signal", "mobile", "phone"], ["tapestry", "tapestries"], ["gilded", "library", "panelling"],
+  ["bedroom", "bedrooms", "bed", "sleep"], ["kitchen", "cook"], ["history", "built", "old", "age", "owner", "owners"], ["price", "cost", "costs", "asking", "expensive"],
+  ["easement", "build", "building", "restrict", "stop", "rules"], ["insurance", "insurer", "insurers", "insure"], ["school", "schools"], ["tube", "station", "stations", "train", "trains", "overground", "underground", "railway"], ["wifi", "internet", "broadband", "signal", "mobile", "phone"], ["tapestry", "tapestries"], ["gilded", "library", "panelling"],
 ];
 const words = text => (String(text).toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? []).map(word => word.replace(/'(s)?$/, "")).filter(word => !STOP.has(word));
 const spread = list => new Set(list.flatMap(word => [word, word.replace(/s$/, ""), ...ALIKE.filter(group => group.includes(word)).flat()]));
-const OUT_OF_BOUNDS = /\b(would (they|the (owners?|sellers?|vendors?)) (take|accept)|negotiab\w*|discount|knock .{1,20} off|mortgage|loan|lend|lending|valuation|value it|worth it|worth the money|fair price|offer|undervalued|overpriced|invest|investment|legal advice|sue|tax|yield)\b/i;
+const OUT_OF_BOUNDS = /\b(price (right|fair|high|low|reasonable)|(right|fair|reasonable|sensible|good) price|too (expensive|dear|much money)|would (they|the (owners?|sellers?|vendors?)) (take|accept)|negotiab\w*|discount|knock .{1,20} off|mortgage|loan|lend|lending|valuation|value it|worth it|worth the money|fair price|offer|undervalued|overpriced|invest|investment|legal advice|sue|tax|yield)\b/i;
 
 /** A word's plain stem, enough to bring "flooded" and "flood" together. */
 const stem = word => word === "parking" ? word : word.length < 5 ? word.replace(/s$/, "") : word.replace(/'s$/, "").replace(/(?:ing|ed|es|s|ly)$/, "").replace(/([^aeiouls])\1$/, "$1").replace(/(?:e|y|i)$/, "");
+
+/** Words that say nothing about the subject while another word does: "surveillance area", "replace the roof". */
+const WEAK = new Set("access area right rights public cost costs price new replace replaced replacing repair repaired repairs fix fixed fast deep wide high tall thick nearest near far across along around big small enough full part pay paid spend charge charged amount number figure figures worth land safe safely family people person man woman couple condition state modern kind sort type included include includes needed holds hold held owns own owned run runs allowed allow permitted permit use used using work works working day days week month months night time times hours quick quickly run stay stays left leave leaves put turn turned another extra more less most least direction face faces facing side front back inside outside good safe".split(" "));
 
 /** The best lines of a record for a question, or none. */
 export function lookUp(record, question) {
@@ -33,9 +36,13 @@ export function lookUp(record, question) {
   const asked = all.some(word => !own.includes(word)) ? all.filter(word => !own.includes(word)) : all;
   const roots = new Set(asked.map(stem));
   const wide = new Set([...spread(asked)].map(stem).filter(word => !roots.has(word)));
+  // The subject: a thing buyers name, or else any word with some weight. A line without it is no answer.
+  const heavy = asked.filter(word => !WEAK.has(word));
+  const named = heavy.filter(word => word !== "noise" && ASKED_FOR.includes(word));
+  const subjects = (named.length ? named : heavy.length ? heavy : asked).map(word => new Set([...spread([word])].map(stem)));
   const items = [
     ...record.worthKnowing.map(item => ({ text: item.text, from: `${item.source}, ${item.date}`, lean: 0.8 })),
-    ...record.facts.map(item => ({ text: `${item.label}: ${item.value}`, title: item.label, from: `${item.source}, ${item.date}`, lean: 0.3 })),
+    ...record.facts.map(item => ({ text: `${item.label}: ${item.value}`, title: item.label, from: `${item.source}, ${item.date}`, lean: item.label === "Yearly cost" ? -1.5 : 0.3 })),
     ...record.rooms.filter(item => item.note).map(item => ({ text: `${item.name}, ${item.floor.toLowerCase()}, ${item.size}. ${item.note}`, title: item.name, from: "the plan", lean: 0 })),
     { text: record.history, title: "History", from: "the house history", lean: -0.1 },
     ...record.throughTheYear.map(item => ({ text: `In ${item.season}. ${item.text}`, title: item.season, from: `${item.source}, ${item.date}`, lean: 0.4 })),
@@ -44,9 +51,9 @@ export function lookUp(record, question) {
   const found = items.map(item => {
     const has = new Set(words(item.text).map(stem));
     const title = new Set(words(item.title ?? "").map(stem));
-    const direct = [...roots].reduce((sum, word) => sum + (has.has(word) ? 2 : 0) + (title.has(word) ? 0.6 : 0), 0);
+    const direct = [...roots].reduce((sum, word) => sum + (has.has(word) ? 2 : 0) + (title.has(word) ? 1 : 0), 0);
     const near = [...wide].reduce((sum, word) => sum + (has.has(word) ? 1 : 0) + (title.has(word) ? 0.9 : 0), 0);
-    return { ...item, score: direct + near + (direct + near ? item.lean : 0), sure: direct > 0 || near >= 1.9 || [...wide].some(word => title.has(word)) };
+    return { ...item, score: direct + near + (direct + near ? item.lean : 0), sure: subjects.some(subject => [...subject].some(word => has.has(word) || title.has(word))) && (direct > 0 || near >= 1.9 || [...wide].some(word => title.has(word))) };
   }).filter(item => item.score >= 0.95 && item.sure).sort((a, b) => b.score - a.score);
   return found.filter(item => item.score >= found[0].score * 0.4).slice(0, 3);
 }
@@ -100,7 +107,11 @@ export function findDay(text, today) {
 /** Questions that put the houses in an order: how to spot one, what to sort by, what to say. */
 const amount = text => Number(String(text ?? 0).replace(/[^\d.]/g, ""));
 const price = house => amount(house.price) / (house.price.startsWith("$") ? DOLLARS_PER_POUND : 1);
+const RUNNING = "(?:run|runs|keep|own|maintain|heat|running costs?|upkeep|yearly costs?|bills)\\b";
+const yearlyPounds = house => amount(house.yearlyCost.split(" ")[0]) / (house.price.startsWith("$") ? DOLLARS_PER_POUND : 1);
 const RANKS = [
+  [new RegExp(`\\b(?:cheapest|least|lowest|smallest)\\b.*\\b${RUNNING}`), yearlyPounds, 1, "By the yearly bills on file, lowest first.", house => `To keep for a year: ${house.yearlyCost}. `],
+  [new RegExp(`\\b(?:dearest|most|highest|biggest)\\b.*\\b${RUNNING}`), yearlyPounds, -1, "By the yearly bills on file, highest first.", house => `To keep for a year: ${house.yearlyCost}. `],
   [/\b(cheapest|least expensive|lowest price)\b/, price, 1, "By asking price, lowest first."],
   [/\b(most expensive|dearest|highest price)\b/, price, -1, "By asking price, highest first."],
   [/\b(most land|most acres|largest ranch|biggest ranch)\b/, house => house.acres ?? 0, -1, "By acres, most first."],
@@ -120,13 +131,14 @@ function slip(a, b) {
   return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
 }
 const COMPARED = [
+  [new RegExp(`\\b(?:lower|higher|less|more|cheaper|dearer|cost)\\b.*\\b${RUNNING}`), "To keep for a year"],
   [/\b(cheaper|less expensive|dearer|more expensive|costs? (more|less))\b/, "Price"], [/\b(bigger|larger|smaller)\b/, "Floor area"],
   [/\b(older|newer)\b/, "Built"], [/\bmore (land|acres)\b/, "Acres"], [/\bmore bedrooms\b/, "Bedrooms"],
 ];
 /** Plain facts at the head of every record, and the ways people ask for them. */
 const PLAIN = [
   [/\bhow much (is|does|are|would)\b|\b(asking|guide)? ?price\b|\bwhat does it cost\??$|^\W*how much\W*$/, record => `The ${record.price.startsWith("$") ? "asking" : "guide"} price is ${record.price}.`],
-  [/\bhow many bed(room)?s\b/, record => `It has ${record.bedrooms} ${record.bedrooms === 1 ? "bedroom" : "bedrooms"} and ${record.bathrooms} ${record.bathrooms === 1 ? "bathroom" : "bathrooms"}.`],
+  [/\bhow many bed(room)?s\b|\bfamily of (four|five|six|seven|eight|\d)\b|\benough (bed)?rooms\b|\bhow many (people|guests)\b.*\bsleep/, record => `It has ${record.bedrooms} ${record.bedrooms === 1 ? "bedroom" : "bedrooms"} and ${record.bathrooms} ${record.bathrooms === 1 ? "bathroom" : "bathrooms"}.`],
   [/\bhow many bath(room)?s\b/, record => `It has ${record.bathrooms} ${record.bathrooms === 1 ? "bathroom" : "bathrooms"}.`],
   [/\bhow (much land|many acres)\b/, record => record.acres ? `It has ${record.acres.toLocaleString("en-GB")} acres.${record.facts.filter(fact => /leased/i.test(fact.label)).map(fact => ` Leased: ${fact.value}.`).join("")}` : `It has less than an acre. ${record.facts.filter(fact => /garden|land|outdoor/i.test(fact.label)).map(fact => `${fact.label}: ${fact.value}.`).join(" ")}`],
   [/\bhow (big|large)\b|\bfloor area\b|\bsquare (feet|foot|metres|meters)\b/, record => `The floor area is ${record.floorArea}, measured from the plan.${record.acres ? ` The land is ${record.acres.toLocaleString("en-GB")} acres.` : ""}`],
@@ -136,10 +148,33 @@ const PLAIN = [
 /** Questions with one right line in the record. If the line is missing, the record is silent. */
 const TOPICS = [
   [/\bminerals?\b|\b(oil|gas) rights\b|\bsubsurface\b/, /mineral/i], [/\b(council|property|annual) tax(es)?\b|\btax(es)? (band|bill)\b/, /council tax|property tax/i],
+  [/\b(running|yearly|annual|upkeep) (costs?|bills?|expenses|outgoings)\b|\bupkeep\b|\boutgoings\b|\bcosts? (?:\w+ ){0,3}(run|keep|own|maintain)\b|\bhow much (a|per|each) year\b|\b(a|per|each|every) year\b.*\bcosts?\b|\bcosts?\b.*\b(a|per|each|every) year\b/, /yearly cost|repairs due/i],
+  [/\b(costs?|bills?|expensive)\b.*\bheat|\bheat(ing)? (costs?|bills?)\b|\bfuel (costs?|bills?)\b/, /yearly cost|^heating$/i],
   [/\bepc\b|\benergy (rating|certificate|performance)\b/, /energy rating/i], [/\b(septic|sewage|sewer|sewerage|drainage|drains?|cesspit|mains water)\b/, /drainage|septic/i],
   [/\b(broadband|internet|wi-?fi|fibre|fiber)\b/, /broadband|internet/i], [/\b(sell|sold|sale price|paid|pay|bought|buy it)\b.*\b(last|before|for it|previous(ly)?|it for)\b|\blast (sold|sale|time)\b|\bwhen (did|was) .*\b(sold|sell|buy|bought)\b/, /last sold/i],
+  [/\b(how long|since when|when)\b.*\b(on the market|for sale|offered|listed for)\b|\b(price|been) (cut|cuts|reduced|reductions?|dropped|changed)\b/, /on the market/i],
   [/\bwhy\b.*\b(sell|selling|sale|leaving|moving|market)\b|\breason for (sale|selling)\b/, /why it is/i], [/\b(covenants?|rights? of way|chancel|encumbrances?|wayleaves?)\b/, /rights and covenants/i],
   [/\b(aums?|animal unit|permits?|grazing (terms|lease|rights|permit)|allotment)\b/, /grazing terms|leased/i], [/\b(service|estate|shared|association) (charge|charges|costs?|fees?)\b|\bground rent\b/, /shared costs|garden square/i],
+];
+/** Subjects with their own words in a record. If no line has them, the record is silent, whatever else sounds close. */
+const SUBJECTS = [
+  [/\bpublic (access|footpath|path|right)|\baccess (for|to) the public\b|\btrespass|\b(walkers|ramblers|strangers|anglers)\b|\bstream access\b/, /\bfootpath|\bpublic\b(?! register)|\banglers?\b|\bright of way|\bbridleway|\bwalkers?\b/i],
+  [/\b(hunt|hunts|hunting|hunters?|shoot|shooting|outfitters?)\b/, /\bhunt(?!ed by)|\bshoot|\boutfitter/i],
+  [/\bflood(s|ed|ing)?\b|\bunder ?water\b/, /\bflood|centimetres of water|\bsea water\b|\bhigh water\b/i],
+  [/\bbrucellosis\b/, /brucellosis/i],
+  [/\bneighbou?rs\b|\bnext[- ]door\b/, /\bneighbours?\b|\bnext[- ]door\b|\bside walls?\b|\bparty wall|\bshared wall/i],
+  [/\b(build|building|put up|add) (another|a|an|new|more)\b|\b(planning|extension|extend|convert)\b/, /\beasement|\blisted\b|\bplanning\b|\bconsent\b|\bpermission\b|\bconservation\b|\bobject to changes\b|\bcannot be built/i],
+  [/\b(which|what) (way|direction)\b|\b(south|north|east|west)[- ]?facing\b|\bface (south|north|east|west)\b/, /\bfac(?:es|ing) (?:due )?(?:north|south|east|west)|\b(?:north|south|east|west)[- ]facing/i],
+  [/\b(vets?|veterinary)\b/, /\bvets?\b/i],
+];
+/** What a question wants besides the subject. If no line has it, the answer says so first. */
+const WANTS_A = [
+  [/\bhow much\b(?! (land|snow|water|space|room|light|noise))|\b(cost|costs|price of|bills?|paid|wages)\b/, /[£$]\s?\d/, "gives no figure for that"],
+  [/\bhow fast\b|\bspeed\b/, /\d+\s?(mb|megabit|mbps)/i, "gives no speed"],
+  [/\bhow (deep|wide|tall|high|thick)\b/, /\d[\d.,]*\s?(m\b|metres|centimetres|feet|foot|ft|yards|inches)/i, "gives no measurement for that"],
+  [/\bhow many tons\b|\btonnage\b/, /\d+ tons/i, "gives no tonnage"],
+  [/\bstocking rate\b|\bcarrying capacity\b/, /\bacres (?:to|for) (?:a|each) (?:cow|pair)/i, "gives no stocking rate"],
+  [/^\W*(when|what year)\b|\bhow old\b|\bhow long ago\b/, /\b(1[5-9]|20)\d\d\b|\bcentury\b/i, "gives no date for that"],
 ];
 const NUMBERS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, fifteen: 15, twenty: 20 };
 const COST_WORDS = /^(price|cost|costs|asking|guide|pounds|dollars|million)$/;
@@ -187,6 +222,7 @@ export class ReadingClerk {
       // "Which of those": keep to the houses named in the last list.
       this.among = /\b(of|between) (those|these|them)\b/i.test(asked) ? [...talk].reverse().map(turn => this.mentioned(turn)).find(found => found.length > 1)?.map(house => house.name) : null;
       this.rule = [];
+      this.lead = "";
       this.queue = [];
       this.question = asked;
     }
@@ -327,7 +363,7 @@ export class ReadingClerk {
     if (PERSON.test(low)) {
       return { say: "The owners are made up, like the houses, so there is no name, number or address to give. A question can go on a viewing request instead, and it is asked on the day." };
     }
-    if (TOPICS.some(([test]) => test.test(low))) {
+    if (houses.length < 2 && !RANKS.slice(0, 2).some(([test]) => test.test(low)) && TOPICS.some(([test]) => test.test(low))) {
       const house = houses[0] ?? this.subject(low, recent());
       if (house) return { tool: "read_house", args: { houseId: house.id } };
     }
@@ -339,6 +375,13 @@ export class ReadingClerk {
     }
     if (MEANS.test(low) && !houses.length && Object.values(TERMS).some(test => test.test(low)) && (/\b(mean|means|meaning|explain|define|difference)\b/.test(low) || /\bwhat (is|are) (an? |the )?[\w* ]{3,24}\??$/.test(low))) {
       return { tool: "terms_desk", args: { request: asked } };
+    }
+    // "Which ranch would suit a man of 62?" No record can say. It gets a plain no, and the first thing worth asking.
+    if (!houses.length && /\b(?:suit|suits|suitable|right|best|good|ideal|perfect)\b(?: for)? (?:a|an|someone|somebody|people|two|my|our|the)\b/.test(low) && /\b(?:which|what|any|house|ranch|place|one)\b/.test(low)) {
+      const about = "I can't judge whom a house would suit. The private brief can weigh your own terms.";
+      if (!/\b(?:ranch|ranches|west|western|montana|wyoming)\b/.test(low)) return { say: `${about} You can also tell me one need at a time, such as level access or no shared walls.` };
+      this.lead = `${about} For a ranch, the first question is whether you can drive there in winter. `;
+      return { tool: "search_houses", args: { office: "west", winterRoad: false } };
     }
     const visit = this.viewing(asked, low, houses, back, { drafting, office: drafting ? said[open] : office, recent, here }) ?? this.day(asked, low, houses, { office: said.slice(0, 4).find(text => PLANNED.test(text)) ?? "", recent, last: office });
     if (visit) return visit;
@@ -486,7 +529,7 @@ export class ReadingClerk {
   /** A day of viewings: a new one, or a change to the one just planned. */
   day(asked, low, houses, { office, recent, last }) {
     const today = this.today();
-    if (office) {
+    if (office && !(houses.length && /\bplan\b[\w ]{0,20}\bday\b/.test(low))) {
       const stops = [...office.matchAll(/\*\*(\d\d:\d\d) to [\d:]+\*\* ([^\n]+)/g)].map(([, at, text]) => ({ at, house: this.houses.find(house => text.startsWith(house.name)) }));
       let ids = stops.map(stop => stop.house.id);
       const start = findStart(low);
@@ -567,9 +610,9 @@ export class ReadingClerk {
       const roads = JSON.parse(turn.findLast(item => item.tool_calls).tool_calls.at(-1).function.arguments).winterRoad === false;
       const head = rank?.[3] ?? (trouble ? "I do not rank them. This is the first thing against each." : roads ? `${["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "All"][result.count]} of the ten western houses ${result.count === 1 ? "stays" : "stay"} open to cars in a normal winter.` : result.count === 1 ? "One house fits." : `${result.count} houses fit.`);
       const steps = turn.some(item => item.tool_calls?.some(call => /"stepFree":true/.test(call.function.arguments)));
-      const line = house => `**${house.name}**, ${house.place}. ${house.price}. ${roads ? `${house.winterRoad.replace(/\.$/, "")}. ` : trouble ? "" : steps ? `${house.levelAccess.replace(/\.$/, "")}. ` : `${house.inOneLine} `}${roads ? "" : `Against it: ${house.drawback}`}`;
+      const line = house => `**${house.name}**, ${house.place}. ${house.price}. ${roads ? `${house.winterRoad.replace(/\.$/, "")}. ` : trouble ? "" : steps ? `${house.levelAccess.replace(/\.$/, "")}. ` : rank?.[4] ? rank[4](house) : `${house.inOneLine} `}${roads ? "" : `Against it: ${house.drawback}`}`;
       const rest = list.slice(SHOWN).map(house => house.name);
-      return `${head} All are demos, not for sale.\n\n${list.slice(0, SHOWN).map(line).join("\n\n")}${rest.length ? `\n\nAlso: ${rest.join(", ")}. Ask about any of them by name.` : ""}`;
+      return `${this.lead}${head} All are demos, not for sale.\n\n${list.slice(0, SHOWN).map(line).join("\n\n")}${rest.length ? `\n\nAlso: ${rest.join(", ")}. Ask about any of them by name.` : ""}`;
     }
     if (tool === "read_house") {
       const said = parts(asked.replace(/^about [^:]{2,40}:\s*/i, "")).slice(0, 3);
@@ -584,7 +627,7 @@ export class ReadingClerk {
       if (row) {
         return `${row.label}. **${a.name}**: ${row.first}. **${b.name}**: ${row.second}. Both are demos, not for sale.`;
       }
-      const rows = result.rows.filter(row => !row.same).map(row => `| ${row.label} | ${row.first} | ${row.second} |`).join("\n");
+      const rows = result.rows.filter(row => !row.same && (!row.paper || /^To keep/.test(row.label))).map(row => `| ${row.label} | ${row.first} | ${row.second} |`).join("\n");
       const has = (house, list) => list.length ? `Only at ${house.name}: ${list.join(", ")}.` : "";
       return `Both are demos, not for sale.\n\n| | ${a.name} | ${b.name} |\n|---|---|---|\n${rows}\n\n${[has(a, result.onlyFirst), has(b, result.onlySecond)].filter(Boolean).join("\n\n")}\n\nAgainst ${a.name}: ${result.firstDrawbacks[0]}\n\nAgainst ${b.name}: ${result.secondDrawbacks[0]}`;
     }
@@ -619,13 +662,20 @@ export class ReadingClerk {
     if (topics.length) {
       const facts = result.facts.filter(fact => topics.some(([, name]) => name.test(fact.label)));
       const label = `**${result.name}** (${result.label})`;
-      return facts.length ? `From the record of ${label}:\n\n${facts.map(fact => `${fact.label}: ${fact.value.replace(/\.$/, "")}. (${fact.source}, ${fact.date})`).join("\n\n")}` : `${SILENT}. That is all I can say about ${label} on that point. I can put the question to a viewing request, so it is asked on the day.`;
+      return facts.length ? `${this.lacks(question, facts.map(fact => fact.value)) ?? "From the record of"} ${label}:\n\n${facts.map(fact => `${fact.label}: ${fact.value.replace(/\.$/, "")}. (${fact.source}, ${fact.date})`).join("\n\n")}` : `${SILENT}. That is all I can say about ${label} on that point. I can put the question to a viewing request, so it is asked on the day.`;
     }
     if (/\b(?:best|right|good|nicest|worst) (?:time|season|month)\b|\bwhen should (?:i|we) (?:come|visit|see|go)\b|\b(?:through|round) the year\b|\bseasons\b/i.test(question) && result.throughTheYear.length) {
       return `From the diary of **${result.name}** (${result.label}):\n\n${result.throughTheYear.map(item => `${item.season[0].toUpperCase()}${item.season.slice(1)}: ${item.text} (${item.source}, ${item.date})`).join("\n\n")}`;
     }
-    const lines = lookUp(result, question);
     const label = `**${result.name}** (${result.label})`;
+    const silent = `${SILENT}. That is all I can say about ${label} on that point. I can put the question to a viewing request, so it is asked on the day.`;
+    const subject = SUBJECTS.find(([test]) => test.test(question.toLowerCase()));
+    if (subject) {
+      const every = [...result.worthKnowing, ...result.facts.filter(fact => fact.label !== "Yearly cost").map(fact => ({ ...fact, text: `${fact.label}: ${fact.value}` })), ...result.neighbourhood.split(/(?<=\.)\s+/).map(text => ({ text, source: "the neighbourhood note" }))];
+      const said = every.filter(item => subject[1].test(item.text)).slice(0, 3);
+      return said.length ? `From the record of ${label}:\n\n${said.map(item => `${item.text} (${[item.source, item.date].filter(Boolean).join(", ")})`).join("\n\n")}` : silent;
+    }
+    const lines = lookUp(result, question);
     if (words(question).every(word => words(result.name).includes(word)) && /\b(?:who|when|where|why)\b/i.test(question)) {
       return `${SILENT}. That is all I can say about ${label} on that point. I can put the question to a viewing request, so it is asked on the day.`;
     }
@@ -653,6 +703,13 @@ export class ReadingClerk {
     if (!lines.length) {
       return `${label}. ${result.description}\n\nWorth knowing: ${result.worthKnowing[0].text}`;
     }
-    return `From the record of ${label}:\n\n${lines.map(line => `${line.text} (${line.from})`).join("\n\n")}`;
+    const lacks = this.lacks(question, lines.map(line => line.text));
+    return `${lacks ?? "From the record of"} ${label}:\n\n${(lacks ? lines.slice(0, 2) : lines).map(line => `${line.text} (${line.from})`).join("\n\n")}`;
+  }
+
+  /** Lines on the subject that leave out the very thing asked for: a price, a speed, a date. */
+  lacks(question, texts) {
+    const want = WANTS_A.find(([test]) => test.test(question.toLowerCase()));
+    return want && !texts.some(text => want[1].test(text)) ? `The record ${want[2]}. This is the nearest it has on` : null;
   }
 }

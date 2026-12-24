@@ -13,7 +13,7 @@
   "acres": 41,
   "tenure": "Freehold",
   "line": "A pale stone manor with Flemish wall hangings, a carved stair and 41 acres.",
-  "intro": "On winter mornings the railings are white with frost and there is mist round the house. Inside it is all stone and dark timber, with one tall window lighting the hall. You eat under beams, beside a hearth you could stand in, with woven hangings on the walls. The state bed is hung in blue. In winter the family heats six of the rooms.",
+  "intro": "On winter mornings the railings are white with frost and there is mist round the house. Inside it is all stone and dark timber, with tall windows lighting the hall. You eat under beams, beside a hearth you could stand in, with woven hangings on the walls. The state bed is hung in blue. In winter the family heats six of the rooms.",
   "history": "Built in 1634 for a wool family, with parts of an earlier farmhouse in the kitchen wing. Two families have owned it since 1802.",
   "facts": [
     {"key": "plot", "label": "Land", "value": "41 acres of pasture and orchard", "source": "Title file", "date": "2026-06"},
@@ -37,8 +37,19 @@
     {"label": "Broadband", "value": "Fibre to the yard, not to the house", "source": "Agency visit", "date": "2026-09"},
     {"label": "Rights and covenants", "value": "Public footpath across the lower field. Chancel repair liability was checked in 2024 and none was found.", "source": "Title file", "date": "2026-06"},
     {"label": "Last sold", "value": "1961. The price is not on the public register.", "source": "Title file", "date": "2026-07"},
-    {"label": "Why it is for sale", "value": "Four brothers and sisters own it, and all four have agreed to sell.", "source": "Owner's statement", "date": "2026-08"}
+    {"label": "Why it is for sale", "value": "Four brothers and sisters own it, and all four have agreed to sell.", "source": "Owner's statement", "date": "2026-08"},
+    {"label": "On the market", "value": "Since May 2026. It was first offered at £9,600,000 and cut once, in September.", "source": "Agency file", "date": "2026-11"}
   ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 4900, "source": "Council bill", "date": "2026-06"},
+      {"label": "Wood pellets and electricity", "amount": 16300, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 11400, "source": "Renewal letter", "date": "2026-04"},
+      {"label": "Gardener, three days a week", "amount": 23400, "source": "Owner's statement", "date": "2026-05"},
+      {"label": "Emptying the septic tank", "amount": 320, "source": "Owner's papers", "date": "2026-03"}
+    ],
+    "due": ["Relaying the stone roof of the east wing has not been priced.", "The septic tank may need replacing on a sale. That has not been priced either."]
+  },
   "seasons": {
     "winter": {"text": "Six rooms are heated and the rest are shut. The frost on the railings lasts until eleven.", "source": "House diary", "date": "2026-01"},
     "spring": {"text": "The orchard flowers in the last days of April. The hall fire goes out in the middle of May.", "source": "House diary", "date": "2026-06"},
@@ -76,7 +87,7 @@
         "name": "Ground floor",
         "height": 3.2,
         "rooms": [
-          {"id": "great-hall", "name": "Great hall", "kind": "living", "at": [6.4, 0], "size": [12, 6.6], "note": "Stone floor and dark timber. The tall north window does most of the work."},
+          {"id": "great-hall", "name": "Great hall", "kind": "living", "at": [6.4, 0], "size": [12, 6.6], "note": "Stone floor and dark timber. Lit by the tall windows on the porch side, with the gallery above the north wall."},
           {"id": "porch", "name": "Porch", "kind": "hall", "at": [13.8, 6.6], "size": [2.6, 2.4], "note": "Stone benches and a date over the door."},
           {"id": "parlour", "name": "Woven room", "kind": "living", "at": [0, 0], "size": [6.4, 6.6], "note": "The dining room, fourteen metres from the kitchen. Beams, a great hearth, and woven hangings that belong to the walls."},
           {"id": "library", "name": "Library", "kind": "study", "at": [0, 6.6], "size": [6.4, 5.8], "note": "Built-in shelves and a window to the yard."},
@@ -124,7 +135,7 @@
         "rooms": [
           {"id": "bed-1", "name": "State bedroom", "kind": "bed", "at": [0, 0], "size": [5, 6.6], "note": "Panelled, with a four-poster and blue hangings."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 6.6], "size": [5, 3.4], "note": "Fireplace beside the bath."},
-          {"id": "bed-2", "name": "Swallow bedroom", "kind": "bed", "at": [0, 10], "size": [5, 5], "note": "Swallows feed over the yard outside from May."},
+          {"id": "bed-2", "name": "Swallow bedroom", "kind": "bed", "at": [0, 10], "size": [5, 5], "note": "Looks west. Swallows feed over the lower field from May."},
           {"id": "bed-5", "name": "End bedroom", "kind": "bed", "at": [0, 15], "size": [6.4, 4.6], "note": "Gable window over the orchard."},
           {"id": "minstrel", "name": "Gallery", "kind": "hall", "at": [6.4, 0], "size": [12, 2.6], "note": "Looks down into the great hall."},
           {"id": "void", "name": "Open to hall below", "kind": "void", "at": [6.4, 2.6], "size": [12, 4], "note": "The open upper half of the great hall."},
