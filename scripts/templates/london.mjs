@@ -1,5 +1,5 @@
 // Take one, The Private Office: a printed house book. Spreads, plates, captions, folios.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isWest, keyFacts, mark, measure, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isPale, isWest, keyFacts, mark, measure, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
 import { figure } from "./figures.mjs";
 
 export const id = "london";
@@ -140,7 +140,7 @@ export function house({ house, houses, next }) {
   const { cover, rows } = essay(house);
   const size = measure(house);
   return `<article class="house" data-house-page="${house.id}">
-<header class="title-spread cover-${cover}">
+<header class="title-spread cover-${cover}${isPale(house.photos[0]) ? " pale" : ""}">
   <div class="title-leaf">${running("Droveway", esc(house.place))}
     <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length))}">${esc(house.name)}</h1><p class="where">${esc(house.place)}</p>
     <p class="price">${money(house.price)}</p><p class="line">${esc(house.line)}</p>

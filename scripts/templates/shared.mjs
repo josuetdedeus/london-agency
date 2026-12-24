@@ -109,3 +109,9 @@ export const briefForm = () => `<form class="brief form" data-brief autocomplete
 
 export const options = (houses, chosen) => ["london", "west"].map(office => `<optgroup label="${OFFICES[office]}">${houses.filter(house => house.office === office).map(house => `<option value="${house.id}"${house.id === chosen ? " selected" : ""}>${esc(house.name)}, ${esc(house.place)}</option>`).join("")}</optgroup>`).join("");
 export { dayInWords, OFFICES };
+
+/** Light photographs need more shade under a title laid across them. */
+export const isPale = photo => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(photo.tone.slice(i, i + 2), 16));
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.48;
+};

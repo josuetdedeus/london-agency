@@ -1,6 +1,6 @@
 // Take two, The High Country: large quiet photographs, blunt type beside very small type,
 // and an elevation line along the foot of each house that is also its navigation.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isWest, keyFacts, mark, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isPale, isWest, keyFacts, mark, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
 import { figure } from "./figures.mjs";
 
 export const id = "west";
@@ -122,7 +122,7 @@ export function house({ house, houses, next }) {
     : house.facts.slice(0, 4).map(item => [item.label, item.key]);
   const far = west ? [["Town", "town"], ["Air", "airstrip"], ["Hospital", "hospital"]] : [];
   return `<article class="house" data-house-page="${house.id}">
-<header class="hero">
+<header class="hero${isPale(first) ? " pale" : ""}">
   <figure class="hero-photo">${img(first, { ratio: 1.6, eager: true, sizes: "100vw" })}<figcaption>${esc(first.caption)} ${by(first)}</figcaption></figure>
   <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length), house.name.length * 0.62).toFixed(1)}">${esc(house.name)}</h1>
   <div class="hero-foot"><p class="tiny">${esc(house.place)}</p><p class="tiny">${house.acres ? `${house.acres.toLocaleString("en-US")} acres${west ? " deeded" : ""}` : esc(house.period)}</p><p class="tiny">${money(house.price)}</p><p class="tiny demo">${PHOTO_NOTE}</p></div>
