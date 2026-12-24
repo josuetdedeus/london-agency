@@ -61,3 +61,25 @@ html body :is(.skip, .head, .foot, .foot-word, .tabs, .office, .stage, .ask-open
 html body .title-spread img, html body .hero-photo img { height: 130mm !important; max-height: 130mm; aspect-ratio: auto !important; }
 .chapter > header, .inside > h2 { break-after: avoid; }
 .chapter > header { border: 0 !important; }
+
+/* The one drawn fact takes a whole row, already drawn. */
+.drawn { grid-column: 1 / -1 !important; break-inside: avoid; overflow: visible !important; }
+.drawn h2 { font-size: 17pt !important; margin: 4mm 0 !important; letter-spacing: normal !important; }
+.drawn-art, .drawn-art.wait { clip-path: none !important; margin: 0 0 3mm !important; --lamp: #e4e0d8; --ember: #8a3a14; --ground: #fff; }
+.drawn-art svg { max-height: 62mm; }
+.drawn-note { width: auto !important; margin: 0 !important; padding: 0 !important; font-size: 10pt !important; }
+
+/* The diary: four short lines. */
+.year { display: block !important; }
+.year li { display: grid !important; grid-template-columns: 26mm 1fr; padding: 2mm 0 !important; border-top: 0.5pt solid #c4c4c4; break-inside: avoid; }
+.year h3 { margin: 0 !important; font-size: 10.5pt !important; }
+html body .year li p { font-size: 10.5pt !important; font-weight: 400 !important; letter-spacing: normal !important; line-height: 1.4 !important; margin: 0 !important; padding: 0 !important; }
+.diary h2 { color: #111 !important; }
+.inside > header, .rooms-head { break-after: avoid; break-inside: avoid; }
+.plates, .reel { grid-auto-flow: dense; }
+#rooms, .rooms-part, .land { break-before: page; }
+.land h2, #rooms h2 { margin-top: 0 !important; }
+td, th { padding-top: 1.5mm !important; padding-bottom: 1.5mm !important; line-height: 1.32 !important; font-size: 9.5pt !important; }
+.near dl { display: none !important; }
+#worth, .hard { break-before: page; }
+.chapter#worth h2, .hard h2 { margin-top: 0 !important; }
