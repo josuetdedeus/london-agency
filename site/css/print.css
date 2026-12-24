@@ -17,6 +17,11 @@ figcaption, .source, .tiny, .room-size, .running { position: static !important; 
 figcaption { padding: 1.5mm 0 0 !important; }
 img { display: block !important; width: 100% !important; height: auto !important; object-fit: cover !important; filter: none !important; opacity: 1 !important; transform: none !important; }
 
+.mount { padding: 0 !important; background: none !important; }
+.snow { background: none !important; }
+html body .reel > .with-words { display: grid !important; grid-column: 1 / -1 !important; }
+.plan-figure { justify-self: stretch !important; }
+.history { font-size: 12pt !important; }
 /* First sheet: the picture, the name, the price. */
 .title-spread, .hero { break-after: page; }
 .title-spread { display: flex !important; flex-direction: column-reverse; justify-content: flex-end; }
@@ -60,7 +65,7 @@ details::details-content { content-visibility: visible !important; display: bloc
 /* Kept houses: a sheet each. */
 .keepsake li { break-after: page; break-inside: avoid; }
 
-html body :is(.skip, .head, .foot, .foot-word, .tabs, .office, .stage, .ask-open, .asking, .visit, .next, .switch, .offline, .keep-row, .kept-acts, .form, .day-list .plain, .room-card, .worth-count, .house-print, dialog, .sr, .all-facts summary, .blunt) { display: none !important; }
+html body :is(.skip, .head, .foot, .foot-word, .tabs, .office, .stage, .ask-open, .visit, .next, .switch, .offline, .keep-row, .kept-acts, .form, .day-list .plain, .room-card, .worth-count, .house-print, dialog, .sr, .all-facts summary, .blunt) { display: none !important; }
 html body .title-spread img, html body .hero-photo img { height: 130mm !important; max-height: 130mm; aspect-ratio: auto !important; }
 .chapter > header, .inside > h2 { break-after: avoid; }
 .chapter > header { border: 0 !important; }
@@ -85,8 +90,10 @@ html body .year li p { font-size: 10.5pt !important; font-weight: 400 !important
 td, th { padding-top: 1.5mm !important; padding-bottom: 1.5mm !important; line-height: 1.32 !important; font-size: 9.5pt !important; }
 .near dl { display: none !important; }
 /* The solicitor's page is a page, so it can be sent on its own. */
-.papers { break-before: page; break-inside: avoid; margin-top: 0 !important; }
-.papers caption { font-size: 19pt !important; }
+.papers-fold { break-before: page; border: 0 !important; margin: 0 !important; }
+.papers {  break-inside: avoid; margin-top: 0 !important; }
+.papers-fold summary { font-size: 19pt !important; list-style: none; padding: 0 0 3mm !important; }
+.papers-fold small { display: none !important; }
 .hard { break-before: page; }
 .worth-knowing { padding-top: 12mm !important; }
 .house .inside { break-before: page; }

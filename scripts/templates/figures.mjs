@@ -49,7 +49,7 @@ const DRAWN = {
     const wave = (y, tall) => `M-60 ${y}${count(22, () => `q15 -${tall} 30 0t30 0`)}`;
     return {
       from: "worth:0", title: "Fourteen metres of river wall, and it is yours.", note: "Drawn to scale, brick by brick. A survey in 2025 put repointing within five years at £60,000 to £80,000.",
-      height: 330, art: `<defs><pattern id="brick" width="${n(metre * 0.225)}" height="${n(metre * 0.15)}" patternUnits="userSpaceOnUse"><path class="f-faint" d="M0 0H20M0 6.4H20M4 0V6.4M13.6 6.4V12.9"/></pattern></defs><rect width="1200" height="290" y="10" fill="url(#brick)"/>${path("f-line", "M0 10H1200")}<g class="f-tide">${path("f-water", `${wave(205, 7)}V460H-60z`)}${path("f-mark", wave(205, 7))}${path("f-line", wave(226, 5))}${path("f-faint", wave(250, 4))}</g>`,
+      height: 330, art: `<defs><clipPath id="wall"><path d="M0 0H1200V318H0z"/></clipPath><pattern id="brick" width="${n(metre * 0.225)}" height="${n(metre * 0.15)}" patternUnits="userSpaceOnUse"><path class="f-faint" d="M0 0H20M0 6.4H20M4 0V6.4M13.6 6.4V12.9"/></pattern></defs><rect width="1200" height="290" y="10" fill="url(#brick)"/>${path("f-line", "M0 10H1200")}<g clip-path="url(#wall)"><g class="f-tide">${path("f-water", `${wave(205, 7)}V460H-60z`)}${path("f-mark", wave(205, 7))}${path("f-line", wave(226, 5))}${path("f-faint", wave(250, 4))}</g></g>`,
     };
   },
   "halter-mews": () => {
@@ -199,3 +199,18 @@ export function figure(house) {
 <div class="drawn-art" data-draw><svg viewBox="0 0 ${W} ${height}" aria-hidden="true" focusable="false">${art}</svg></div>
 <p class="drawn-note">${esc(note)}${item ? ` <span class="source">${esc(item.source)}, ${month(item.date)}</span>` : ""}</p></section>`;
 }
+
+/* The empty pages have a drawing each, in the same line. */
+const loose = (cls, height, art) => `<div class="drawn-art loose ${cls}" aria-hidden="true"><svg viewBox="0 0 ${W} ${height}" focusable="false">${art}</svg></div>`;
+const leaf = (x, wide) => `M${x} 20h${wide}v330h-${wide}z`;
+const ruled = (x, wide, rows, skip = () => false) => count(rows, i => skip(i) ? "" : `M${x + 40} ${70 + i * 28}h${wide - 80}`);
+/** An open book with nothing written in it. */
+export const blankLeaves = loose("blank-leaves", 362, path("f-line", `${leaf(120, 480)}${leaf(600, 480)}M108 28v334h984V28`) + path("f-faint", ruled(120, 480, 10) + ruled(600, 480, 10)));
+/** The same book, with the right-hand page torn out along the gutter. */
+export const tornLeaf = loose("torn-leaf", 362, path("f-line", `${leaf(120, 480)}M108 28v334h984V28M600 350h480`) + path("f-faint", ruled(120, 480, 10)) + path("f-mark", `M600 20l22 14l-9 21l24 18l-13 26l20 17l-22 24l16 22l-18 25l23 20l-15 27l18 19l-20 26l14 22l-19 24l12 25H600`));
+/** A road between two fences that stops short of the hills. */
+export const roadEnds = loose("road-ends", 330, path("f-line", "M0 120C160 96 250 70 380 84S560 40 700 62S900 104 1010 84S1130 92 1200 100M0 124H1200")
+  + path("f-faint", count(26, i => { const near = i / 25; const y = 134 + near ** 2 * 190; return `M${n(560 - near ** 2 * 520)} ${n(y)}v-${n(5 + near ** 2 * 60)}M${n(650 + near ** 2 * 520)} ${n(y)}v-${n(5 + near ** 2 * 60)}`; }))
+  + path("f-mark", "M596 206L420 330M622 206L800 330M590 206h38"));
+/** A long fence with the gate open and nothing behind it. */
+export const openGate = loose("open-gate", 240, path("f-line", `${count(16, i => i === 9 ? "" : `M${20 + i * 77} 60v170`)}M0 96H640M0 136H640M0 176H640M790 96H1200M790 136H1200M790 176H1200`) + path("f-mark", "M636 60v170M636 84l96 -46v150l-96 34M636 118l96 -40M636 152l96 -36M636 186l96 -34") + path("f-faint", "M0 230H1200"));

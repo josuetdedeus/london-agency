@@ -38,7 +38,7 @@
 </dialog>
 <main id="main" tabindex="-1">
 <header class="page-head"><h1>The private brief</h1><p class="tiny">Your answers stay in this browser. Nothing on this form is sent to us, to the assistant or to anyone else.</p></header>
-<div class="brief-spread"><div><form class="brief form" data-brief autocomplete="off">
+<div class="brief-spread"><div class="side"><h2 class="side-title">Your side. It stays on this device.</h2><form class="brief form" data-brief autocomplete="off">
   <fieldset class="money"><legend>The most you would pay</legend><div class="row"><label><span class="sr">Amount</span><input name="ceiling" inputmode="numeric" placeholder="For example 6,000,000"></label><label class="tick"><input type="radio" name="currency" value="GBP" checked> Pounds</label><label class="tick"><input type="radio" name="currency" value="USD"> Dollars</label></div></fieldset>
   <fieldset><legend>Where</legend><div class="ticks"><label class="tick"><input type="checkbox" name="places" value="london"> London</label><label class="tick"><input type="checkbox" name="places" value="country"> English countryside</label><label class="tick"><input type="checkbox" name="places" value="montana"> Montana</label><label class="tick"><input type="checkbox" name="places" value="wyoming"> Wyoming</label></div></fieldset>
   <label class="short">Fewest bedrooms<input name="bedrooms" type="number" min="0" max="12" inputmode="numeric"></label>
@@ -49,8 +49,8 @@
   <label class="tick keep-brief"><input type="checkbox" name="remember"> Keep this on this device after I close the tab</label>
   <p class="form-buttons"><button type="button" class="plain" data-brief-clear>Wipe the brief</button></p>
   <p class="form-status" role="status"></p>
-</form></div><div class="brief-results"><section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits aria-live="polite"></div></section>
-<section class="told" aria-labelledby="told-title"><h2 id="told-title">What the assistant may be told</h2><p>Word for word. If you ask it to match your brief, this is all it receives.</p><pre data-brief-told tabindex="0"></pre></section></div></div>
+</form></div><div class="brief-results side"><section class="told" aria-labelledby="told-title"><h2 class="side-title" id="told-title">All that the assistant may be told</h2><div data-brief-told aria-live="polite"></div><p class="hears-check" data-brief-check></p></section>
+<section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits></div></section></div></div>
 </main>
 <footer class="foot">
   <p class="foot-word" aria-hidden="true" data-word="Droveway"></p>

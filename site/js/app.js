@@ -2,7 +2,7 @@
 // forms, the model, the assistant and page turns that keep the assistant's chat alive.
 import { Ledger } from "./ledger.js";
 import { addDays, DEMO_LABEL, money } from "./agency.js";
-import { isEmpty, leaks, told, weigh, WANTS } from "./brief.js";
+import { isEmpty, leaks, weigh, WANTS } from "./brief.js";
 import { EXAMPLES, toldSide } from "./sides.js";
 import { askToConfirm, VIEWING_WORDS, viewingDetails } from "./confirm-dialog.js";
 import { calm, el, parse, picture } from "./dom.js";
@@ -252,7 +252,9 @@ function setUpSides(section) {
 }
 
 function setUpBrief(form) {
+  // The West counts in dollars until the visitor says otherwise.
   const { brief } = state;
+  if (isEmpty(brief) && root.dataset.take === "west") brief.currency = "USD";
   const group = (figure = 0) => figure ? figure.toLocaleString("en-GB") : "";
   form.ceiling.value = group(brief.ceiling);
   form.currency.value = brief.currency;
@@ -264,7 +266,12 @@ function setUpBrief(form) {
   const fits = $("[data-brief-fits]");
   const show = () => {
     const now = state.brief;
-    $("[data-brief-told]").textContent = JSON.stringify(told(now, state.houses), null, 2);
+    const side = toldSide(now, state.houses, true);
+    const box = $("[data-brief-told]");
+    const wasOpen = $("details", box)?.open;
+    box.replaceChildren(...parse(side.heard + side.exact).body.childNodes);
+    if (wasOpen) $("details", box).open = true;
+    $("[data-brief-check]").textContent = side.check;
     if (isEmpty(now)) {
       fits.replaceChildren(el("p", { class: "empty" }, "Nothing yet. Fill in as little as you like and the houses will sort themselves here."));
       return;
@@ -290,6 +297,7 @@ function setUpBrief(form) {
   form.ceiling.addEventListener("blur", () => { form.ceiling.value = group(state.brief.ceiling ?? 0); });
   $("[data-brief-clear]", form).addEventListener("click", () => {
     form.reset();
+    if (root.dataset.take === "west") form.currency.value = "USD";
     state.clearBrief();
     show();
     say(form, "Wiped from this browser.");
@@ -461,8 +469,22 @@ function setUpPeeks(scope) {
   const items = $$("[data-peek-for]", scope);
   const turn = event => {
     const id = event.target.closest?.("[data-peek]")?.dataset.peek;
-    if (id && items.some(item => item.dataset.peekFor === id)) items.forEach(item => item.classList.toggle("on", item.dataset.peekFor === id));
+    if (id) bring(id);
   };
+  const bring = id => {
+    if (!items.some(item => item.dataset.peekFor === id && !item.classList.contains("on"))) return;
+    items.forEach(item => {
+      item.classList.toggle("was", item.classList.contains("on"));
+      item.classList.toggle("on", item.dataset.peekFor === id);
+    });
+  };
+  // Down a long list the picture follows the line that is level with it, so a finger sees it too.
+  const lines = $$(".register [data-peek]", scope);
+  if (items.length && lines.length) {
+    const watch = new IntersectionObserver(seen => seen.forEach(entry => { if (entry.isIntersecting) bring(entry.target.dataset.peek); }), { rootMargin: "-46% 0px -50% 0px" });
+    lines.forEach(line => watch.observe(line));
+    page.signal.addEventListener("abort", () => watch.disconnect());
+  }
   if (items.length) {
     scope.addEventListener("pointerover", turn);
     scope.addEventListener("focusin", turn);

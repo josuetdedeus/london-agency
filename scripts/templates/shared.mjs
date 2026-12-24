@@ -33,6 +33,11 @@ export function img(photo, { ratio = photo.ratio, sizes = "100vw", eager = false
   const mid = widths[Math.min(2, widths.length - 1)];
   return `<img${cls && ` class="${cls}"`} src="${at(photo, mid, ratio)}" srcset="${set}" sizes="${sizes}" width="${mid}" height="${Math.round(mid / ratio)}" alt="${esc(alt)}" style="background-color:${photo.tone}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
+/** Photographs so dark that the page would swallow them. Each take sets these on something pale. */
+export const isNight = photo => {
+  const value = Number.parseInt(photo.tone.slice(1), 16);
+  return 0.2126 * (value >> 16) + 0.7152 * ((value >> 8) & 255) + 0.0722 * (value & 255) < 46;
+};
 export const by = photo => `<a class="credit" href="${photo.credit}" rel="noopener">${esc(photo.by)}</a>`;
 
 /** The facts every house opens with. */
@@ -51,8 +56,8 @@ export const factTable = house => `<table class="facts"><caption class="sr">Fact
   [...house.facts, { label: "History", value: house.history, source: "House history", date: null }].map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}${item.date ? `, ${month(item.date)}` : ""}</td></tr>`).join("")}</tbody></table>`;
 
 /** What a solicitor or a land agent asks on the first call, including what nobody knows yet. */
-export const papers = house => `<table class="facts papers"><caption>${house.office === "west" ? "For your lawyer" : "For your solicitor"}</caption><thead class="sr"><tr><th scope="col">Question</th><th scope="col">What we have</th><th scope="col">Source</th></tr></thead><tbody>${
-  house.papers.map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}, ${month(item.date)}</td></tr>`).join("")}</tbody></table>`;
+export const papers = house => `<details class="papers-fold"><summary>${house.office === "west" ? "For your lawyer" : "For your solicitor"}<small>${esc(house.papers.map((item, i) => i ? item.label[0].toLowerCase() + item.label.slice(1) : item.label).join(", "))}</small></summary><table class="facts papers"><caption class="sr">${house.office === "west" ? "For your lawyer" : "For your solicitor"}</caption><thead class="sr"><tr><th scope="col">Question</th><th scope="col">What we have</th><th scope="col">Source</th></tr></thead><tbody>${
+  house.papers.map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}, ${month(item.date)}</td></tr>`).join("")}</tbody></table></details>`;
 
 export const worth = house => `<ul class="worth">${house.worth.map(item => `<li><p>${esc(item.text)}</p><p class="source">${esc(item.source)}, ${month(item.date)}</p></li>`).join("")}</ul>`;
 

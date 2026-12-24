@@ -53,3 +53,11 @@ Made without the owner, who was asleep. Each can be undone.
 **Nothing in The West is set under 14 pixels at desktop width,** plans included. Price and acreage are set large. On a phone a wide plan slides sideways and keeps its lettering readable.
 
 **The assistant starts by itself, once the page is quiet.** Fetching it only on demand would save half a megabyte a page, but the official check opens a page, touches nothing and expects a running assistant. It is fetched last, after everything a reader needs.
+
+**Very dark photographs get a pale ground.** Nothing is done to the picture. London uses its paper and The West uses the colour of snow. The build decides from each photograph's average tone, so a new picture is treated the same way.
+
+**House pages do not share one order.** A house with a hard drawback opens its chapters with that. One whose value is in its land opens the record. The rest open their rooms. The list is `FIRST` in `scripts/templates/london.mjs`, and both designs use it.
+
+**The papers for a solicitor are folded.** The line on the fold names what is inside. They always print, on a page of their own.
+
+**Shorter pages, with every picture kept.** The gaps and the forms gave way instead.

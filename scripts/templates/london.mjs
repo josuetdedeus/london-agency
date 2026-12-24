@@ -1,6 +1,6 @@
 // Take one, The Private Office: a printed house book. Spreads, plates, captions, folios.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isWest, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
-import { figure } from "./figures.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isNight, isWest, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { blankLeaves, figure, tornLeaf } from "./figures.mjs";
 
 export const id = "london";
 export const root = "/";
@@ -8,7 +8,7 @@ export const theme = "#17110c";
 const url = house => `/houses/${house.id}/`;
 const wide = photo => photo.ratio >= 1.7;
 
-const plate = (photo, { cls = "", number, ...rest } = {}) => `<figure class="plate ${cls}">${img(photo, rest)}<figcaption>${number ? `<span class="plate-no">Plate ${number}.</span> ` : ""}${esc(photo.caption)} ${by(photo)}</figcaption></figure>`;
+const plate = (photo, { cls = "", number, ...rest } = {}) => `<figure class="plate ${cls}${isNight(photo) ? " mount" : ""}">${img(photo, rest)}<figcaption>${number ? `<span class="plate-no">Plate ${number}.</span> ` : ""}${esc(photo.caption)} ${by(photo)}</figcaption></figure>`;
 const running = (left, right) => `<p class="running" aria-hidden="true"><span>${left}</span><span>${right}</span></p>`;
 
 export function shell({ page, houses, site, twin }) {
@@ -22,8 +22,9 @@ export function shell({ page, houses, site, twin }) {
 <dialog class="contents" id="contents" aria-labelledby="contents-title">
   <div class="contents-top"><h2 id="contents-title">Contents</h2><button type="button" class="plain" data-close>Close</button></div>
   <div class="contents-cols">
+    <div class="contents-plate" aria-hidden="true">${houses.map(house => `<div class="peek-item" data-peek-for="${house.id}">${img(house.photos[0], { ratio: 0.8, sizes: "24vw", widths: [320, 480, 640, 900], alt: "" })}</div>`).join("")}</div>
     <nav aria-label="Pages"><ul>${[["/", "Home"], ["/houses/", "The houses"], ["/brief/", "Private brief"], ["/compare/", "Two houses, side by side"], ["/day/", "A day of viewings"], ["/kept/", "Kept houses"], ["/left/", "What has left this page"], ["/colophon/", "Colophon and credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul></nav>
-    ${["london", "west"].map(office => `<nav aria-label="${office === "london" ? "Houses, London" : "Houses, the West"}"><h3>${office === "london" ? "London and the country" : "The West"}</h3><ul>${houses.filter(house => house.office === office).map(house => `<li>${link(url(house), esc(house.name))}</li>`).join("")}</ul></nav>`).join("")}
+    ${["london", "west"].map(office => `<nav aria-label="${office === "london" ? "Houses, London" : "Houses, the West"}"><h3>${office === "london" ? "London and the country" : "The West"}</h3><ul>${houses.filter(house => house.office === office).map(house => `<li><a href="${url(house)}" data-peek="${house.id}"${page.path === url(house) ? ' aria-current="page"' : ""}>${esc(house.name)}</a></li>`).join("")}</ul></nav>`).join("")}
   </div>
   <div class="contents-foot"><button type="button" class="plain" data-sound aria-pressed="false">Play rain and a clock</button><span data-options></span></div>
 </dialog>`,
@@ -56,7 +57,7 @@ export function home({ houses, lead, pools }) {
 ${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Tell the page what you could pay and why you are moving. It weighs the houses here, on your device. The assistant hears only which ones fit." })}
 <article class="spread spread-a">
   <div class="leaf"><h2><a href="${url(weavers)}">${esc(weavers.name)}</a></h2><p class="where">${esc(weavers.place)}</p><p>${esc(weavers.intro)}</p><p class="more"><a href="${url(weavers)}">Turn to the house</a></p></div>
-  ${plate(weavers.photos[1], { ratio: 0.84, sizes: "(max-width: 800px) 100vw, 46vw" })}
+  ${plate(weavers.photos[3], { ratio: 0.84, sizes: "(max-width: 800px) 100vw, 46vw" })}
   ${plate(weavers.photos[2], { cls: "inset", ratio: 1.5, sizes: "(max-width: 800px) 70vw, 30vw" })}
 </article>
 ${today(ours.find(house => house.id === "tide-house"), "/houses/tide-house/")}
@@ -66,7 +67,7 @@ ${today(ours.find(house => house.id === "tide-house"), "/houses/tide-house/")}
   ${plate(marsh.photos[4], { cls: "inset", ratio: 0.8, sizes: "(max-width: 800px) 60vw, 26vw" })}
 </article>
 <section class="register" aria-labelledby="register-title">
-  <div class="register-side"><div class="peek" data-peeks aria-hidden="true">${ours.map((house, i) => `<div class="peek-item${i === 0 ? " on" : ""}" data-peek-for="${house.id}">${img(house.photos[0], { ratio: 0.8, sizes: "28vw", widths: [320, 480, 640, 900], alt: "" })}</div>`).join("")}</div></div>
+  <div class="register-side"><div class="peek" data-peeks aria-hidden="true">${houses.map((house, i) => `<div class="peek-item${i === 1 ? " on" : ""}" data-peek-for="${house.id}">${img(house.photos[0], { ratio: 0.8, sizes: "28vw", widths: [320, 480, 640, 900], alt: "" })}</div>`).join("")}</div></div>
   <div class="register-list"><h2 id="register-title">London and the country</h2><ol class="entries">${ours.map(contentsRow).join("")}</ol>
   <h2>The West</h2><ol class="entries small">${houses.filter(isWest).map(contentsRow).join("")}</ol></div>
 </section>
@@ -99,18 +100,28 @@ ${group("london", "London and the country")}${group("west", "The West")}`;
  * house's history beside a plate, and "drawn" is the one fact drawn from the record.
  */
 const ESSAY = {
-  "weavers-house": ["tall", "1>2", "drawn", "4h", "3full"],
+  "weavers-house": ["tall", "2full", "drawn", "4h", "1>3"],
   "marsh-rectory": ["wide", "1full", "drawn", "2<3", "4h"],
-  "fallow-court": ["left", "2h", "drawn", "1full", "3>4"],
+  "fallow-court": ["left", "2h", "drawn", "3>1", "4mid"],
   "long-library": ["side", "drawn", "1full", "2<4", "3h"],
-  "tide-house": ["wide", "drawn", "1h", "2<3", "4full", "5mid"],
-  "halter-mews": ["side", "1>2", "drawn", "3full", "4h"],
-  "lantern-house": ["tall", "1full", "2h", "drawn", "4full", "3mid"],
-  "sallow-hall": ["left", "drawn", "1mid", "2<4", "3h"],
+  "tide-house": ["wide", "drawn", "4full", "2<5", "3h"],
+  "halter-mews": ["side", "1>2", "drawn", "4h", "3mid"],
+  "lantern-house": ["tall", "3h", "drawn", "4full", "1<2"],
+  "sallow-hall": ["left", "drawn", "1full", "2<4", "3h"],
   "pightle-farm": ["wide", "2h", "1full", "drawn", "3<4"],
   "narrow-house": ["side", "drawn", "h"],
 };
-const WESTERN = [["left", "1full", "drawn", "2h", "3mid", "4full", "5mid"], ["wide", "drawn", "1>2", "3full", "4h", "5mid"], ["side", "1h", "drawn", "2full", "3<4", "5mid"]];
+const WESTERN = [["left", "1full", "drawn", "2h", "3<4", "5mid"], ["wide", "drawn", "1>2", "3full", "4h", "5mid"], ["side", "1h", "drawn", "2full", "3<4", "5mid"]];
+
+/**
+ * What matters most about a house comes first. Most open their rooms; a house with a hard
+ * drawback opens with that; one whose value is in its land or its papers opens its record.
+ */
+const FIRST = {
+  worth: ["narrow-house", "tide-house", "lantern-house", "lame-horse", "small-hours"],
+  record: ["marsh-rectory", "pightle-farm", "hard-winter", "timber-section", "sage-flat", "cottonwood"],
+};
+export const chapterOrder = id => FIRST.worth.includes(id) ? ["worth", "rooms", "record"] : FIRST.record.includes(id) ? ["record", "rooms", "worth"] : ["rooms", "record", "worth"];
 
 function essay(house) {
   const west = isWest(house);
@@ -138,6 +149,12 @@ export function house({ house, houses, next }) {
   const [first] = house.photos;
   const { cover, rows } = essay(house);
   const size = measure(house);
+  const chapters = {
+    rooms: `<section class="chapter" id="rooms" aria-labelledby="rooms-title"><header><h2 id="rooms-title">Rooms</h2><p>${size.floors === 1 ? "One floor" : `${["", "", "Two", "Three", "Four", "Five"][size.floors]} floors`}, ${roomCount(house)} rooms. The model and the plans are drawn from the same measurements.</p></header>${rooms(house)}</section>`,
+    record: `<section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}${papers(house)}</section>`,
+    worth: `<section class="chapter worth-knowing" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">Worth knowing</h2><p>What we would want to know before we set out.</p></header>${worth(house)}</section>`,
+  };
+  const names = { rooms: "Rooms", record: "Record", worth: "Worth knowing" };
   return `<article class="house" data-house-page="${house.id}">
 <header class="title-spread cover-${cover}" style="--n:${Math.max(...house.name.split(" ").map(word => word.length))};--len:${house.name.length};--words:${house.name.split(" ").length}">
   <div class="title-leaf">${running("Droveway", esc(house.place))}
@@ -147,16 +164,12 @@ export function house({ house, houses, next }) {
     <p class="demo">${PHOTO_NOTE}</p></div>
   ${plate(first, { cls: "lead", number: 1, eager: true, ratio: COVER[cover][0], sizes: `(max-width: 800px) 100vw, ${COVER[cover][1]}` })}
 </header>
-<nav class="tabs" aria-label="On this page"><ul>${[["intro", "House"], ["rooms", "Rooms"], ["record", "Record"], ["worth", "Worth knowing"], ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
+<nav class="tabs" aria-label="On this page"><ul>${[["intro", "House"], ...chapterOrder(house.id).map(name => [name, names[name]]), ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
 <section class="opening" id="intro" aria-label="Description"><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}</section>
 <div class="plates">${rows}</div>
-<section class="chapter" id="rooms" aria-labelledby="rooms-title"><header><h2 id="rooms-title">Rooms</h2><p>${size.floors === 1 ? "One floor" : `${["", "", "Two", "Three", "Four", "Five"][size.floors]} floors`}, ${roomCount(house)} rooms. The model and the plans are drawn from the same measurements.</p></header>${rooms(house)}</section>
-<section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}${papers(house)}</section>
-<section class="chapter worth-knowing" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">Worth knowing</h2><p>What we would want to know before we set out.</p></header>${worth(house)}</section>
-<section class="chapter near diary" id="year" aria-labelledby="year-title"><header><h2 id="year-title">From the house diary</h2></header>${year(house)}</section>
-<section class="chapter near" id="near" aria-labelledby="near-title"><header><h2 id="near-title">Nearby</h2></header><p class="large">${esc(house.neighbourhood)}</p></section>
-<section class="chapter asking" aria-labelledby="ask-title"><header><h2 id="ask-title">Ask about ${esc(house.name)}</h2></header>${askList(house)}</section>
-<section class="chapter visit" id="view" aria-labelledby="view-title"><header><h2 id="view-title">Request a viewing</h2><p>${PHOTO_NOTE}</p></header>${viewingForm(house)}</section>
+${chapterOrder(house.id).map(name => chapters[name]).join("\n")}
+<section class="chapter near" id="near" aria-labelledby="near-title"><div class="near-text"><h2 id="near-title">Nearby</h2><p class="large">${esc(house.neighbourhood)}</p></div><div class="diary"><h2 id="year-title">From the house diary</h2>${year(house)}</div></section>
+<section class="chapter visit" id="view" aria-labelledby="view-title"><div class="asking"><h2 id="ask-title">Ask about ${esc(house.name)}</h2>${askList(house)}</div><div><h2 id="view-title">Request a viewing</h2>${viewingForm(house)}</div></section>
 <nav class="next" aria-label="Next house"><a href="${url(next)}"><span>Next in the book</span><strong>${esc(next.name)}</strong><span>${esc(next.place)}</span></a>${img(next.photos[0], { ratio: 1.6, sizes: "40vw", widths: [480, 800, 1200], alt: "" })}</nav>
 </article>`;
 }
@@ -167,15 +180,15 @@ export const compare = ({ houses }) => `<header class="page-head"><h1>Side by si
 <div class="compared" data-compared aria-live="polite"><noscript>This page needs JavaScript to lay two houses side by side.</noscript></div>`;
 
 export const brief = () => `<header class="page-head"><h1>The private brief</h1><p>Your answers stay in this browser. Nothing on this form is sent to us, to the assistant or to anyone else.</p></header>
-<div class="brief-spread"><div class="paper">${briefForm()}</div>
-<div class="brief-results"><section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits aria-live="polite"></div></section>
-<section class="told" aria-labelledby="told-title"><h2 id="told-title">What the assistant may be told</h2><p>Word for word. If you ask it to match your brief, this is all it receives.</p><pre data-brief-told tabindex="0"></pre></section></div></div>`;
+<div class="brief-spread open-book"><div class="side"><h2 class="side-title">Your side. It stays on this device.</h2>${briefForm()}</div>
+<div class="brief-results side"><section class="told" aria-labelledby="told-title"><h2 class="side-title" id="told-title">All that the assistant may be told</h2><div data-brief-told aria-live="polite"></div><p class="hears-check" data-brief-check></p></section>
+<section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits></div></section></div></div>`;
 
 export const day = ({ houses }) => `<header class="page-head"><h1>A day of viewings</h1><p>Choose up to three houses from one office. We put them in a sensible order and leave time to look properly.</p></header>
 <form class="day form" data-day><div class="row"><label>First<select name="one">${options(houses, "marsh-rectory")}</select></label><label>Second<select name="two"><option value="">None</option>${options(houses, "pightle-farm")}</select></label><label>Third<select name="three"><option value="">None</option>${options(houses)}</select></label></div><div class="row"><label>Day<input type="date" name="date" required></label><label>Start<select name="start">${["08:30", "09:00", "09:30", "10:00", "10:30", "11:00"].map(time => `<option${time === "09:30" ? " selected" : ""}>${time}</option>`).join("")}</select></label></div></form>
 <div class="day-plan" data-day-plan aria-live="polite"><noscript>This page needs JavaScript to plan a day.</noscript></div>`;
 
-export const kept = () => `<header class="page-head"><h1>Kept houses</h1><p>Kept in this browser only. Print the page and it becomes a small book.</p></header><div class="kept" data-kept aria-live="polite"><noscript>This page needs JavaScript to remember houses.</noscript></div>`;
+export const kept = () => `<header class="page-head"><h1>Kept houses</h1><p>Kept in this browser only. Print the page and it becomes a small book.</p></header><div class="kept" data-kept aria-live="polite"><noscript>This page needs JavaScript to remember houses.</noscript></div>${blankLeaves}`;
 
 export const left = () => `<header class="page-head"><h1>What has left this page</h1><p>Every request this page has made to another computer since you opened this tab, and what was in it.</p></header><div class="ledger" data-ledger aria-live="polite"></div>
 <section class="chapter how" aria-labelledby="how-title"><header><h2 id="how-title">How this is kept true</h2></header><div>
@@ -190,4 +203,4 @@ export const colophon = ({ houses, photos, site }) => `<header class="page-head"
 <section class="chapter" aria-labelledby="made-title"><header><h2 id="made-title">How it is made</h2></header><div><p>Plain web pages, one record for each house, and the official agent runtime from the Cognizant AI Lab, unchanged. The plans and the timber models are drawn from the same measurements.</p><p>Other sites’ assistants may read the records too. <a href="/agents/">Try the questions they can ask.</a></p><p data-options></p></div></section>
 <section class="chapter" aria-labelledby="credits-title"><header><h2 id="credits-title">Photographs</h2><p>All from Unsplash, under its free licence. They show other real homes and places, cropped but not altered.</p></header><ul class="credits">${photos.map(photo => `<li><a href="${photo.url}?w=1600&amp;q=75" rel="noopener">${esc(photo.alt)}</a> <span>${by(photo)}${photo.on ? `, ${esc(photo.on)}` : ""}</span></li>`).join("")}</ul></section>`;
 
-export const missing = () => `<header class="page-head missing"><h1>This page is missing from the book</h1><p>It may have been moved, or never written.</p><p class="more"><a href="/houses/">Go to the houses</a></p></header>`;
+export const missing = () => `<header class="page-head missing"><h1>This page is missing from the book</h1><div><p>It may have been moved, or never written.</p><p class="more"><a href="/houses/">Go to the houses</a></p></div></header>${tornLeaf}`;

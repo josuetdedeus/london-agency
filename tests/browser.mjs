@@ -125,7 +125,7 @@ test("the private brief never leaves, even with a real key and a model that fish
   await page.fill('[name="reasons"]', "My mother can no longer manage the stairs");
   await page.fill('[name="other"]', "Nowhere near my former business partner");
   await page.check('[name="wants"][value="stepFree"]');
-  const told = await page.locator("[data-brief-told]").innerText();
+  const told = await page.locator("[data-brief-told]").evaluate(box => box.textContent);
   for (const secret of ["9,350,000", "9350000", "mother", "former business"]) {
     assert.ok(!told.includes(secret), secret);
   }

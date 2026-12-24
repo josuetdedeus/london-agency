@@ -4,7 +4,7 @@
 
 **Finished.** Both designs and all twenty houses, with plans, timber models, records, drawbacks, a diary for each season, a page for the solicitor and viewing forms. The private brief, live on both home pages. Comparison, day planner, kept houses, and the record of what has left the page. The assistant, with and without a key. A page where anyone can try the questions other sites may ask. The official check passes. Sound for both sides, off until pressed. A kit for other agencies in `community/`.
 
-**Scores so far, as given.** Design juror: London 6.7, The West 6.9. Challenge judge: 6.1. Buyer with old money: 5. Copy editor: 6.5. Security, accessibility and speed: 8. Your nine points with the real photographs are done. The full log is in `JUDGING.md`.
+**Scores so far, as given.** Newest design juror, from scratch: London 7.2, The West 7.5. The first gave 6.7 and 6.9. Challenge judge: 6.1. Buyer with old money: 5. Copy editor: 6.5. Security, accessibility and speed: 8. Your nine points with the real photographs are done. The full log is in `JUDGING.md`.
 
 **The stronger design: The West,** narrowly. Its large type and empty space are harder to mistake for another agency's site, and it depends less on ornament. London reads better on a long page.
 

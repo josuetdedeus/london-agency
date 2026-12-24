@@ -65,8 +65,9 @@ export function weigh(brief, houses) {
     const wants = brief.wants.filter(want => want !== "stepFree");
     const met = wants.filter(want => has(house, want));
     const missed = wants.filter(want => !has(house, want));
-    return { id: house.id, out: against.length > 0, against, met, missed, score: met.length - missed.length * 1.5 };
-  }).sort((a, b) => Number(a.out) - Number(b.out) || b.score - a.score || a.against.length - b.against.length);
+    const home = (house.price.currency ?? "GBP") === brief.currency;
+    return { id: house.id, out: against.length > 0, against, met, missed, home, score: met.length - missed.length * 1.5 };
+  }).sort((a, b) => Number(a.out) - Number(b.out) || b.score - a.score || a.against.length - b.against.length || Number(b.home) - Number(a.home));
 }
 
 /** What the assistant is told: the houses that fit, and public facts about them. */

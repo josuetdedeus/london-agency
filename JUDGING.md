@@ -113,3 +113,21 @@ The reviewer attacked a copy of the site with false routers, foreign pages, scri
 5. **"Two million bricks" set off the privacy warning.** Counts of things no longer do.
 
 Contrast of words over a truly white photograph could not be measured. After the outside review, no words sit over one.
+
+## Round 6: a second design juror, from scratch, 24 December 2026
+
+| | Design 40% | Usability 30% | Creativity 20% | Content 10% | Total |
+| --- | --- | --- | --- | --- | --- |
+| London | 7.2 | 6.9 | 7.3 | 8.3 | **7.2** |
+| The West | 7.5 | 7.1 | 7.5 | 8.4 | **7.5** |
+
+Told to be harsher than the first juror and to start on a large desktop and a tablet. The first juror gave 6.7 and 6.9. Pictures were drawn stand-ins with each photograph's real layout and tone.
+
+1. **A drawing painted over a repair bill.** On The Tide House the water covered the line about £60,000 to £80,000. The water now stops at the foot of its own drawing.
+2. **Pictures as dark as the page.** In London, any photograph this dark is now tipped on to a leaf of the pale paper, on the home page too. In The West it is laid on a field of snow, with the house's history beside it.
+3. **Every house page was the same long form.** Pages are up to 3 screens shorter at 1920. The solicitor's page folds away. The diary stands beside the neighbourhood, and the questions beside the viewing form. The chapter that matters most now comes first: a hard drawback, the land, or the rooms.
+4. **Dead space.** Gaps on The West's home page are about a third smaller. Narrow pictures have words or a second picture beside them.
+5. **London's header let headings slide behind it.** It is solid now, with a hairline, and the wide titles have room above them.
+6. **The private brief dropped its own idea.** The full page is now the same open book. What the assistant hears is in sentences, with the exact text one click away. The West counts in dollars and lists its own houses first.
+7. **Names and pictures never met.** Wide pictures on The West's home page are kept to 60% of the window's height, so the name is in view with them.
+8. **Plain side pages.** London's contents page has a picture that follows the pointer. The missing page and the empty kept page have a drawing each. On the home page the picture follows the line you are reading, so it works on a tablet.
