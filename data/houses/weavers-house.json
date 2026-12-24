@@ -1,94 +1,129 @@
 {
-  "id": "weavers-house", "name": "The Weaver's House", "office": "london",
-  "place": "Spitalfields, London", "region": "London", "country": "United Kingdom", "coords": [51.519, -0.073],
-  "built": 1724, "period": "Early Georgian, 1724", "type": "Terraced house",
-  "price": { "amount": 6450000, "currency": "GBP" }, "tenure": "Freehold",
-  "line": "Two rooms to a floor, five floors, and a loft built for silk.",
-  "intro": "Silk was woven under this roof for a century, and the long loft windows were cut for it. Most rooms keep their 1720s panelling, painted the colour of slate and putty. Floors slope. Shutters close. At night the street is quiet enough to hear a bicycle. It suits people who read, cook and climb stairs.",
+  "id": "weavers-house",
+  "name": "The Weaver's House",
+  "office": "london",
+  "place": "Spitalfields, London",
+  "region": "London",
+  "country": "United Kingdom",
+  "coords": [51.519, -0.073],
+  "built": 1724,
+  "period": "Early Georgian, 1724",
+  "type": "Terraced house",
+  "price": {"amount": 6450000, "currency": "GBP"},
+  "tenure": "Freehold",
+  "line": "Five floors, a gilded library, and a loft built for silk.",
+  "intro": "A black door, sooty brick, and a stair of dark timber climbing between walls of deep green. Silk was woven under this roof for a century, and the loft windows were cut for it. The library is gilded and slightly absurd. Everything else is plain. At night the street is quiet enough to hear a bicycle. It suits people who read, cook and climb stairs.",
   "history": "Built in 1724 as a silk merchant's house and workshop. Divided into rooms in the 1880s. Restored as one house between 1983 and 1987.",
   "facts": [
-    { "key": "plot", "label": "Garden", "value": "Paved yard, 38 square metres, with a fig", "source": "Measured survey", "date": "2026-07" },
-    { "key": "heating", "label": "Heating", "value": "Gas boiler, 2019, and five working fireplaces", "source": "Agency visit", "date": "2026-09" },
-    { "key": "listing", "label": "Listing", "value": "Grade II* listed", "source": "Owner's papers", "date": "2026-07" },
-    { "key": "parking", "label": "Parking", "value": "Residents' permit only", "source": "Owner's statement", "date": "2026-07" },
-    { "key": "panelling", "label": "Panelling", "value": "Original in seven rooms, copied in two", "source": "Historic building report", "date": "2024-03" },
-    { "key": "access", "label": "Level access", "value": "One step at the door, then stairs to every floor. No lift.", "source": "Agency visit", "date": "2026-09" }
+    {"key": "plot", "label": "Garden", "value": "Paved yard, 38 square metres, with a fig", "source": "Measured survey", "date": "2026-07"},
+    {"key": "heating", "label": "Heating", "value": "Gas boiler, 2019, and five working fireplaces", "source": "Agency visit", "date": "2026-09"},
+    {"key": "listing", "label": "Listing", "value": "Grade II* listed", "source": "Owner's papers", "date": "2026-07"},
+    {"key": "parking", "label": "Parking", "value": "Residents' permit only", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "panelling", "label": "Panelling", "value": "Original in five rooms. The gilded library panels date from 1880.", "source": "Historic building report", "date": "2024-03"},
+    {"key": "access", "label": "Level access", "value": "One step at the door, then stairs to every floor. No lift.", "source": "Agency visit", "date": "2026-09"}
   ],
   "worth": [
-    { "text": "The stairs are steep and narrow, and there are 71 of them. Large furniture goes in by the first-floor window.", "source": "Agency visit", "date": "2026-09" },
-    { "text": "Both side walls are shared. A piano next door can be heard in the second-floor rooms.", "source": "Owner's statement", "date": "2026-07" },
-    { "text": "The basement has a damp patch on the front wall. A specialist looked at it in 2024 and advised a lime repair, which has not been done.", "source": "Historic building report", "date": "2024-03" },
-    { "text": "Walking tours stop outside on weekend mornings.", "source": "Owner's statement", "date": "2026-07" }
+    {"text": "The stairs are steep and narrow, and there are 71 of them. Large furniture goes in by the first-floor window.", "source": "Agency visit", "date": "2026-09"},
+    {"text": "Both side walls are shared. A piano next door can be heard in the second-floor rooms.", "source": "Owner's statement", "date": "2026-07"},
+    {"text": "The basement has a damp patch on the front wall. A specialist looked at it in 2024 and advised a lime repair, which has not been done.", "source": "Historic building report", "date": "2024-03"},
+    {"text": "Walking tours stop outside on weekend mornings.", "source": "Owner's statement", "date": "2026-07"}
   ],
   "neighbourhood": "The market is three streets away and the City begins where the terraces stop. Huguenot weavers settled here in the late 1600s, and later the area was home to Jewish and then Bengali families. Coffee is easy. Grass is a walk.",
-  "traits": { "garden": false, "quiet": false, "study": true, "parking": false, "land": false, "stepFree": false, "listed": true, "attached": true, "needsWork": true, "remote": false, "modern": false, "water": false, "winterRoad": false },
-  "questions": ["How bad is the damp?", "Can a grand piano get in?", "Which panelling is original?"],
-  "photos": [
-    { "id": "front", "view": "exterior", "shape": "tall", "caption": "The street front, with the loft windows at the top." },
-    { "id": "parlour", "view": "parlour", "shape": "wide", "caption": "The front parlour with its shutters folded back." },
-    { "id": "kitchen", "view": "kitchen", "shape": "wide", "caption": "The basement kitchen, warmed by the range." },
-    { "id": "drawing", "view": "drawing", "shape": "wide", "caption": "The first-floor drawing room, full width." },
-    { "id": "loft", "view": "loft", "shape": "wide", "caption": "The weaving loft and its run of north glass." },
-    { "id": "yard", "view": "garden", "shape": "tall", "caption": "The yard behind, with the fig against the wall." }
-  ],
+  "traits": {
+    "garden": false,
+    "quiet": false,
+    "study": true,
+    "parking": false,
+    "land": false,
+    "stepFree": false,
+    "listed": true,
+    "attached": true,
+    "needsWork": true,
+    "remote": false,
+    "modern": false,
+    "water": false,
+    "winterRoad": false
+  },
+  "questions": ["How bad is the damp?", "Can a grand piano get in?", "Why is the library gilded?"],
+  "photos": [["1776117745242", "", "The front door on a winter evening."], ["1797324565079", "stair-1", "The stair, dark timber against green."], ["1696249680087", "study", "The library and its gilded panels."], ["1657639386136", "dining", "The dining room, laid for a long evening."], ["1647012292003", "drawing", "A sofa by the tall window, first floor."]],
   "plan": {
     "north": 0,
     "levels": [
-      { "name": "Basement", "height": 2.4,
+      {
+        "name": "Basement",
+        "height": 2.4,
         "rooms": [
-          { "id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 0], "size": [6, 4.6], "note": "Range in the old hearth, flagstones underfoot." },
-          { "id": "stair-b", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4] },
-          { "id": "scullery", "name": "Scullery", "kind": "service", "at": [2, 4.6], "size": [4, 2.4], "note": "Lead sink and the back door to the area." },
-          { "id": "wine", "name": "Wine vault", "kind": "service", "at": [0, 7], "size": [6, 3.2], "note": "Brick arch, cool all year." }
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 0], "size": [6, 4.6], "note": "Range in the old hearth, flagstones underfoot."},
+          {"id": "stair-b", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4]},
+          {"id": "scullery", "name": "Scullery", "kind": "service", "at": [2, 4.6], "size": [4, 2.4], "note": "Lead sink and the back door to the area."},
+          {"id": "wine", "name": "Wine vault", "kind": "service", "at": [0, 7], "size": [6, 3.2], "note": "Brick arch, cool all year."}
         ],
         "doors": [["kitchen", "stair-b", 0.5], ["kitchen", "scullery", 0.5], ["scullery", "wine", 0.5]],
-        "windows": [["kitchen", "N", 0.2, 1.1], ["kitchen", "N", 0.8, 1.1], ["wine", "S", 0.7, 0.9]] },
-      { "name": "Ground floor", "height": 2.9,
+        "windows": [["kitchen", "N", 0.2, 1.1], ["kitchen", "N", 0.8, 1.1], ["wine", "S", 0.7, 0.9]]
+      },
+      {
+        "name": "Ground floor",
+        "height": 2.9,
         "rooms": [
-          { "id": "passage", "name": "Passage", "kind": "hall", "at": [0, 0], "size": [1.5, 4.6], "note": "Panelled, and wide enough for one." },
-          { "id": "parlour", "name": "Front parlour", "kind": "living", "at": [1.5, 0], "size": [4.5, 4.6], "note": "Original panelling and folding shutters." },
-          { "id": "stair-g", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4] },
-          { "id": "closet", "name": "Cloakroom", "kind": "service", "at": [2, 4.6], "size": [4, 1.4], "note": "Coats, and a basin." },
-          { "id": "dining", "name": "Dining room", "kind": "living", "at": [2, 6], "size": [4, 4.2], "note": "Looks into the yard and the fig." },
-          { "id": "lobby", "name": "Garden lobby", "kind": "hall", "at": [0, 7], "size": [2, 3.2], "note": "Out to the yard." }
+          {"id": "passage", "name": "Passage", "kind": "hall", "at": [0, 0], "size": [1.5, 4.6], "note": "Panelled, and wide enough for one."},
+          {"id": "parlour", "name": "Front parlour", "kind": "living", "at": [1.5, 0], "size": [4.5, 4.6], "note": "Original panelling and folding shutters."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4]},
+          {"id": "closet", "name": "Cloakroom", "kind": "service", "at": [2, 4.6], "size": [4, 1.4], "note": "Coats, and a basin."},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [2, 6], "size": [4, 4.2], "note": "A long table, and leaded windows to the yard."},
+          {"id": "lobby", "name": "Garden lobby", "kind": "hall", "at": [0, 7], "size": [2, 3.2], "note": "Out to the yard."}
         ],
         "doors": [["passage", "N", 0.5, 1.0], ["passage", "parlour", 0.7], ["passage", "stair-g", 0.5], ["parlour", "closet", 0.8], ["stair-g", "lobby", 0.5], ["lobby", "dining", 0.5], ["lobby", "S", 0.5, 1.0]],
-        "windows": [["parlour", "N", 0.15, 1.1], ["parlour", "N", 0.85, 1.1], ["dining", "S", 0.5, 1.6]] },
-      { "name": "First floor", "height": 2.9,
+        "windows": [["parlour", "N", 0.15, 1.1], ["parlour", "N", 0.85, 1.1], ["dining", "S", 0.5, 1.6]]
+      },
+      {
+        "name": "First floor",
+        "height": 2.9,
         "rooms": [
-          { "id": "drawing", "name": "Drawing room", "kind": "living", "at": [0, 0], "size": [6, 4.6], "note": "Three windows to the street, and the best chimneypiece." },
-          { "id": "stair-1", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4] },
-          { "id": "study", "name": "Study", "kind": "study", "at": [2, 4.6], "size": [4, 5.6], "note": "Shelved closet off the hearth." },
-          { "id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 7], "size": [2, 3.2], "note": "Narrow, with a window." }
+          {"id": "drawing", "name": "Drawing room", "kind": "living", "at": [0, 0], "size": [6, 4.6], "note": "Three tall windows to the street. The sofa has been by the middle one since 1987."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4], "note": "Dark timber balusters against green walls."},
+          {"id": "study", "name": "Library", "kind": "study", "at": [2, 4.6], "size": [4, 5.6], "note": "Gilded panelling from 1880, installed by a man who had done well."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 7], "size": [2, 3.2], "note": "Narrow, with a window."}
         ],
         "doors": [["drawing", "stair-1", 0.5], ["stair-1", "study", 0.5], ["stair-1", "bath-1", 0.5]],
-        "windows": [["drawing", "N", 0.06, 1.1], ["drawing", "N", 0.5, 1.1], ["drawing", "N", 0.94, 1.1], ["study", "S", 0.5, 1.4], ["bath-1", "S", 0.5, 0.8]] },
-      { "name": "Second floor", "height": 2.6,
+        "windows": [["drawing", "N", 0.06, 1.1], ["drawing", "N", 0.5, 1.1], ["drawing", "N", 0.94, 1.1], ["study", "S", 0.5, 1.4], ["bath-1", "S", 0.5, 0.8]]
+      },
+      {
+        "name": "Second floor",
+        "height": 2.6,
         "rooms": [
-          { "id": "bed-1", "name": "Front bedroom", "kind": "bed", "at": [0, 0], "size": [6, 4.6], "note": "Panelled in blue-grey, with a powder closet." },
-          { "id": "stair-2", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4] },
-          { "id": "bed-2", "name": "Yard bedroom", "kind": "bed", "at": [2, 4.6], "size": [4, 5.6], "note": "The quietest room in the house." },
-          { "id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [0, 7], "size": [2, 3.2], "note": "Between the two bedrooms." }
+          {"id": "bed-1", "name": "Front bedroom", "kind": "bed", "at": [0, 0], "size": [6, 4.6], "note": "Panelled in blue-grey, with a powder closet."},
+          {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4]},
+          {"id": "bed-2", "name": "Yard bedroom", "kind": "bed", "at": [2, 4.6], "size": [4, 5.6], "note": "The quietest room in the house."},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [0, 7], "size": [2, 3.2], "note": "Between the two bedrooms."}
         ],
         "doors": [["bed-1", "stair-2", 0.5], ["stair-2", "bed-2", 0.4], ["stair-2", "bath-2", 0.5]],
-        "windows": [["bed-1", "N", 0.06, 1.1], ["bed-1", "N", 0.5, 1.1], ["bed-1", "N", 0.94, 1.1], ["bed-2", "S", 0.5, 1.4], ["bath-2", "S", 0.5, 0.8]] },
-      { "name": "Weaving loft", "height": 2.7,
+        "windows": [["bed-1", "N", 0.06, 1.1], ["bed-1", "N", 0.5, 1.1], ["bed-1", "N", 0.94, 1.1], ["bed-2", "S", 0.5, 1.4], ["bath-2", "S", 0.5, 0.8]]
+      },
+      {
+        "name": "Weaving loft",
+        "height": 2.7,
         "rooms": [
-          { "id": "loft", "name": "Weaving loft", "kind": "study", "at": [0, 0], "size": [6, 7], "note": "North glass the width of the house, made for matching silk." },
-          { "id": "bed-3", "name": "Loft bedroom", "kind": "bed", "at": [0, 7], "size": [6, 3.2], "note": "Low beams. Mind your head by the door." }
+          {"id": "loft", "name": "Weaving loft", "kind": "study", "at": [0, 0], "size": [6, 4.6], "note": "North glass the width of the house, made for matching silk."},
+          {"id": "stair-3", "name": "Stair", "kind": "stair", "at": [0, 4.6], "size": [2, 2.4]},
+          {"id": "silk", "name": "Silk store", "kind": "service", "at": [2, 4.6], "size": [4, 2.4], "note": "Cedar shelves where the finished lengths were kept."},
+          {"id": "bed-3", "name": "Loft bedroom", "kind": "bed", "at": [0, 7], "size": [6, 3.2], "note": "Low beams. Mind your head by the door."}
         ],
-        "doors": [["loft", "bed-3", 0.8]],
-        "windows": [["loft", "N", 0.5, 5.2], ["bed-3", "S", 0.5, 2.4]] }
+        "doors": [["loft", "stair-3", 0.5], ["loft", "silk", 0.6], ["stair-3", "bed-3", 0.5]],
+        "windows": [["loft", "N", 0.5, 5.2], ["bed-3", "S", 0.5, 2.4]]
+      }
     ],
     "sunk": 1,
-    "roofs": [{ "type": "gable", "axis": "x", "at": [0, 0], "size": [6, 10.2], "level": 5, "rise": 2.4, "over": 0.15 }],
+    "roofs": [{"type": "gable", "axis": "x", "at": [0, 0], "size": [6, 10.2], "level": 5, "rise": 2.4, "over": 0.15}],
     "chimneys": [[5.6, 3.4, 3.4], [5.6, 7.4, 3.2]],
     "site": {
-      "size": [30, 30], "centre": [3, 6.2],
+      "size": [30, 30],
+      "centre": [3, 6.2],
       "neighbours": [[-7, 0, 7, 9.6, 10.6, 2.0], [6, 0, 6.6, 10, 11.4, 2.2]],
-      "terraces": [[0, 10.2, 6, 6.4]], "paths": [[-11, -4.6, 28, 4.2]],
+      "terraces": [[0, 10.2, 6, 6.4]],
+      "paths": [[-11, -4.6, 28, 4.2]],
       "hedges": [[0, 16.8, 6, 16.8, 2.4, "wall"], [0, 10.4, 0, 16.8, 2.4, "wall"], [6, 10.4, 6, 16.8, 2.4, "wall"]],
       "trees": [[4.9, 15, 4], [-4, 15.5, 5]]
     }
-  }
+  },
+  "view": 2.7
 }

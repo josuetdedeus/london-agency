@@ -272,10 +272,11 @@ export function planSvg(house, level, { frame, imperial = false, interactive = f
   }
   if (scale) {
     const y = y1 + pad + 0.5;
-    const unit = imperial ? 0.3048 * 10 : 5;
+    const narrow = x1 - x0 < 14;
+    const unit = (imperial ? 0.3048 * 10 : 5) / (narrow ? 2 : 1);
     const count = 2;
     out.push(`<path class="plan-scale" d="M${x0} ${y}h${round(unit * count)}M${x0} ${y - 0.2}v.4M${round(x0 + unit)} ${y - 0.2}v.4M${round(x0 + unit * count)} ${y - 0.2}v.4"/>`);
-    out.push(`<text class="plan-size" text-anchor="start" style="text-anchor:start" x="${round(x0 + unit * count + 0.4)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">${imperial ? "20 feet" : "10 metres"}</text>`);
+    out.push(`<text class="plan-size" text-anchor="start" style="text-anchor:start" x="${round(x0 + unit * count + 0.4)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">${imperial ? (narrow ? "10 feet" : "20 feet") : (narrow ? "5 metres" : "10 metres")}</text>`);
     const nx = x1 - 0.5;
     out.push(`<g transform="translate(${round(nx)} ${round(y)}) rotate(${house.plan.north ?? 0})"><path class="plan-north" d="M0 .5V-.6M-.22 -.25L0 -.6L.22 -.25"/></g><text class="plan-size" x="${round(nx - 0.9)}" y="${round(y + 0.2)}" font-size="${round(size * 0.82)}">N</text>`);
   }
