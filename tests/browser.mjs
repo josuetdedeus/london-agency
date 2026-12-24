@@ -325,3 +325,36 @@ test("a site made by the community kit answers without a key", async () => {
     all.servers.forEach(item => item.close());
   }
 });
+
+test("a comparison says nothing false, and the yearly cost is the sum of its bills", async () => {
+  const page = await open("compare/?a=sallow-hall&b=fallow-court");
+  const out = page.locator("[data-compared]");
+  await out.locator("table").waitFor();
+  assert.doesNotMatch(await out.innerText(), /nothing the other lacks/i);
+  for (const label of ["Tenure", "To keep for a year", "Repairs due", "Last sold", "Why it is for sale"]) assert.equal(await out.locator("th", { hasText: label }).count(), 1, label);
+  await page.goto(`${url}houses/fallow-court/`);
+  const sum = text => Number(text.replace(/\D/g, ""));
+  const bills = (await page.locator(".keeping .sum").allInnerTexts()).map(sum);
+  assert.equal(bills.reduce((a, b) => a + b, 0), sum(await page.locator(".keeping-sum").innerText()), "the figure is the sum of the bills beside it");
+  await page.context().close();
+});
+
+test("a photograph that fails before the scripts arrive still leaves readable words", async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await context.route(/images\.unsplash\.com/, route => route.abort());
+  const page = await context.newPage();
+  for (const path of ["", "west/"]) {
+    await page.goto(url + path);
+    await page.waitForFunction(() => document.querySelector("main img").classList.contains("lost"));
+  }
+  await context.close();
+});
+
+test("on a phone a wide plan says that it slides, and stops fading once it has", async () => {
+  const page = await open("houses/fallow-court/", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const plan = page.locator(".plan-figure").first();
+  assert.ok(await plan.locator(".slide-hint").isVisible());
+  await plan.evaluate(figure => { figure.scrollLeft = 80; });
+  await page.waitForFunction(() => document.querySelector(".plan-figure").classList.contains("slid"));
+  await page.context().close();
+});
