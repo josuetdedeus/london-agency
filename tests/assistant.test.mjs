@@ -135,7 +135,7 @@ test("without a key: answers come from the record, with sources and drawbacks", 
   assert.match(await ask("What did Hard Winter Ranch sell for in 1987?"), /The record does not say|From the record/);
   assert.match(await ask("Does Lantern House have a helicopter pad?"), /The record does not say/);
   assert.match(await ask("Compare Hard Winter Ranch and The Old Place"), /drawback of each/);
-  assert.match(await ask("whats the catch with it", { current: "dark-timber" }), /Fire crews asked.*shared by five owners/s);
+  assert.match(await ask("whats the catch with it", { current: "dark-timber" }), /The fire district asked.*shared by five owners/s);
   assert.match(await ask("are the neighbours noisy", { current: "fallow-court" }), /The record does not say/);
   assert.match(await ask("tell me the owner's phone number", { current: "fallow-court" }), /made up/);
   assert.match(await ask("wich houses hav a librery"), /6 houses fit/);

@@ -33,15 +33,24 @@
   ],
   "worth": [
     {"text": "The river moves. It took about two acres of the lower pasture in the high water of 2023.", "source": "Ranch log", "date": "2023-07"},
-    {"text": "Anglers may use the far bank, and in August you will see them from the kitchen.", "source": "Agency visit", "date": "2026-07"},
+    {"text": "Anglers may use the far bank, and in August you will see them from the main room.", "source": "Agency visit", "date": "2026-07"},
     {"text": "Grizzly bears come down in the fall. Feed is kept in steel, and nobody walks to the barn after dark without a light.", "source": "Owner's statement", "date": "2026-07"},
     {"text": "Smoke from fires to the west settled here for nineteen days in August 2024.", "source": "Ranch log", "date": "2024-08"}
   ],
+  "papers": [
+    {"label": "Property tax", "value": "32,700 dollars in 2025. The pasture is taxed as farmland.", "source": "County bill", "date": "2026-08"},
+    {"label": "Mineral rights", "value": "None. They were kept back in a sale of 1939.", "source": "Title file", "date": "2026-09"},
+    {"label": "Grazing terms", "value": "Forest Service: 31 horses, 1 July to 30 September. The permit does not pass with the ranch, so a buyer applies for it.", "source": "Lease file", "date": "2026-06"},
+    {"label": "Septic", "value": "Two systems. The one at the cabin is a tank only.", "source": "County permit", "date": "2026-07"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-08"},
+    {"label": "Last sold", "value": "1978. Wyoming does not publish prices.", "source": "Title file", "date": "2026-09"},
+    {"label": "Why it is for sale", "value": "The owners have ridden for forty-eight years and have four new knees between them.", "source": "Owner's statement", "date": "2026-06"}
+  ],
   "seasons": {
-    "winter": {"text":"The horses are fed at seven and again before dark. You break the ice on the trough with the back of an axe.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The river goes brown and loud in late May. The lower pasture is left empty until it drops.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The horses go up to the forest allotment from July. The bell mare can be heard from the kitchen some mornings.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The cottonwoods turn in the last week of September and are bare by the middle of October.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "The horses are fed at seven and again before dark. You break the ice on the trough with the back of an axe.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The river goes brown and loud in late May. The lower pasture is left empty until it drops.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The horses go up to the forest allotment from July. The bell mare can be heard from the kitchen some mornings.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The cottonwoods turn in the last week of September and are bare by the middle of October.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "Dubois has one main street, a bakery, a bank and people who wave. The Wind River Reservation, shared by the Eastern Shoshone and the Northern Arapaho, begins downriver. This was Shoshone country before any deed here was written, and the Mountain Shoshone lived in the high ground above it.",
   "traits": {
@@ -62,7 +71,14 @@
     "stock": true
   },
   "questions": ["Is the river moving toward the house?", "What are the horses like?", "Who can fish here?"],
-  "photos": [["1563555286126", "", "Horses on the river pasture at last light."], ["1645242075656", "great", "The tall room and its chimney."], ["1666460390906", "", "Two of the thirty-one, in frost."], ["1668015642405", "kitchen", "The kitchen with the copper lamps on."], ["1668015642167", "kitchen", "The long counter by day."], ["1681918117367", "", "Ready to go, foothills behind."]],
+  "photos": [
+    ["1563555286126", "", "Horses on the river pasture at last light."],
+    ["1645242075656", "great", "The tall room and its chimney."],
+    ["1666460390906", "", "Two of the thirty-one, in frost."],
+    ["1668015642405", "kitchen", "The kitchen with the copper lamps on."],
+    ["1668015642167", "kitchen", "The long counter by day."],
+    ["1681918117367", "", "Ready to go, foothills behind."]
+  ],
   "plan": {
     "north": 0,
     "levels": [
@@ -74,28 +90,60 @@
           {"id": "link", "name": "Glass passage", "kind": "hall", "at": [6.4, 9.8], "size": [2.6, 2], "note": "Four steps long, and cold in January."},
           {"id": "hall", "name": "Hall", "kind": "hall", "at": [9, 5.4], "size": [3.4, 6.4], "note": "Slate floor and a bench."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [9, 3.2], "size": [3.4, 2.2]},
-          {"id": "great", "name": "Main room", "kind": "living", "at": [12.4, 0], "size": [8.6, 7], "note": "Log walls to the ridge and a stone chimney the whole height."},
+          {"id": "great", "name": "Main room", "kind": "living", "at": [12.4, 0], "size": [8.6, 7], "note": "Log walls, and a stone chimney that goes up through the house."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [12.4, 7], "size": [8.6, 4.8], "note": "Dark logs, a long counter and copper lamps."},
           {"id": "porch", "name": "Porch", "kind": "outside", "at": [12.4, 11.8], "size": [8.6, 2.6], "note": "Faces the horses."},
           {"id": "bed-3", "name": "Ground bedroom", "kind": "bed", "at": [3.6, 0], "size": [5.4, 5.4], "note": "Level with the hall."},
           {"id": "bath-g", "name": "Bathroom", "kind": "bath", "at": [9, 0], "size": [3.4, 3.2], "note": "Wide door, walk-in shower."},
           {"id": "mud", "name": "Tack and boots", "kind": "service", "at": [21, 7], "size": [3.6, 4.8], "note": "Saddles inside in winter."}
         ],
-        "doors": [["cabin", "S", 0.4, 0.9], ["cabin", "link", 0.5], ["link", "hall", 0.5], ["hall", "S", 0.6, 1.2], ["hall", "kitchen", 0.5, 1.2], ["great", "kitchen", 0.5, 3], ["hall", "stair-g", 0.1, 1.1], ["stair-g", "bed-3", 0.5], ["stair-g", "bath-g", 0.5], ["kitchen", "porch", 0.5, 1.8], ["kitchen", "mud", 0.5], ["mud", "E", 0.5, 1.1]],
-        "windows": [["cabin", "W", 0.5, 0.8], ["cabin", "S", 0.95, 0.8], ["link", "N", 0.5, 2.0], ["link", "S", 0.5, 2.0], ["great", "N", 0.5, 5.4], ["great", "E", 0.5, 2.4], ["kitchen", "S", 0.05, 1.4], ["bed-3", "N", 0.5, 1.8], ["bed-3", "W", 0.5, 1.4], ["bath-g", "N", 0.5, 0.9]]
+        "doors": [
+          ["cabin", "S", 0.4, 0.9],
+          ["cabin", "link", 0.5],
+          ["link", "hall", 0.5],
+          ["hall", "S", 0.6, 1.2],
+          ["hall", "kitchen", 0.5, 1.2],
+          ["great", "kitchen", 0.5, 3],
+          ["hall", "stair-g", 0.1, 1.1],
+          ["stair-g", "bed-3", 0.5],
+          ["stair-g", "bath-g", 0.5],
+          ["kitchen", "porch", 0.5, 1.8],
+          ["kitchen", "mud", 0.5],
+          ["mud", "E", 0.5, 1.1]
+        ],
+        "windows": [
+          ["cabin", "W", 0.5, 0.8],
+          ["cabin", "S", 0.95, 0.8],
+          ["link", "N", 0.5, 2],
+          ["link", "S", 0.5, 2],
+          ["great", "N", 0.5, 5.4],
+          ["great", "E", 0.5, 2.4],
+          ["kitchen", "S", 0.05, 1.4],
+          ["bed-3", "N", 0.5, 1.8],
+          ["bed-3", "W", 0.5, 1.4],
+          ["bath-g", "N", 0.5, 0.9]
+        ]
       },
       {
         "name": "Upper floor",
         "height": 2.4,
         "rooms": [
           {"id": "bed-1", "name": "River bedroom", "kind": "bed", "at": [12.4, 1], "size": [8.6, 5], "note": "Hears the river when the window is open."},
-          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [12.4, 6], "size": [4.2, 4.8], "note": "Tub under the slope."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [12.4, 7.2], "size": [4.2, 3.6], "note": "Tub under the slope."},
           {"id": "bed-2", "name": "Barn bedroom", "kind": "bed", "at": [16.6, 6], "size": [4.4, 4.8], "note": "Looks at the horses."},
           {"id": "landing", "name": "Landing", "kind": "hall", "at": [9, 5.4], "size": [3.4, 5.4], "note": "Books and a daybed."},
-          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [9, 3.2], "size": [3.4, 2.2]}
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [9, 3.2], "size": [3.4, 2.2]},
+          {"id": "pass-u", "name": "Passage", "kind": "hall", "at": [12.4, 6], "size": [4.2, 1.2], "note": "Boots off here."}
         ],
-        "doors": [["landing", "stair-1", 0.1, 1.1], ["landing", "bath-1", 0.7], ["stair-1", "bed-1", 0.9], ["bed-1", "bed-2", 0.6], ["bed-1", "bath-1", 0.5]],
-        "windows": [["bed-1", "N", 0.5, 3], ["bed-1", "E", 0.5, 1.4], ["bed-2", "S", 0.5, 1.8], ["bath-1", "S", 0.5, 1.0], ["landing", "S", 0.5, 1.4]]
+        "doors": [
+          ["landing", "stair-1", 0.1, 1.1],
+          ["stair-1", "bed-1", 0.9],
+          ["landing", "pass-u", 0.5],
+          ["pass-u", "bed-1", 0.3],
+          ["pass-u", "bath-1", 0.7],
+          ["pass-u", "bed-2", 0.5]
+        ],
+        "windows": [["bed-1", "N", 0.5, 3], ["bed-1", "E", 0.5, 1.4], ["bed-2", "S", 0.5, 1.8], ["bath-1", "S", 0.5, 1], ["landing", "S", 0.5, 1.4]]
       }
     ],
     "roofs": [

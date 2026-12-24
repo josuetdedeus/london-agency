@@ -1,6 +1,6 @@
 // Take two, The High Country: large quiet photographs, blunt type beside very small type,
 // and an elevation line along the foot of each house that is also its navigation.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isPale, isWest, keyFacts, knocking, mark, money, options, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isPale, isWest, keyFacts, knocking, mark, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { figure } from "./figures.mjs";
 
 export const id = "west";
@@ -133,7 +133,8 @@ export function house({ house, houses, next }) {
 <section class="opening" id="intro" aria-label="Description"><p class="line">${esc(house.line)}</p><div><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}<p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/west/compare/?a=${house.id}">Compare it</a><button type="button" class="plain" data-print>Print it</button></p></div></section>
 <div class="reel${west && house.acres < 700 ? " close" : ""}">${reel.join("")}</div>
 <section class="land" id="land" aria-labelledby="land-title"><h2 id="land-title">${west ? "The land" : "The record"}</h2><dl class="blunt">${lead.map(([label, key]) => `<div><dt>${esc(label)}</dt><dd>${esc(fact(house, key))}</dd></div>`).join("")}</dl>
-<details class="all-facts"><summary>Everything on record, with sources</summary>${factTable(house)}</details></section>
+<details class="all-facts"><summary>Everything on record, with sources</summary>${factTable(house)}</details>
+${papers(house)}</section>
 <section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "The house in timber"}</h2>${rooms(house)}</section>
 <section class="hard" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">What is hard about it</h2><p class="tiny">Worth knowing before you book a flight.</p></header>${worth(house)}</section>
 <section class="diary" id="year" aria-labelledby="year-title"><h2 id="year-title">From the house diary</h2>${year(house)}</section>

@@ -13,7 +13,7 @@
   "tenure": "Fee simple",
   "line": "A working cattle ranch. 340 cows, seven water rights, one good chair.",
   "intro": "The first winter here killed most of the herd, and they named the place for it. The work has not changed much. Black cattle, dust in August, snow by November, saddles on the wall. The house is pine inside, with a stone hearth and one good leather chair. By four the snow goes pink, and then blue. The county plough stops at the second gate.",
-  "history": "Homesteaded in 1887. The log house dates from 1911. The present owners bought in 1974 and added the south wing in 2008.",
+  "history": "Homesteaded in the summer of 1886. The log house dates from 1911. The present owners bought in 1974 and added the south wing in 2008.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "4,180 acres", "source": "Title file", "date": "2026-05"},
     {"key": "leased", "label": "Leased land", "value": "6,300 acres of Forest Service allotment, and 640 acres of state lease. Both are permissions, not ownership.", "source": "Lease file", "date": "2026-05"},
@@ -37,11 +37,20 @@
     {"text": "Wind closes the highway to Livingston for a few hours at a time most winters. Drifts can shut the ranch road for two days.", "source": "Owner's statement", "date": "2026-06"},
     {"text": "The timber above the house has not been thinned since 1998. The wildfire insurer has asked for a cleared strip by 2027.", "source": "Insurance letter", "date": "2026-02"}
   ],
+  "papers": [
+    {"label": "Property tax", "value": "41,300 dollars in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-09"},
+    {"label": "Mineral rights", "value": "Half. A former owner kept the other half in 1953. No lease is recorded.", "source": "Title file", "date": "2026-06"},
+    {"label": "Grazing terms", "value": "Forest Service: 250 pairs, 1 June to 15 October. The permit does not pass with the ranch, so a buyer applies for it. State lease: to 2033.", "source": "Lease file", "date": "2026-07"},
+    {"label": "Septic", "value": "Three systems, all permitted. The one at the bunkhouse is due for replacement.", "source": "County permit", "date": "2026-08"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-09"},
+    {"label": "Last sold", "value": "1974. Montana does not publish prices.", "source": "Title file", "date": "2026-06"},
+    {"label": "Why it is for sale", "value": "Three children, and none of them wants the cattle.", "source": "Owner's statement", "date": "2026-07"}
+  ],
   "seasons": {
-    "winter": {"text":"The cattle are fed hay every morning, whatever the date is. It takes two people about three hours.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"Calving starts in March and nobody sleeps much. The creek is highest at the end of May.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"Hay is cut in July, on 410 acres. The dust settles on the saddles, the porch and the butter.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The herd comes down from the forest in October. There is often snow on their backs.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "The cattle are fed hay every morning, whatever the date is. It takes two people about three hours.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "Calving starts in March and nobody sleeps much. The creek is highest at the end of May.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "Hay is cut in July, on 410 acres. The dust settles on the saddles, the porch and the butter.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The herd comes down from the forest in October. There is often snow on their backs.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "The Absarokas stand to the east and the Yellowstone River runs down the middle. Livingston has a rail yard, good bookshops and a hardware store that opens at seven. This valley is homeland of the Apsáalooke, the Crow people, whose nation is east of here today.",
   "traits": {
@@ -62,29 +71,60 @@
     "stock": true
   },
   "questions": ["Who runs it when I am away?", "How often do wolves take calves?", "What does the leased land mean?"],
-  "photos": [["1705849441027", "", "Moving cattle in the dry end of summer."], ["1713270005379", "", "The long barn below the mountain."], ["1697299261999", "great", "The main room, pine and stone."], ["1697299261617", "great", "The hearth, closer."], ["1597690799688", "mud", "The saddle wall."]],
+  "photos": [
+    ["1705849441027", "", "Moving cattle in the dry end of summer."],
+    ["1713270005379", "", "The long barn below the mountain."],
+    ["1697299261999", "great", "The main room, pine and stone."],
+    ["1697299261617", "great", "The hearth, closer."],
+    ["1597690799688", "mud", "The saddle wall."]
+  ],
   "plan": {
-    "north": 90,
+    "north": 0,
     "levels": [
       {
         "name": "Ground floor",
-        "height": 3.0,
+        "height": 3,
         "rooms": [
-          {"id": "porch", "name": "Porch", "kind": "outside", "at": [0, -3], "size": [15, 3], "note": "Fifteen metres of it, facing the mountains."},
+          {"id": "porch", "name": "Porch", "kind": "outside", "at": [0, -3], "size": [15, 3], "note": "Fifty feet of it, looking down the valley."},
           {"id": "great", "name": "Main room", "kind": "living", "at": [0, 0], "size": [9.4, 7.4], "note": "Pine walls, a stone hearth and the leather chair nobody gives up."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [9.4, 0], "size": [5.6, 7.4], "note": "Wood stove, table for ten, and a window over the feed ground."},
           {"id": "mud", "name": "Tack room", "kind": "service", "at": [15, 2.4], "size": [4, 5], "note": "Saddles on one wall, boots under them, and the back door."},
           {"id": "hall", "name": "Passage", "kind": "hall", "at": [0, 7.4], "size": [11.6, 1.6], "note": "Joins the old house to the new wing."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [11.6, 7.4], "size": [3.4, 1.6]},
           {"id": "office", "name": "Ranch office", "kind": "study", "at": [15, 7.4], "size": [4, 4.2], "note": "Maps, radio, brand book."},
-          {"id": "bed-1", "name": "East bedroom", "kind": "bed", "at": [0, 9], "size": [5.6, 6], "note": "Wakes to the mountains."},
+          {"id": "bed-1", "name": "West bedroom", "kind": "bed", "at": [0, 9], "size": [5.6, 6], "note": "The last of the light, and the far mountains."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [5.6, 9], "size": [3.4, 3], "note": "Cast-iron tub."},
           {"id": "dress", "name": "Closet", "kind": "service", "at": [5.6, 12], "size": [3.4, 3], "note": "Cedar lined."},
           {"id": "bed-2", "name": "South bedroom", "kind": "bed", "at": [9, 9], "size": [6, 6], "note": "Part of the 2008 wing."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [15, 11.6], "size": [4, 3.4], "note": "Shower and a heated floor."}
         ],
-        "doors": [["great", "porch", 0.6, 1.2], ["kitchen", "porch", 0.5], ["great", "kitchen", 0.5, 2.0], ["kitchen", "mud", 0.5], ["mud", "E", 0.5, 1.1], ["mud", "office", 0.5], ["great", "hall", 0.8, 1.2], ["kitchen", "stair-g", 0.8], ["hall", "bed-1", 0.6], ["hall", "bath-1", 0.5], ["bed-1", "dress", 0.5], ["hall", "stair-g", 0.5], ["hall", "bed-2", 0.4], ["bed-2", "bath-2", 0.4]],
-        "windows": [["great", "W", 0.2, 1.6], ["great", "W", 0.8, 1.6], ["mud", "N", 0.5, 1.2], ["office", "E", 0.5, 1.4], ["bed-1", "W", 0.5, 2.0], ["bed-1", "S", 0.5, 1.6], ["bed-2", "S", 0.5, 2.4], ["bath-2", "S", 0.5, 0.9]]
+        "doors": [
+          ["great", "porch", 0.6, 1.2],
+          ["kitchen", "porch", 0.5],
+          ["great", "kitchen", 0.5, 2],
+          ["kitchen", "mud", 0.5],
+          ["mud", "E", 0.5, 1.1],
+          ["mud", "office", 0.5],
+          ["great", "hall", 0.8, 1.2],
+          ["kitchen", "stair-g", 0.8],
+          ["hall", "bed-1", 0.6],
+          ["hall", "bath-1", 0.5],
+          ["bed-1", "dress", 0.5],
+          ["hall", "stair-g", 0.5],
+          ["hall", "bed-2", 0.4],
+          ["bed-2", "bath-2", 0.4]
+        ],
+        "windows": [
+          ["great", "W", 0.2, 1.6],
+          ["great", "W", 0.8, 1.6],
+          ["mud", "N", 0.5, 1.2],
+          ["office", "E", 0.5, 1.4],
+          ["bed-1", "W", 0.5, 2],
+          ["bed-1", "S", 0.5, 1.6],
+          ["bed-2", "S", 0.5, 2.4],
+          ["bath-2", "S", 0.5, 0.9],
+          ["kitchen", "N", 0.92, 1.4]
+        ]
       },
       {
         "name": "Loft",

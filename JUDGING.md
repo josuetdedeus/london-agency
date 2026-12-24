@@ -49,3 +49,19 @@ The judge tried to break it. Confirmation held, the bridge gave another site thr
 5. **The first minute read as a brochure.** Both home pages now open on a live brief: write on one side, read what the assistant hears on the other.
 
 Two more things came from this round. `/agents/` lets anyone put the shared questions through the real bridge and watch two private ones be refused. Each house has a diary with a note for each season, and the home pages change theirs every day, so there is something new on a second visit.
+
+## Round 3: a buyer with old money, 24 December 2026
+
+| Trust | Beauty and calm | Information | Ease on a phone | Assistant | Overall |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 7 | 5 | 6 | 3 | **5** |
+
+London 5, The West 6. The photographs could not be loaded, so beauty was judged without them. This is a lower score than the round before, and it was earned.
+
+1. **The plans did not work as houses.** Bedrooms opened into bedrooms, a dining room had no way to the kitchen, and records disagreed with drawings. All twenty plans were checked room by room and corrected. Stairs are now drawn and modelled clear of the doors that open onto them.
+2. **The assistant answered a different question.** "How much does it cost to heat?" got the asking price. Questions with one right line in the record now get that line or "The record does not say". It stays on the house whose page is open.
+3. **The facts of a first call were missing.** Every house now has a page for the solicitor, or the lawyer in the West: tax, energy or minerals, drainage, internet, rights or grazing terms, when it last sold, and why it is for sale. What is not known says so.
+4. **The day planner sent people out in the dark, over closed roads.** It now works out sunset for each place and day, adds the snowmobile where the road is closed to cars, slows winter roads, and warns. The viewing form says the same before anything is confirmed.
+5. **The privacy warning interrupted ordinary questions.** It now appears only when an outside AI is connected. Without one, a line under the chat says that nothing was sent.
+
+Asked which houses were worth a call, the buyer chose Marsh Rectory and The Old Place. On phones the house pages are shorter, and nothing covers the notice that the house is a demonstration.

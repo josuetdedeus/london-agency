@@ -36,11 +36,20 @@
     {"text": "A-frames give away headroom. Upstairs you can stand up in the middle two-thirds of each room.", "source": "Measured survey", "date": "2026-10"},
     {"text": "Phone signal stops at the gate. The internet comes by satellite.", "source": "Agency visit", "date": "2026-10"}
   ],
+  "papers": [
+    {"label": "Property tax", "value": "19,400 dollars in 2025", "source": "County bill", "date": "2026-08"},
+    {"label": "Mineral rights", "value": "None. The railroad kept them when it sold the section.", "source": "Title file", "date": "2026-09"},
+    {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-06"},
+    {"label": "Septic", "value": "One system, 2018", "source": "County permit", "date": "2026-07"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-08"},
+    {"label": "Last sold", "value": "The land, in 2016. Montana does not publish prices.", "source": "Title file", "date": "2026-09"},
+    {"label": "Why it is for sale", "value": "The owners have moved to the coast for work.", "source": "Owner's statement", "date": "2026-06"}
+  ],
   "seasons": {
-    "winter": {"text":"The neighbour ploughs the road when it is needed, which was nineteen times last winter. The owl sits on the garage.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The stream runs from March. The solar panels need sweeping until about the middle of April.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The roof sprinklers are tested in June. The stream is dry by August and the woods go very quiet.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The larch and aspen turn among the pines at the end of September. The mountain highway closes in October.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "The neighbour ploughs the road when it is needed, which was nineteen times last winter. The owl sits on the garage.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The stream runs from March. The solar panels need sweeping until about the middle of April.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The roof sprinklers are tested in June. The stream is dry by August and the woods go very quiet.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The aspens turn among the pines at the end of September. The mountain highway closes in October.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "Red Lodge is an old coal town with a wide main street, good breakfasts and a ski hill. The Beartooth Highway starts here and closes from October to May. This is Apsáalooke country, and the Crow Nation's reservation lies an hour to the east.",
   "traits": {
@@ -61,7 +70,12 @@
     "stock": false
   },
   "questions": ["What happens if there is a fire?", "Can I stand up upstairs?", "Is there any phone signal?"],
-  "photos": [["1697462247934", "", "The green door, just after sunset."], ["1795180536929", "kitchen", "The kitchen and its very long island."], ["1697462248415", "", "From the clearing, under a pink sky."], ["1697462248416", "", "The section from above, late autumn."]],
+  "photos": [
+    ["1697462247934", "", "The green door, just after sunset."],
+    ["1795180536929", "kitchen", "The kitchen and its very long island."],
+    ["1697462248415", "", "From the clearing, under a pink sky."],
+    ["1697462248416", "", "The section from above, late autumn."]
+  ],
   "plan": {
     "north": 0,
     "levels": [
@@ -70,13 +84,20 @@
         "height": 2.7,
         "rooms": [
           {"id": "deck", "name": "Deck", "kind": "outside", "at": [0, 13], "size": [8, 3.6], "note": "Faces the clearing. Two chairs is enough."},
-          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 5.4], "size": [8, 7.6], "note": "Pale timber, black tools, an island five metres long."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 5.4], "size": [8, 7.6], "note": "Pale timber, black tools, an island sixteen feet long."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [5, 2.6], "size": [3, 2.8]},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [5, 0], "size": [3, 2.6], "note": "Green tile."},
-          {"id": "bed-2", "name": "Ground bedroom", "kind": "bed", "at": [0, 0], "size": [5, 4.2], "note": "The trees are two metres from the glass."},
+          {"id": "bed-2", "name": "Ground bedroom", "kind": "bed", "at": [0, 0], "size": [5, 4.2], "note": "Faces the trees. The nearest were taken back to thirty feet in 2024."},
           {"id": "hall", "name": "Passage", "kind": "hall", "at": [0, 4.2], "size": [5, 1.2], "note": "Coats and the wood basket."}
         ],
-        "doors": [["kitchen", "deck", 0.5, 1.2], ["kitchen", "hall", 0.4], ["hall", "bed-2", 0.5], ["hall", "stair-g", 0.5], ["stair-g", "bath-2", 0.5], ["kitchen", "stair-g", 0.5]],
+        "doors": [
+          ["kitchen", "deck", 0.5, 1.2],
+          ["kitchen", "hall", 0.4],
+          ["hall", "bed-2", 0.5],
+          ["hall", "stair-g", 0.5],
+          ["stair-g", "bath-2", 0.5],
+          ["kitchen", "stair-g", 0.5]
+        ],
         "windows": [["kitchen", "S", 0.02, 2.4], ["kitchen", "S", 0.98, 2.4], ["bed-2", "N", 0.5, 2.4], ["bath-2", "N", 0.5, 0.8]]
       },
       {
@@ -89,24 +110,11 @@
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [1.4, 2.6], "size": [3.6, 2.8], "note": "The tub sits under the ridge."},
           {"id": "study", "name": "Study", "kind": "study", "at": [1.4, 0], "size": [5.2, 2.6], "note": "One chair, one window, no signal."}
         ],
-        "doors": [["bed-1", "landing", 0.5], ["landing", "stair-u", 0.5], ["landing", "bath-1", 0.5], ["bath-1", "study", 0.5]],
+        "doors": [["bed-1", "landing", 0.5], ["landing", "stair-u", 0.5], ["landing", "bath-1", 0.5], ["stair-u", "study", 0.5]],
         "windows": [["bed-1", "S", 0.5, 3.6], ["study", "N", 0.5, 2.2]]
       }
     ],
-    "roofs": [
-      {
-        "type": "gable",
-        "axis": "y",
-        "at": [-1.9, 0],
-        "size": [11.8, 13],
-        "level": 0,
-        "lift": 0.15,
-        "rise": 9.6,
-        "over": 0.35,
-        "eyes": false,
-        "glazed": true
-      }
-    ],
+    "roofs": [{"type": "gable", "axis": "y", "at": [-1.9, 0], "size": [11.8, 13], "level": 0, "lift": 0.15, "rise": 9.6, "over": 0.35, "eyes": false, "glazed": true}],
     "chimneys": [[3.2, 6.2, 6.2]],
     "site": {
       "size": [84, 74],

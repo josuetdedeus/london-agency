@@ -1,5 +1,5 @@
 // Take one, The Private Office: a printed house book. Spreads, plates, captions, folios.
-import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isPale, isWest, keyFacts, knocking, mark, measure, money, options, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
+import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isPale, isWest, keyFacts, knocking, mark, measure, money, options, papers, PHOTO_NOTE, rooms, sides, today, viewingForm, year, worth } from "./shared.mjs";
 import { figure } from "./figures.mjs";
 
 export const id = "london";
@@ -149,7 +149,7 @@ export function house({ house, houses, next }) {
 <section class="opening" id="intro" aria-label="Description"><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}</section>
 <div class="plates">${rows}</div>
 <section class="chapter" id="rooms" aria-labelledby="rooms-title"><header><h2 id="rooms-title">Rooms</h2><p>${size.floors === 1 ? "One floor" : `${["", "", "Two", "Three", "Four", "Five"][size.floors]} floors`}, ${roomCount(house)} rooms. The model and the plans are drawn from the same measurements.</p></header>${rooms(house)}</section>
-<section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}</section>
+<section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}${papers(house)}</section>
 <section class="chapter worth-knowing" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">Worth knowing</h2><p>What we would want to be told before we caught the train.</p></header>${worth(house)}</section>
 <section class="chapter near diary" id="year" aria-labelledby="year-title"><header><h2 id="year-title">From the house diary</h2></header>${year(house)}</section>
 <section class="chapter near" id="near" aria-labelledby="near-title"><header><h2 id="near-title">Nearby</h2></header><p class="large">${esc(house.neighbourhood)}</p></section>

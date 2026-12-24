@@ -24,7 +24,7 @@
     {"key": "airstrip", "label": "Air", "value": "Pinedale airfield, 46 miles. Jackson Hole airport, 71 miles.", "source": "Agency visit", "date": "2026-08"},
     {"key": "hospital", "label": "Hospital", "value": "Pinedale, 41 miles", "source": "Agency visit", "date": "2026-08"},
     {"key": "stock", "label": "Livestock", "value": "None", "source": "Owner's statement", "date": "2026-08"},
-    {"key": "fence", "label": "Fencing", "value": "None", "source": "Agency visit", "date": "2026-08"},
+    {"key": "fence", "label": "Fencing", "value": "None. This is open range, so keeping a neighbour's cattle out would be your job.", "source": "Agency visit", "date": "2026-08"},
     {"key": "wildlife", "label": "Seen here", "value": "Moose, elk, pronghorn, sandhill crane, wolf, grizzly bear", "source": "Owner's statement", "date": "2026-08"},
     {"key": "buildings", "label": "Buildings", "value": "Wood store, snowmobile shed", "source": "Agency visit", "date": "2026-08"},
     {"key": "heating", "label": "Heating", "value": "Two wood stoves. Solar panels, batteries and a small propane heater.", "source": "Agency visit", "date": "2026-08"},
@@ -36,11 +36,21 @@
     {"text": "There is no grid power. A cloudy week in December means candles and less music.", "source": "Owner's statement", "date": "2026-08"},
     {"text": "Mosquitoes own the meadow from mid-June to late July.", "source": "Agency visit", "date": "2026-07"}
   ],
+  "papers": [
+    {"label": "Property tax", "value": "9,800 dollars in 2025", "source": "County bill", "date": "2026-09"},
+    {"label": "Mineral rights", "value": "None. The federal government kept them when the land was first claimed.", "source": "Title file", "date": "2026-06"},
+    {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-07"},
+    {"label": "Septic", "value": "One system, 2016", "source": "County permit", "date": "2026-08"},
+    {"label": "Internet", "value": "Satellite, when the batteries allow", "source": "Agency visit", "date": "2026-09"},
+    {"label": "Last sold", "value": "It has not been sold since it was built.", "source": "Title file", "date": "2026-06"},
+    {"label": "Why it is for sale", "value": "The composer has finished the piece.", "source": "Owner's statement", "date": "2026-07"}
+  ],
+  "overSnow": {"from": "12-01", "to": "04-30", "miles": 5},
   "seasons": {
-    "winter": {"text":"You bring in everything by snowmobile. The batteries last two cloudy days if you read by candles.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The road opens in April, more or less. The cranes come back to the meadow and argue at five in the morning.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The mosquitoes have the meadow until the end of July. August belongs to you.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The pronghorn go past on their way south. By the first of December the car is left at the other end of the road.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "You bring in everything by snowmobile. The batteries last two cloudy days if you read by candles.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The road opens in April, more or less. The cranes come back to the meadow and argue at five in the morning.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The mosquitoes have the meadow until the end of July. August belongs to you.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The pronghorn go past on their way south. By the first of December the car is left at the other end of the road.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "There is no neighbourhood. Pinedale has a museum, a brewery and a good vet. The Wind River peaks stand to the east. Pronghorn still walk past here each spring and autumn, on a route older than any person's memory of it. Shoshone hunters followed the same animals for generations.",
   "traits": {
@@ -61,7 +71,12 @@
     "stock": false
   },
   "questions": ["How do I get in during winter?", "Where does the power come from?", "Could someone stay here through the winter?"],
-  "photos": [["1794678926584", "", "One window, and fog."], ["1728649072511", "living", "The glass corner and the black stove."], ["1712669869857", "snug", "Coffee by the fire, second cabin."], ["1708567512379", "", "The black cabin among its trees."]],
+  "photos": [
+    ["1794678926584", "", "One window, and fog."],
+    ["1728649072511", "living", "The glass corner and the black stove."],
+    ["1712669869857", "snug", "Coffee by the fire, second cabin."],
+    ["1708567512379", "", "The black cabin among its trees."]
+  ],
   "plan": {
     "north": 0,
     "levels": [
@@ -80,8 +95,27 @@
           {"id": "bath-2", "name": "Wash room", "kind": "bath", "at": [21.2, 3], "size": [2.4, 3.4], "note": "Small and warm."},
           {"id": "desk", "name": "Writing room", "kind": "study", "at": [21.2, 6.4], "size": [2.4, 5.8], "note": "A desk facing a wall, by request."}
         ],
-        "doors": [["living", "kitchen", 0.3], ["living", "bath-1", 0.8], ["living", "bed-1", 0.5], ["living", "entry", 0.5], ["entry", "walk", 0.7, 1.0], ["entry", "S", 0.5, 1.0], ["walk", "snug", 0.5, 1.0], ["snug", "bed-2", 0.5], ["snug", "bath-2", 0.5], ["bed-2", "desk", 0.5]],
-        "windows": [["living", "N", 0.02, 4.4], ["living", "W", 0.02, 4.0], ["bed-1", "N", 0.5, 1.6], ["kitchen", "W", 0.5, 1.2], ["snug", "N", 0.5, 2.0], ["bed-2", "S", 0.5, 1.8], ["desk", "E", 0.5, 1.6]]
+        "doors": [
+          ["living", "kitchen", 0.3],
+          ["living", "bath-1", 0.8],
+          ["living", "bed-1", 0.5],
+          ["living", "entry", 0.5],
+          ["entry", "walk", 0.7, 1],
+          ["entry", "S", 0.5, 1],
+          ["walk", "snug", 0.5, 1],
+          ["snug", "bed-2", 0.5],
+          ["snug", "bath-2", 0.5],
+          ["bed-2", "desk", 0.5]
+        ],
+        "windows": [
+          ["living", "N", 0.02, 4.4],
+          ["living", "W", 0.02, 4],
+          ["bed-1", "N", 0.5, 1.6],
+          ["kitchen", "W", 0.5, 1.2],
+          ["snug", "N", 0.5, 2],
+          ["bed-2", "S", 0.5, 1.8],
+          ["desk", "E", 0.5, 1.6]
+        ]
       }
     ],
     "roofs": [
@@ -93,7 +127,7 @@
     "site": {
       "size": [84, 72],
       "centre": [12, 6],
-      "step": 1.0,
+      "step": 1,
       "hills": [[-24, -34, 28, 7], [50, -36, 30, 9], [60, 34, 22, 4]],
       "creek": {"width": 2.2, "points": [[-32, 30], [-14, 27], [4, 32], [22, 28], [40, 33], [56, 29]]},
       "pines": [[-14, -8, 9, 26], [14, -20, 13, 36], [36, -4, 9, 26], [-16, 16, 6, 14], [34, 20, 7, 16]],

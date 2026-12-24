@@ -19,7 +19,7 @@ The site opens in your browser. London is at the front door and The West is at `
 
 ## What is unusual about it
 
-**The private brief.** You tell the page what you could pay, why you are moving and what you will not put up with. Code in the page weighs the houses. The assistant is told only which houses fit, with a fixed set of public facts about each. Both home pages show the two sides at work: write on the left and read what the assistant hears on the right. If you type a figure or a common private phrase into the chat, the page asks before it is sent. It cannot catch every way of saying such a thing. A page called *What has left this page* lists every request made to another computer since you opened the tab.
+**The private brief.** You tell the page what you could pay, why you are moving and what you will not put up with. Code in the page weighs the houses. The assistant is told only which houses fit, with a fixed set of public facts about each. Both home pages show the two sides at work: write on the left and read what the assistant hears on the right. Once you connect your own AI, the page stops a figure or a common private phrase in the chat and asks before it is sent. With no AI connected, nothing is sent at all. It cannot catch every way of saying such a thing. A page called *What has left this page* lists every request made to another computer since you opened the tab.
 
 **Records that admit what they do not know.** Each fact has a source and a month. When a record is silent, the assistant says "The record does not say" and offers to have it asked at the viewing.
 

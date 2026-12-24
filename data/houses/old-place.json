@@ -12,7 +12,7 @@
   "view": 0.45,
   "line": "A dark log homestead, 2,860 acres, and a cabin for whoever turns up.",
   "intro": "Everyone within thirty miles calls it the old place, and they mean the house. It is dark, square and built of logs hauled by hand in 1908. In deep snow it looks like the only thing left. Inside it is warm timber and a stove that hangs from the ceiling, with a string of small lights somebody put up one winter and nobody took down.",
-  "history": "Homesteaded in 1908 by two sisters from Norway, who proved up the claim together. Sold once since, in 1979. The inside was relined in timber in 2015.",
+  "history": "Homesteaded in 1908 by two sisters from Norway, who took adjoining claims and built the house on the line between them. Sold once since, in 1979. The inside was relined in timber in 2015.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "2,860 acres", "source": "Title file", "date": "2026-10"},
     {"key": "leased", "label": "Leased land", "value": "1,240 acres of state land, on a lease to 2031", "source": "Title file", "date": "2026-10"},
@@ -33,14 +33,23 @@
   "worth": [
     {"text": "The logs on the north wall are soft at the bottom two courses. A log builder quoted 48,000 dollars to replace them.", "source": "Builder's quote", "date": "2026-09"},
     {"text": "It is the windiest county road in the district. The house creaks, and hats leave.", "source": "Owner's statement", "date": "2026-10"},
-    {"text": "The state lease ends in 2031 and renewal goes to public bidding.", "source": "Title file", "date": "2026-10"},
+    {"text": "The state lease ends in 2031. Others may bid for it then, and the holder may match the highest bid.", "source": "Title file", "date": "2026-10"},
     {"text": "The well tested high in iron. It is safe, and it stains the bath orange.", "source": "Water test", "date": "2026-05"}
   ],
+  "papers": [
+    {"label": "Property tax", "value": "11,900 dollars in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-07"},
+    {"label": "Mineral rights", "value": "A quarter. The railroad kept the rest.", "source": "Title file", "date": "2026-08"},
+    {"label": "Grazing terms", "value": "State lease: 1,240 acres, about 310 animal unit months, to 2031. It can be assigned with the state's consent.", "source": "Lease file", "date": "2026-09"},
+    {"label": "Septic", "value": "One system, 1996. No permit has been found.", "source": "County permit", "date": "2026-06"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-07"},
+    {"label": "Last sold", "value": "1979. Montana does not publish prices.", "source": "Title file", "date": "2026-08"},
+    {"label": "Why it is for sale", "value": "The owner is 79 and wants to see it settled.", "source": "Owner's statement", "date": "2026-09"}
+  ],
   "seasons": {
-    "winter": {"text":"After a storm the road is ploughed second, so nobody comes for a day. The hanging stove is fed every four hours.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The neighbour's cattle arrive in May. The wind drops for about a week and everyone remarks on it.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The hay is cut and the evenings are long. It is light enough to read on the porch until after nine.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The cattle leave in October. Then it is grouse, wind and the small string of lights.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "After a storm the road is ploughed second, so nobody comes for a day. The hanging stove is fed every four hours.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The neighbour's cattle arrive in May. The wind drops for about a week and everyone remarks on it.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The hay is cut and the evenings are long. It is light enough to read on the porch until after nine.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The cattle leave in October. Then it is grouse, wind and the small string of lights.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "Big Timber sits where the Boulder River meets the Yellowstone. It has a grocery, a newspaper and a hotel with a proper bar. The Crazy Mountains stand to the north-west. They are sacred to the Apsáalooke, whose young people went there to fast, and some still do.",
   "traits": {
@@ -61,7 +70,14 @@
     "stock": true
   },
   "questions": ["What is wrong with the north wall?", "Who grazes the land?", "What was the sisters' story?"],
-  "photos": [["1611849793043", "", "The house in January, alone."], ["1631630259742", "great", "The timber room and the hanging stove."], ["1631756964162", "great", "Four o'clock, low sun."], ["1631555542605", "kitchen", "The kitchen stove, always on."], ["1631941392209", "hall", "Through the door to the stove."], ["1631805991633", "bed-1", "The bed against the timber wall."]],
+  "photos": [
+    ["1611849793043", "", "The house in January, alone."],
+    ["1631630259742", "great", "The timber room and the hanging stove."],
+    ["1631756964162", "great", "Four o'clock, low sun."],
+    ["1631555542605", "kitchen", "The kitchen stove, always on."],
+    ["1631941392209", "hall", "Through the door to the stove."],
+    ["1631805991633", "bed-1", "The bed against the timber wall."]
+  ],
   "plan": {
     "north": 15,
     "levels": [
@@ -79,8 +95,26 @@
           {"id": "cabin", "name": "Guest cabin", "kind": "bed", "at": [17, 2], "size": [5, 5], "note": "One room, one stove, one rule: bring in wood."},
           {"id": "bath-3", "name": "Cabin washroom", "kind": "bath", "at": [22, 2], "size": [2, 5], "note": "Added in 2015."}
         ],
-        "doors": [["great", "porch", 0.7, 1.0], ["kitchen", "porch", 0.5], ["great", "kitchen", 0.5, 1.4], ["great", "hall", 0.8], ["hall", "bed-2", 0.5], ["hall", "stair-g", 0.5], ["kitchen", "bath-1", 0.7], ["cabin", "S", 0.5, 1.0], ["cabin", "bath-3", 0.5]],
-        "windows": [["great", "W", 0.5, 1.8], ["great", "S", 0.1, 1.6], ["kitchen", "E", 0.5, 1.6], ["bed-2", "N", 0.5, 1.2], ["bath-1", "E", 0.5, 0.8], ["cabin", "W", 0.5, 1.2], ["cabin", "N", 0.5, 1.2]]
+        "doors": [
+          ["great", "porch", 0.7, 1],
+          ["kitchen", "porch", 0.5],
+          ["great", "kitchen", 0.5, 1.4],
+          ["great", "hall", 0.8],
+          ["hall", "bed-2", 0.5],
+          ["hall", "stair-g", 0.5],
+          ["kitchen", "bath-1", 0.7],
+          ["cabin", "S", 0.5, 1],
+          ["cabin", "bath-3", 0.5]
+        ],
+        "windows": [
+          ["great", "W", 0.5, 1.8],
+          ["great", "S", 0.1, 1.6],
+          ["kitchen", "E", 0.5, 1.6],
+          ["bed-2", "N", 0.5, 1.2],
+          ["bath-1", "E", 0.5, 0.8],
+          ["cabin", "W", 0.5, 1.2],
+          ["cabin", "N", 0.5, 1.2]
+        ]
       },
       {
         "name": "Upper floor",

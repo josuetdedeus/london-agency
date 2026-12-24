@@ -77,16 +77,36 @@ test("the switch keeps the visitor on the same house, and page turns keep the ch
   assert.deepEqual(page.faults, []);
 });
 
-test("a private figure typed in the chat is stopped before it is sent", async () => {
+test("with no key, a question about price is answered without a warning, and the page says it stayed here", async () => {
   const page = await open("houses/tide-house/");
   await page.click(".ask-open");
   await page.waitForSelector('#office[data-mode="clerk"]');
+  await send(page, "Which houses are up to nine million pounds?");
+  await page.getByText("houses fit").waitFor();
+  assert.ok(await page.locator("[data-office-warn]").isHidden());
+  await page.getByText("That stayed on this device").waitFor();
+});
+
+test("with a key, a private figure typed in the chat is stopped before it is sent", async () => {
+  const page = await open("houses/tide-house/");
+  const sent = [];
+  await page.context().route(/api\.otari\.ai/, route => {
+    sent.push(route.request().postData() ?? "");
+    const chunks = [{ choices: [{ index: 0, delta: { role: "assistant", content: "You will know every song." } }], model: "stand-in" }, { choices: [{ index: 0, delta: {}, finish_reason: "stop" }], model: "stand-in" }];
+    return route.fulfill({ contentType: "text/event-stream", headers: { "Access-Control-Allow-Origin": "*" }, body: `${chunks.map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n` });
+  });
+  await page.click(".ask-open");
+  await page.click(".office-key summary");
+  await page.fill("#ns-key", "otk_not_a_real_key");
+  await page.click("#ns-apply");
+  await page.waitForSelector('#office[data-mode="key"]');
   await send(page, "My budget is £4.2m, is that enough?");
   await page.getByText("That looks private").waitFor();
   assert.equal(await page.locator("#ns-msgs .ns-msg.user").count(), 0);
   await page.getByRole("button", { name: "Go back and edit" }).click();
   await send(page, "How loud are the boats?");
   await page.getByText("You will know every song").last().waitFor();
+  assert.ok(!sent.join().includes("4.2m"));
 });
 
 test("the private brief never leaves, even with a real key and a model that fishes for it", async () => {

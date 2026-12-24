@@ -242,6 +242,7 @@
 .near { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); }
 .near > header { display: block; }
 .near .large { max-width: 27em; }
+.papers caption { font-size: clamp(24px, 2vw, 36px); }
 .year { gap: 22px; }
 .year li { display: grid; grid-template-columns: 6em 1fr; gap: 0 20px; padding-top: 16px; border-top: 1px solid var(--rule); align-items: baseline; }
 .year h3 { font-weight: 400; font-style: italic; color: var(--dim); font-size: 1em; }
@@ -464,3 +465,11 @@ main:has(.house) + .foot { margin-top: 0; }
 }
 @media (max-width: 800px) { .title-leaf .keep-row { flex-wrap: wrap; } }
 @media (max-width: 370px) { .brand .word { display: none; } }
+
+/* On a phone the notice about the photographs comes before the buttons, clear of the bar at the foot. */
+@media (max-width: 800px) {
+  .title-spread .title-leaf { display: flex; flex-direction: column; }
+  .title-leaf .where, .cover-wide .title-leaf .where { padding: 12px 0 8px; }
+  .title-leaf .demo { padding-top: 10px; order: 1; }
+  .title-leaf .keep-row { order: 2; gap: 4px 20px; padding: 14px 0; }
+}

@@ -50,6 +50,10 @@ export const dl = (rows, cls = "") => `<dl class="pairs ${cls}">${rows.map(([lab
 export const factTable = house => `<table class="facts"><caption class="sr">Facts from the record of ${esc(house.name)}</caption><thead><tr><th scope="col">Fact</th><th scope="col">What the record says</th><th scope="col">Source</th></tr></thead><tbody>${
   [...house.facts, { label: "History", value: house.history, source: "House history", date: null }].map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}${item.date ? `, ${month(item.date)}` : ""}</td></tr>`).join("")}</tbody></table>`;
 
+/** What a solicitor or a land agent asks on the first call, including what nobody knows yet. */
+export const papers = house => `<table class="facts papers"><caption>${house.office === "west" ? "For your lawyer" : "For your solicitor"}</caption><thead class="sr"><tr><th scope="col">Question</th><th scope="col">What we have</th><th scope="col">Source</th></tr></thead><tbody>${
+  house.papers.map(item => `<tr><th scope="row">${esc(item.label)}</th><td>${esc(item.value)}</td><td class="source">${esc(item.source)}, ${month(item.date)}</td></tr>`).join("")}</tbody></table>`;
+
 export const worth = house => `<ul class="worth">${house.worth.map(item => `<li><p>${esc(item.text)}</p><p class="source">${esc(item.source)}, ${month(item.date)}</p></li>`).join("")}</ul>`;
 
 /** The timber model with its floors, the rooms list and the plans, all from one record. */
@@ -73,7 +77,7 @@ export function rooms(house, base) {
     </div>
     <p class="stage-hint" data-model-hint>Drag to turn it. Open a floor, then choose a room.</p>
   </div>
-  <div class="room-list">${levels.map(level => `<section><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button><p>${esc(room.note ?? "")}</p></li>`).join("")}</ul></section>`).join("")}</div>
+  <div class="room-list">${levels.map(level => `<section><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button>${room.note ? `<p>${esc(room.note)}</p>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>
   </div>
   <div class="plans${bounds(roomsOf(house))[2] - bounds(roomsOf(house))[0] < 9 ? " slim" : ""}">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}</figcaption></figure>`).join("")}</div>
 </div>`;

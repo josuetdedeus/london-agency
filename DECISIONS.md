@@ -37,3 +37,9 @@ Made without the owner, who was asleep. Each can be undone.
 **Each house has its own order of pictures and one drawing** made from a single exact fact in its record, so twenty pages do not read as one.
 
 **The seasons come from a made-up house diary.** The page shows the season the visitor is in. The home pages change their note each day.
+
+**A page for the solicitor on every house.** A buyer asked for it. It lists what is not known beside what is.
+
+**The privacy warning waits for an outside AI.** The brief asked for a warning before a private figure is sent. With no AI connected nothing is sent, so the page says that quietly and answers the question.
+
+**Viewings respect the light and the road.** Sunset is worked out from the house's place and the date, with no outside service.

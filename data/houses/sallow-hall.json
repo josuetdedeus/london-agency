@@ -28,11 +28,20 @@
     {"text": "The nearest secondary school with a bus is nine miles away.", "source": "Agency visit", "date": "2026-10"},
     {"text": "An underground water main crosses the park. Nothing can be built within six metres of it.", "source": "Title plan", "date": "2026-06"}
   ],
+  "papers": [
+    {"label": "Council tax", "value": "Band H, about 5,100 pounds this year", "source": "Council bill", "date": "2026-09"},
+    {"label": "Energy rating", "value": "F, 2022", "source": "Energy certificate", "date": "2026-06"},
+    {"label": "Drainage", "value": "Private treatment plant, shared with the two cottages", "source": "Owner's statement", "date": "2026-07"},
+    {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-08"},
+    {"label": "Rights and covenants", "value": "The water company may enter the park to reach its main.", "source": "Title file", "date": "2026-09"},
+    {"label": "Last sold", "value": "2008, for 5,200,000 pounds", "source": "Title file", "date": "2026-06"},
+    {"label": "Why it is for sale", "value": "The owners are 74 and 77 and would like to live on one floor.", "source": "Owner's statement", "date": "2026-07"}
+  ],
   "seasons": {
-    "winter": {"text":"The top floor is shut and tea moves to the library. The chandelier is lit for Christmas Eve and no other night.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The ospreys are back on the lake in April. The gardener opens the walled garden at the same time.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The tall window is left open in the evening and the swifts go past it at head height.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The ivy turns in the third week of October. It lasts about a fortnight, or until the first real wind.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "The top floor is shut and tea moves to the library. The chandelier is lit for Christmas Eve and no other night.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The ospreys are back on the lake in April. The gardener opens the walled garden at the same time.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The tall window is left open in the evening and the swifts go past it at head height.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The ivy turns in the third week of October. It lasts about a fortnight, or until the first real wind.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "Rutland is England's smallest county and enjoys mentioning it. Oakham has a market on Wednesdays and Saturdays, and a hall hung with horseshoes. The lake is ten minutes away, with ospreys from April. Peterborough has the fast trains to London.",
   "traits": {
@@ -51,27 +60,65 @@
     "winterRoad": false
   },
   "questions": ["What does it cost to heat?", "Would the staff stay?", "Is the ivy a problem?"],
-  "photos": [["1763976434973", "", "The west front in the third week of October."], ["1777896067223", "library", "The library, late in the day."], ["1790163088010", "sitting", "The armchair, the tea table, the black mantel."], ["1657639404987", "landing", "The carved landing by candlelight."], ["1657639398998", "morning", "Tea at the tall window."]],
+  "photos": [
+    ["1763976434973", "", "The west front in the third week of October."],
+    ["1777896067223", "library", "The library, late in the day."],
+    ["1790163088010", "sitting", "The armchair, the tea table, the black mantel."],
+    ["1657639404987", "landing", "The carved landing by candlelight."],
+    ["1657639398998", "sitting", "Tea at the tall window."]
+  ],
   "plan": {
-    "north": 180,
+    "north": 0,
     "levels": [
       {
         "name": "Ground floor",
         "height": 3.5,
         "rooms": [
           {"id": "hall", "name": "Hall", "kind": "hall", "at": [8, 6.4], "size": [6, 6.6], "note": "Stone flags and a fire for wet dogs."},
-          {"id": "sitting", "name": "Sitting room", "kind": "living", "at": [0, 6.4], "size": [8, 6.6], "note": "A black mantel, an old armchair and the tea table."},
-          {"id": "morning", "name": "Morning room", "kind": "living", "at": [14, 6.4], "size": [8, 6.6], "note": "The tall window that gets the last sun."},
+          {"id": "sitting", "name": "Sitting room", "kind": "living", "at": [0, 6.4], "size": [8, 6.6], "note": "A black mantel, the tea table, and the tall window that gets the last sun."},
+          {"id": "morning", "name": "Morning room", "kind": "living", "at": [14, 6.4], "size": [8, 6.6], "note": "Two south windows and the day's papers."},
           {"id": "library", "name": "Library", "kind": "study", "at": [0, 0], "size": [8, 6.4], "note": "Red-brown shelves, two ladders, one good lamp."},
           {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [8, 0], "size": [6, 6.4], "note": "Oak, carved with leaves and one small dog."},
           {"id": "dining", "name": "Dining room", "kind": "living", "at": [14, 0], "size": [8, 6.4], "note": "Seats eighteen without squeezing."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [22, -1], "size": [7, 8], "note": "In the old service wing. A range and a sofa."},
-          {"id": "pantry", "name": "Butler's pantry", "kind": "service", "at": [22, 7], "size": [3, 4], "note": "Where the silver lives."},
-          {"id": "guest", "name": "Garden bedroom", "kind": "bed", "at": [25, 7], "size": [4, 4], "note": "The ground-floor bedroom, by the ramp."},
-          {"id": "bath-g", "name": "Bathroom", "kind": "bath", "at": [22, 11], "size": [7, 2], "note": "Level shower."}
+          {"id": "pantry", "name": "Butler's pantry", "kind": "service", "at": [23.6, 7], "size": [5.4, 1.6], "note": "Where the silver lives."},
+          {"id": "guest", "name": "Garden bedroom", "kind": "bed", "at": [23.6, 8.6], "size": [3.4, 4.4], "note": "The ground-floor bedroom, a few steps from the ramp."},
+          {"id": "bath-g", "name": "Bathroom", "kind": "bath", "at": [27, 8.6], "size": [2, 4.4], "note": "Level shower."},
+          {"id": "garden-lobby", "name": "Garden lobby", "kind": "hall", "at": [22, 7], "size": [1.6, 6], "note": "The door with the ramp."}
         ],
-        "doors": [["hall", "S", 0.5, 1.4], ["hall", "sitting", 0.5], ["hall", "morning", 0.5], ["hall", "stair-g", 0.5, 2.4], ["stair-g", "library", 0.5], ["stair-g", "dining", 0.5], ["sitting", "library", 0.5, 1.4], ["dining", "morning", 0.5, 1.4], ["dining", "kitchen", 0.5], ["kitchen", "pantry", 0.5], ["kitchen", "guest", 0.5], ["guest", "bath-g", 0.5], ["kitchen", "N", 0.5, 1.2]],
-        "windows": [["sitting", "S", 0.2, 1.3], ["sitting", "S", 0.8, 1.3], ["sitting", "W", 0.5, 1.3], ["morning", "S", 0.2, 1.3], ["morning", "S", 0.8, 1.3], ["library", "W", 0.25, 1.3], ["library", "W", 0.75, 1.3], ["library", "N", 0.5, 1.3], ["dining", "N", 0.25, 1.3], ["dining", "N", 0.75, 1.3], ["kitchen", "E", 0.4, 2.0], ["guest", "E", 0.5, 1.4]]
+        "doors": [
+          ["hall", "S", 0.5, 1.4],
+          ["hall", "sitting", 0.5],
+          ["hall", "morning", 0.5],
+          ["hall", "stair-g", 0.5, 2.4],
+          ["stair-g", "library", 0.5],
+          ["stair-g", "dining", 0.5],
+          ["sitting", "library", 0.5, 1.4],
+          ["dining", "morning", 0.5, 1.4],
+          ["dining", "kitchen", 0.5],
+          ["kitchen", "pantry", 0.5],
+          ["guest", "bath-g", 0.5],
+          ["kitchen", "N", 0.5, 1.2],
+          ["kitchen", "garden-lobby", 0.5],
+          ["morning", "garden-lobby", 0.5],
+          ["garden-lobby", "guest", 0.5],
+          ["garden-lobby", "S", 0.5, 1.1]
+        ],
+        "windows": [
+          ["sitting", "S", 0.2, 1.3],
+          ["sitting", "S", 0.8, 1.3],
+          ["sitting", "W", 0.5, 1.3],
+          ["morning", "S", 0.2, 1.3],
+          ["morning", "S", 0.8, 1.3],
+          ["library", "W", 0.25, 1.3],
+          ["library", "W", 0.75, 1.3],
+          ["library", "N", 0.5, 1.3],
+          ["dining", "N", 0.25, 1.3],
+          ["dining", "N", 0.75, 1.3],
+          ["kitchen", "E", 0.4, 2],
+          ["guest", "S", 0.5, 1.4],
+          ["bath-g", "E", 0.5, 0.8]
+        ]
       },
       {
         "name": "First floor",
@@ -86,8 +133,28 @@
           {"id": "bed-3", "name": "North bedroom", "kind": "bed", "at": [14, 0], "size": [5, 6.4], "note": "Cool in summer, honest in winter."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [19, 0], "size": [3, 6.4], "note": "Tall and narrow."}
         ],
-        "doors": [["landing", "bed-1", 0.5], ["landing", "bed-2", 0.5], ["landing", "stair-1", 0.5, 2.4], ["bed-1", "bath-1", 0.5], ["bath-1", "dress", 0.5], ["stair-1", "bed-3", 0.5], ["bed-3", "bath-2", 0.5], ["bed-2", "bed-3", 0.2]],
-        "windows": [["landing", "S", 0.5, 1.3], ["bed-1", "S", 0.2, 1.3], ["bed-1", "S", 0.8, 1.3], ["bed-1", "W", 0.5, 1.3], ["bed-2", "S", 0.2, 1.3], ["bed-2", "S", 0.8, 1.3], ["bed-3", "N", 0.5, 1.3], ["bath-1", "W", 0.5, 1.1], ["bath-2", "N", 0.5, 1.1], ["dress", "N", 0.5, 1.1]]
+        "doors": [
+          ["landing", "bed-1", 0.5],
+          ["landing", "bed-2", 0.5],
+          ["landing", "stair-1", 0.5, 2.4],
+          ["bed-1", "bath-1", 0.5],
+          ["bath-1", "dress", 0.5],
+          ["stair-1", "bed-3", 0.5],
+          ["bed-3", "bath-2", 0.5],
+          ["bed-2", "bath-2", 0.6]
+        ],
+        "windows": [
+          ["landing", "S", 0.5, 1.3],
+          ["bed-1", "S", 0.2, 1.3],
+          ["bed-1", "S", 0.8, 1.3],
+          ["bed-1", "W", 0.5, 1.3],
+          ["bed-2", "S", 0.2, 1.3],
+          ["bed-2", "S", 0.8, 1.3],
+          ["bed-3", "N", 0.5, 1.3],
+          ["bath-1", "W", 0.5, 1.1],
+          ["bath-2", "N", 0.5, 1.1],
+          ["dress", "N", 0.5, 1.1]
+        ]
       },
       {
         "name": "Attic floor",
@@ -96,10 +163,10 @@
           {"id": "bed-4", "name": "Attic bedroom, west", "kind": "bed", "at": [0, 3], "size": [8, 7], "note": "Four beds left from the hospital years."},
           {"id": "hall-2", "name": "Attic landing", "kind": "hall", "at": [8, 3], "size": [6, 3.4], "note": "Trunks and a rocking horse."},
           {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [8, 6.4], "size": [6, 3.6]},
-          {"id": "bed-5", "name": "Attic bedroom, east", "kind": "bed", "at": [14, 3], "size": [8, 4], "note": "Round window over the avenue."},
+          {"id": "bed-5", "name": "Attic bedroom, east", "kind": "bed", "at": [14, 3], "size": [8, 4], "note": "Round window over the stable yard."},
           {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [14, 7], "size": [8, 3], "note": "Boarded in pine."}
         ],
-        "doors": [["hall-2", "bed-4", 0.5], ["hall-2", "stair-2", 0.5], ["hall-2", "bed-5", 0.5], ["bath-3", "bed-5", 0.5]],
+        "doors": [["hall-2", "bed-4", 0.5], ["hall-2", "stair-2", 0.5], ["hall-2", "bed-5", 0.5], ["bath-3", "bed-5", 0.5], ["stair-2", "bath-3", 0.6]],
         "windows": [["bed-4", "W", 0.5, 1.4], ["bed-5", "E", 0.5, 1.4], ["bath-3", "E", 0.5, 0.9]]
       }
     ],
@@ -120,7 +187,22 @@
         {"name": "Coach house", "at": [22, -18], "size": [13, 6], "height": 3.4, "rise": 2.8, "axis": "x"}
       ],
       "hedges": [[-22, -20, -4, -20, 2.6, "wall"], [-22, -20, -22, 2, 2.6, "wall"], [-22, 2, -4, 2, 2.6, "wall"], [-4, -20, -4, 2, 2.6, "wall"]],
-      "trees": [[4, 22, 5], [18, 22, 5], [4, 29, 5], [18, 29, 5], [4, 36, 5], [18, 36, 5], [-16, 14, 9], [36, 18, 9], [44, 30, 8], [-17, -15, 3], [-12, -15, 3], [-9, -9, 3], [-17, -6, 3], [-20, 32, 7]]
+      "trees": [
+        [4, 22, 5],
+        [18, 22, 5],
+        [4, 29, 5],
+        [18, 29, 5],
+        [4, 36, 5],
+        [18, 36, 5],
+        [-16, 14, 9],
+        [36, 18, 9],
+        [44, 30, 8],
+        [-17, -15, 3],
+        [-12, -15, 3],
+        [-9, -9, 3],
+        [-17, -6, 3],
+        [-20, 32, 7]
+      ]
     }
   },
   "country": "United Kingdom",

@@ -45,7 +45,11 @@ th { font-weight: inherit; }
 @media (max-width: 700px) {
   .facts:not(.versus) :is(thead) { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
   .facts:not(.versus) :is(tr, th, td) { display: block; width: auto; border: 0; padding: 0; }
-  .facts:not(.versus) tr { border-top: 1px solid var(--rule); padding: 14px 0; }
+  .facts:not(.versus) tr { border-top: 1px solid var(--rule); padding: 12px 0; display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: 0 14px; }
+  .facts:not(.versus) .source { grid-column: 2; }
+  .room-list li:not(:has(.on)) p { display: none; }
+  .room-list li { padding-bottom: 0; }
+  .room-list li:has(.on) { padding-bottom: 12px; }
   .versus th, .versus td { padding-right: 12px; }
 }
 
@@ -122,6 +126,7 @@ th { font-weight: inherit; }
 .plan :is(.plan-step, .plan-rail, .plan-wide) { stroke: var(--dim); }
 .plan-wide { stroke-dasharray: 0.2 0.16; }
 .plan text { fill: var(--ink); text-anchor: middle; font-family: var(--text); pointer-events: none; }
+.plan .plan-name { stroke: var(--plan-floor); stroke-width: 0.22; paint-order: stroke; }
 .plan .plan-size { fill: var(--dim); }
 .room-list button { display: flex; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; align-items: baseline; padding-top: 10px; }
 .room-size { color: var(--dim); font-size: var(--small); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -264,3 +269,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 [data-season="winter"] [data-when="winter"], [data-season="spring"] [data-when="spring"], [data-season="summer"] [data-when="summer"], [data-season="autumn"] [data-when="autumn"] { order: -1; }
 .today a { text-decoration: none; display: grid; gap: 14px; }
 .today a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+
+/* The solicitor's page */
+.papers { margin-top: clamp(40px, 4vw, 72px); }
+.papers caption { text-align: left; padding-bottom: 14px; }
+.papers tr:first-child :is(th, td) { border-top-color: var(--rule-strong); }

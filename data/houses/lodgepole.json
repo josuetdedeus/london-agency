@@ -35,13 +35,23 @@
     {"text": "For four months you cannot drive to it. Food, fuel and guests come in over snow, and so would a doctor.", "source": "Owner's statement", "date": "2026-07"},
     {"text": "The roof must be shovelled after heavy snow. The caretaker did it eleven times last winter.", "source": "Owner's statement", "date": "2026-07"},
     {"text": "Lodgepole pine burns. The camp was evacuated for six days in 2021. A sprinkler line now runs round the lodge.", "source": "Owner's statement", "date": "2026-07"},
-    {"text": "Bears are resident. Garbage is locked up and the grill comes indoors.", "source": "Agency visit", "date": "2026-08"}
+    {"text": "Bears are resident. Rubbish is locked up and the grill comes indoors.", "source": "Agency visit", "date": "2026-08"}
   ],
+  "papers": [
+    {"label": "Property tax", "value": "52,600 dollars in 2025", "source": "County bill", "date": "2026-07"},
+    {"label": "Mineral rights", "value": "None. The federal government kept them when the land was first claimed.", "source": "Title file", "date": "2026-08"},
+    {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-09"},
+    {"label": "Septic", "value": "Two systems, one replaced in 2016", "source": "County permit", "date": "2026-06"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-07"},
+    {"label": "Last sold", "value": "1998. Montana does not publish prices.", "source": "Title file", "date": "2026-08"},
+    {"label": "Why it is for sale", "value": "The caretaker is retiring, and the owners say they would rather sell than replace him.", "source": "Owner's statement", "date": "2026-09"}
+  ],
+  "overSnow": {"from": "12-15", "to": "04-15", "miles": 4},
   "seasons": {
-    "winter": {"text":"You leave the car at the end of the ploughed road and come in by snowmobile. The lake carries weight by January.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The road opens around the middle of April and is mud until May. The ice goes off the lake in a single night, with a noise like furniture.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The boats go in. The osprey takes more fish than the guests do.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The swans gather at the mouth of Otter Creek. The boathouse is shut and the wood is stacked by the end of October.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "You leave the car at the end of the ploughed road and come in by snowmobile. The lake carries weight by January.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The road opens around the middle of April and is mud until May. The ice goes off the lake in a single night, with a noise like furniture.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The boats go in. The osprey takes more fish than the guests do.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The swans gather at the mouth of Otter Creek. The boathouse is shut and the wood is stacked by the end of October.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "The west gate of the park is the nearest landmark, and the town exists because of it. It is loud in July and nearly silent in November. The National Park Service recognises 27 tribes with ties to Yellowstone. Their trails cross this country and are older than any road here.",
   "traits": {
@@ -62,15 +72,20 @@
     "stock": false
   },
   "questions": ["How do we get there in January?", "What happened in the 2021 fire?", "Can we keep horses?"],
-  "photos": [["1787674860115", "", "The lodge, the spruce and the water."], ["1757023177496", "great", "The great room under its timber ceiling."], ["1761657456935", "kitchen", "The range and the pines."], ["1604087472033", "", "The river below the lake in late autumn."]],
+  "photos": [
+    ["1787674860115", "", "The lodge, the spruce and the water."],
+    ["1757023177496", "great", "The great room under its timber ceiling."],
+    ["1761657456935", "kitchen", "The range and the pines."],
+    ["1604087472033", "", "The river below the lake in late autumn."]
+  ],
   "plan": {
     "north": 0,
     "levels": [
       {
         "name": "Ground floor",
-        "height": 3.0,
+        "height": 3,
         "rooms": [
-          {"id": "great", "name": "Great room", "kind": "living", "at": [10, 0], "size": [13, 9], "note": "Timber ceiling, stone fire, and a log a metre and a half long."},
+          {"id": "great", "name": "Great room", "kind": "living", "at": [10, 0], "size": [13, 9], "note": "Timber ceiling, stone fire, and a log five feet long."},
           {"id": "porch", "name": "Lake porch", "kind": "outside", "at": [10, 9], "size": [13, 3.4], "note": "Screened, with a row of chairs."},
           {"id": "kitchen", "name": "Camp kitchen", "kind": "living", "at": [10, -5.4], "size": [8, 5.4], "note": "A range, a kettle, and pines at the window."},
           {"id": "gear", "name": "Gear room", "kind": "service", "at": [18, -5.4], "size": [5, 5.4], "note": "Rods, skis, snowshoes, drying racks."},
@@ -85,8 +100,43 @@
           {"id": "bath-3", "name": "Wash room", "kind": "bath", "at": [23, 5.2], "size": [5, 3], "note": "Three basins in a row."},
           {"id": "bed-5", "name": "East bedroom", "kind": "bed", "at": [28, 5.2], "size": [5, 5], "note": "First sun, then the lake."}
         ],
-        "doors": [["great", "porch", 0.5, 3.0], ["great", "kitchen", 0.4, 1.4], ["great", "gear", 0.8], ["gear", "E", 0.5, 1.1], ["kitchen", "gear", 0.5], ["great", "hall-w", 0.5, 1.1], ["hall-w", "bed-1", 0.6], ["hall-w", "bath-1", 0.5], ["hall-w", "bed-2", 0.5], ["hall-w", "bath-2", 0.5], ["great", "hall-e", 0.5, 1.1], ["hall-e", "bed-3", 0.5], ["hall-e", "bed-4", 0.5], ["hall-e", "bath-3", 0.5], ["hall-e", "bed-5", 0.4]],
-        "windows": [["great", "S", 0.05, 2.4], ["great", "S", 0.95, 2.4], ["kitchen", "N", 0.5, 2.0], ["kitchen", "W", 0.5, 1.4], ["bed-1", "S", 0.5, 1.8], ["bed-1", "W", 0.5, 1.4], ["bath-1", "S", 0.5, 1.0], ["bed-2", "N", 0.5, 1.4], ["bed-2", "W", 0.5, 1.2], ["bath-2", "N", 0.5, 0.8], ["bed-3", "N", 0.5, 1.4], ["bed-4", "N", 0.5, 1.4], ["bed-4", "E", 0.5, 1.2], ["bath-3", "S", 0.5, 1.4], ["bed-5", "S", 0.5, 1.8], ["bed-5", "E", 0.5, 1.4], ["hall-w", "W", 0.5, 0.8], ["hall-e", "E", 0.5, 0.8]]
+        "doors": [
+          ["great", "porch", 0.5, 3],
+          ["great", "kitchen", 0.4, 1.4],
+          ["great", "gear", 0.8],
+          ["gear", "E", 0.5, 1.1],
+          ["kitchen", "gear", 0.5],
+          ["great", "hall-w", 0.5, 1.1],
+          ["hall-w", "bed-1", 0.6],
+          ["hall-w", "bath-1", 0.5],
+          ["hall-w", "bed-2", 0.5],
+          ["hall-w", "bath-2", 0.5],
+          ["great", "hall-e", 0.5, 1.1],
+          ["hall-e", "bed-3", 0.5],
+          ["hall-e", "bed-4", 0.5],
+          ["hall-e", "bath-3", 0.5],
+          ["hall-e", "bed-5", 0.4]
+        ],
+        "windows": [
+          ["great", "S", 0.05, 2.4],
+          ["great", "S", 0.95, 2.4],
+          ["kitchen", "N", 0.5, 2],
+          ["kitchen", "W", 0.5, 1.4],
+          ["bed-1", "S", 0.5, 1.8],
+          ["bed-1", "W", 0.5, 1.4],
+          ["bath-1", "S", 0.5, 1],
+          ["bed-2", "N", 0.5, 1.4],
+          ["bed-2", "W", 0.5, 1.2],
+          ["bath-2", "N", 0.5, 0.8],
+          ["bed-3", "N", 0.5, 1.4],
+          ["bed-4", "N", 0.5, 1.4],
+          ["bed-4", "E", 0.5, 1.2],
+          ["bath-3", "S", 0.5, 1.4],
+          ["bed-5", "S", 0.5, 1.8],
+          ["bed-5", "E", 0.5, 1.4],
+          ["hall-w", "W", 0.5, 0.8],
+          ["hall-e", "E", 0.5, 0.8]
+        ]
       }
     ],
     "roofs": [

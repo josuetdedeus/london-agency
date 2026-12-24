@@ -17,6 +17,7 @@ export const viewingDetails = viewing => ({
   Time: viewing.slot === "morning" ? "Morning" : "Afternoon",
   Name: viewing.name,
   Email: viewing.email,
+  ...(viewing.travel && { "Getting there": viewing.travel }),
   ...(viewing.question && { "To ask": viewing.question }),
 });
 

@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { read } from "./globals.mjs";
-import { Agency, SILENT } from "../site/js/agency.js";
+import { Agency, SILENT, sunset } from "../site/js/agency.js";
 import { isEmpty, leaks, looksPrivate, readBrief, told, weigh } from "../site/js/brief.js";
 import { Ledger } from "../site/js/ledger.js";
-import { findDay, lookUp } from "../site/js/reader.js";
+import { findDay, lookUp, ReadingClerk } from "../site/js/reader.js";
 
 const { houses } = JSON.parse(read("houses.json"));
 const agency = new Agency(houses, () => new Date("2027-01-05T12:00:00Z"));
@@ -119,6 +119,45 @@ test("the reading clerk answers every suggested question from the record, or say
   }
   assert.equal(silent, 0, "no suggested question should meet a silent record");
   assert.deepEqual(lookUp(agency.record("tide-house"), "What colour is the postman's bicycle?"), []);
+});
+
+test("a question with one right line gets that line, and nothing near it", () => {
+  const ask = (id, question) => {
+    const result = agency.record(id);
+    const turn = [{ tool_calls: [{ function: { name: "website_read_house", arguments: "{}" } }] }];
+    return new ReadingClerk({ houses, today: () => "2027-01-05", current: () => id }).answer(question, { content: JSON.stringify(result) }, turn);
+  };
+  assert.match(ask("fallow-court", "How much does it cost to heat?"), /heats six rooms/);
+  assert.doesNotMatch(ask("fallow-court", "How much does it cost to heat?"), /guide price/);
+  assert.match(ask("hard-winter", "Do the mineral rights convey?"), /Mineral rights: Half/);
+  assert.match(ask("sallow-hall", "What did it sell for last time?"), /Last sold: 2008/);
+  assert.match(ask("marsh-rectory", "Is there an EPC?"), /Energy rating/);
+  assert.match(ask("marsh-rectory", "How many AUMs come with it?"), /The record does not say/);
+  assert.match(ask("marsh-rectory", "How much is it?"), /guide price is £4,850,000/);
+});
+
+test("every house has the page a solicitor asks for, with a source and a date on each line", () => {
+  for (const house of houses) {
+    assert.equal(house.papers.length, 7, house.name);
+    house.papers.forEach(item => assert.ok(item.value && item.source && /^2026-\d\d$/.test(item.date), `${house.name}: ${item.label}`));
+  }
+});
+
+test("a day of viewings knows the light and the roads", () => {
+  const at = new Agency(houses, () => new Date("2027-01-05T10:00:00Z"));
+  const winter = at.planDay(["lodgepole", "small-hours"], "2027-01-14");
+  assert.match(winter.warning, /both need a snowmobile/);
+  assert.equal(winter.stops.filter(stop => stop.kind === "snow").length, 4);
+  assert.match(at.planDay(["sallow-hall", "marsh-rectory", "pightle-farm"], "2027-01-14", "11:00").warning, /The sun sets at about 1[56]:/);
+  assert.equal(at.planDay(["marsh-rectory"], "2027-01-14").warning, null);
+  const asked = { slot: "morning", name: "Ada Bell", email: "ada@example.com" };
+  assert.match(at.checkViewing({ ...asked, houseId: "lodgepole", date: "2027-01-14" }).viewing.travel, /closed to cars/);
+  assert.equal(at.checkViewing({ ...asked, houseId: "sage-flat", date: "2027-01-14" }).viewing.travel, undefined);
+  // Familiar sunset times, to within six minutes. They catch a wrong clock or a wrong sign.
+  const near = (value, clock) => assert.ok(Math.abs(value - clock) <= 6, `${value} is not near ${clock}`);
+  near(sunset([51.5, -0.12], "2027-01-14", "Europe/London"), 16 * 60 + 17);
+  near(sunset([45.68, -111.04], "2027-01-14", "America/Denver"), 17 * 60 + 5);
+  near(sunset([51.5, -0.12], "2027-06-21", "Europe/London"), 21 * 60 + 21);
 });
 
 test("days are read the usual ways", () => {

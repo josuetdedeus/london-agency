@@ -115,6 +115,37 @@ export function layout(level) {
   return walls;
 }
 
+/** Where the treads of a stair lie: the largest part of its room that no door opens onto. */
+export function flight(room, walls) {
+  const [x0, y0] = room.at;
+  const [x1, y1] = [x0 + room.size[0], y0 + room.size[1]];
+  const doors = [];
+  for (const { way, c, openings } of walls) {
+    for (const { type, from, to } of openings) {
+      const [low, high, near, far] = way === "h" ? [x0, x1, y0, y1] : [y0, y1, x0, x1];
+      const atNear = Math.abs(c - near) < EPS;
+      if (type === "door" && (atNear || Math.abs(c - far) < EPS) && from > low - EPS && to < high + EPS) {
+        doors.push({ way, atNear, from: from - 0.05, to: to + 0.05 });
+      }
+    }
+  }
+  let best;
+  for (const deep of [0.9, 0.7, 0.5, 0.3]) {
+    const kept = doors.map(({ way, atNear, from, to }) => way === "h"
+      ? [from, atNear ? y0 : y1 - deep, to, atNear ? y0 + deep : y1]
+      : [atNear ? x0 : x1 - deep, from, atNear ? x0 + deep : x1, to]);
+    const xs = [x0, x1, ...kept.flatMap(k => [k[0], k[2]])].filter(x => x >= x0 && x <= x1);
+    const ys = [y0, y1, ...kept.flatMap(k => [k[1], k[3]])].filter(y => y >= y0 && y <= y1);
+    best = [x0, y0, x0, y0];
+    for (const a of xs) for (const b of ys) for (const c of xs) for (const d of ys) {
+      const clear = c - a > 0.75 && d - b > 0.75 && kept.every(k => k[0] >= c - EPS || k[2] <= a + EPS || k[1] >= d - EPS || k[3] <= b + EPS);
+      if (clear && (c - a) * (d - b) > (best[2] - best[0]) * (best[3] - best[1])) best = [a, b, c, d];
+    }
+    if ((best[2] - best[0]) * (best[3] - best[1]) > roomArea(room) * 0.34) break;
+  }
+  return best;
+}
+
 /** The outside edges of a level: [x0, y0, x1, y1]. */
 export function bounds(rooms) {
   const boxes = rooms.map(box);
@@ -246,22 +277,23 @@ export function planSvg(house, level, { frame, imperial = false, interactive = f
   const size = Math.max(imperial ? 0.42 : 0.52, Math.min(0.72, width / 46));
   const out = [];
   const swings = [];
+  const walls = layout(level);
   for (const room of level.rooms) {
     const attrs = interactive ? ` data-room="${room.id}"` : "";
     out.push(`<rect class="plan-room plan-${room.kind}"${attrs} x="${room.at[0]}" y="${room.at[1]}" width="${room.size[0]}" height="${room.size[1]}"/>`);
     if (room.kind === "stair") {
-      const long = room.size[0] > room.size[1];
-      const length = long ? room.size[0] : room.size[1];
-      const steps = Math.floor(length / 0.28);
-      for (let i = 1; i < steps; i++) {
-        const at = round((long ? room.at[0] : room.at[1]) + (i * length) / steps);
-        out.push(long
-          ? `<path class="plan-step" d="M${at} ${room.at[1]}v${room.size[1]}"/>`
-          : `<path class="plan-step" d="M${room.at[0]} ${at}h${room.size[0]}"/>`);
+      const [ax, ay, bx, by] = flight(room, walls);
+      const long = bx - ax > by - ay;
+      const length = long ? bx - ax : by - ay;
+      const steps = Math.max(3, Math.floor(length / 0.28));
+      for (let i = 0; i <= steps; i++) {
+        const at = round((long ? ax : ay) + (i * length) / steps);
+        out.push(`<path class="plan-step" d="${long ? `M${at} ${round(ay)}V${round(by)}` : `M${round(ax)} ${at}H${round(bx)}`}"/>`);
       }
+      out.push(`<path class="plan-step" d="M${round(ax)} ${round(ay)}H${round(bx)}V${round(by)}H${round(ax)}z"/>`);
     }
   }
-  for (const wall of layout(level)) {
+  for (const wall of walls) {
     const point = (along, off = 0) => wall.way === "h" ? `${round(along)} ${round(wall.c + off)}` : `${round(wall.c + off)} ${round(along)}`;
     if (wall.kind === "rail") {
       out.push(`<path class="plan-rail" d="M${point(wall.from)}L${point(wall.to)}"/>`);

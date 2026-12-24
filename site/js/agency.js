@@ -43,6 +43,26 @@ export function miles([lat1, lon1], [lat2, lon2]) {
   return 7917.5 * Math.asin(Math.sqrt(a));
 }
 
+/** When the sun sets at a place on a day, in minutes after midnight on that place's own clock. */
+export function sunset([lat, lon], date, zone) {
+  const rad = Math.PI / 180;
+  const noon = new Date(`${date}T12:00:00Z`);
+  const year = (2 * Math.PI * (Math.floor((noon - Date.UTC(noon.getUTCFullYear(), 0, 0)) / 864e5) - 81)) / 364;
+  const tilt = 23.45 * Math.sin(year);
+  const drift = 9.87 * Math.sin(2 * year) - 7.53 * Math.cos(year) - 1.5 * Math.sin(year);
+  const half = Math.acos((Math.cos(90.83 * rad) - Math.sin(lat * rad) * Math.sin(tilt * rad)) / (Math.cos(lat * rad) * Math.cos(tilt * rad))) / rad;
+  const [hour, minute] = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit" }).format(noon).split(":").map(Number);
+  return Math.round(720 - 4 * lon - drift + 4 * half + (hour * 60 + minute - 720));
+}
+const ZONES = { london: "Europe/London", west: "America/Denver" };
+
+/** Two houses lose their road in winter. This says whether a day falls in that time. */
+export function overSnow(house, date) {
+  const closed = house.overSnow;
+  const day = date.slice(5);
+  return closed && (day >= closed.from || day <= closed.to) ? { miles: closed.miles, minutes: Math.ceil((15 + closed.miles * 6) / 5) * 5 } : null;
+}
+
 const refuse = (reason, field) => ({ ok: false, reason, ...(field && { field }) });
 
 export class Agency {
@@ -107,7 +127,7 @@ export class Agency {
       tenure: house.tenure,
       description: house.intro,
       history: house.history,
-      facts: house.facts.map(({ label, value, source, date }) => ({ label, value, source, date })),
+      facts: [...house.facts, ...(house.papers ?? [])].map(({ label, value, source, date }) => ({ label, value, source, date })),
       worthKnowing: house.worth.map(({ text, source, date }) => ({ text, source, date })),
       rooms: roomsOf(house).filter(room => !["stair", "void"].includes(room.kind)).map(room => ({ id: room.id, name: room.name, floor: room.level, size: roomSize(room, imperial), note: room.note })),
       neighbourhood: house.neighbourhood,
@@ -159,23 +179,42 @@ export class Agency {
     let clock = hour * 60 + minute;
     const time = value => `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(Math.round(value % 60)).padStart(2, "0")}`;
     const stops = [];
+    const snowy = houses.filter(house => overSnow(house, date));
+    const late = [];
     best.forEach((house, i) => {
       if (i) {
         // Roads bend, so a third is added to the straight line. City miles are slow miles.
         const far = miles(best[i - 1].coords, house.coords) * 1.33;
         const city = best[i - 1].region === "London" && house.region === "London";
-        const drive = Math.ceil((city ? 12 + far * 4.5 : 8 + far * 1.45) / 5) * 5;
+        const slow = house.office === "west" && /-(11|12|01|02|03)-/.test(date) ? 1.25 : 1;
+        const drive = Math.ceil(((city ? 12 + far * 4.5 : 8 + far * 1.45) * slow) / 5) * 5;
         stops.push({ kind: "drive", from: time(clock), minutes: drive, miles: Math.round(far) });
         clock += drive;
+      }
+      const snow = overSnow(house, date);
+      if (snow) {
+        stops.push({ kind: "snow", from: time(clock), ...snow, way: "in" });
+        clock += snow.minutes;
       }
       const stay = house.office === "west" ? 120 : 60;
       stops.push({ kind: "house", from: time(clock), to: time(clock + stay), id: house.id, name: house.name, label: DEMO_LABEL, place: house.place, bring: this.bring(house, date) });
       clock += stay;
+      if (clock > sunset(house.coords, date, ZONES[house.office]) + 15) {
+        late.push(house);
+      }
+      if (snow) {
+        stops.push({ kind: "snow", from: time(clock), ...snow, way: "out" });
+        clock += snow.minutes;
+      }
     });
-    const tooLong = clock > 18 * 60;
+    const warnings = [
+      snowy.length > 1 && `${snowy.map(house => house.name).join(" and ")} both need a snowmobile on that day. See them on separate days.`,
+      late.length && `The sun sets at about ${time(sunset(late[0].coords, date, ZONES[late[0].office]))}, so part of ${late[0].name} would be seen in the dark. Start earlier, or leave a house out.`,
+      !late.length && clock > 18 * 60 && "This runs past six in the evening. Consider a second day.",
+    ].filter(Boolean);
     return {
       ok: true, date, day: dayInWords(date), stops, ends: time(clock),
-      warning: tooLong ? "This runs past six in the evening. Consider a second day." : null,
+      warning: warnings.join(" ") || null,
       note: "Driving times are estimates worked out from straight-line distances, not from a live map.",
     };
   }
@@ -183,6 +222,9 @@ export class Agency {
   /** One practical thing to know before a visit, from the house's own record. */
   bring(house, date) {
     const month = Number(date.slice(5, 7));
+    if (overSnow(house, date)) {
+      return this.travel(house, date);
+    }
     if (house.traits.winterRoad && (month >= 11 || month <= 4)) {
       return `Winter road: ${house.facts.find(fact => fact.key === "winter").value}`;
     }
@@ -190,6 +232,12 @@ export class Agency {
       return "Boots. Most of the visit is outdoors.";
     }
     return house.traits.attached ? "Flat shoes for the stairs." : "Allow time for the garden.";
+  }
+
+  /** What a visitor must know about the road on the day they choose. */
+  travel(house, date) {
+    const snow = overSnow(house, date);
+    return snow ? `The road is closed to cars on that day. The last ${snow.miles} miles are by snowmobile, about ${snow.minutes} minutes each way. Dress for it.` : null;
   }
 
   checkDay(date) {
@@ -234,7 +282,7 @@ export class Agency {
     if (this.requests.some(item => item.houseId === houseId && item.date === date && item.slot === slot && item.email.toLowerCase() === address.toLowerCase())) {
       return refuse("You have already requested this viewing.");
     }
-    return { ok: true, viewing: { houseId, house: house.name, label: DEMO_LABEL, date, day: dayInWords(date), slot, name: who, email: address, ...(ask && { question: ask }) } };
+    return { ok: true, viewing: { houseId, house: house.name, label: DEMO_LABEL, date, day: dayInWords(date), slot, name: who, email: address, ...(ask && { question: ask }), ...(overSnow(house, date) && { travel: this.travel(house, date) }) } };
   }
 
   requestViewing(input) {

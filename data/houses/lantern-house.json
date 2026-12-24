@@ -20,7 +20,7 @@
     {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Owner's papers", "date": "2026-08"},
     {"key": "parking", "label": "Parking", "value": "Garage for one car, forecourt for two", "source": "Agency visit", "date": "2026-10"},
     {"key": "works", "label": "Last works", "value": "Lantern releaded 2011, kitchen refitted 2015", "source": "Owner's papers", "date": "2026-08"},
-    {"key": "access", "label": "Level access", "value": "Four steps to the front door. Bedrooms are on the first floor.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "access", "label": "Level access", "value": "Four steps to the front door. Four bedrooms are on the first floor and one is in the attic.", "source": "Agency visit", "date": "2026-10"},
     {"key": "walls", "label": "Walls", "value": "Brick with flint panels, 1884", "source": "Measured survey", "date": "2026-09"}
   ],
   "worth": [
@@ -28,11 +28,20 @@
     {"text": "Listed building consent is needed for most changes, including the windows, which are single glazed.", "source": "Owner's papers", "date": "2026-08"},
     {"text": "Schools at both ends of the road fill it with cars at half past eight and again at half past three.", "source": "Owner's statement", "date": "2026-08"}
   ],
+  "papers": [
+    {"label": "Council tax", "value": "Band H, about 4,300 pounds this year", "source": "Council bill", "date": "2026-07"},
+    {"label": "Energy rating", "value": "None. The owner relies on the listing, and your solicitor should test that.", "source": "Energy certificate", "date": "2026-08"},
+    {"label": "Drainage", "value": "Mains", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-06"},
+    {"label": "Rights and covenants", "value": "No second house may be built in the garden, under a covenant of 1884.", "source": "Title file", "date": "2026-07"},
+    {"label": "Last sold", "value": "2010, for 4,600,000 pounds", "source": "Title file", "date": "2026-08"},
+    {"label": "Why it is for sale", "value": "The children have left and three bedrooms are used for boxes.", "source": "Owner's statement", "date": "2026-09"}
+  ],
   "seasons": {
-    "winter": {"text":"The stove is lit all day. The studio is best between eleven and two, when there is enough light to paint by.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The magnolia over the wall belongs to next door and flowers mostly on this side. The bowl is taken off the landing in May.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The garden falls away to the west, so the light stays on the lawn until nearly nine.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The stove is lit again in the first week of October. The bowl goes back under the lantern.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "The stove is lit all day. The studio is best between eleven and two, when there is enough light to paint by.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The magnolia over the wall belongs to next door and flowers mostly on this side. The bowl is taken off the landing in May.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The garden falls away to the west, so the light stays on the lawn until nearly nine.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The stove is lit again in the first week of October. The bowl goes back under the lantern.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "Hampstead goes uphill in every direction. The Heath is ten minutes away on foot, with swimming ponds that stay open in winter. There is a bookshop, a butcher and a cinema in an old drill hall.",
   "traits": {
@@ -51,7 +60,13 @@
     "winterRoad": false
   },
   "questions": ["What is wrong with the lantern?", "Could I replace the windows?", "Is the studio warm enough to work in?"],
-  "photos": [["1689784606948", "", "The green door, up dark steps."], ["1671966550483", "drawing", "The green room with the stove lit."], ["1685514126702", "hall", "The same room, seen from the stair hall."], ["1640348307485", "kitchen", "The kitchen window at the end of the day."], ["1777041097323", "dining", "The dining room under its vault."]],
+  "photos": [
+    ["1689784606948", "", "The green door, up dark steps."],
+    ["1671966550483", "drawing", "The green room with the stove lit."],
+    ["1685514126702", "hall", "The same room, seen from the stair hall."],
+    ["1640348307485", "kitchen", "The kitchen window at the end of the day."],
+    ["1777041097323", "dining", "The dining room under its vault."]
+  ],
   "plan": {
     "north": 0,
     "levels": [
@@ -65,11 +80,33 @@
           {"id": "dining", "name": "Dining room", "kind": "living", "at": [10.8, 0], "size": [5.4, 6.1], "note": "A long dark table under a shallow vault. Best by candlelight."},
           {"id": "library", "name": "Library", "kind": "study", "at": [0, 7.4], "size": [6.2, 4.4], "note": "Shelves on three walls and a door to the garden."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [6.2, 6.1], "size": [6.8, 5.7], "note": "One big window over the garden, seen from the whole room."},
-          {"id": "larder", "name": "Larder", "kind": "service", "at": [13, 6.1], "size": [3.2, 2.6], "note": "North wall, slate shelves."},
+          {"id": "larder", "name": "Larder", "kind": "service", "at": [13, 6.1], "size": [3.2, 2.6], "note": "Slate shelves, and cool by noon."},
           {"id": "boot", "name": "Boot room", "kind": "service", "at": [13, 8.7], "size": [3.2, 3.1], "note": "Side door, stone sink, hooks for a large family."}
         ],
-        "doors": [["hall", "N", 0.5, 1.2], ["drawing", "hall", 0.4], ["hall", "dining", 0.4], ["hall", "stair-g", 0.1, 1.1], ["stair-g", "kitchen", 0.95], ["drawing", "library", 0.8], ["library", "W", 0.5, 1.2], ["kitchen", "larder", 0.4], ["kitchen", "S", 0.35, 2.4], ["kitchen", "boot", 0.6], ["boot", "E", 0.7]],
-        "windows": [["drawing", "N", 0.5, 2.4], ["drawing", "W", 0.5, 3.6], ["library", "S", 0.5, 2.2], ["dining", "N", 0.5, 2.4], ["dining", "E", 0.5, 1.8], ["kitchen", "S", 0.95, 1.6], ["larder", "E", 0.5, 0.7], ["hall", "N", 0.02, 0.8], ["hall", "N", 0.98, 0.8]]
+        "doors": [
+          ["hall", "N", 0.5, 1.2],
+          ["drawing", "hall", 0.4],
+          ["hall", "dining", 0.4],
+          ["hall", "stair-g", 0.1, 1.1],
+          ["stair-g", "kitchen", 0.95],
+          ["drawing", "library", 0.8],
+          ["library", "W", 0.5, 1.2],
+          ["kitchen", "larder", 0.4],
+          ["kitchen", "S", 0.35, 2.4],
+          ["kitchen", "boot", 0.6],
+          ["boot", "E", 0.7]
+        ],
+        "windows": [
+          ["drawing", "N", 0.5, 2.4],
+          ["drawing", "W", 0.5, 3.6],
+          ["library", "S", 0.5, 2.2],
+          ["dining", "N", 0.5, 2.4],
+          ["dining", "E", 0.5, 1.8],
+          ["kitchen", "S", 0.95, 1.6],
+          ["larder", "E", 0.5, 0.7],
+          ["hall", "N", 0.02, 0.8],
+          ["hall", "N", 0.98, 0.8]
+        ]
       },
       {
         "name": "First floor",
@@ -85,8 +122,30 @@
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [6.2, 7.4], "size": [4.6, 4.4], "note": "Shared by the two east rooms."},
           {"id": "bed-4", "name": "South bedroom", "kind": "bed", "at": [10.8, 6.1], "size": [5.4, 5.7], "note": "Corner room above the kitchen garden."}
         ],
-        "doors": [["bed-2", "gallery", 0.5], ["dress", "gallery", 0.5], ["dress", "bath-1", 0.5], ["dress", "bed-1", 0.5], ["gallery", "bed-3", 0.6], ["gallery", "stair-1", 0.1, 1.1], ["stair-1", "bed-4", 0.5, 0.9], ["stair-1", "bath-2", 0.9]],
-        "windows": [["bed-1", "W", 0.2, 1.4], ["bed-1", "W", 0.8, 1.4], ["bed-1", "S", 0.5, 2.2], ["bath-1", "W", 0.5, 1.2], ["bed-2", "N", 0.5, 2.0], ["gallery", "N", 0.5, 2.6], ["bed-3", "N", 0.5, 2.4], ["bed-3", "E", 0.5, 1.4], ["bath-2", "S", 0.5, 1.4], ["bed-4", "S", 0.5, 2.2], ["bed-4", "E", 0.5, 1.4]]
+        "doors": [
+          ["bed-2", "gallery", 0.5],
+          ["dress", "gallery", 0.5],
+          ["dress", "bath-1", 0.5],
+          ["dress", "bed-1", 0.5],
+          ["gallery", "bed-3", 0.6],
+          ["gallery", "stair-1", 0.1, 1.1],
+          ["stair-1", "bed-4", 0.5, 0.9],
+          ["stair-1", "bath-2", 0.9]
+        ],
+        "windows": [
+          ["bed-1", "W", 0.2, 1.4],
+          ["bed-1", "W", 0.8, 1.4],
+          ["bed-1", "S", 0.5, 2.2],
+          ["bath-1", "W", 0.5, 1.2],
+          ["bed-2", "N", 0.5, 2],
+          ["gallery", "N", 0.5, 2.6],
+          ["bed-3", "N", 0.5, 2.4],
+          ["bed-3", "E", 0.5, 1.4],
+          ["bath-2", "S", 0.5, 1.4],
+          ["bed-4", "S", 0.5, 2.2],
+          ["bed-4", "E", 0.5, 1.4],
+          ["bed-2", "W", 0.5, 1.1]
+        ]
       },
       {
         "name": "Under the roof",
@@ -106,7 +165,7 @@
       {"type": "hip", "at": [0, 0], "size": [16.2, 11.8], "level": 2, "rise": 5.4, "over": 0.6},
       {"type": "lantern", "at": [7.4, 4.4], "size": [2.8, 2.8], "level": 2, "lift": 4.2, "rise": 1.2}
     ],
-    "chimneys": [[1.2, 7.4, 7.4], [15.4, 5.4, 7.0]],
+    "chimneys": [[1.2, 7.4, 7.4], [15.4, 5.4, 7]],
     "site": {
       "size": [38, 34],
       "centre": [7, 8.5],

@@ -131,6 +131,10 @@ function setUpViewing(form) {
   const { firstDay, lastDay } = state.agency.viewingDays();
   form.date.min = firstDay;
   form.date.max = lastDay;
+  form.date.addEventListener("change", () => {
+    const house = state.agency.find(form.elements.houseId.value);
+    say(form, (form.date.value && state.agency.travel(house, form.date.value)) ?? "");
+  });
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const input = Object.fromEntries(new FormData(form));
@@ -306,7 +310,9 @@ function setUpDay(form) {
     const by = id => state.agency.find(id);
     out.replaceChildren(
       el("div", { class: "day-map" }, dayMap(plan.stops.filter(stop => stop.kind === "house").map(stop => by(stop.id)))),
-      el("div", { class: "day-list" }, el("h2", {}, plan.day), el("ol", {}, plan.stops.map(stop => stop.kind === "drive"
+      el("div", { class: "day-list" }, el("h2", {}, plan.day), el("ol", {}, plan.stops.map(stop => stop.kind === "snow"
+        ? el("li", { class: "drive" }, stop.way === "in" ? `Leave the car. ${stop.miles} miles in by snowmobile, about ${stop.minutes} minutes` : `Back out by snowmobile, about ${stop.minutes} minutes`)
+        : stop.kind === "drive"
         ? el("li", { class: "drive" }, `About ${stop.miles} ${stop.miles === 1 ? "mile" : "miles"}, roughly ${stop.minutes} minutes by car`)
         : el("li", { class: "stop" }, el("span", { class: "time" }, `${stop.from} to ${stop.to}`), el("h3", {}, link(by(stop.id))), el("p", {}, stop.place), el("p", {}, stop.bring), el("p", { class: "against" }, `Look at this: ${by(stop.id).worth[0].text}`)))),
       plan.warning && el("p", { class: "warning" }, plan.warning),

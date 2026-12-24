@@ -6,7 +6,7 @@ import {
   MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Quaternion,
   Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from "../vendor/three.js";
-import { bounds, layout, OUTER, INNER, roomsOf } from "./plan.js";
+import { bounds, flight, layout, OUTER, INNER, roomsOf } from "./plan.js";
 import { sheet, Solid } from "./solids.js";
 
 const LIGHT = {
@@ -572,13 +572,15 @@ function furnish(solid, room, y, walls) {
     solid.box(x + w / 2 - 0.9, y + 0.68, z + d / 2 - 0.4, x + w / 2 + 0.9, y + 0.76, z + d / 2 + 0.4);
     solid.box(x + w / 2 - 0.85, y, z + d / 2 - 0.35, x + w / 2 - 0.35, y + 0.68, z + d / 2 + 0.35);
   } else if (room.kind === "stair") {
-    const long = w > d;
+    const [x0, z0, x1, z1] = flight(room, walls);
+    const [run, across] = [x1 - x0, z1 - z0];
+    const long = run > across;
     const steps = 9;
     for (let i = 0; i < steps; i++) {
       const h = 0.16 * (i + 1);
       const [a, b] = [i / steps, (i + 1) / steps];
-      if (long) solid.box(x + 0.1 + (w - 0.2) * a, y, z + 0.1, x + 0.1 + (w - 0.2) * b, y + h, z + d - 0.1);
-      else solid.box(x + 0.1, y, z + d - 0.1 - (d - 0.2) * b, x + w - 0.1, y + h, z + d - 0.1 - (d - 0.2) * a);
+      if (long) solid.box(x0 + 0.1 + (run - 0.2) * a, y, z0 + 0.1, x0 + 0.1 + (run - 0.2) * b, y + h, z1 - 0.1);
+      else solid.box(x0 + 0.1, y, z1 - 0.1 - (across - 0.2) * b, x1 - 0.1, y + h, z1 - 0.1 - (across - 0.2) * a);
     }
   }
 }

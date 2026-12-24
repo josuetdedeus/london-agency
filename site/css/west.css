@@ -198,6 +198,8 @@ figcaption, .credit { font-size: var(--tiny); }
 .blunt div { border-top: 1px solid var(--rule-strong); padding: 16px 0 50px; }
 .blunt dt { font-size: var(--tiny); color: var(--dim); padding-bottom: 14px; }
 .blunt dd { font-size: clamp(22px, 2vw, 38px); letter-spacing: -0.03em; line-height: 1.17; font-weight: 600; max-width: 20em; }
+.papers { font-size: 1rem; }
+.papers caption { font-weight: 700; letter-spacing: -0.04em; font-size: clamp(24px, 2.2vw, 42px); }
 .all-facts summary { min-height: 52px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-color: var(--rule-strong); }
 .rooms { padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 50px; }
 .pair { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 50px var(--gap); align-items: start; }

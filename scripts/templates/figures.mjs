@@ -40,7 +40,7 @@ const DRAWN = {
     const next = scatter(9001);
     const shelf = `<g id="shelf"><path class="f-line thin" d="${count(450, i => `M${n((i + 0.5) * W / 450)} 20v-${n(11 + next() * 7)}`)}"/><path class="f-faint" d="M0 21h1200"/></g>`;
     return {
-      from: "worth:0", title: "Nine thousand books, one line each.", note: "They weigh about four tonnes. An engineer has asked that no more go on the shelves in the middle.",
+      from: "worth:0", title: "Nine thousand books, one line each.", note: "They weigh about eight tonnes. An engineer has asked that no more go on the shelves in the middle.",
       height: 20 * 23, art: shelf + count(19, i => `<use href="#shelf" ${i % 2 ? `transform="translate(1200 ${(i + 1) * 23}) scale(-1 1)"` : `y="${(i + 1) * 23}"`}/>`),
     };
   },
@@ -87,7 +87,7 @@ const DRAWN = {
       return `M${x} 400V${n(y(tall) + 24)}M${n(x - 12)} ${n(y(tall) + 12)}a12 12 0 1 0 24 0a12 12 0 1 0 -24 0`;
     };
     return {
-      from: "worth:0", title: "The lowest beam is 1.78 metres from the floor.", note: "It crosses the door from the hall to the parlour. The marks are nine people, from 1.55 to 1.95 metres tall. Four of them have to duck.",
+      from: "worth:0", title: "The lowest beam is 1.78 metres from the floor.", note: "It crosses the door from the lobby to the old hall. The marks are nine people, from 1.55 to 1.95 metres tall. Four of them have to duck.",
       height: 412, art: `<rect class="f-wood" x="0" y="0" width="1200" height="${y(1.78)}"/>${path("f-line", `M0 ${y(1.78)}H1200M0 400H1200${people.map((tall, i) => tall < 1.78 ? one(tall, i) : "").join("")}`)}${path("f-mark", people.map((tall, i) => tall < 1.78 ? "" : one(tall, i)).join(""))}`,
     };
   },
@@ -117,13 +117,13 @@ const DRAWN = {
       const x = next() * W;
       const y = next() * 520;
       const far = Math.hypot(x - 600, y - 260) / metre;
-      if (far > 20.5) {
-        trees[far < 30 ? "cut" : "kept"] += `M${n(x)} ${n(y - 13)}l6 15h-12z`;
+      if (far > 18.6) {
+        trees[far < 30.5 ? "cut" : "kept"] += `M${n(x)} ${n(y - 13)}l6 15h-12z`;
       }
     }
     return {
-      from: "worth:0", title: "Thirty metres of clearing were asked for. Twenty are done.", note: "The house is in the middle. The trees inside the ring are still standing, and the fire crews would like them gone.",
-      height: 520, art: path("f-line", trees.kept) + path("f-mark", trees.cut) + `<circle class="f-dash" cx="600" cy="260" r="${30 * metre}"/><rect class="f-lit" x="548" y="236" width="104" height="48"/>`,
+      from: "worth:0", title: "A hundred feet of clearing were asked for. Sixty are done.", note: "The house is in the middle. The trees inside the ring are still standing, and the fire crews would like them gone.",
+      height: 520, art: path("f-line", trees.kept) + path("f-mark", trees.cut) + `<circle class="f-dash" cx="600" cy="260" r="${30.5 * metre}"/><rect class="f-lit" x="548" y="236" width="104" height="48"/>`,
     };
   },
   snowline: () => ({

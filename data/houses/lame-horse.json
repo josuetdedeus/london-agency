@@ -34,13 +34,22 @@
     {"text": "You cross the deck to go to bed. In February that is a real decision.", "source": "Agency visit", "date": "2026-09"},
     {"text": "Grizzly bears use the creek. Food, rubbish and horse feed are locked up every night of the year.", "source": "Owner's statement", "date": "2026-09"},
     {"text": "The highway to the park's east gate closes in early November and opens in early May. In summer it is busy.", "source": "Agency visit", "date": "2026-09"},
-    {"text": "The bunkhouse has no foundation and has settled eight centimetres at one end.", "source": "Measured survey", "date": "2026-09"}
+    {"text": "The bunkhouse has no foundation and has settled three inches at one end.", "source": "Measured survey", "date": "2026-09"}
+  ],
+  "papers": [
+    {"label": "Property tax", "value": "24,100 dollars in 2025", "source": "County bill", "date": "2026-08"},
+    {"label": "Mineral rights", "value": "Not known. A search has been ordered.", "source": "Not on file", "date": "2026-09"},
+    {"label": "Grazing terms", "value": "Forest Service: 20 horses, July and August. It is renewed each year and does not pass with the land.", "source": "Lease file", "date": "2026-06"},
+    {"label": "Septic", "value": "One system for the camp, 1989. It has passed inspection.", "source": "County permit", "date": "2026-07"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-08"},
+    {"label": "Last sold", "value": "2019. Wyoming does not publish prices.", "source": "Title file", "date": "2026-09"},
+    {"label": "Why it is for sale", "value": "The owners are going back to teaching.", "source": "Owner's statement", "date": "2026-06"}
   ],
   "seasons": {
-    "winter": {"text":"The highway into the park is shut and the valley has perhaps one car an hour. The path across the deck is swept twice a day.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The east gate opens in early May. The creek is too high to cross on foot until the middle of June.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The fire outside is lit at about nine, when the light goes. Somebody always brings too many blankets.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The bighorn sheep come down to the red rock above the road. The gate shuts again in early November.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "The highway into the park is shut and the valley has perhaps one car an hour. The path across the deck is swept twice a day.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The east gate opens in early May. The creek is too high to cross on foot until the middle of June.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The fire outside is lit at about nine, when the light goes. Somebody always brings too many blankets.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The bighorn sheep come down to the red rock above the road. The gate shuts again in early November.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "The valley runs west from Cody to the park, with red rock on one side and sage on the other. There is a school with a handful of pupils, and one shop. The Apsáalooke and the Eastern Shoshone knew this road first, as a trail to the hot springs and the high country.",
   "traits": {
@@ -61,7 +70,12 @@
     "stock": true
   },
   "questions": ["Do I really cross the deck to go to bed?", "How close do the bears come?", "Do the horses come with it?"],
-  "photos": [["1697807650304", "", "The cabins at supper time."], ["1697807713050", "sitting", "Barn boards and the iron stove."], ["1697807713040", "dining", "The plank table, in its corner."], ["1697807646004", "", "The fire outside, which is the real sitting room."]],
+  "photos": [
+    ["1697807650304", "", "The cabins at supper time."],
+    ["1697807713050", "sitting", "Barn boards and the iron stove."],
+    ["1697807713040", "dining", "The plank table, in its corner."],
+    ["1697807646004", "", "The fire outside, which is the real sitting room."]
+  ],
   "plan": {
     "north": 30,
     "levels": [
@@ -80,8 +94,31 @@
           {"id": "larder", "name": "Cold store", "kind": "service", "at": [0, 9.6], "size": [4.6, 2.6], "note": "Bear-proof door."},
           {"id": "bed-3", "name": "Packer's room", "kind": "bed", "at": [4.6, 9.6], "size": [5, 4.4], "note": "The first room built, with the lowest door."}
         ],
-        "doors": [["sitting", "deck", 0.5, 1.4], ["sitting", "dining", 0.5, 2.0], ["dining", "kitchen", 0.5, 1.6], ["kitchen", "deck", 0.5], ["dining", "larder", 0.5], ["kitchen", "bed-3", 0.5], ["bed-3", "deck", 0.5], ["bed-1", "deck", 0.5], ["bed-1", "bath-1", 0.5], ["bed-2", "deck", 0.5], ["bed-2", "bath-2", 0.5], ["sitting", "W", 0.5, 1.0]],
-        "windows": [["sitting", "N", 0.25, 1.8], ["sitting", "N", 0.75, 1.8], ["dining", "W", 0.5, 1.6], ["kitchen", "E", 0.02, 0.9], ["bed-1", "N", 0.5, 2.0], ["bed-2", "S", 0.5, 2.0], ["bath-1", "E", 0.5, 0.9], ["bath-2", "E", 0.5, 0.9], ["bed-3", "S", 0.5, 1.4]]
+        "doors": [
+          ["sitting", "deck", 0.5, 1.4],
+          ["sitting", "dining", 0.5, 2],
+          ["dining", "kitchen", 0.5, 1.6],
+          ["kitchen", "deck", 0.5],
+          ["dining", "larder", 0.5],
+          ["kitchen", "bed-3", 0.5],
+          ["bed-3", "deck", 0.5],
+          ["bed-1", "deck", 0.5],
+          ["bed-1", "bath-1", 0.5],
+          ["bed-2", "deck", 0.5],
+          ["bed-2", "bath-2", 0.5],
+          ["sitting", "W", 0.5, 1]
+        ],
+        "windows": [
+          ["sitting", "N", 0.25, 1.8],
+          ["sitting", "N", 0.75, 1.8],
+          ["dining", "W", 0.5, 1.6],
+          ["kitchen", "E", 0.02, 0.9],
+          ["bed-1", "N", 0.5, 2],
+          ["bed-2", "S", 0.5, 2],
+          ["bath-1", "E", 0.5, 0.9],
+          ["bath-2", "E", 0.5, 0.9],
+          ["bed-3", "S", 0.5, 1.4]
+        ]
       }
     ],
     "roofs": [

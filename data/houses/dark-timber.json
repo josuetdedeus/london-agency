@@ -32,16 +32,25 @@
     {"key": "access", "label": "Level access", "value": "Level throughout, from the car to every room", "source": "Measured survey", "date": "2026-08"}
   ],
   "worth": [
-    {"text": "The house sits in thick timber, which is the point and also the risk. Fire crews asked for 30 metres of clearing. Twenty have been done.", "source": "Fire district letter", "date": "2026-05"},
+    {"text": "The house sits in thick timber, which is the point and also the risk. The fire district asked for 100 feet of clearing. Sixty have been done.", "source": "Fire district letter", "date": "2026-05"},
     {"text": "The road is shared by five owners. The association fee was 18,400 dollars last year and it is not optional.", "source": "Owner's papers", "date": "2026-07"},
     {"text": "Winter sun leaves the main room at half past two.", "source": "Agency visit", "date": "2026-08"},
     {"text": "Bears come through in autumn. Rubbish is locked up and the dogs come in at dusk.", "source": "Owner's statement", "date": "2026-07"}
   ],
+  "papers": [
+    {"label": "Property tax", "value": "96,800 dollars in 2025", "source": "County bill", "date": "2026-09"},
+    {"label": "Mineral rights", "value": "Severed in 1911. Who holds them today is not known.", "source": "Title file", "date": "2026-06"},
+    {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-07"},
+    {"label": "Septic", "value": "One system, for five bedrooms, 2021", "source": "County permit", "date": "2026-08"},
+    {"label": "Internet", "value": "Fibre along the shared road", "source": "Agency visit", "date": "2026-09"},
+    {"label": "Last sold", "value": "The land, in 2018. Montana does not publish prices.", "source": "Title file", "date": "2026-06"},
+    {"label": "Why it is for sale", "value": "The owners are building something smaller.", "source": "Owner's statement", "date": "2026-07"}
+  ],
   "seasons": {
-    "winter": {"text":"The sun leaves the main room at half past two. The lamps are lit by three.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"Snow comes off the roof in one piece, usually at breakfast. The meadow shows green by the second week of May.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The house stays cool until about four in the afternoon. The deer lie in its shade.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"Elk call in the woods from the middle of September. It carries through a closed window.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "The sun leaves the main room at half past two. The lamps are lit by three.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "Snow comes off the roof in one piece, usually at breakfast. The meadow shows green by the second week of May.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The house stays cool until about four in the afternoon. The deer lie in its shade.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "Elk call in the woods from the middle of September. It carries through a closed window.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "Big Sky is a ski town that has grown quickly, with good food and slow traffic on Saturdays. The Gallatin River is ten minutes down the hill. This was travelled and hunted by many nations, among them the Apsáalooke, Shoshone and Salish, long before it had a road.",
   "traits": {
@@ -62,13 +71,18 @@
     "stock": false
   },
   "questions": ["How serious is the fire risk?", "What does the shared road cost?", "Does the sun reach the house in winter?"],
-  "photos": [["1724931420584", "", "The house at dusk, mostly windows."], ["1696860740793", "living", "The great room, dark walls and linen."], ["1724931282671", "", "The gable and its glowing doors."], ["1696860740767", "living", "The chimney, straight on."]],
+  "photos": [
+    ["1724931420584", "", "The house at dusk, mostly windows."],
+    ["1696860740793", "living", "The great room, dark walls and linen."],
+    ["1724931282671", "", "The gable and its glowing doors."],
+    ["1696860740767", "living", "The chimney, straight on."]
+  ],
   "plan": {
     "north": 0,
     "levels": [
       {
         "name": "Ground floor",
-        "height": 3.0,
+        "height": 3,
         "rooms": [
           {"id": "bed-1", "name": "End bedroom", "kind": "bed", "at": [0, 0], "size": [6, 7.2], "note": "Glass west and north. The trees come close."},
           {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [6, 0], "size": [3.4, 5.4], "note": "Stone tub and a low window."},
@@ -79,14 +93,50 @@
           {"id": "terrace", "name": "South porch", "kind": "outside", "at": [15.4, 7.2], "size": [12.6, 3], "note": "Out of the wind. The place for coffee."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [28, 0], "size": [7, 7.2], "note": "Black oak, a steel range, windows both sides."},
           {"id": "mud", "name": "Mud room", "kind": "service", "at": [35, 0], "size": [4.4, 7.2], "note": "Drain in the floor, dog bath, freezer."},
-          {"id": "hall-e", "name": "East passage", "kind": "hall", "at": [39.4, 5.4], "size": [11, 1.8], "note": "To the guest rooms."},
+          {"id": "hall-e", "name": "East passage", "kind": "hall", "at": [39.4, 5.4], "size": [12.2, 1.8], "note": "To the guest rooms."},
           {"id": "bed-2", "name": "Guest bedroom", "kind": "bed", "at": [39.4, 0], "size": [4, 5.4], "note": "Faces the timber."},
-          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [43.4, 0], "size": [3, 5.4], "note": "Between the guest rooms."},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [43.4, 0], "size": [3, 2.7], "note": "For the first guest room."},
           {"id": "bed-3", "name": "Guest bedroom two", "kind": "bed", "at": [46.4, 0], "size": [4, 5.4], "note": "The same, reversed."},
-          {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [50.4, 0], "size": [5, 7.2], "note": "The first room to get the sun."}
+          {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [50.4, 0], "size": [5, 5.4], "note": "The first room to get the sun."},
+          {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [43.4, 2.7], "size": [3, 2.7], "note": "For the second. Lit from the roof."},
+          {"id": "bath-4", "name": "Bathroom", "kind": "bath", "at": [51.6, 5.4], "size": [3.8, 1.8], "note": "A shower, and a window to the south."}
         ],
-        "doors": [["bed-1", "bath-1", 0.5], ["bed-1", "hall-w", 0.5], ["hall-w", "dress", 0.5], ["hall-w", "office", 0.5], ["hall-w", "living", 0.5, 1.2], ["living", "terrace", 0.5, 5], ["living", "kitchen", 0.5, 3.6], ["kitchen", "mud", 0.7], ["mud", "S", 0.5, 1.2], ["mud", "hall-e", 0.5, 1.0], ["hall-e", "bed-2", 0.5], ["bed-2", "bath-2", 0.5], ["bath-2", "bed-3", 0.5], ["hall-e", "bed-3", 0.5], ["hall-e", "bed-4", 0.5]],
-        "windows": [["bed-1", "W", 0.5, 4.6], ["bed-1", "N", 0.5, 3.6], ["bath-1", "N", 0.5, 1.8], ["hall-w", "S", 0.5, 6], ["office", "N", 0.5, 2.2], ["living", "N", 0.5, 9], ["kitchen", "N", 0.5, 3.6], ["kitchen", "S", 0.5, 3.6], ["mud", "N", 0.5, 1.2], ["bed-2", "N", 0.5, 2.2], ["bath-2", "N", 0.5, 1.0], ["bed-3", "N", 0.5, 2.2], ["bed-4", "E", 0.5, 3], ["bed-4", "N", 0.5, 2.2], ["hall-e", "S", 0.5, 5]]
+        "doors": [
+          ["bed-1", "bath-1", 0.5],
+          ["bed-1", "hall-w", 0.5],
+          ["hall-w", "dress", 0.5],
+          ["hall-w", "office", 0.5],
+          ["hall-w", "living", 0.5, 1.2],
+          ["living", "terrace", 0.5, 5],
+          ["living", "kitchen", 0.5, 3.6],
+          ["kitchen", "mud", 0.7],
+          ["mud", "S", 0.5, 1.2],
+          ["mud", "hall-e", 0.5, 1],
+          ["hall-e", "bed-2", 0.5],
+          ["bed-2", "bath-2", 0.5],
+          ["hall-e", "bed-3", 0.5],
+          ["bath-3", "bed-3", 0.5],
+          ["hall-e", "bed-4", 0.5],
+          ["bath-4", "bed-4", 0.5]
+        ],
+        "windows": [
+          ["bed-1", "W", 0.5, 4.6],
+          ["bed-1", "N", 0.5, 3.6],
+          ["bath-1", "N", 0.5, 1.8],
+          ["hall-w", "S", 0.5, 6],
+          ["office", "N", 0.5, 2.2],
+          ["living", "N", 0.5, 9],
+          ["kitchen", "N", 0.5, 3.6],
+          ["kitchen", "S", 0.5, 3.6],
+          ["mud", "N", 0.5, 1.2],
+          ["bed-2", "N", 0.5, 2.2],
+          ["bath-2", "N", 0.5, 1],
+          ["bed-3", "N", 0.5, 2.2],
+          ["bed-4", "E", 0.5, 3],
+          ["bed-4", "N", 0.5, 2.2],
+          ["hall-e", "S", 0.5, 5],
+          ["bath-4", "S", 0.5, 0.9]
+        ]
       }
     ],
     "roofs": [

@@ -22,7 +22,7 @@
     {"key": "winter", "label": "Winter road", "value": "The county ploughs to the gate. The last mile is ploughed by the caretaker, usually by eight.", "source": "Owner's statement", "date": "2026-11"},
     {"key": "town", "label": "Nearest town", "value": "Big Sky, 16 miles", "source": "Agency visit", "date": "2026-11"},
     {"key": "airstrip", "label": "Air", "value": "Bozeman airport, 38 miles", "source": "Agency visit", "date": "2026-11"},
-    {"key": "hospital", "label": "Hospital", "value": "Bozeman, 34 miles", "source": "Agency visit", "date": "2026-11"},
+    {"key": "hospital", "label": "Hospital", "value": "Big Sky, 16 miles, small. Bozeman, 34 miles.", "source": "Agency visit", "date": "2026-11"},
     {"key": "stock", "label": "Livestock", "value": "Six horses. Barn space for ten.", "source": "Owner's statement", "date": "2026-11"},
     {"key": "fence", "label": "Fencing", "value": "4 miles of pole fence, rebuilt in 2019", "source": "Agency visit", "date": "2026-11"},
     {"key": "wildlife", "label": "Seen here", "value": "Elk, moose, mule deer, mountain lion, black and grizzly bear", "source": "Owner's statement", "date": "2026-11"},
@@ -33,14 +33,23 @@
   "worth": [
     {"text": "The last mile of road is yours to clear. Last winter that was 61 mornings.", "source": "Caretaker's log", "date": "2026-04"},
     {"text": "The canyon road is narrow, icy and shared with trucks. The drive to the airport can take twice as long in a storm.", "source": "Agency visit", "date": "2026-11"},
-    {"text": "A lodge this size needs a full-time caretaker. The present one has been here for eleven years and would like to stay.", "source": "Owner's statement", "date": "2026-11"},
-    {"text": "Snow sliding off the north roof has bent the porch rail three times.", "source": "Owner's statement", "date": "2026-11"}
+    {"text": "A place this size needs a full-time caretaker. The present one has been here for eleven years and would like to stay.", "source": "Owner's statement", "date": "2026-11"},
+    {"text": "Snow sliding off the south roof has bent the porch rail three times.", "source": "Owner's statement", "date": "2026-11"}
+  ],
+  "papers": [
+    {"label": "Property tax", "value": "88,200 dollars in 2025", "source": "County bill", "date": "2026-06"},
+    {"label": "Mineral rights", "value": "All that the seller owns. Nobody has searched further back than 1948.", "source": "Title file", "date": "2026-07"},
+    {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-08"},
+    {"label": "Septic", "value": "Two systems, 1995 and 2007", "source": "County permit", "date": "2026-09"},
+    {"label": "Internet", "value": "Fibre to the gate, radio link to the house", "source": "Agency visit", "date": "2026-06"},
+    {"label": "Last sold", "value": "2005. Montana does not publish prices.", "source": "Title file", "date": "2026-07"},
+    {"label": "Why it is for sale", "value": "The family no longer meets here at Christmas.", "source": "Owner's statement", "date": "2026-08"}
   ],
   "seasons": {
-    "winter": {"text":"The caretaker has the last mile ploughed by eight. The great room uses about a cord of wood a week.","source":"House diary","date":"2026-01"},
-    "spring": {"text":"The north roof lets go of its snow all through March. Nobody walks on that side.","source":"House diary","date":"2026-04"},
-    "summer": {"text":"The meadow is cut once, in July. The horses are out all night.","source":"House diary","date":"2026-07"},
-    "autumn": {"text":"The first snow that stays is usually in October. The wood for the year is already split.","source":"House diary","date":"2025-10"}
+    "winter": {"text": "The caretaker has the last mile ploughed by eight. The great room uses about a cord of wood a week.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The south roof lets go of its snow all through March. Nobody walks on that side.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The meadow is cut once, in July. The horses are out all night.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The first snow that stays is usually in October. The wood for the year is already split.", "source": "House diary", "date": "2025-10"}
   },
   "neighbourhood": "The Gallatin River runs beside the road the whole way, green and quick. Big Sky has the skiing and the groceries. Bozeman has everything else. Apsáalooke, Shoshone, Salish and other peoples travelled and hunted this canyon long before the road, and many still return to it.",
   "traits": {
@@ -61,7 +70,13 @@
     "stock": false
   },
   "questions": ["Who clears the road?", "How cold does the house get?", "Is there somewhere for horses?"],
-  "photos": [["1765253702602", "", "The lodge in January, forest behind."], ["1680703486830", "great", "The great room and the two-person fire."], ["1680703312305", "bed-1", "The arched window, upstairs."], ["1680703008401", "bed-2", "The log bedroom and its quilt."], ["1616593724594", "", "One of the six, on the lower meadow."]],
+  "photos": [
+    ["1765253702602", "", "The lodge in January, forest behind."],
+    ["1680703486830", "great", "The great room and the two-person fire."],
+    ["1680703312305", "bed-1", "The arched window, upstairs."],
+    ["1680703008401", "bed-2", "The log bedroom and its quilt."],
+    ["1616593724594", "", "One of the six, on the lower meadow."]
+  ],
   "plan": {
     "north": 20,
     "levels": [
@@ -74,12 +89,34 @@
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [22, 1], "size": [8, 8], "note": "A long table, and a door straight to the woodpile."},
           {"id": "pantry", "name": "Pantry", "kind": "service", "at": [30, 1], "size": [4, 4], "note": "Stocked in October, eaten by April."},
           {"id": "mud", "name": "Mud room", "kind": "service", "at": [30, 5], "size": [4, 4], "note": "Racks for skis, hooks for everything else."},
-          {"id": "hall", "name": "Passage", "kind": "hall", "at": [5.4, 1], "size": [2.6, 8], "note": "Slate floor, warm underfoot."},
+          {"id": "hall", "name": "Passage", "kind": "hall", "at": [5.4, 1], "size": [2.6, 5], "note": "Slate floor, warm underfoot."},
           {"id": "bed-3", "name": "Garden bedroom", "kind": "bed", "at": [0, 4], "size": [5.4, 5], "note": "Level with the ground. The easiest room in the house."},
-          {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [0, 1], "size": [5.4, 3], "note": "A shower you can walk straight into."}
+          {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [0, 1], "size": [5.4, 3], "note": "A shower you can walk straight into."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [5.4, 6], "size": [2.6, 3]}
         ],
-        "doors": [["great", "porch", 0.5, 2.4], ["great", "kitchen", 0.5, 2.4], ["kitchen", "pantry", 0.5], ["kitchen", "mud", 0.5], ["mud", "E", 0.5, 1.1], ["great", "hall", 0.5, 1.4], ["hall", "bed-3", 0.5], ["hall", "bath-3", 0.5], ["bed-3", "S", 0.8, 1.0]],
-        "windows": [["great", "S", 0.05, 2.4], ["great", "S", 0.95, 2.4], ["great", "N", 0.15, 2.0], ["great", "N", 0.85, 2.0], ["kitchen", "S", 0.5, 3.0], ["kitchen", "N", 0.5, 2.0], ["bed-3", "W", 0.5, 2.0], ["bed-3", "S", 0.2, 1.4]]
+        "doors": [
+          ["great", "porch", 0.5, 2.4],
+          ["great", "kitchen", 0.5, 2.4],
+          ["kitchen", "pantry", 0.5],
+          ["kitchen", "mud", 0.5],
+          ["mud", "E", 0.5, 1.1],
+          ["great", "hall", 0.5, 1.4],
+          ["hall", "bed-3", 0.5],
+          ["hall", "bath-3", 0.5],
+          ["bed-3", "S", 0.8, 1],
+          ["hall", "stair-g", 0.5],
+          ["kitchen", "S", 0.05, 1]
+        ],
+        "windows": [
+          ["great", "S", 0.05, 2.4],
+          ["great", "S", 0.95, 2.4],
+          ["great", "N", 0.15, 2],
+          ["great", "N", 0.85, 2],
+          ["kitchen", "S", 0.5, 3],
+          ["kitchen", "N", 0.5, 2],
+          ["bed-3", "W", 0.5, 2],
+          ["bed-3", "S", 0.2, 1.4]
+        ]
       },
       {
         "name": "Upper floor",
@@ -92,10 +129,19 @@
           {"id": "dress", "name": "Dressing room", "kind": "service", "at": [30, 5], "size": [4, 4], "note": "Cedar."},
           {"id": "bed-2", "name": "Log bedroom", "kind": "bed", "at": [0, 1], "size": [5.4, 5], "note": "Log walls and a quilt made in the valley."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [0, 6], "size": [5.4, 3], "note": "Under the eaves."},
-          {"id": "stair-u", "name": "Stair", "kind": "stair", "at": [5.4, 1], "size": [2.6, 8]}
+          {"id": "stair-u", "name": "Stair", "kind": "stair", "at": [5.4, 6], "size": [2.6, 3]},
+          {"id": "land-u", "name": "Landing", "kind": "hall", "at": [5.4, 1], "size": [2.6, 5], "note": "A window seat, usually taken."}
         ],
-        "doors": [["gallery", "bed-1", 0.5], ["bed-1", "bath-1", 0.5], ["bed-1", "dress", 0.5], ["gallery", "stair-u", 0.5], ["stair-u", "bed-2", 0.5], ["stair-u", "bath-2", 0.5]],
-        "windows": [["bed-1", "S", 0.5, 2.6], ["bed-1", "N", 0.5, 1.6], ["bed-2", "W", 0.5, 1.6], ["gallery", "S", 0.5, 2.6], ["bath-2", "W", 0.5, 1.0]]
+        "doors": [
+          ["gallery", "bed-1", 0.5],
+          ["bed-1", "bath-1", 0.5],
+          ["bed-1", "dress", 0.5],
+          ["gallery", "stair-u", 0.5],
+          ["stair-u", "bath-2", 0.5],
+          ["land-u", "bed-2", 0.5],
+          ["land-u", "stair-u", 0.5]
+        ],
+        "windows": [["bed-1", "S", 0.5, 2.6], ["bed-1", "N", 0.5, 1.6], ["bed-2", "W", 0.5, 1.6], ["gallery", "S", 0.5, 2.6], ["bath-2", "W", 0.5, 1], ["land-u", "N", 0.5, 1.2]]
       }
     ],
     "roofs": [

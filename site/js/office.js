@@ -11,6 +11,7 @@ const GREETING = "Ask about any of the twenty houses, or two of them together. I
 const WEST = document.documentElement.dataset.take === "west";
 const NOTES = {
   clerk: "Reading from the houses’ records on this device. No AI provider, no key, nothing sent.",
+  kept: "That stayed on this device. No AI is connected, so nothing you typed was sent. It will be gone when you leave the page.",
   key: "Using your own AI model. What you type here goes to your provider, with the public records it reads.",
 };
 
@@ -110,6 +111,11 @@ export class Office {
         return;
       }
       const found = looksPrivate(input.value, state.brief);
+      if (this.clerk) {
+        // Nothing can leave the page without a key, so an ordinary question about price goes straight through.
+        this.note.textContent = found.length ? NOTES.kept : NOTES.clerk;
+        return;
+      }
       if (found.length) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -131,10 +137,9 @@ export class Office {
       input.focus();
       then?.();
     };
-    const where = this.clerk ? "Nothing leaves this device while you have no AI key. It would still sit in the chat." : "It would go to the AI provider you chose.";
     this.warn.replaceChildren(
       el("h3", { id: "warn-title" }, "That looks private"),
-      el("p", { id: "warn-text" }, `Your message mentions ${found.slice(0, 3).map(part => `“${part}”`).join(", ")}. ${where} The private brief can use it without anyone reading it.`),
+      el("p", { id: "warn-text" }, `Your message mentions ${found.slice(0, 3).map(part => `“${part}”`).join(", ")}. It would go to the AI provider you chose. The private brief can use it without anyone reading it.`),
       el("p", { class: "warn-buttons" },
         el("button", { type: "button", onclick: () => done() }, "Go back and edit"),
         el("a", { href: `${document.documentElement.dataset.base}brief/`, onclick: () => done(() => { input.value = ""; }) }, "Use the private brief"),
