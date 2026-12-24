@@ -54,7 +54,7 @@ export function home({ houses, lead, pools }) {
   </div>
   ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 0.9, sizes: "(max-width: 800px) 100vw, 50vw" })}
 </section>
-${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Try it here. Write on the left, and read on the right every word that the assistant is given." })}
+${sides({ houses, take: "london", base: "/", title: `The private brief`, words: "Try it here. Write your side, and see every word that the assistant is given." })}
 <article class="spread spread-a">
   <div class="leaf"><h2><a href="${url(weavers)}">${esc(weavers.name)}</a></h2><p class="where">${esc(weavers.place)}</p><p>${esc(weavers.intro)}</p><p class="more"><a href="${url(weavers)}">Turn to the house</a></p></div>
   ${plate(weavers.photos[3], { ratio: 0.84, sizes: "(max-width: 800px) 100vw, 46vw" })}
@@ -182,10 +182,11 @@ export const compare = ({ houses }) => `<header class="page-head"><h1>Side by si
 export const brief = () => `<header class="page-head"><h1>The private brief</h1><p>Your answers stay in this browser. Nothing on this form is sent to us, to the assistant or to anyone else.</p></header>
 <div class="brief-spread open-book"><div class="side"><h2 class="side-title">Your side. It stays on this device.</h2>${briefForm()}</div>
 <div class="brief-results side"><section class="told" aria-labelledby="told-title"><h2 class="side-title" id="told-title">All that the assistant may be told</h2><div data-brief-told aria-live="polite"></div><p class="hears-check" data-brief-check></p></section>
-<section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits></div></section></div></div>`;
+<section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits></div></section></div></div>
+<a class="fit-bar" href="#fit-title" data-fit-bar hidden></a>`;
 
 export const day = ({ houses }) => `<header class="page-head"><h1>A day of viewings</h1><p>Choose up to three houses from one office. We put them in a sensible order and leave time to look properly.</p></header>
-<form class="day form" data-day><div class="row"><label>First<select name="one">${options(houses, "marsh-rectory")}</select></label><label>Second<select name="two"><option value="">None</option>${options(houses, "pightle-farm")}</select></label><label>Third<select name="three"><option value="">None</option>${options(houses)}</select></label></div><div class="row"><label>Day<input type="date" name="date" required></label><label>Start<select name="start">${["08:30", "09:00", "09:30", "10:00", "10:30", "11:00"].map(time => `<option${time === "09:30" ? " selected" : ""}>${time}</option>`).join("")}</select></label></div></form>
+<form class="day form" data-day><div class="row"><label>First<select name="one">${options(houses, "marsh-rectory", { places: false })}</select></label><label>Second<select name="two"><option value="">None</option>${options(houses, "pightle-farm", { places: false })}</select></label><label>Third<select name="three"><option value="">None</option>${options(houses, "", { places: false })}</select></label></div><div class="row"><label>Day<input type="date" name="date" required></label><label>Start<select name="start">${["08:30", "09:00", "09:30", "10:00", "10:30", "11:00"].map(time => `<option${time === "09:30" ? " selected" : ""}>${time}</option>`).join("")}</select></label></div></form>
 <div class="day-plan" data-day-plan aria-live="polite"><noscript>This page needs JavaScript to plan a day.</noscript></div>`;
 
 export const kept = () => `<header class="page-head"><h1>Kept houses</h1><p>Kept in this browser only. Print the page and it becomes a small book.</p></header><div class="kept" data-kept aria-live="polite"><noscript>This page needs JavaScript to remember houses.</noscript></div>${blankLeaves}`;

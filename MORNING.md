@@ -8,14 +8,14 @@
 
 | Newest reviewer | Score | Before |
 |---|---|---|
-| Design juror, London | 7.2 | 6.7 |
-| Design juror, The West | 7.5 | 6.9 |
+| Design juror, London | 7.0 | 7.2 |
+| Design juror, The West | 7.3 | 7.5 |
 | Challenge judge | 7.6 | 6.1 |
 | Wealthy buyer | 6.7 | 5 |
 | Copy editor | 5.8 | 6.5 |
 | Security, accessibility and speed | 8 | |
 
-All of these came before the newest fixes. The full log is in `JUDGING.md`.
+The newest design juror was told to be harsher. All of these came before the newest fixes. The full log is in `JUDGING.md`.
 
 **The stronger design: The West,** narrowly. Its large type and empty space are harder to mistake for another agency's site, and it depends less on ornament. London reads better on a long page.
 
@@ -29,4 +29,4 @@ All of these came before the newest fixes. The full log is in `JUDGING.md`.
 **Three decisions for you**
 1. The name. **Droveway** is in place: the green road for walking cattle to market, which both countries had. **Harthold** and **Fallowmere** are the runners-up; both sound like old places and both were clear in a web search. None has had a proper trademark check.
 2. Which design to lead with, or whether to keep both. Set `"show"` in `settings.json`.
-3. Whether to keep the second type and colour setting on each side. It is in the menu. Set `otherTypeAndColour` to `false` to remove it.
+3. Whether visitors should see a second type and colour setting on each side. I switched it off after a juror said it looked undecided. Set `otherTypeAndColour` to `true` to bring it back.

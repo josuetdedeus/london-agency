@@ -230,7 +230,7 @@ async function setUpCompare(form) {
       el("div", { class: "versus-photos" }, pair.map(house => el("figure", {}, picture(house.photos[0], 1.5, "50vw", [480, 800, 1200]), el("figcaption", {}, link(house), `, ${house.place}`)))),
       table(["", ...result.houses.map(house => house.name)], result.rows.map(row => [row.label, row.first, row.second]), "The two houses, fact by fact"),
       only.some(items => items.length) ? el("div", { class: "versus-pair" }, pair.map((house, i) => only[i].length ? el("section", {}, el("h2", {}, `Only at ${house.name}`), list(only[i])) : null)) : "",
-      el("div", { class: "versus-pair hard" }, pair.map((house, i) => el("section", {}, el("h2", {}, `Against ${house.name}`), el("ul", {}, (i ? result.secondDrawbacks : result.firstDrawbacks).map(text => el("li", {}, text)))))),
+      el("div", { class: "versus-pair" }, pair.map((house, i) => el("section", {}, el("h2", {}, `Against ${house.name}`), el("ul", {}, (i ? result.secondDrawbacks : result.firstDrawbacks).map(text => el("li", {}, text)))))),
       el("h2", {}, "At the same scale"),
       el("div", { class: "versus-plans" }, pair.map((house, i) => plan(house, boxes[i]))),
       el("p", {}, el("button", { type: "button", class: "act", "data-ask": `Compare ${pair[0].name} and ${pair[1].name}` }, "Talk it through with the office")),
@@ -268,6 +268,7 @@ function setUpSides(section) {
   });
 }
 
+const BEST = 6;
 function setUpBrief(form) {
   // The West counts in dollars until the visitor says otherwise.
   const { brief } = state;
@@ -289,21 +290,31 @@ function setUpBrief(form) {
     box.replaceChildren(...parse(side.heard + side.exact).body.childNodes);
     if (wasOpen) $("details", box).open = true;
     $("[data-brief-check]").textContent = side.check;
+    // On a phone the answer is a long way below the questions, so a bar carries the count.
+    const bar = $("[data-fit-bar]");
+    const count = weigh(now, state.houses).filter(item => !item.out).length;
+    bar.hidden = isEmpty(now);
+    bar.textContent = count ? `${count === 1 ? "1 house fits" : `${count} houses fit`}. See ${count === 1 ? "it" : "them"}` : "No house fits. See why";
     if (isEmpty(now)) {
       fits.replaceChildren(el("p", { class: "empty" }, "Nothing yet. Fill in as little as you like and the houses will sort themselves here."));
       return;
     }
     const all = weigh(now, state.houses);
+    const restOpen = $("[data-rest]", fits)?.open;
     const open = all.filter(item => !item.out);
     const shut = all.filter(item => item.out);
     const by = id => state.agency.find(id);
     fits.replaceChildren(...[
-      el("p", { class: "count" }, open.length ? `${open.length === 1 ? "One house is" : `${open.length} houses are`} within your limits. Those with most of what you like come first.` : "No house is within all of your limits. Each is listed below with the reason."),
-      open.length && el("ol", { class: "fits" }, open.slice(0, 6).map(item => el("li", {}, picture(by(item.id).photos[0], 1.5, "220px", [220, 440, 660]), el("div", {}, el("h3", {}, link(by(item.id))), el("p", {}, `${by(item.id).place}. ${money(by(item.id).price)}.`), item.met.length || now.wants.includes("stepFree") ? el("p", {}, `Has: ${listed([...(now.wants.includes("stepFree") ? ["stepFree"] : []), ...item.met].map(want => WANTS[want].toLowerCase()))}.`) : null, item.missed.length ? el("p", {}, `Lacks: ${listed(item.missed.map(want => WANTS[want].toLowerCase()))}.`) : null, el("p", { class: "against" }, by(item.id).worth[0].text))))),
-      el("details", { open: !open.length }, el("summary", {}, `${shut.length} ruled out, and why`), el("ul", { class: "shut" }, shut.map(item => el("li", {}, link(by(item.id)), `: ${listed(item.against)}.`)))),
+      el("p", { class: "count" }, open.length ? `${open.length === 1 ? "One house is" : `${open.length} houses are`} within your limits.${open.length > BEST ? ` The six with most of what you like come first.` : ""}` : "No house is within all of your limits. Each is listed below with the reason."),
+      open.length && el("ol", { class: "fits" }, open.slice(0, BEST).map(item => el("li", {}, picture(by(item.id).photos[0], 1.5, "220px", [220, 440, 660]), el("div", {}, el("h3", {}, link(by(item.id))), el("p", {}, `${by(item.id).place}. ${money(by(item.id).price)}.`), item.met.length || now.wants.includes("stepFree") ? el("p", {}, `Has: ${listed([...(now.wants.includes("stepFree") ? ["stepFree"] : []), ...item.met].map(want => WANTS[want].toLowerCase()))}.`) : null, item.missed.length ? el("p", {}, `Lacks: ${listed(item.missed.map(want => WANTS[want].toLowerCase()))}.`) : null, el("p", { class: "against" }, by(item.id).worth[0].text))))),
+      open.length > BEST && el("details", { "data-rest": true, open: restOpen }, el("summary", {}, `The other ${open.length - BEST} that fit`), el("ul", { class: "shut" }, open.slice(BEST).map(item => el("li", {}, link(by(item.id)), `, ${by(item.id).place}. ${money(by(item.id).price)}.`)))),
+      shut.length > 0 && el("details", { open: !open.length }, el("summary", {}, `${shut.length} ruled out, and why`), el("ul", { class: "shut" }, shut.map(item => el("li", {}, link(by(item.id)), `: ${listed(item.against)}.`)))),
       open.length && el("p", {}, el("button", { type: "button", class: "act", "data-ask": "Match my private brief" }, "Ask the office to match it")),
     ].filter(Boolean));
   };
+  const there = new IntersectionObserver(([entry]) => $("[data-fit-bar]").classList.toggle("there", entry.isIntersecting || entry.boundingClientRect.top < 0));
+  there.observe(fits.closest("section"));
+  page.signal.addEventListener("abort", () => there.disconnect());
   const save = () => {
     const data = new FormData(form);
     state.setBrief({ ...Object.fromEntries(data), places: data.getAll("places"), wants: data.getAll("wants"), avoid: data.getAll("avoid") }, form.remember.checked);
@@ -337,6 +348,7 @@ function setUpDay(form) {
   const out = $("[data-day-plan]");
   const run = () => {
     const ids = [form.one.value, form.two.value, form.three.value].filter(Boolean);
+    const twice = ids.find((id, i) => ids.indexOf(id) !== i);
     const plan = state.agency.planDay(ids, form.date.value, form.start.value);
     if (!plan.ok) {
       out.replaceChildren(el("p", { class: "empty" }, plan.reason));
@@ -350,6 +362,7 @@ function setUpDay(form) {
         : stop.kind === "drive"
         ? el("li", { class: "drive" }, `${stop.miles} ${stop.miles === 1 ? "mile" : "miles"}, about ${timeInWords(stop.minutes)} by car`)
         : el("li", { class: "stop" }, el("span", { class: "time" }, `${stop.from} to ${stop.to}`), el("h3", {}, link(by(stop.id))), el("p", {}, stop.place), el("p", {}, stop.bring), el("p", { class: "against" }, `Check on the visit: ${by(stop.id).worth[0].text}`)))),
+      twice && el("p", { class: "warning" }, `${by(twice).name} is chosen twice. It is planned once.`),
       plan.warning && el("p", { class: "warning" }, plan.warning),
       el("p", { class: "source" }, `Ends about ${plan.ends}. ${plan.note} ${DEMO_LABEL}.`),
       el("p", {}, el("button", { type: "button", class: "plain", onclick: printPage }, "Print the day"))),
@@ -551,21 +564,39 @@ function setUpTabs() {
   mark();
 }
 
-/** Plates come up softly, once. Nothing is hidden when motion is reduced. */
+/**
+ * What moves as it comes into view: pictures lift a little, a drawing draws itself, the
+ * brief opens like a book and the skyline runs from west to east. Each happens once.
+ *
+ * A drawing waits clipped to nothing, and a clipped box may never count as visible. So the
+ * watcher always looks at something that is whole.
+ */
 function setUpReveals() {
   if (calm()) return;
-  const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("seen");
-      watcher.unobserve(entry.target);
+  const waiting = new Map();
+  const show = box => {
+    waiting.get(box)?.forEach(item => item.classList.add("seen"));
+    waiting.delete(box);
+  };
+  const watch = (margin, pairs) => {
+    const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+      // A fast scroll can jump past it, so above the window counts as seen too.
+      if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
+        show(entry.target);
+        watcher.unobserve(entry.target);
+      }
+    }), { rootMargin: margin });
+    page.signal.addEventListener("abort", () => watcher.disconnect());
+    for (const [box, item, name] of pairs) {
+      if (box.getBoundingClientRect().top <= innerHeight) continue;
+      item.classList.add(name);
+      waiting.set(box, [...(waiting.get(box) ?? []), item]);
+      watcher.observe(box);
     }
-  }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".plate:not(.lead):not(.cover-plate), .frame, .drawn-art", main()).forEach(item => {
-    if (item.getBoundingClientRect().top > innerHeight) {
-      item.classList.add("wait");
-      watcher.observe(item);
-    }
-  });
+  };
+  watch("0px 0px 4% 0px", $$(".plate:not(.lead):not(.cover-plate), .frame", main()).map(item => [item, item, "wait"]));
+  watch("0px 0px -30% 0px", $$(".drawn-art", main()).map(item => [item.closest(".drawn") ?? item.parentElement, item, "wait"]));
+  watch("0px 0px -36% 0px", $$(".sides, .ridge", main()).map(item => [item, item, "hold"]));
 }
 
 function setUpPage() {

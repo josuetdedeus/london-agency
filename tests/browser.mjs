@@ -358,3 +358,34 @@ test("on a phone a wide plan says that it slides, and stops fading once it has",
   await page.waitForFunction(() => document.querySelector(".plan-figure").classList.contains("slid"));
   await page.context().close();
 });
+
+test("every drawing and picture appears as the page is scrolled, at common window sizes", async () => {
+  for (const [width, height] of [[1366, 768], [1440, 900], [1536, 864], [390, 844]]) {
+    const page = await open("houses/weavers-house/", { viewport: { width, height } });
+    for (const path of ["houses/weavers-house/", "west/houses/hard-winter/", "", "west/"]) {
+      await page.goto(`${url}${path}`);
+      const end = await page.evaluate(() => document.body.scrollHeight);
+      for (let y = 0; y < end; y += 400) {
+        await page.mouse.wheel(0, 400);
+        await page.waitForTimeout(16);
+      }
+      await page.waitForFunction(() => !document.querySelector(".wait:not(.seen), .hold:not(.seen)"), null, { timeout: 3000 })
+        .catch(() => assert.fail(`${path || "home"} still hides something at ${width}`));
+    }
+    await page.context().close();
+  }
+});
+
+test("on a phone the brief shows its answer at once and accounts for every house", async () => {
+  const page = await open("brief/", { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+  await page.fill("[name=ceiling]", "15,000,000");
+  const bar = page.locator("[data-fit-bar]");
+  await bar.waitFor();
+  const all = Number((await bar.textContent()).match(/^\d+/)[0]);
+  await bar.click();
+  assert.equal(await page.locator(".fits li").count(), 6);
+  assert.equal(await page.locator("[data-rest] li").count(), all - 6);
+  assert.match(await page.locator("[data-brief-fits]").textContent(), new RegExp(`${20 - all} ruled out`));
+  await page.context().close();
+});
+

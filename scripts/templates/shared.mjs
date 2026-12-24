@@ -132,7 +132,7 @@ export const viewingForm = (house, houses) => `<form class="viewing form" data-v
 const ticks = (name, options) => `<div class="ticks">${Object.entries(options).map(([key, label]) => `<label class="tick"><input type="checkbox" name="${name}" value="${key}"> ${esc(label)}</label>`).join("")}</div>`;
 /** The Private Brief. No name on this form is ever sent: page code reads it in place. */
 export const briefForm = () => `<form class="brief form" data-brief autocomplete="off">
-  <fieldset class="money"><legend>The most you would pay</legend><div class="row"><label><span class="sr">Amount</span><input name="ceiling" inputmode="numeric" placeholder="For example 6,000,000"></label><label class="tick"><input type="radio" name="currency" value="GBP" checked> Pounds</label><label class="tick"><input type="radio" name="currency" value="USD"> Dollars</label></div></fieldset>
+  <fieldset class="money"><legend>The most you would pay</legend><div class="row"><label><span class="sr">Amount</span><input name="ceiling" inputmode="numeric" placeholder="6,000,000"></label><label class="tick"><input type="radio" name="currency" value="GBP" checked> Pounds</label><label class="tick"><input type="radio" name="currency" value="USD"> Dollars</label></div></fieldset>
   <fieldset><legend>Where</legend>${ticks("places", PLACES)}</fieldset>
   <label class="short">Fewest bedrooms<input name="bedrooms" type="number" min="0" max="12" inputmode="numeric"></label>
   <fieldset><legend>What you would like</legend>${ticks("wants", Object.fromEntries(Object.entries(WANTS).filter(([key]) => key !== "stepFree")))}</fieldset>
@@ -185,6 +185,6 @@ export const knocking = () => `<div class="knock" data-knock>
   <div class="knock-answer" aria-live="polite"><p class="knock-call" data-knock-call>Choose one. The call goes through the same bridge that another site would load.</p><pre data-knock-reply tabindex="0" hidden></pre></div>
 </div>`;
 
-export const options = (houses, chosen) => ["london", "west"].map(office => `<optgroup label="${OFFICES[office]}">${houses.filter(house => house.office === office).map(house => `<option value="${house.id}"${house.id === chosen ? " selected" : ""}>${esc(house.name)}, ${esc(house.place)}</option>`).join("")}</optgroup>`).join("");
+export const options = (houses, chosen, { places = true } = {}) => ["london", "west"].map(office => `<optgroup label="${OFFICES[office]}">${houses.filter(house => house.office === office).map(house => `<option value="${house.id}"${house.id === chosen ? " selected" : ""}>${esc(house.name)}${places ? `, ${esc(house.place)}` : ""}</option>`).join("")}</optgroup>`).join("");
 export { dayInWords, OFFICES };
 

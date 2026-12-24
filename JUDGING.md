@@ -166,7 +166,7 @@ The first buyer gave 5. This one tested the records as a man who has bought land
 5. **The day planner sent people to a ranch after dark.** It refuses, names the house to leave out, and gives a start that would work if there is one.
 6. **Figures a buyer would not believe.** Three asking prices came down. A log lodge with three bedrooms says so. Hard Winter Ranch gained its hay, herd, hunting, public access and what the manager means to do.
 
-He asked for one thing: what each house costs to keep for a year, in one figure. Every house now has it, with each bill, its source, the repairs due, and what is left out. The assistant can add it up, compare it and rank by it.
+The buyer asked for one thing: what each house costs to keep for a year, in one figure. Every house now has it, with each bill, its source, the repairs due, and what is left out. The assistant can add it up, compare it and rank by it.
 
 ## Round 9: a second copy editor, 24 December 2026
 
@@ -193,3 +193,26 @@ Made from the version before Round 9. No scores were given. Five faults, worst f
 3. **The introductions shared one shape.** Fifteen have been rewritten. Two end on a hushed line and eighteen on a fact. A test checks it.
 4. **The pages were too long.** On average a house page is 23 per cent shorter at 1440 on both sides. On a phone it is 33 per cent shorter in London and 25 per cent in The West. The Tide House on a phone went from 15,011 pixels to 9,764.
 5. **A newcomer could not tell what was new.** Both home pages now open with the private brief in one sentence, and a test holds it against what the assistant is given.
+
+## Round 10: a harsher design juror, from scratch, 24 December 2026
+
+Seen on a small laptop, a tablet held sideways and a phone 360 pixels wide, with stand-ins drawn from each real picture's layout.
+
+| | Design | Usability | Creativity | Content | Total | Last juror |
+| --- | --- | --- | --- | --- | --- | --- |
+| London | 7.0 | 6.6 | 7.0 | 8.3 | **7.0** | 7.2 |
+| The West | 7.4 | 6.8 | 7.3 | 8.4 | **7.3** | 7.5 |
+
+The juror called London an Honourable Mention and The West just under the line for a Site of the Day. The faults, worst first, with what was done:
+
+1. **The drawing on each house page never appeared on some laptops.** It waited clipped to nothing, and the browser did not always count that as visible. The page now watches the section around it. A browser test scrolls four pages at four sizes, and we checked nine sizes by hand.
+2. **On a phone the brief gave no answer in sight.** The answer was four screens below the first question. A bar at the foot now carries the count and goes to the houses.
+3. **The model left the window when a room was chosen in London.** It stays in view, as it already did in The West.
+4. **The motion was one slow fade.** Pictures now settle in half a second. The effort went into two moments: the brief on the London home page opens like a book, and the western skyline draws itself from west to east.
+5. **The brief said sixteen houses and showed six.** The other ten are listed under the six, and the sum adds up.
+6. **The line of land in The West ran across the text.** Below the opening picture it now sits inside the bar.
+7. **The western home page and working pages were loose at the edges.** The words stand on the foot of the picture, the main button is on a phone's first screen, and messages and lists keep to the margin.
+
+The private brief is now in large type in the western menu. The second type and colour setting has been switched off, because it read as a decision not yet made. Printed apostrophes are used throughout.
+
+We did not take out "Demo, not for sale" from the assistant's answers. It is there on purpose.

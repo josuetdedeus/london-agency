@@ -1,6 +1,9 @@
 // Small helpers for building page parts without ever writing visitor text as HTML.
 import { trustedHtml } from "../runtime/trusted-types.js";
 
+/** A printed apostrophe in words, and never in feet and inches. */
+export const curl = text => text.replace(/([A-Za-z])'(?=[A-Za-z\s.,;:?!)]|$)/g, "$1\u2019");
+
 /** Make an element: el("p", { class: "x", onclick: f }, "text", child). */
 export function el(tag, options = {}, ...children) {
   const node = document.createElement(tag);
@@ -16,7 +19,7 @@ export function el(tag, options = {}, ...children) {
       node.setAttribute(key, value === true ? "" : value);
     }
   }
-  node.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
+  node.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false).map(child => typeof child === "string" ? curl(child) : child));
   return node;
 }
 /** Parse HTML this site made itself, such as one of its own pages or a plan. */

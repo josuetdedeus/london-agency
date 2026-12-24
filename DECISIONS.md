@@ -14,7 +14,7 @@ These were made without the owner, who was asleep. Each can be undone.
 
 **Two takes, one set of facts.** The London take is a printed house book: an index, plates with captions, a thumb index down the edge and a page that turns. The western take is a horizon: photographs the width of the window, very large plain names, and a line of land along the foot that is also the way through the page. Both read the same records.
 
-**One other type and colour setting on each side,** under the menu. To remove the choice, set `otherTypeAndColour` to `false`.
+**One other type and colour setting on each side,** built and switched off. A visitor should not be asked to choose the design. Set `otherTypeAndColour` to `true` to show it in the menu.
 
 **House pages do not share one order.** A house with a hard drawback opens its chapters with that. One whose value is in its land opens the record. The rest open their rooms. The list is `FIRST` in `scripts/templates/london.mjs`, and both designs use it.
 

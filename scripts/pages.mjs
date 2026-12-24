@@ -34,13 +34,15 @@ if (!["both", "london", "west"].includes(site.show)) {
 }
 // With one side only, that side takes the front door and the other is not built.
 const TAKES = { both: [[london, west], [west, london]], london: [[london, west]], west: [[west, london]] }[site.show];
+// Printed apostrophes in the words of a page. Tags, scripts and the exact text the assistant is given stay as they are.
+const curled = html => html.split(/(<(?:pre|script|style|textarea)[\s\S]*?<\/(?:pre|script|style|textarea)>|<[^>]+>)/).map((part, i) => i % 2 ? part : part.replace(/([A-Za-z])'(?=[A-Za-z\s.,;:?!)]|$)/g, "$1\u2019")).join("");
 const pageAt = (path, html) => {
   let text = site.otherTypeAndColour ? html : html.replaceAll("<span data-options></span>", "");
   if (site.show === "west") {
     path = path.replace(/^west\//, "");
     text = text.replace(/(href|data-twin)="\/west\//g, '$1="/');
   }
-  write(path, text);
+  write(path, curled(text));
 };
 if (site.show !== "both" && !check) {
   rmSync(new URL("site/west/", root), { recursive: true, force: true });

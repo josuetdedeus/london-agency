@@ -24,7 +24,7 @@ ${twin ? `<nav class="switch" aria-label="Office"><a href="${twin}" data-take="l
   <h2 id="contents-title" class="sr">Menu</h2><button type="button" class="close" data-close>Close</button>
   <div class="menu-photos" aria-hidden="true">${houses.filter(isWest).map(house => `<div data-peek-for="${house.id}">${img(house.photos[0], { ratio: 1, sizes: "46vw", widths: [640, 960, 1280], alt: "" })}</div>`).join("")}</div>
   <nav class="menu-big" aria-label="Houses in the West"><ul>${houses.filter(isWest).map(house => `<li><a href="${url(house)}" data-peek="${house.id}"${page.path === url(house) ? ' aria-current="page"' : ""}>${esc(house.name)}</a></li>`).join("")}</ul></nav>
-  <nav class="menu-small" aria-label="Pages"><ul>${[["/west/", "Home"], ["/west/houses/", "All twenty"], ["/west/brief/", "Private brief"], ["/west/compare/", "Compare two"], ["/west/day/", "Plan a day"], ["/west/kept/", "Kept"], ["/west/left/", "What has left this page"], ["/west/colophon/", "Credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul>
+  <nav class="menu-small" aria-label="Pages"><ul>${[["/west/brief/", "Private brief"], ["/west/houses/", "All twenty"], ["/west/compare/", "Compare two"], ["/west/day/", "Plan a day"], ["/west/", "Home"], ["/west/kept/", "Kept"], ["/west/left/", "What has left this page"], ["/west/colophon/", "Credits"]].map(([href, text]) => `<li>${link(href, text)}</li>`).join("")}</ul>
   <button type="button" data-sound aria-pressed="false">Sound: slow guitar, wind, a stove</button><span data-options></span></nav>
 </dialog>`,
     after: `<footer class="foot">
@@ -53,7 +53,7 @@ function ridge(houses) {
     return `L${mid - 24} ${dip - 9}L${mid + 6} ${dip}L${mid + 26} ${dip - 14}L${px} ${py}`;
   }).join("") + `L1300 ${points.at(-1)[1] + 44}`;
   return `<div class="ridge" role="group" aria-label="The ten western houses by height above the sea, west to east"><svg viewBox="0 0 1300 430" aria-hidden="true" preserveAspectRatio="none"><path class="ridge-fill" d="${line}V430H0Z"/><path class="ridge-line" d="${line}" vector-effect="non-scaling-stroke"/></svg>
-  <ol>${list.map((house, i) => `<li${i > list.length - 3 ? ' class="flip"' : ""} style="--x:${(points[i][0] / 13).toFixed(2)}%;--y:${(points[i][1] / 4.3).toFixed(2)}%"><a href="${url(house)}" data-peek="${house.id}"><span class="ridge-name">${esc(house.name)}</span><span class="ridge-feet">${feet(house).toLocaleString("en-US")} ft</span></a></li>`).join("")}</ol></div>`;
+  <ol>${list.map((house, i) => `<li${i > list.length - 3 ? ' class="flip"' : ""} style="--i:${i};--x:${(points[i][0] / 13).toFixed(2)}%;--y:${(points[i][1] / 4.3).toFixed(2)}%"><a href="${url(house)}" data-peek="${house.id}"><span class="ridge-name">${esc(house.name)}</span><span class="ridge-feet">${feet(house).toLocaleString("en-US")} ft</span></a></li>`).join("")}</ol></div>`;
 }
 
 const short = (house, key) => fact(house, key)?.split(/[.,;] /)[0].replace(/\.$/, "");
@@ -70,7 +70,7 @@ export function home({ houses, pools }) {
   <p class="opener-acts"><a class="act" href="/west/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask about a house</button></p>
   <p class="tiny demo">${DEMO_LABEL}. Every house is made up, and every record lists what is wrong with it.</p></div>
 </section>
-${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "Try it here. Write on the left, and read on the right every word that the assistant is given." })}
+${sides({ houses, take: "west", base: "/west/", title: `Tell the page. <span>We never see it.</span>`, words: "Try it here. Write your side, and see every word that the assistant is given." })}
 ${scene(hard, hard.photos[1], "low", 1.6)}
 ${today(get("cottonwood"), "/west/houses/cottonwood/")}
 <section class="heights" aria-labelledby="heights-title"><header><h2 id="heights-title">Where they stand</h2><p class="tiny">Height above the sea, west to east. The higher it is, the longer the winter.</p></header>${ridge(houses)}</section>
@@ -158,7 +158,7 @@ export function house({ house, houses, next }) {
     record: `<section class="land" id="land" aria-labelledby="land-title"><h2 id="land-title">${west ? "The land" : "The record"}</h2><dl class="blunt">${lead.map(([label, key]) => `<div><dt>${esc(label)}</dt><dd>${esc(fact(house, key))}</dd></div>`).join("")}</dl>
 <details class="all-facts"><summary>Everything on record<small>${house.facts.length} lines, each with its source and month</small></summary>${factTable(house)}</details>
 ${keeping(house)}${papers(house)}</section>`,
-    rooms: `<section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "The house in timber"}</h2>${rooms(house)}</section>`,
+    rooms: `<section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "Room by room"}</h2>${rooms(house)}</section>`,
     worth: `<section class="hard snow" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">What is hard about it</h2><p class="tiny">Worth knowing before you travel.</p></header>${worth(house)}</section>`,
   };
   const names = { record: ["land", west ? "Land" : "Record"], rooms: ["rooms", "Rooms"], worth: ["worth", "What is hard"] };
@@ -201,10 +201,11 @@ export const compare = ({ houses }) => `<header class="page-head"><h1>Compare tw
 
 export const brief = () => `<header class="page-head"><h1>The private brief</h1><p class="tiny">Your answers stay in this browser. Nothing on this form is sent to us, to the assistant or to anyone else.</p></header>
 <div class="brief-spread"><div class="side"><h2 class="side-title">Your side. It stays on this device.</h2>${briefForm()}</div><div class="brief-results side"><section class="told" aria-labelledby="told-title"><h2 class="side-title" id="told-title">All that the assistant may be told</h2><div data-brief-told aria-live="polite"></div><p class="hears-check" data-brief-check></p></section>
-<section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits></div></section></div></div>`;
+<section aria-labelledby="fit-title"><h2 id="fit-title">Houses that fit</h2><div data-brief-fits></div></section></div></div>
+<a class="fit-bar" href="#fit-title" data-fit-bar hidden></a>`;
 
 export const day = ({ houses }) => `<header class="page-head"><h1>Plan a day</h1><p class="tiny">Up to three houses from one office, in a sensible order. Out here most of the day is driving.</p></header>
-<form class="day form" data-day><div class="row"><label>First<select name="one">${options(houses, "hard-winter")}</select></label><label>Second<select name="two"><option value="">None</option>${options(houses, "old-place")}</select></label><label>Third<select name="three"><option value="">None</option>${options(houses)}</select></label></div><div class="row"><label>Day<input type="date" name="date" required></label><label>Start<select name="start">${["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"].map(time => `<option${time === "08:00" ? " selected" : ""}>${time}</option>`).join("")}</select></label></div></form>
+<form class="day form" data-day><div class="row"><label>First<select name="one">${options(houses, "hard-winter", { places: false })}</select></label><label>Second<select name="two"><option value="">None</option>${options(houses, "old-place", { places: false })}</select></label><label>Third<select name="three"><option value="">None</option>${options(houses, "", { places: false })}</select></label></div><div class="row"><label>Day<input type="date" name="date" required></label><label>Start<select name="start">${["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"].map(time => `<option${time === "08:00" ? " selected" : ""}>${time}</option>`).join("")}</select></label></div></form>
 <div class="day-plan" data-day-plan aria-live="polite"><noscript>This page needs JavaScript to plan a day.</noscript></div>`;
 
 export const kept = () => `<header class="page-head"><h1>Kept</h1><p class="tiny">In this browser only. Print the page and it becomes a small book.</p></header><div class="kept" data-kept aria-live="polite"><noscript>This page needs JavaScript to remember houses.</noscript></div>${openGate}`;
