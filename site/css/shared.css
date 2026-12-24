@@ -295,6 +295,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 .keeping-note { max-width: 30em; padding-top: 14px; }
 .keeping .sum { text-align: right; font-variant-numeric: lining-nums; white-space: nowrap; }
 .keeping tbody th { width: auto; }
+.keeping .facts .source { width: 38%; padding-right: 0; }
+@media (min-width: 801px) and (max-width: 1100px) { .keeping { grid-template-columns: 1fr; gap: 34px; } }
 .notes-only { max-width: 34em; padding-top: 10px; }
 .sides .side label small { display: block; font-size: inherit; }
 @media (max-width: 800px) {
