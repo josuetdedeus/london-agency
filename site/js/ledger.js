@@ -34,8 +34,22 @@ export class Ledger extends EventTarget {
       return;
     }
     const body = typeof options.body === "string" ? options.body : "";
-    this.entries.push({ at: new Date(), host: url.host, url: url.origin + url.pathname, body, sent: Ledger.sent(body), found: leaks(body, this.brief()) });
+    this.entries.push({ at: new Date(), host: url.host, url: url.origin + url.pathname, body, sent: Ledger.sent(body), found: Ledger.found(body, this.brief()) });
     this.dispatchEvent(new Event("change"));
+  }
+
+  /**
+   * Parts of the private brief that are in a request. A house in the public records can
+   * cost exactly what the visitor could spend, so a figure counts only outside the records.
+   */
+  static found(body, brief) {
+    let rest = body;
+    try {
+      rest = JSON.parse(body).messages.filter(message => message.role !== "tool").map(message => message.content ?? "").join("\n");
+    } catch {
+      // Something other than a model request. Search all of it.
+    }
+    return [...new Set([...leaks(rest, brief), ...leaks(body, { ...brief, ceiling: null })])];
   }
 
   /** The newest things in a model request, in order, without the standing instructions. */

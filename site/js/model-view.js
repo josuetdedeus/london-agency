@@ -88,7 +88,7 @@ export class ModelView {
     const wide = this.holder.clientWidth / Math.max(1, this.holder.clientHeight);
     const narrow = wide < 1.1 ? 1.35 : 1;
     if (this.level === null) {
-      return this.stage.reach * (this.house.plan.site.hills ? 2.35 : 2.9) * narrow;
+      return this.stage.reach * (this.house.plan.site.hills ? 2.7 : 2.95) * narrow;
     }
     const rooms = this.house.plan.levels[this.level].rooms;
     const span = Math.max(Math.max(...rooms.map(r => r.at[0] + r.size[0])) - Math.min(...rooms.map(r => r.at[0])), Math.max(...rooms.map(r => r.at[1] + r.size[1])) - Math.min(...rooms.map(r => r.at[1])));

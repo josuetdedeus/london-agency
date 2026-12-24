@@ -11,6 +11,7 @@ export const DOLLARS_PER_POUND = 1.3;
 export const OFFICES = { london: "London", west: "The West" };
 
 const LAST_DAY = 90;
+const CLOSED = ["12-25", "12-26", "01-01"];
 const WORDS = {
   garden: "a garden", quiet: "a quiet setting", study: "a room to work in", parking: "parking on the property",
   land: "land", stepFree: "level access", modern: "a modern house", water: "water on or beside the land",
@@ -119,8 +120,9 @@ export class Agency {
       return refuse("Choose two different houses.", "secondId");
     }
     const [x, y] = [this.entry(a), this.entry(b)];
+    const plain = (value, key) => typeof value === "number" ? value.toLocaleString("en-GB") : value ?? (key === "acres" ? "Under an acre" : SILENT);
     const rows = [["Price", "price"], ["Place", "place"], ["Built", "period"], ["Type", "type"], ["Bedrooms", "bedrooms"], ["Bathrooms", "bathrooms"], ["Floor area", "floorArea"], ["Acres", "acres"]]
-      .map(([label, key]) => ({ label, first: String(x[key] ?? SILENT), second: String(y[key] ?? SILENT), same: x[key] === y[key] }));
+      .map(([label, key]) => ({ label, first: plain(x[key], key), second: plain(y[key], key), same: x[key] === y[key] }));
     const only = (one, other) => Object.keys(WORDS).filter(key => one.traits[key] && !other.traits[key]).map(key => WORDS[key]);
     return {
       ok: true, houses: [x, y], rows,
@@ -192,6 +194,9 @@ export class Agency {
     }
     if (date < firstDay || date > lastDay) {
       return refuse(`Viewings can be requested from ${dayInWords(firstDay)} to ${dayInWords(lastDay)}.`, "date");
+    }
+    if (CLOSED.includes(date.slice(5))) {
+      return refuse(`${dayInWords(date)} is a holiday and the office is closed. Please choose another day.`, "date");
     }
     return { ok: true };
   }

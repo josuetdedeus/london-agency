@@ -1,7 +1,7 @@
 // Everything the page does. Each page is complete HTML on its own; this file adds the
 // forms, the model, the assistant and page turns that keep the assistant's chat alive.
 import { Ledger } from "./ledger.js";
-import { DEMO_LABEL, dayInWords, inPounds, money, OFFICES } from "./agency.js";
+import { addDays, DEMO_LABEL, money } from "./agency.js";
 import { isEmpty, leaks, told, weigh, WANTS } from "./brief.js";
 import { askToConfirm, VIEWING_WORDS, viewingDetails } from "./confirm-dialog.js";
 import { calm, el, parse, picture } from "./dom.js";
@@ -246,7 +246,7 @@ function setUpBrief(form) {
 
 function setUpDay(form) {
   const { firstDay, lastDay } = state.agency.viewingDays();
-  Object.assign(form.date, { min: firstDay, max: lastDay, value: form.date.value || firstDay });
+  Object.assign(form.date, { min: firstDay, max: lastDay, value: form.date.value || addDays(firstDay, 20) });
   const out = $("[data-day-plan]");
   const run = () => {
     const ids = [form.one.value, form.two.value, form.three.value].filter(Boolean);
@@ -540,6 +540,10 @@ function setUpOptions() {
   });
 }
 
+const topMark = () => root.classList.toggle("scrolled", scrollY > innerHeight * 0.7);
+addEventListener("scroll", topMark, { passive: true });
+topMark();
+
 const line = $("[data-offline]");
 const wire = () => { line.hidden = navigator.onLine; };
 addEventListener("online", wire);
@@ -548,6 +552,7 @@ wire();
 
 setUpSound();
 setUpPeeks($("#contents"));
+$("#contents [data-peek-for]")?.classList.add("on");
 setUpPage();
 // The assistant waits until the page is quiet, then gets ready behind its button.
 const later = window.requestIdleCallback ?? (run => setTimeout(run, 1200));

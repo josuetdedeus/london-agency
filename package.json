@@ -13,6 +13,7 @@
     "check": "node scripts/pages.mjs --check && node .tools/agentic-web/skills/agentify-website/scripts/build_network.mjs site/droveway.hocon --manifest site/agent-manifest.json --check && diff -r .tools/agentic-web/skills/agentify-website/runtime site/runtime",
     "test": "node --test \"tests/*.test.mjs\"",
     "host": "npx --yes wrangler@4.177.0 pages dev site --ip 127.0.0.1 --port 8788",
-    "conformance": "node .tools/agentic-web/conformance/check_site.mjs"
+    "conformance": "node .tools/agentic-web/conformance/check_site.mjs",
+    "test:browser": "node --test tests/browser.mjs"
   }
 }

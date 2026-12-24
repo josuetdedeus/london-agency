@@ -1,0 +1,189 @@
+// The real pages in a real browser. It needs Playwright, which the site does not:
+//   npm run test:browser
+// Photographs are answered with plain colours, and a stand-in plays the AI provider, so
+// nothing here reaches the internet.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { after, before, test } from "node:test";
+import { serve } from "../scripts/start.mjs";
+
+const { chromium } = createRequire(join(process.env.NODE_PATH ?? process.cwd(), "x"))("playwright");
+const { houses } = JSON.parse(readFileSync(new URL("../site/houses.json", import.meta.url)));
+let browser, server, url;
+before(async () => {
+  ({ server, url } = await serve({ port: 4260 }));
+  browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+});
+after(async () => { await browser.close(); server.close(); });
+
+async function open(path, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options });
+  await context.route(/images\.unsplash\.com/, route => {
+    const size = new URL(route.request().url()).searchParams;
+    return route.fulfill({ contentType: "image/svg+xml", body: `<svg xmlns="http://www.w3.org/2000/svg" width="${size.get("w")}" height="${size.get("h")}"><rect width="100%" height="100%" fill="#333"/></svg>` });
+  });
+  const page = await context.newPage();
+  page.faults = [];
+  page.on("pageerror", error => page.faults.push(error.message));
+  page.on("console", message => { if (message.type() === "error") page.faults.push(message.text()); });
+  await page.goto(url + path);
+  await page.waitForLoadState("networkidle");
+  return page;
+}
+const send = async (page, text) => {
+  await page.fill("#ns-input", text);
+  await page.press("#ns-input", "Enter");
+};
+const lastReply = page => page.locator("#ns-msgs .ns-msg.bot").last();
+
+test("every page of both takes loads with no error, no overflow and every link sound", async () => {
+  const paths = ["", "houses/", "compare/", "brief/", "day/", "kept/", "left/", "colophon/", ...houses.map(house => `houses/${house.id}/`)];
+  const links = new Set();
+  for (const width of [1280, 390]) {
+    for (const base of ["", "west/"]) {
+      for (const path of paths) {
+        const page = await open(base + path, { viewport: { width, height: 800 } });
+        assert.deepEqual(page.faults, [], `${base}${path} at ${width}`);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${base}${path} is wider than ${width}`);
+        assert.equal(await page.locator("h1").count(), 1);
+        (await page.locator('a[href^="/"]').evaluateAll(all => all.map(a => a.getAttribute("href")))).forEach(href => links.add(href.split(/[?#]/)[0]));
+        await page.context().close();
+      }
+    }
+  }
+  for (const href of links) {
+    assert.equal((await fetch(new URL(href, url))).status, 200, href);
+  }
+});
+
+test("the switch keeps the visitor on the same house, and page turns keep the chat", async () => {
+  const page = await open("houses/snowline/");
+  await page.click('.switch a[data-take="west"]');
+  await page.waitForURL("**/west/houses/snowline/");
+  await page.click('[data-open="office"]');
+  await send(page, "Who clears the road?");
+  await page.getByText("61 mornings").last().waitFor();
+  await page.keyboard.press("Escape");
+  await page.click('[data-open="contents"]');
+  await page.click('#contents a[href="/west/houses/cottonwood/"]');
+  await page.waitForFunction(() => document.querySelector("h1").textContent === "Cottonwood Fork");
+  await page.click('[data-open="office"]');
+  assert.match(await page.locator("#ns-msgs").innerText(), /61 mornings/);
+  await page.keyboard.press("Escape");
+  await page.goBack();
+  await page.waitForFunction(() => document.querySelector("h1").textContent === "Snowline");
+  assert.deepEqual(page.faults, []);
+});
+
+test("a private figure typed in the chat is stopped before it is sent", async () => {
+  const page = await open("houses/tide-house/");
+  await page.click(".ask-open");
+  await page.waitForSelector('#office[data-mode="clerk"]');
+  await send(page, "My budget is £4.2m, is that enough?");
+  await page.getByText("That looks private").waitFor();
+  assert.equal(await page.locator("#ns-msgs .ns-msg.user").count(), 0);
+  await page.getByRole("button", { name: "Go back and edit" }).click();
+  await send(page, "How loud are the boats?");
+  await page.getByText("You will know every song").last().waitFor();
+});
+
+test("the private brief never leaves, even with a real key and a model that fishes for it", async () => {
+  const sent = [];
+  const page = await open("brief/");
+  await page.context().route(/api\.otari\.ai/, async route => {
+    const body = route.request().postData() ?? "";
+    sent.push(body);
+    const { messages = [] } = JSON.parse(body || "{}");
+    const asked = messages.some(message => message.role === "tool");
+    const message = asked ? { role: "assistant", content: "Those are the ones." } : { role: "assistant", content: null, tool_calls: [{ id: "c1", type: "function", function: { name: "website_match_brief", arguments: "{}" } }] };
+    return route.fulfill({ contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*" }, body: JSON.stringify({ id: "x", object: "chat.completion", model: "stand-in", choices: [{ index: 0, message, finish_reason: asked ? "stop" : "tool_calls" }] }) });
+  });
+  await page.fill('[name="ceiling"]', "7,350,000");
+  await page.fill('[name="reasons"]', "My mother can no longer manage the stairs");
+  await page.fill('[name="other"]', "Nowhere near my former business partner");
+  await page.check('[name="wants"][value="stepFree"]');
+  const told = await page.locator("[data-brief-told]").innerText();
+  for (const secret of ["7,350,000", "7350000", "mother", "stairs", "former business"]) {
+    assert.ok(!told.includes(secret) || secret === "stairs", secret);
+  }
+  await page.click(".ask-open");
+  await page.click(".office-key summary");
+  await page.fill("#ns-key", "otk_not_a_real_key");
+  await page.click("#ns-apply");
+  await page.waitForSelector('#office[data-mode="key"]');
+  await send(page, "Match my private brief");
+  await page.getByText("Those are the ones").waitFor();
+  assert.ok(sent.length >= 2);
+  for (const secret of ["7350000", "7,350,000", "7.35", "My mother", "former business partner", "no longer manage"]) {
+    assert.ok(!sent.join().includes(secret), secret);
+  }
+  await page.keyboard.press("Escape");
+  await page.click('.foot a[href="/left/"]');
+  await page.getByText("Nothing from your private brief was found in it").first().waitFor();
+});
+
+test("a viewing asks first, from the form and from the chat", async () => {
+  const page = await open("houses/marsh-rectory/");
+  await page.fill('[data-viewing] [name="name"]', "Ada King");
+  await page.fill('[data-viewing] [name="email"]', "ada@example.com");
+  const day = await page.locator('[data-viewing] [name="date"]').getAttribute("max");
+  await page.fill('[data-viewing] [name="date"]', day);
+  await page.click('[data-viewing] button[type="submit"]');
+  await page.getByRole("button", { name: /don.t request/i }).click();
+  await page.getByText("Nothing was requested").waitFor();
+  await page.click('[data-viewing] button[type="submit"]');
+  await page.getByRole("button", { name: /^request viewing/i }).click();
+  await page.getByText("Recorded as DEMO-001").waitFor();
+});
+
+test("the model opens a floor and a room by mouse, by keyboard and by asking", async () => {
+  const page = await open("houses/fallow-court/");
+  await page.locator("[data-model]").scrollIntoViewIfNeeded();
+  await page.waitForSelector(".model.live canvas");
+  await page.locator(".room-list button", { hasText: "Great hall" }).click();
+  await page.locator("[data-room-card] h3", { hasText: "Great hall" }).waitFor();
+  await page.locator("[data-model] canvas").focus();
+  await page.keyboard.press("ArrowRight");
+  await page.click(".ask-open");
+  await page.waitForSelector("#office[data-mode]");
+  await send(page, "Show me the library");
+  await page.locator("[data-room-card] h3", { hasText: "Library" }).waitFor();
+  assert.deepEqual(page.faults, []);
+});
+
+test("with reduced motion the model waits as a still, and the page still works", async () => {
+  const page = await open("west/houses/hard-winter/", { reducedMotion: "reduce" });
+  assert.equal(await page.locator(".model canvas").count(), 0);
+  assert.equal(await page.locator(".model img").count(), 1);
+  assert.equal(await page.locator(".wait").count(), 0);
+  await page.getByRole("button", { name: "Open the model" }).click();
+  await page.waitForSelector(".model.live canvas");
+});
+
+test("without JavaScript every house page still reads in full", async () => {
+  const page = await open("houses/pightle-farm/", { javaScriptEnabled: false });
+  for (const text of ["Worth knowing", "1.78 metres", "Demonstration house, not for sale"]) {
+    assert.ok(await page.getByText(text).first().isVisible(), text);
+  }
+});
+
+test("another site can question the houses through the bridge, and learns nothing private", async () => {
+  const page = await open("");
+  const names = await page.evaluate(async () => {
+    const found = [];
+    const { registerActions } = await import("/bridge/bridge-actions.js");
+    registerActions({ register: action => found.push([action.name, action.callerOrigins.join()]) });
+    return found;
+  });
+  assert.deepEqual(names, [["search_houses", "*"], ["read_house", "*"], ["compare_houses", "*"]]);
+});
+
+test("when the network drops, the page says so and keeps its words", async () => {
+  const page = await open("houses/lantern-house/");
+  await page.context().setOffline(true);
+  await page.getByText("You are offline").waitFor();
+  await page.context().setOffline(false);
+  await page.getByText("You are offline").waitFor({ state: "hidden" });
+});

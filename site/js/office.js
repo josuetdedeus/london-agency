@@ -51,6 +51,10 @@ export class Office {
       engine.mockLLM = true;
       engine.top.llm = new ReadingClerk({ houses: state.houses, today: () => state.agency.viewingDays().today, current: () => state.current(), trace: engine.trace ?? engine.top.trace });
     }
+    if (this.clerk) {
+      // The runtime opens its key form when there is no key. This page can answer without one.
+      this.panel.querySelectorAll(".office-key, .office-key details").forEach(details => { details.open = false; });
+    }
     this.panel.dataset.mode = this.clerk ? "clerk" : "key";
     this.note.textContent = this.clerk ? NOTES.clerk : NOTES.key;
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
@@ -59,7 +63,11 @@ export class Office {
     }
     const input = document.querySelector("#ns-input");
     input.setAttribute("aria-label", "Your question");
-    input.placeholder = "Ask about a house";
+    const invite = () => {
+      if (/^Type a request/.test(input.placeholder)) input.placeholder = "Ask about a house";
+    };
+    new MutationObserver(invite).observe(input, { attributes: true, attributeFilter: ["placeholder"] });
+    invite();
     input.maxLength = 2000;
     const messages = document.querySelector("#ns-msgs");
     messages.setAttribute("role", "log");

@@ -234,6 +234,7 @@ pre { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13.5
 .day-list h2 { font-size: clamp(30px, 3.2vw, 56px); line-height: 1.05; padding-bottom: 24px; }
 .stop { border-top: 1px solid var(--rule-strong); padding: 18px 0 26px; }
 .stop h3 { font-size: 1.6em; line-height: 1.15; }
+.stop p { padding-top: 5px; }
 .time { color: var(--dim); font-variant-numeric: tabular-nums; }
 .drive { color: var(--dim); font-style: italic; padding: 4px 0 20px; }
 .warning { padding: 16px 0; color: var(--ember); }

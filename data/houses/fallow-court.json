@@ -10,6 +10,7 @@
   "period": "Jacobean, 1634",
   "type": "Manor house",
   "price": {"amount": 8900000, "currency": "GBP"},
+  "acres": 41,
   "tenure": "Freehold",
   "line": "A pale stone manor with woven walls, a carved stair, and forty acres of grass.",
   "intro": "In winter the railings go white and the house floats a little behind them. Inside it is all stone and dark timber, with one bright window in the hall. You eat under beams, beside a hearth you could stand in, with woven hangings on the walls. The bed upstairs has blue hangings. It is cold in February and perfect in June.",

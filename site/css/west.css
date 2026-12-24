@@ -17,6 +17,9 @@ figcaption, .credit { font-size: var(--tiny); }
 
 .head { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; justify-content: space-between; align-items: center; height: var(--head); padding: 0 var(--margin); pointer-events: none; }
 .head::before { content: ""; position: absolute; inset: 0 0 -46px; background: linear-gradient(#0b0f11d9, #0b0f1100); z-index: -1; }
+.head::after { content: ""; position: absolute; inset: 0; background: var(--ground); opacity: 0; transition: opacity 0.5s; z-index: -1; }
+.scrolled .head::after { opacity: 1; }
+.scrolled .head::before { opacity: 0; }
 .head > * { pointer-events: auto; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; text-decoration: none; }
 .brand .word { font-weight: 700; letter-spacing: -0.035em; font-size: 23px; }
@@ -39,7 +42,7 @@ figcaption, .credit { font-size: var(--tiny); }
 .contents nav { position: relative; z-index: 2; }
 .contents nav a { text-decoration: none; }
 .menu-big { padding: calc(var(--head) + 8px) var(--margin) 170px; }
-.menu-big a { display: inline-block; font-weight: var(--black); letter-spacing: var(--track); font-size: clamp(38px, min(7.2vw, 9.4vh), 124px); line-height: 0.96; color: var(--ink); transition: color 0.4s; }
+.menu-big a { display: inline-block; font-weight: var(--black); letter-spacing: var(--track); font-size: clamp(34px, min(7.2vw, 8vh), 124px); line-height: 0.96; color: var(--ink); transition: color 0.4s; }
 .menu-big ul:hover a:not(:hover) { color: #d3d7d59e; }
 .contents .menu-small { position: fixed; inset: auto 0 0; padding: 14px var(--margin) 16px; display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; background: linear-gradient(transparent, var(--ground) 40%); font-size: 15px; }
 .menu-small ul { display: flex; flex-wrap: wrap; gap: 0 26px; }
@@ -153,15 +156,15 @@ figcaption, .credit { font-size: var(--tiny); }
 .stage { grid-column: 1 / -1; margin: 0 calc(var(--margin) * -1); }
 .model { aspect-ratio: auto; height: min(86svh, 62vw); }
 .stage-bar, .stage-hint { padding-inline: var(--margin); }
-.room-card { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); background: none; }
+.room-card { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); background: none; }
 .room-card > div { align-self: end; max-width: 34em; }
 .room-card h3 { font-weight: 700; letter-spacing: -0.045em; font-size: clamp(30px, 3.4vw, 66px); line-height: 1; padding-bottom: 12px; }
 .room-card > div:only-child { grid-column: 1 / -1; }
-.room-list { grid-column: 1 / 6; columns: 1; }
+.room-list { grid-column: 1 / 6; grid-row: 3; }
 .room-list h3 { font-size: var(--tiny); color: var(--dim); padding: 0 0 8px; }
 .room-list section + section { padding-top: 34px; }
 .room-name { font-weight: 600; letter-spacing: -0.015em; }
-.plans { grid-column: 7 / 13; display: grid; gap: 54px; align-content: start; }
+.plans { grid-column: 7 / 13; grid-row: 3; display: grid; gap: 54px; align-content: start; }
 .plan-figure figcaption { padding-top: 12px; }
 .hard header, .visit header { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
 .worth { padding-top: 56px; }
@@ -237,7 +240,8 @@ section.bare { display: none; }
 pre { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; margin: 16px 0 0; padding: 16px 0; border-top: 1px solid var(--rule); color: var(--dim); }
 .day-plan { grid-template-columns: 7fr 6fr; align-items: start; padding-left: 0; }
 .day-map { position: sticky; top: var(--head); }
-.day-list h2 { font-size: clamp(34px, 4vw, 80px); }
+.day-list h2 { font-weight: var(--black); letter-spacing: var(--track); font-size: clamp(34px, 4vw, 80px); line-height: 0.95; padding-bottom: 26px; }
+.stop p { padding-top: 6px; }
 .stop { border-top: 1px solid var(--rule-strong); padding: 16px 0 28px; }
 .stop h3 { font-weight: 700; letter-spacing: -0.04em; font-size: 1.8em; line-height: 1.1; }
 .time { font-size: var(--tiny); color: var(--dim); }
@@ -338,7 +342,7 @@ main:has(.house) + .foot { padding-bottom: 110px; padding-top: 90px; }
   .model { height: 100vw; }
   .floors { flex-wrap: nowrap; overflow: auto; scrollbar-width: none; margin-right: calc(var(--margin) * -1); }
   .floors button { white-space: nowrap; }
-  .room-list, .plans { grid-column: 1 / -1; }
+  .room-list, .plans { grid-column: 1 / -1; grid-row: auto; }
   .room-card { gap: 14px; }
   .room-card figure { margin: 0 calc(var(--margin) * -1); }
   .tabs ul { overflow: auto; gap: 26px; scrollbar-width: none; justify-content: flex-start; }

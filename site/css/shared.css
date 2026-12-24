@@ -170,6 +170,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.62); }
 #agent-app #ns-newchat { background: none !important; color: var(--dim) !important; border: 0 !important; padding: 8px 0; text-decoration: underline; text-underline-offset: 0.3em; }
 #agent-app :is(.ns-widget, .ns-consent, .ns-linker) { border: 1px solid var(--rule-strong); border-radius: 0; background: none; color: inherit; max-width: 100%; }
 #agent-app :is(.ns-w-btn, .ns-w-choice, .ns-consent-actions button) { border-radius: 0; font: inherit; background: var(--ink); color: var(--ground); }
+#agent-app .ns-inputbar input:focus-visible { outline-offset: 0; }
+#agent-app .ns-chat > details { font-size: var(--small); color: var(--dim); }
 .office-key { border-top: 1px solid var(--rule); font-size: var(--small); max-height: 55%; overflow: auto; flex: none; }
 .office-key summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-color: var(--rule-strong); }
 .office-key > p { padding-bottom: 12px; }

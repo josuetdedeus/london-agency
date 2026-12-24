@@ -54,7 +54,7 @@
     "predators": true,
     "stock": false
   },
-  "questions": ["How do I get in during winter?", "Where does the power come from?", "Could someone live here all year?"],
+  "questions": ["How do I get in during winter?", "Where does the power come from?", "Could someone stay here through the winter?"],
   "photos": [["1794678926584", "", "One window, and fog."], ["1728649072511", "living", "The glass corner and the black stove."], ["1712669869857", "snug", "Coffee by the fire, second cabin."], ["1708567512379", "", "The black cabin among its trees."]],
   "plan": {
     "north": 0,

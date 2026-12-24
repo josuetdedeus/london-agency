@@ -105,7 +105,7 @@ export function house({ house, houses, next }) {
 <header class="hero">
   <figure class="hero-photo">${img(first, { ratio: 1.6, eager: true, sizes: "100vw" })}<figcaption>${esc(first.caption)} ${by(first)}</figcaption></figure>
   <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length), house.name.length * 0.62).toFixed(1)}">${esc(house.name)}</h1>
-  <div class="hero-foot"><p class="tiny">${esc(house.place)}</p><p class="tiny">${house.acres ? `${house.acres.toLocaleString("en-US")} acres deeded` : esc(house.period)}</p><p class="tiny">${money(house.price)}</p><p class="tiny demo">${PHOTO_NOTE}</p></div>
+  <div class="hero-foot"><p class="tiny">${esc(house.place)}</p><p class="tiny">${house.acres ? `${house.acres.toLocaleString("en-US")} acres${west ? " deeded" : ""}` : esc(house.period)}</p><p class="tiny">${money(house.price)}</p><p class="tiny demo">${PHOTO_NOTE}</p></div>
 </header>
 <nav class="tabs" aria-label="On this page"><svg class="tabs-line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="${profile(house)}" vector-effect="non-scaling-stroke"/></svg><ul>${[["intro", "House"], ["land", west ? "Land" : "Record"], ["rooms", "Rooms"], ["worth", "What is hard"], ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
 <section class="opening" id="intro" aria-label="Description"><p class="line">${esc(house.line)}</p><div><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}<p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/west/compare/?a=${house.id}">Compare it</a></p></div></section>
@@ -123,20 +123,19 @@ export function house({ house, houses, next }) {
 
 /** A line across the foot of the page: the hills behind a ranch, or the roofs of a street. */
 function profile(house) {
-  const hills = house.plan.site.hills ?? [];
-  const [w] = house.plan.site.size;
-  const left = house.plan.site.centre[0] - w / 2;
-  const top = Math.max(8, ...hills.map(hill => hill[3]));
-  const out = [];
-  for (let i = 0; i <= 60; i++) {
-    const x = left + (w * i) / 60;
-    let rise = hills.reduce((sum, [hx, , r, h]) => sum + h * Math.exp(-(((x - hx) ** 2) / (r * r)) * 1.6), 0) / top;
+  const { hills = [], neighbours = [], size, centre } = house.plan.site;
+  const left = centre[0] - size[0] / 2;
+  const rises = Array.from({ length: 121 }, (_, i) => {
+    const x = left + (size[0] * i) / 120;
+    if (hills.length) {
+      // The skyline is the highest hill at each point, with a little broken ground on it.
+      return Math.max(...hills.map(([hx, , r, h]) => h * Math.exp(-(((x - hx) / (r * 0.7)) ** 2)))) * (1 + 0.05 * Math.sin(i * 1.7) + 0.04 * Math.sin(i * 0.61));
+    }
     const roof = house.plan.roofs.find(item => x >= item.at[0] && x <= item.at[0] + item.size[0]);
-    if (!hills.length && roof) rise = 0.75;
-    if (!hills.length && (house.plan.site.neighbours ?? []).some(([nx, , nw]) => x >= nx && x <= nx + nw)) rise = 0.9;
-    out.push(`${i ? "L" : "M"}${i * 20} ${(36 - Math.min(1, rise) * 30).toFixed(1)}`);
-  }
-  return out.join("");
+    return roof ? 1 : neighbours.some(([nx, , nw]) => x >= nx && x <= nx + nw) ? 0.72 : 0;
+  });
+  const [low, high] = [Math.min(...rises), Math.max(...rises)];
+  return rises.map((rise, i) => `${i ? "L" : "M"}${i * 10} ${(37 - ((rise - low) / (high - low || 1)) * 33).toFixed(1)}`).join("");
 }
 
 export const compare = ({ houses }) => `<header class="page-head"><h1>Compare two</h1><p class="tiny">The same questions of both, and what is hard about each.</p></header>

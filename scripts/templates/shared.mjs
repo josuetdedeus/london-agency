@@ -39,7 +39,7 @@ export function keyFacts(house) {
   const size = measure(house);
   return [
     ["Guide price", money(house.price)], ["Bedrooms", size.bedrooms], ["Bathrooms", size.bathrooms], ["Floor area", area(house)],
-    ...(house.acres ? [["Deeded land", `${house.acres.toLocaleString("en-US")} acres`]] : []),
+    ...(house.acres ? [[house.office === "west" ? "Deeded land" : "Land", `${house.acres.toLocaleString("en-US")} acres`]] : []),
     ["Built", house.built === 1590 ? "About 1590" : house.built], ["Tenure", house.tenure],
   ];
 }

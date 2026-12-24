@@ -1,85 +1,119 @@
-// The agency's rules: searching, comparing, viewing requests and dates.
+// The agency's rules and the private brief, with no browser and no assistant.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addDays, Agency, londonDate } from "../site/js/agency.js";
-import { DEMO_LABEL, HOMES } from "../site/js/homes.js";
+import { read } from "./globals.mjs";
+import { Agency, SILENT } from "../site/js/agency.js";
+import { isEmpty, leaks, looksPrivate, readBrief, told, weigh } from "../site/js/brief.js";
+import { Ledger } from "../site/js/ledger.js";
+import { findDay, lookUp } from "../site/js/reader.js";
 
-const NOW = () => new Date("2027-01-05T12:00:00Z");
-const ids = result => result.homes.map(home => home.id);
-const VALID = { homeId: "hackney-flat", date: "2027-01-06", slot: "morning", name: "Sam Lee", email: "sam@example.com" };
+const { houses } = JSON.parse(read("houses.json"));
+const agency = new Agency(houses, () => new Date("2027-01-05T12:00:00Z"));
+const viewing = (changes = {}) => ({ houseId: "tide-house", date: "2027-01-19", slot: "morning", name: "Sam Lee", email: "sam@example.com", ...changes });
 
-test("there are three homes and every one is labelled", () => {
-  assert.equal(HOMES.length, 3);
-  assert.equal(DEMO_LABEL, "Demo, not for sale");
-  for (const home of new Agency(NOW).search().homes) {
-    assert.equal(home.label, "Demo, not for sale");
+test("search holds to every filter, in either currency", () => {
+  assert.equal(agency.search().count, 20);
+  assert.equal(agency.search({ office: "west" }).count, 10);
+  const dollars = agency.search({ maxPrice: 6500000, currency: "USD" }).houses.map(house => house.id);
+  const pounds = agency.search({ maxPrice: 5000000, currency: "GBP" }).houses.map(house => house.id);
+  assert.deepEqual(dollars, pounds, "the demonstration rate is 1.3");
+  for (const { id } of agency.search({ winterRoad: false, office: "west" }).houses) {
+    assert.equal(Boolean(agency.find(id).traits.winterRoad), false);
+  }
+  assert.equal(agency.search({ minPrice: 9, maxPrice: 1 }).ok, false);
+});
+
+test("a record carries sources, dates and drawbacks, and says what to do when silent", () => {
+  for (const { id } of houses) {
+    const record = agency.record(id);
+    assert.equal(record.label, "Demo, not for sale");
+    assert.ok(record.worthKnowing.length >= 3, id);
+    for (const item of [...record.facts, ...record.worthKnowing]) {
+      assert.ok(item.source && /^\d{4}-\d{2}$/.test(item.date), `${id}: ${JSON.stringify(item)}`);
+    }
+    assert.match(record.ifNotHere, new RegExp(SILENT));
+  }
+  assert.equal(agency.record("mayfair").ok, false);
+});
+
+test("a day of viewings is ordered, timed and kept to one office", () => {
+  const plan = agency.planDay(["old-place", "hard-winter", "timber-section"], "2027-02-10", "08:00");
+  assert.equal(plan.ok, true);
+  assert.equal(plan.stops.filter(stop => stop.kind === "house").length, 3);
+  assert.match(plan.stops[0].bring, /road/i);
+  assert.equal(agency.planDay(["old-place", "tide-house"], "2027-02-10").ok, false);
+  assert.equal(agency.planDay([], "2027-02-10").ok, false);
+  assert.equal(agency.planDay(["old-place"], "2027-02-30").ok, false);
+  assert.match(new Agency(houses, () => new Date("2026-12-20T12:00:00Z")).checkDay("2026-12-25").reason, /closed/);
+});
+
+test("a viewing request is refused for each missing or broken part", () => {
+  for (const change of [{ houseId: "mayfair" }, { date: "2027-01-05" }, { date: "2027-04-06" }, { date: "19/01/2027" }, { slot: "night" }, { name: "  " }, { name: "x".repeat(81) }, { email: "sam" }, { email: `${"a".repeat(120)}@b.co` }, { question: "x".repeat(401) }]) {
+    assert.equal(agency.checkViewing(viewing(change)).ok, false, JSON.stringify(change).slice(0, 60));
+  }
+  assert.equal(agency.requestViewing(viewing()).request.reference, "DEMO-001");
+  assert.equal(agency.requestViewing(viewing()).ok, false, "the same request twice");
+});
+
+const brief = readBrief({ ceiling: "£6,000,000", currency: "GBP", bedrooms: 3, places: ["london", "country"], wants: ["garden", "stepFree"], avoid: ["listed"], reasons: "We are leaving after a long illness in the family", other: "No house where anyone famous lived" });
+
+test("what the assistant is told holds no figure, reason, note or rejected house", () => {
+  const { ceiling, reasons, other } = brief;
+  const text = JSON.stringify(told(brief, houses));
+  assert.deepEqual(leaks(text, brief), []);
+  for (const secret of [String(ceiling), "6,000,000", "6m", reasons, other, "illness", "famous", "ceiling", "budget", "level access", "listed"]) {
+    assert.ok(!text.toLowerCase().includes(secret.toLowerCase()), secret);
+  }
+  const out = weigh(brief, houses).filter(item => item.out);
+  out.forEach(item => assert.ok(!text.includes(`"${item.id}"`), item.id));
+  assert.equal(told(readBrief({}), houses).ok, false);
+});
+
+test("the brief form survives broken and hostile input", () => {
+  for (const raw of [undefined, {}, { ceiling: "NaN", places: "london", wants: ["__proto__", "constructor", "garden"], avoid: null }, { ceiling: -5, bedrooms: "lots" }]) {
+    const clean = readBrief(raw);
+    assert.ok(clean.wants.every(want => want === "garden"));
+    assert.equal(clean.ceiling === null || clean.ceiling > 0, true);
+  }
+  assert.ok(isEmpty(readBrief({ ceiling: "none" })));
+  assert.equal(readBrief({ reasons: "x".repeat(9000) }).reasons.length, 1200);
+});
+
+test("private figures in a chat message are caught, and ordinary questions are not", () => {
+  for (const text of ["We can go to £4.2m", "my budget is tight", "up to 6 million dollars", "around 750k", "we could afford it", "after my divorce", "I have 3,500,000 pounds", "leaving after a long illness"]) {
+    assert.ok(looksPrivate(text, brief).length, text);
+  }
+  for (const text of ["Which houses have three bedrooms?", "Has The Tide House ever flooded?", "What happened in the 2021 fire?", "Is the road open in January 2027?", "Compare Hard Winter Ranch and The Old Place"]) {
+    assert.deepEqual(looksPrivate(text, brief), [], text);
   }
 });
 
-test("each search filter works, on both sides of its limit", () => {
-  const agency = new Agency(NOW);
-  assert.deepEqual(ids(agency.search({})), ["hackney-flat", "walthamstow-house", "greenwich-flat"]);
-  assert.deepEqual(ids(agency.search({ area: "Greenwich" })), ["greenwich-flat"]);
-  assert.deepEqual(ids(agency.search({ type: "flat" })), ["hackney-flat", "greenwich-flat"]);
-  assert.deepEqual(ids(agency.search({ maxPrice: 560000 })), ["hackney-flat", "greenwich-flat"]);
-  assert.deepEqual(ids(agency.search({ maxPrice: 559999 })), ["hackney-flat"]);
-  assert.deepEqual(ids(agency.search({ maxPrice: 0 })), []);
-  assert.deepEqual(ids(agency.search({ minPrice: 560000 })), ["walthamstow-house", "greenwich-flat"]);
-  assert.deepEqual(ids(agency.search({ minPrice: 560001 })), ["walthamstow-house"]);
-  assert.deepEqual(ids(agency.search({ minBedrooms: 2 })), ["walthamstow-house", "greenwich-flat"]);
-  assert.deepEqual(ids(agency.search({ outdoorSpace: true })), ["hackney-flat", "walthamstow-house"]);
-  assert.deepEqual(ids(agency.search({ outdoorSpace: false })).length, 3);
-  assert.deepEqual(ids(agency.search({ stepFree: true })), ["hackney-flat"]);
-  assert.deepEqual(ids(agency.search({ minBedrooms: 2, maxPrice: 600000 })), ["greenwich-flat"]);
-  assert.equal(agency.search({ minPrice: 2, maxPrice: 1 }).ok, false);
+test("the ledger finds the brief in what was typed, and is not fooled by a public price", () => {
+  const price = readBrief({ ceiling: 8400000 });
+  const body = (user, tool) => JSON.stringify({ messages: [{ role: "user", content: user }, { role: "tool", content: tool }] });
+  assert.deepEqual(Ledger.found(body("Tell me about it", "The Tide House costs £8,400,000"), price), []);
+  assert.deepEqual(Ledger.found(body("I can pay 8.4m", ""), price), ["your ceiling"]);
+  assert.deepEqual(Ledger.found(body("hello", "leaving after a long illness"), brief), ["your reasons"]);
 });
 
-test("comparing shows both homes and the price difference, in either order", () => {
-  const agency = new Agency(NOW);
-  const result = agency.compare("hackney-flat", "greenwich-flat");
-  assert.deepEqual(ids(result), ["hackney-flat", "greenwich-flat"]);
-  assert.equal(result.priceDifference, "Top-floor flat, Greenwich costs £85,000 more.");
-  assert.equal(agency.compare("greenwich-flat", "hackney-flat").priceDifference, result.priceDifference);
-  assert.deepEqual(result.rows[0], { label: "Price", first: "£475,000", second: "£560,000", same: false });
-  assert.equal(result.rows.find(row => row.label === "Bathrooms").same, true);
-  assert.equal(agency.compare("hackney-flat", "hackney-flat").ok, false);
-  assert.equal(agency.compare("hackney-flat", "nope").field, "secondId");
-  assert.equal(agency.compare("nope", "hackney-flat").field, "firstId");
-});
-
-test("a viewing request is checked in full, then stored once", () => {
-  const agency = new Agency(NOW);
-  const refused = {
-    homeId: [undefined, "nope"],
-    date: [undefined, "", "6 January", "2027-02-30", "2027-01-05", "2027-01-04", "2027-04-06"],
-    slot: [undefined, "evening"],
-    name: [undefined, "   ", "x".repeat(81)],
-    email: [undefined, "sam", "sam@example", "a b@example.com", `${"x".repeat(120)}@example.com`],
-  };
-  for (const [field, values] of Object.entries(refused)) {
-    for (const value of values) {
-      const result = agency.requestViewing({ ...VALID, [field]: value });
-      assert.equal(result.ok, false, `${field} ${value}`);
-      assert.equal(result.field, field);
+test("the reading clerk answers every suggested question from the record, or says it is silent", () => {
+  let silent = 0;
+  for (const house of houses) {
+    for (const question of house.questions) {
+      const lines = lookUp(agency.record(house.id), question);
+      silent += lines.length ? 0 : 1;
+      const all = JSON.stringify(agency.record(house.id));
+      lines.forEach(line => assert.ok(line.from, question) || assert.ok(all.includes(line.text.split(/: |\. /).filter(part => part.length > 6).at(-1).slice(-16).replaceAll("\"", "\\\"")), line.text));
     }
   }
-  assert.equal(agency.requests.length, 0);
-  // The first and last days allowed are both accepted.
-  assert.equal(agency.checkViewing({ ...VALID, date: "2027-04-05" }).ok, true);
-  const made = agency.requestViewing({ ...VALID, name: "  Sam Lee ", email: " sam@example.com " });
-  assert.equal(made.request.reference, "DEMO-001");
-  assert.equal(made.request.name, "Sam Lee");
-  assert.equal(made.request.email, "sam@example.com");
-  assert.equal(made.request.day, "Wednesday, 6 January 2027");
-  assert.equal(made.request.label, "Demo, not for sale");
-  assert.match(made.request.note, /nothing is sent/);
-  assert.equal(agency.requestViewing({ ...VALID, email: "SAM@example.com" }).ok, false);
-  assert.equal(agency.requests.length, 1);
+  assert.equal(silent, 0, "no suggested question should meet a silent record");
+  assert.deepEqual(lookUp(agency.record("tide-house"), "What colour is the postman's bicycle?"), []);
 });
 
-test("dates follow London, across midnight, clock changes and leap days", () => {
-  assert.equal(londonDate(new Date("2027-06-30T23:30:00Z")), "2027-07-01");
-  assert.equal(londonDate(new Date("2027-01-05T23:30:00Z")), "2027-01-05");
-  assert.equal(addDays("2027-03-27", 2), "2027-03-29");
-  assert.equal(addDays("2028-02-28", 1), "2028-02-29");
+test("days are read the usual ways", () => {
+  assert.equal(findDay("on 12 February", "2027-01-05"), "2027-02-12");
+  assert.equal(findDay("March 3rd, 2027", "2027-01-05"), "2027-03-03");
+  assert.equal(findDay("2027-02-01 please", "2027-01-05"), "2027-02-01");
+  assert.equal(findDay("on 2 January", "2027-01-05"), "2028-01-02");
+  assert.equal(findDay("soon", "2027-01-05"), null);
 });
