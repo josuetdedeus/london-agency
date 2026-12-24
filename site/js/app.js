@@ -63,8 +63,8 @@ function setUpRooms(holder) {
     const room = levels[level].rooms.find(item => item.id === id);
     const photo = house.photos.find(item => item.room === id);
     card.replaceChildren(...[
-      photo && el("figure", {}, picture(photo, 1.5, "(max-width: 800px) 100vw, 420px", [420, 640, 960]), el("figcaption", {}, photo.caption, " ", el("a", { class: "credit", href: photo.credit, rel: "noopener" }, photo.by))),
-      el("div", {}, el("h3", {}, room.name), el("p", { class: "room-facts" }, `${levels[level].name}. ${room.kind === "outside" ? "" : `${roomSize(room, imperial)}.`}`), room.note && el("p", {}, room.note), !photo && el("p", { class: "source" }, "There is no photograph of this room.")),
+      photo && el("figure", {}, picture(photo, matchMedia("(max-width: 800px)").matches ? 1.5 : 1, "(max-width: 800px) 100vw, 200px", [240, 420, 640, 960])),
+      el("div", {}, el("h3", {}, room.name), el("p", { class: "room-facts" }, `${levels[level].name}. ${room.kind === "outside" ? "" : `${roomSize(room, imperial)}.`}`), room.note && el("p", {}, room.note), el("p", { class: "source" }, ...(photo ? ["Photograph by ", el("a", { class: "credit", href: photo.credit, rel: "noopener" }, photo.by)] : ["There is no photograph of this room."]))),
     ].filter(Boolean));
     return true;
   }
@@ -80,6 +80,12 @@ function setUpRooms(holder) {
         $(".stage", holder).scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
       }
     }
+  });
+  const hour = $("[data-hour]", holder);
+  hour?.addEventListener("input", () => {
+    const at = Number(hour.value);
+    hour.setAttribute("aria-valuetext", at < 0.5 ? "Day" : at < 1.5 ? "Dusk" : "Night");
+    view.light(at);
   });
   return { house, choose, levels };
 }
@@ -102,6 +108,17 @@ state.openRoom = async (houseId, roomId) => {
   return { ok: true, house: house.name, label: DEMO_LABEL, room: { name: room.name, floor: level.name, size: roomSize(room, house.office === "west"), note: room.note ?? "" } };
 };
 let rooms = null;
+
+/** Print with every photograph loaded, or after five seconds without the slow ones. */
+async function printPage() {
+  const images = $$("main img").filter(image => !image.closest(".next, .model"));
+  images.forEach(image => { image.loading = "eager"; });
+  await Promise.race([
+    Promise.all(images.map(image => image.decode().catch(() => {}))),
+    new Promise(done => setTimeout(done, 5000)),
+  ]);
+  print();
+}
 
 // --- Forms ---------------------------------------------------------------------------
 const say = (form, text, bad = false) => {
@@ -263,7 +280,7 @@ function setUpDay(form) {
         : el("li", { class: "stop" }, el("span", { class: "time" }, `${stop.from} to ${stop.to}`), el("h3", {}, link(by(stop.id))), el("p", {}, stop.place), el("p", {}, stop.bring), el("p", { class: "against" }, `Look at this: ${by(stop.id).worth[0].text}`)))),
       plan.warning && el("p", { class: "warning" }, plan.warning),
       el("p", { class: "source" }, `Ends about ${plan.ends}. ${plan.note} ${DEMO_LABEL}.`),
-      el("p", {}, el("button", { type: "button", class: "plain", onclick: () => print() }, "Print the day"))),
+      el("p", {}, el("button", { type: "button", class: "plain", onclick: printPage }, "Print the day"))),
     );
   };
   form.addEventListener("change", run);
@@ -317,7 +334,7 @@ function setUpKept(out) {
     }
     out.replaceChildren(
       el("ol", { class: "keepsake" }, houses.map(house => el("li", {}, picture(house.photos[0], 1.5, "(max-width: 800px) 100vw, 50vw", [480, 900, 1400]), el("div", {}, el("h2", {}, link(house)), el("p", { class: "where" }, `${house.place}. ${money(house.price)}. ${DEMO_LABEL}.`), el("p", {}, house.intro), el("p", { class: "against" }, house.worth[0].text), el("p", {}, el("button", { type: "button", class: "plain", "data-keep": house.id, "aria-pressed": "true" }, "Let it go")))))),
-      el("p", { class: "kept-acts" }, el("button", { type: "button", class: "act", onclick: () => print() }, "Print as a small book"), houses.length > 1 && el("a", { href: `${base}compare/?a=${houses[0].id}&b=${houses[1].id}` }, "Set the first two side by side")));
+      el("p", { class: "kept-acts" }, el("button", { type: "button", class: "act", onclick: printPage }, "Print as a small book"), houses.length > 1 && el("a", { href: `${base}compare/?a=${houses[0].id}&b=${houses[1].id}` }, "Set the first two side by side")));
   };
   show();
   listen("kept", show);
@@ -405,7 +422,7 @@ function setUpReveals() {
       watcher.unobserve(entry.target);
     }
   }), { rootMargin: "0px 0px -8% 0px" });
-  $$(".plate:not(.lead):not(.cover-plate), .frame", main()).forEach(item => {
+  $$(".plate:not(.lead):not(.cover-plate), .frame, .drawn-art", main()).forEach(item => {
     if (item.getBoundingClientRect().top > innerHeight) {
       item.classList.add("wait");
       watcher.observe(item);
@@ -504,6 +521,10 @@ document.addEventListener("click", event => {
   }
   const asker = event.target.closest("[data-ask]");
   if (asker) office.open(asker.dataset.ask);
+  if (event.target.closest("[data-print]")) {
+    printPage();
+    return;
+  }
   const keeper = event.target.closest("[data-keep]");
   if (keeper) {
     state.keep(keeper.dataset.keep);

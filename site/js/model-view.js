@@ -65,6 +65,8 @@ export class ModelView {
     this.far = this.goalFar = this.rest();
     this.up = this.goalUp = 0.36;
     this.drift = 0;
+    this.hour = 1;
+    this.goalHour ??= 1;
     this.model.open(this.level);
     if (this.room) {
       this.model.choose(this.room);
@@ -88,7 +90,7 @@ export class ModelView {
     const wide = this.holder.clientWidth / Math.max(1, this.holder.clientHeight);
     const narrow = wide < 1.1 ? 1.35 : 1;
     if (this.level === null) {
-      return this.stage.reach * (this.house.plan.site.hills ? 2.7 : 2.95) * narrow;
+      return this.stage.reach * (this.house.plan.site.hills ? 3.02 : 3.2) * narrow;
     }
     const rooms = this.house.plan.levels[this.level].rooms;
     const span = Math.max(Math.max(...rooms.map(r => r.at[0] + r.size[0])) - Math.min(...rooms.map(r => r.at[0])), Math.max(...rooms.map(r => r.at[1] + r.size[1])) - Math.min(...rooms.map(r => r.at[1])));
@@ -188,14 +190,16 @@ export class ModelView {
   choose(room) {
     this.room = room;
     this.model?.choose(room);
+    if (this.model && this.level !== null) {
+      this.goalFar = this.rest() * (room ? 0.94 : 1);
+    }
     this.wake();
   }
 
-  light(name) {
-    if (this.stage) {
-      this.stage.light(name);
-      this.wake();
-    }
+  /** Move the light: 0 midday, 1 dusk, 2 night. */
+  light(hour) {
+    this.goalHour = hour;
+    this.wake();
   }
 
   wake() {
@@ -218,13 +222,18 @@ export class ModelView {
     this.up += (this.goalUp - this.up) * ease;
     this.far += (this.goalFar - this.far) * ease;
     const height = this.level === null ? (this.house.plan.site.hills ? 1.5 : 4) : 1.2;
-    const middle = this.level === null ? [0, height, 0] : this.model.middle(this.level);
+    const middle = this.level === null ? [0, height, 0] : this.room ? this.model.spot(this.room, this.level).map((value, i) => value * 0.45 + this.model.middle(this.level)[i] * 0.55) : this.model.middle(this.level);
     this.eye ??= [...middle];
     this.eye = this.eye.map((value, i) => value + (middle[i] - value) * ease);
+    const later = this.goalHour - this.hour;
+    if (later) {
+      this.hour = Math.abs(later) < 0.01 || calm() ? this.goalHour : this.hour + later * 0.14;
+      this.stage.light(this.hour);
+    }
     this.stage.aim(this.eye, this.round, this.up, this.far);
     this.stage.draw();
     const moving = Math.abs(this.goalRound - this.round) + Math.abs(this.goalUp - this.up) + Math.abs(this.goalFar - this.far) / 40 + Math.hypot(...this.eye.map((value, i) => value - middle[i])) / 20;
-    if (moving > 0.0006 || Math.abs(this.drift) > 0.0004) {
+    if (this.hour !== this.goalHour || moving > 0.0006 || Math.abs(this.drift) > 0.0004) {
       this.wake();
     }
   }

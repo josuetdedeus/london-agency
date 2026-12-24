@@ -12,7 +12,7 @@ import { sheet, Solid } from "./solids.js";
 const LIGHT = {
   dusk: { key: "#ffd2ae", keyPower: 2.3, dome: "#8fa3b8", domePower: 1.5, sky: "#8296a8", ground: "#3a2f26", fill: 0.85, glow: 1.5, sun: [-0.74, 0.5, 0.5], round: 0.8 },
   day: { key: "#fff0e0", keyPower: 2.5, dome: "#c3ced8", domePower: 1.5, sky: "#b9c6d2", ground: "#4a4038", fill: 0.8, glow: 0.1, sun: [-0.45, 0.9, 0.5], round: 0.8 },
-  night: { key: "#9db7d8", keyPower: 0.7, dome: "#4d6480", domePower: 0.7, sky: "#40546c", ground: "#15110d", fill: 0.42, glow: 2.6, sun: [0.5, 0.75, -0.3], round: 0.8 },
+  night: { key: "#9db7d8", keyPower: 1.25, dome: "#5a7494", domePower: 1.0, sky: "#4b6280", ground: "#1a1511", fill: 0.6, glow: 2.6, sun: [0.5, 0.75, -0.3], round: 0.8 },
 };
 // The sun is four lamps a little apart, and the sky is five from all round. Their shadow
 // maps are drawn once, so soft shadows cost nothing while the model turns.
@@ -486,6 +486,12 @@ export class HouseModel {
     return [(x0 + x1) / 2 - this.centre[0], this.base[level] + 1, (y0 + y1) / 2 - this.centre[1]];
   }
 
+  /** The middle of one room, for the camera to look at. */
+  spot(id, level) {
+    const room = this.house.plan.levels[level]?.rooms.find(item => item.id === id);
+    return room ? [room.at[0] + room.size[0] / 2 - this.centre[0], this.base[level] + 1, room.at[1] + room.size[1] / 2 - this.centre[1]] : this.middle(level);
+  }
+
   choose(id) {
     for (const [key, item] of this.rooms) {
       item.mesh.material = key === id ? this.chosen : item.rest;
@@ -617,12 +623,17 @@ export class Stage {
       cam.far = this.reach * 5;
       cam.updateProjectionMatrix();
     }
-    this.light("dusk");
+    this.light(1);
   }
 
-  light(name) {
-    const set = LIGHT[name];
-    this.lit = name;
+  /** 0 is midday, 1 is dusk and 2 is night. Anything between is a blend of its neighbours. */
+  light(hour) {
+    const steps = [LIGHT.day, LIGHT.dusk, LIGHT.night];
+    const from = steps[Math.min(1, Math.floor(hour))];
+    const to = steps[Math.min(1, Math.floor(hour)) + 1];
+    const part = hour - Math.min(1, Math.floor(hour));
+    const mix = (a, b) => typeof a === "number" ? a + (b - a) * part : Array.isArray(a) ? a.map((value, i) => mix(value, b[i])) : new Color(a).lerp(new Color(b), part);
+    const set = Object.fromEntries(Object.keys(from).map(key => [key, mix(from[key], to[key])]));
     // The lamp stands to one side of the front the visitor sees first, whichever way it faces.
     const view = this.model.house.view ?? 0.45;
     const front = Math.round(view / Math.PI) * Math.PI;

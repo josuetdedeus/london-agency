@@ -127,6 +127,10 @@ test("no tool can return the private brief, whatever it is asked for", async () 
 
 test("without a key: answers come from the record, with sources and drawbacks", async () => {
   assert.match(await ask("Has The Tide House ever flooded?"), /20 centimetres of water in 2018.*\(Owner's statement, 2026-08\)/s);
+  assert.match(await ask("Which ranches are open to cars all winter?"), /^Four of the ten western houses/);
+  assert.match(await ask("A house for someone who cannot climb stairs, up to £9 million"), /One house fits[^]*Fallow Court[^]*Level from the yard/);
+  assert.match(await ask("Which house suits a sculptor?"), /could not match that/);
+  assert.doesNotMatch(await ask("Something under £8m with a garden in London"), /Norfolk|Suffolk/);
   assert.match(await ask("Who runs it when I am away?", { current: "hard-winter" }), /manager and one hand/);
   assert.match(await ask("What did Hard Winter Ranch sell for in 1987?"), /The record does not say|From the record/);
   assert.match(await ask("Does Lantern House have a helicopter pad?"), /The record does not say/);

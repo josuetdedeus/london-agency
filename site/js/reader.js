@@ -1,7 +1,7 @@
 // The reading clerk: answers without any AI provider. It stands in for the model inside
 // the official runtime, so the network's own instructions, tools, limits and confirmation
 // step all still apply. It looks things up in the houses' records and never composes facts.
-import { SILENT } from "./agency.js";
+import { DOLLARS_PER_POUND, SILENT } from "./agency.js";
 
 const STOP = new Set("a an and are as at be been but by can could did do does for from had has have how i if in is it its me my of on or our please should so tell that the their them there they this to us was we were what when where which who why will with would you your about any some house home place much many get got like am im it's what's there's really just know want need also here live lives living ever every never come comes take takes bad good wrong serious often problem year years happen happens happened mean could keep reach yours long close make made let lets one two".split(" "));
 const ALIKE = [
@@ -66,6 +66,21 @@ export function findDay(text, today) {
   const year = Number(today.slice(0, 4));
   return given ? write(given) : write(year) > today ? write(year) : write(year + 1);
 }
+
+/** Questions that put the houses in an order: how to spot one, what to sort by, what to say. */
+const amount = text => Number(String(text ?? 0).replace(/[^\d.]/g, ""));
+const price = house => amount(house.price) / (house.price.startsWith("$") ? DOLLARS_PER_POUND : 1);
+const RANKS = [
+  [/\b(cheapest|least expensive|lowest price)\b/, price, 1, "By asking price, lowest first."],
+  [/\b(most expensive|dearest|highest price)\b/, price, -1, "By asking price, highest first."],
+  [/\b(most land|most acres|largest ranch|biggest ranch)\b/, house => house.acres ?? 0, -1, "By acres, most first."],
+  [/\bmost bedrooms\b/, house => house.bedrooms, -1, "By bedrooms, most first."],
+  [/\b(largest|biggest)\b/, house => amount(house.floorArea) / (house.floorArea.includes("sq ft") ? 10.764 : 1), -1, "By floor area, largest first."],
+  [/\bsmallest\b/, house => amount(house.floorArea) / (house.floorArea.includes("sq ft") ? 10.764 : 1), 1, "By floor area, smallest first."],
+];
+const TROUBLE = /\b(worst|problems?|drawbacks?|wrong|downsides?|faults?|catch)\b/;
+const SHOWN = 5;
+const LOST = "I could not match that to anything the records hold, so I will not guess. I can look by place, price, bedrooms, level access, garden, land, water, a room to work in, livestock, quiet, or a road that stays open in winter. You can also name a house and ask about it.";
 
 /** How each word in the terms desk's list may be asked for. */
 const TERMS = {
@@ -184,6 +199,9 @@ export class ReadingClerk {
       }
       return { tool: "plan_viewing_day", args: { houseIds: list.slice(0, 3).map(house => house.id), date } };
     }
+    if (!houses.length && /\b(see|visit|view|tour)\b/.test(low) && /\b(two|three|2|3|some|few|several)\b[\w ]{0,20}\b(houses|ranches|places|lodges|homes)\b/.test(low)) {
+      return { say: "A day holds up to three houses from one office. Name them and a day, and I will put them in order with the drives and the state of each road. For example: plan a day at Sage Flat and Cottonwood Fork on 12 February." };
+    }
     if (/\b(compare|versus|vs|difference|between|or)\b/.test(low) && houses.length >= 2) {
       return { tool: "compare_houses", args: { firstId: houses[0].id, secondId: houses[1].id } };
     }
@@ -205,16 +223,34 @@ export class ReadingClerk {
     if (/\bmontana\b/.test(low)) filters.region = "Montana";
     if (/\bwyoming\b/.test(low)) filters.region = "Wyoming";
     if (/\b(countryside|country house|rural england)\b/.test(low)) filters.region = "English countryside";
+    else if (/\b(in|around|near|central|inner) london\b/.test(low)) filters.region = "London";
     const count = low.match(/\b(\d|one|two|three|four|five|six|seven)\b(?: or more)? bed/)?.[1];
     if (count) filters.minBedrooms = Number(count) || ["", "one", "two", "three", "four", "five", "six", "seven"].indexOf(count);
-    for (const [key, test] of Object.entries({ garden: /\bgarden\b/, stepFree: /\b(step-free|level access|wheelchair|no stairs)\b/, water: /\b(river|creek|water|lake)\b/, study: /\b(study|library)\b/, modern: /\b(modern|contemporary|new)\b/, stock: /\b(cattle|horses|livestock)\b/, quiet: /\bquiet\b/ })) {
+    for (const [key, test] of Object.entries({ garden: /\bgarden\b/, stepFree: /\b(step-?free|level access|wheelchair|no stairs|without stairs|one floor|(can't|cannot|can not|unable to|struggles? to|hard to|not able to) (climb|manage|use|do)( the| any)? ?(stairs|steps)?|bad knees?|walking (frame|stick))\b/, water: /\b(river|creek|water|lake|stream|fishing|swim)\b/, study: /\b(study|library|books|work from home|write|writer|office)\b/, land: /\b(land|acres|space|fields?)\b/, parking: /\b(parking|garage|park (a|the|my|our|two) cars?)\b/, modern: /\b(modern|contemporary|new)\b/, stock: /\b(cattle|horses?|livestock|cows|ride|riding)\b/, quiet: /\b(quiet|peace|silence|alone)\b/ })) {
       if (test.test(low)) filters[key] = true;
     }
-    if (/\b(which|what houses|houses|show me|list|find|any)\b/.test(low) && !houses.length && (Object.keys(filters).length || !about)) {
+    const winter = /\b(winter|january|february|december|snow|ploughed|plowed|all year|year[- ]round)\b/.test(low);
+    if (winter && !houses.length && /\b(reach|open|easy|easiest|road|roads|drive|cars?|access|get (in|to)|plough|plow)/.test(low)) {
+      Object.assign(filters, { office: "west", winterRoad: false });
+    }
+    const most = low.match(/\b(under|below|up to|less than|no more than|max(?:imum)?(?: of)?|budget (?:of|is)|afford|have|spend|over|above|more than|at least)\s+(?:about\s+)?([£$])?\s*([\d.,]+)\s*(m|million|k|thousand)?\b/);
+    if (most && (most[2] || most[4])) {
+      filters[/over|above|more|least/.test(most[1]) && !/no more/.test(most[1]) ? "minPrice" : "maxPrice"] = Number(most[3].replace(/,/g, "")) * ({ m: 1e6, million: 1e6, k: 1e3, thousand: 1e3 }[most[4]] ?? 1);
+      filters.currency = most[2] === "$" || (!most[2] && filters.office === "west") ? "USD" : "GBP";
+    }
+    if (!houses.length && (RANKS.some(([test]) => test.test(low)) || TROUBLE.test(low) && /\b(which|all|every|each|houses|ranches)\b/.test(low))) {
+      return { tool: "search_houses", args: filters };
+    }
+    const narrowed = Object.keys(filters).length > 0;
+    const everything = /\b(all|every|list|twenty|what have you|for sale)\b/.test(low);
+    if (!houses.length && /\b(which|what houses|houses|show me|list|find|any|something|somewhere|anything|house for|home for|looking for|want|need)\b/.test(low) && (narrowed || everything)) {
       return { tool: "search_houses", args: filters };
     }
     if (about) {
       return { tool: "read_house", args: { houseId: about.id } };
+    }
+    if (/\b(which|house|houses|home|homes|ranch|ranches|somewhere|something|looking for|want|need|love|like)\b/.test(low) && !Object.keys(filters).length) {
+      return { say: LOST };
     }
     return Object.keys(filters).length ? { tool: "search_houses", args: filters } : { say: "I read the houses' records aloud. Ask about one by name, ask which houses have a garden or a creek, compare two, or ask for a day of viewings." };
   }
@@ -245,7 +281,16 @@ export class ReadingClerk {
       if (!result.houses.length) {
         return "No house here fits that. There are twenty in all, ten in England and ten in Montana and Wyoming.";
       }
-      return `${result.count === 1 ? "One house fits." : `${result.count} houses fit.`} All are demos, not for sale.\n\n${result.houses.map(house => `**${house.name}**, ${house.place}. ${house.price}. ${house.inOneLine}`).join("\n\n")}`;
+      const low = asked.toLowerCase();
+      const rank = RANKS.find(([test]) => test.test(low));
+      const list = rank ? [...result.houses].sort((a, b) => (rank[1](a) - rank[1](b)) * rank[2]) : result.houses;
+      const trouble = TROUBLE.test(low);
+      const roads = JSON.parse(turn.findLast(item => item.tool_calls).tool_calls.at(-1).function.arguments).winterRoad === false;
+      const head = rank?.[3] ?? (trouble ? "I do not rank them. This is the first thing against each." : roads ? `${["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "All"][result.count]} of the ten western houses stay open to cars in a normal winter.` : result.count === 1 ? "One house fits." : `${result.count} houses fit.`);
+      const steps = turn.some(item => item.tool_calls?.some(call => /"stepFree":true/.test(call.function.arguments)));
+      const line = house => `**${house.name}**, ${house.place}. ${house.price}. ${roads ? `${house.winterRoad.replace(/\.$/, "")}. ` : trouble ? "" : steps ? `${house.levelAccess.replace(/\.$/, "")}. ` : `${house.inOneLine} `}${roads ? "" : `Against it: ${house.drawback}`}`;
+      const rest = list.slice(SHOWN).map(house => house.name);
+      return `${head} All are demos, not for sale.\n\n${list.slice(0, SHOWN).map(line).join("\n\n")}${rest.length ? `\n\nAlso: ${rest.join(", ")}. Ask about any of them by name.` : ""}`;
     }
     if (tool === "read_house") {
       const question = asked.replace(/^about [^:]{2,40}:\s*/i, "");

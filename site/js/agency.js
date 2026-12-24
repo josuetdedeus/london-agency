@@ -64,6 +64,9 @@ export class Agency {
       type: house.type, period: house.period, price: money(house.price), bedrooms: size.bedrooms,
       bathrooms: size.bathrooms, floorArea: house.office === "west" ? `${size.squareFeet.toLocaleString("en-US")} sq ft` : `${size.squareMetres} sq m`,
       ...(house.acres && { acres: house.acres }), inOneLine: house.line,
+      ...(house.office === "west" && { winterRoad: house.facts.find(fact => fact.key === "winter").value }),
+      levelAccess: house.facts.find(fact => fact.key === "access")?.value ?? SILENT,
+      drawback: house.worth[0].text,
     };
   }
 

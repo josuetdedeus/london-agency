@@ -100,6 +100,7 @@ ${status ? '<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href
 <link rel="preload" href="/fonts/${take.id}-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/shared.css">
 <link rel="stylesheet" href="/css/${take.id}.css">
+<link rel="stylesheet" href="/css/print.css" media="print">
 <script src="/js/early.js"></script>
 <script type="module" src="/js/app.js"></script>
 </head>

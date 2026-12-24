@@ -188,7 +188,30 @@ export function checkPlan(house) {
 const xml = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 /** Break a room's name into lines that fit its width, at a size that reads on a plan. */
-function label(room, imperial, size) {
+/** Where a room's name sits: the place nearest its middle that no door swings across. */
+function settle(room, wide, tall, swings) {
+  const middle = [room.at[0] + room.size[0] / 2, room.at[1] + room.size[1] / 2];
+  const slack = [Math.max(0, (room.size[0] - wide) / 2 - 0.35), Math.max(0, (room.size[1] - tall) / 2 - 0.35)];
+  const near = swings.filter(([x, y, w]) => x > room.at[0] - w && x < room.at[0] + room.size[0] + w && y > room.at[1] - w && y < room.at[1] + room.size[1] + w);
+  let best = { cost: Infinity };
+  for (let i = -4; i <= 4; i++) {
+    for (let j = -4; j <= 4; j++) {
+      const at = [middle[0] + (slack[0] * i) / 4, middle[1] + (slack[1] * j) / 4];
+      let hits = 0;
+      for (let a = -4; a <= 4; a++) {
+        for (let b = -2; b <= 2; b++) {
+          const [px, py] = [at[0] + (wide * a) / 8, at[1] + (tall * b) / 4];
+          hits += near.some(([x, y, w]) => px >= x - 0.1 && py >= y - 0.1 && Math.hypot(px - x, py - y) < w + 0.12);
+        }
+      }
+      const cost = hits * 10 + Math.hypot(at[0] - middle[0], at[1] - middle[1]);
+      if (cost < best.cost) best = { cost, at };
+    }
+  }
+  return best.at;
+}
+
+function label(room, imperial, size, swings) {
   const words = room.name.split(" ");
   const fit = Math.max(6, Math.floor(room.size[0] / (size * 0.5)));
   const lines = [];
@@ -201,9 +224,9 @@ function label(room, imperial, size) {
   }
   const roomy = room.size[1] > (lines.length + 1.6) * size * 1.2 && room.size[0] > size * 6.4;
   const all = roomy ? [...lines, roomSize(room, imperial)] : lines;
-  const cx = room.at[0] + room.size[0] / 2;
-  const top = room.at[1] + room.size[1] / 2 - ((all.length - 1) * size * 1.2) / 2 + size * 0.35;
-  return all.map((line, i) => `<text x="${round(cx)}" y="${round(top + i * size * 1.2)}" class="${i >= lines.length ? "plan-size" : "plan-name"}" font-size="${i >= lines.length ? round(size * 0.82) : size}">${xml(line)}</text>`).join("");
+  const [cx, cy] = settle(room, Math.max(...all.map(line => line.length)) * size * 0.5, all.length * size * 1.2, swings);
+  const top = cy - ((all.length - 1) * size * 1.2) / 2 + size * 0.35;
+  return all.map((line, i) => `<text x="${round(cx)}" y="${round(top + i * size * 1.2)}" class="${i >= lines.length ? "plan-size plan-area" : "plan-name"}" font-size="${i >= lines.length ? round(size * 0.82) : size}">${xml(line)}</text>`).join("");
 }
 
 /**
@@ -220,6 +243,7 @@ export function planSvg(house, level, { frame, imperial = false, interactive = f
   const height = y1 - y0 + pad * 2 + (scale ? 1.4 : 0);
   const size = Math.max(0.42, Math.min(0.72, width / 46));
   const out = [];
+  const swings = [];
   for (const room of level.rooms) {
     const attrs = interactive ? ` data-room="${room.id}"` : "";
     out.push(`<rect class="plan-room plan-${room.kind}"${attrs} x="${room.at[0]}" y="${room.at[1]}" width="${room.size[0]}" height="${room.size[1]}"/>`);
@@ -257,6 +281,7 @@ export function planSvg(house, level, { frame, imperial = false, interactive = f
       } else if (!item.wide) {
         // A door: its leaf, drawn open, and the quarter circle it sweeps.
         const w = item.to - item.from;
+        swings.push(wall.way === "h" ? [item.from, wall.c, w] : [wall.c, item.from, w]);
         const sweep = wall.way === "h" ? 0 : 1;
         out.push(`<path class="plan-door" d="M${point(item.from)}L${point(item.from, w)}A${w} ${w} 0 0 ${sweep} ${point(item.to)}"/>`);
       } else {
@@ -267,7 +292,7 @@ export function planSvg(house, level, { frame, imperial = false, interactive = f
   }
   for (const room of level.rooms) {
     if (room.kind !== "stair" && roomArea(room) > 2.6) {
-      out.push(label(room, imperial, size));
+      out.push(label(room, imperial, size, swings));
     }
   }
   if (scale) {

@@ -1,5 +1,6 @@
 // Take one, The Private Office: a printed house book. Spreads, plates, captions, folios.
 import { askList, briefForm, by, DEMO_LABEL, dl, esc, factTable, img, isWest, keyFacts, mark, measure, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
+import { figure } from "./figures.mjs";
 
 export const id = "london";
 export const root = "/";
@@ -45,16 +46,11 @@ export function home({ houses, lead, pools }) {
   const ours = houses.filter(house => !isWest(house));
   return `<section class="cover" aria-labelledby="cover-title">
   <div class="cover-text">
-    <h1 id="cover-title">Twenty houses,<br>written down plainly</h1>
+    <h1 id="cover-title">Twenty houses, <span class="second">written down plainly</span></h1>
     <p class="cover-note">Ten in England, ten in Montana and Wyoming. Each has its drawbacks printed beside its price.</p>
     <p class="demo">${DEMO_LABEL}. Every house here is made up.</p>
   </div>
-  ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 1.12, sizes: "(max-width: 800px) 100vw, 58vw" })}
-</section>
-<section class="register" aria-labelledby="register-title">
-  <div class="register-side"><div class="peek" data-peeks aria-hidden="true">${ours.map((house, i) => `<div class="peek-item${i === 0 ? " on" : ""}" data-peek-for="${house.id}">${img(house.photos[0], { ratio: 0.8, sizes: "28vw", widths: [320, 480, 640, 900], alt: "" })}</div>`).join("")}</div></div>
-  <div class="register-list"><h2 id="register-title">London and the country</h2><ol class="entries">${ours.map(contentsRow).join("")}</ol>
-  <h2>The West</h2><ol class="entries small">${houses.filter(isWest).map(contentsRow).join("")}</ol></div>
+  ${plate(weavers.photos[0], { cls: "cover-plate", eager: true, ratio: 1.3, sizes: "(max-width: 800px) 100vw, 70vw" })}
 </section>
 <article class="spread spread-a">
   <div class="leaf"><h2><a href="${url(weavers)}">${esc(weavers.name)}</a></h2><p class="where">${esc(weavers.place)}</p><p>${esc(weavers.intro)}</p><p class="more"><a href="${url(weavers)}">Turn to the house</a></p></div>
@@ -66,6 +62,11 @@ export function home({ houses, lead, pools }) {
   <div class="leaf"><h2><a href="${url(marsh)}">${esc(marsh.name)}</a></h2><p class="where">${esc(marsh.place)}</p><p>${esc(marsh.intro)}</p><p class="more"><a href="${url(marsh)}">Turn to the house</a></p></div>
   ${plate(marsh.photos[4], { cls: "inset", ratio: 0.8, sizes: "(max-width: 800px) 60vw, 26vw" })}
 </article>
+<section class="register" aria-labelledby="register-title">
+  <div class="register-side"><div class="peek" data-peeks aria-hidden="true">${ours.map((house, i) => `<div class="peek-item${i === 0 ? " on" : ""}" data-peek-for="${house.id}">${img(house.photos[0], { ratio: 0.8, sizes: "28vw", widths: [320, 480, 640, 900], alt: "" })}</div>`).join("")}</div></div>
+  <div class="register-list"><h2 id="register-title">London and the country</h2><ol class="entries">${ours.map(contentsRow).join("")}</ol>
+  <h2>The West</h2><ol class="entries small">${houses.filter(isWest).map(contentsRow).join("")}</ol></div>
+</section>
 <section class="brief-leaf paper" aria-labelledby="brief-title">
   <h2 id="brief-title">The private brief</h2>
   <div><p class="large">Tell the page what you could pay, why you are moving and what you will not put up with. It reads your answers here, on your device, and shows you which houses survive.</p>
@@ -93,28 +94,63 @@ export function index({ houses }) {
 ${group("london", "London and the country")}${group("west", "The West")}`;
 }
 
-/** The essay's rhythm: which shape each plate takes, by its place in the set. */
-const RHYTHM = [["full", 1.9], ["right", 1.2], ["left", 0.86], ["margin", 1.5], ["full", 2.1]];
+/**
+ * Each house has its own cover and its own order of plates, set by hand. In an essay a
+ * number is a photograph's place in the set, "+" puts two side by side, "h" sets the
+ * house's history beside a plate, and "drawn" is the one fact drawn from the record.
+ */
+const ESSAY = {
+  "weavers-house": ["tall", "1>2", "drawn", "4h", "3full"],
+  "marsh-rectory": ["wide", "1full", "drawn", "2<3", "4h"],
+  "fallow-court": ["over", "2h", "drawn", "1full", "3>4"],
+  "long-library": ["side", "drawn", "1full", "2<4", "3h"],
+  "tide-house": ["wide", "drawn", "1h", "2<3", "4full", "5mid"],
+  "halter-mews": ["side", "1>2", "drawn", "3full", "4h"],
+  "lantern-house": ["tall", "1full", "2h", "drawn", "4full", "3mid"],
+  "sallow-hall": ["over", "drawn", "1mid", "2<4", "3h"],
+  "pightle-farm": ["wide", "3h", "1full", "drawn", "2>4"],
+  "narrow-house": ["tall", "drawn", "1>2", "h"],
+};
+const WESTERN = [["over", "1full", "drawn", "2h", "3mid", "4full", "5mid"], ["wide", "drawn", "1>2", "3full", "4h", "5mid"], ["over", "1h", "drawn", "2full", "3<4", "5mid"]];
+
+function essay(house) {
+  const west = isWest(house);
+  const plan = west ? WESTERN[house.name.length % 3] : ESSAY[house.id];
+  let number = 1;
+  const at = (i, options) => plate(house.photos[i], { number: (number += 1), ...options });
+  const has = i => i < house.photos.length;
+  const rows = plan.slice(1).map(row => {
+    const [first, second] = [...row.matchAll(/\d/g)].map(Number);
+    if (row === "drawn") return figure(house);
+    if (row === "h") return `<div class="row-history alone"><p class="history">${esc(house.history)}</p></div>`;
+    if (!has(first)) return "";
+    if (second !== undefined && has(second)) {
+      const late = row.includes("<");
+      return `<div class="row-pair${late ? " late" : ""}">${at(first, { ratio: late ? 1.4 : 0.78, sizes: "(max-width: 800px) 100vw, 56vw" })}${at(second, { ratio: late ? 0.78 : 1.4, sizes: "(max-width: 800px) 100vw, 56vw" })}</div>`;
+    }
+    if (row.endsWith("h")) return `<div class="row-history">${at(first, { ratio: 0.86, sizes: "(max-width: 800px) 100vw, 46vw" })}<p class="history">${esc(house.history)}</p></div>`;
+    return `<div class="row-one">${at(first, row.endsWith("full") ? { cls: "full", ratio: wide(house.photos[first]) ? 2.2 : 1.9, sizes: "100vw" } : { cls: "mid", ratio: 1.5, sizes: "(max-width: 800px) 100vw, 60vw" })}</div>`;
+  });
+  return { cover: plan[0], rows: rows.join("\n") };
+}
+const COVER_RATIO = { side: 1.02, tall: 0.8, over: 1.6, wide: 2 };
 
 export function house({ house, houses, next }) {
-  const [first, ...rest] = house.photos;
-  const figures = rest.map((photo, i) => {
-    const [cls, ratio] = RHYTHM[(i + (house.name.length % 2)) % RHYTHM.length];
-    return plate(photo, { cls, number: i + 2, ratio: wide(photo) && cls !== "left" ? Math.max(ratio, 1.6) : ratio, sizes: cls === "full" ? "100vw" : "(max-width: 800px) 100vw, 56vw" });
-  });
+  const [first] = house.photos;
+  const { cover, rows } = essay(house);
   const size = measure(house);
   return `<article class="house" data-house-page="${house.id}">
-<header class="title-spread">
+<header class="title-spread cover-${cover}">
   <div class="title-leaf">${running("Droveway", esc(house.place))}
-    <h1>${esc(house.name)}</h1><p class="where">${esc(house.place)}</p>
+    <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length))}">${esc(house.name)}</h1><p class="where">${esc(house.place)}</p>
     <p class="price">${money(house.price)}</p><p class="line">${esc(house.line)}</p>
-    <p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/compare/?a=${house.id}">Set beside another</a></p>
+    <p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/compare/?a=${house.id}">Set beside another</a><button type="button" class="plain" data-print>Print it</button></p>
     <p class="demo">${PHOTO_NOTE}</p></div>
-  ${plate(first, { cls: "lead", number: 1, eager: true, ratio: 1.02, sizes: "(max-width: 800px) 100vw, 54vw" })}
+  ${plate(first, { cls: "lead", number: 1, eager: true, ratio: COVER_RATIO[cover], sizes: cover === "tall" || cover === "side" ? "(max-width: 800px) 100vw, 54vw" : "100vw" })}
 </header>
 <nav class="tabs" aria-label="On this page"><ul>${[["intro", "House"], ["rooms", "Rooms"], ["record", "Record"], ["worth", "Worth knowing"], ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
 <section class="opening" id="intro" aria-label="Description"><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}</section>
-<section class="plates" aria-label="Photographs">${figures.join("")}</section>
+<div class="plates">${rows}</div>
 <section class="chapter" id="rooms" aria-labelledby="rooms-title"><header><h2 id="rooms-title">Rooms</h2><p>${size.floors === 1 ? "One floor" : `${["", "", "Two", "Three", "Four", "Five"][size.floors]} floors`}, ${roomCount(house)} rooms. The model and the plans are drawn from the same measurements.</p></header>${rooms(house)}</section>
 <section class="chapter paper" id="record" aria-labelledby="record-title"><header><h2 id="record-title">The record</h2><p>Each line gives its source and the month it was checked. All of it is made up for this demonstration.</p></header>${factTable(house)}</section>
 <section class="chapter worth-knowing" id="worth" aria-labelledby="worth-title"><header><h2 id="worth-title">Worth knowing</h2><p>What we would want to be told before we caught the train.</p></header>${worth(house)}</section>

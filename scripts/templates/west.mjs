@@ -1,6 +1,7 @@
 // Take two, The High Country: large quiet photographs, blunt type beside very small type,
 // and an elevation line along the foot of each house that is also its navigation.
 import { askList, briefForm, by, DEMO_LABEL, dl, esc, fact, factTable, img, isWest, keyFacts, mark, money, options, PHOTO_NOTE, rooms, viewingForm, worth } from "./shared.mjs";
+import { figure } from "./figures.mjs";
 
 export const id = "west";
 export const root = "/west/";
@@ -74,7 +75,7 @@ ${scene(dark, dark.photos[0], "tall", 1.6)}
 ${scene(snow, snow.photos[0], "low", 1.6)}
 <section class="winter" aria-labelledby="winter-title"><header><h2 id="winter-title">Getting in, in January</h2><p class="tiny">The first thing to ask about any house out here.</p></header>
 <table class="winter-table"><thead><tr><th scope="col">House</th><th scope="col">The road</th><th scope="col">Hospital</th></tr></thead><tbody>${houses.filter(isWest).sort((a, b) => feet(b) - feet(a)).map(house => `<tr><th scope="row"><a href="${url(house)}">${esc(house.name)}</a></th><td>${esc(fact(house, "winter"))}</td><td>${esc(short(house, "hospital"))}</td></tr>`).join("")}</tbody></table></section>
-<section class="brief-call" aria-labelledby="brief-title"><h2 id="brief-title">Tell the page.<br>We never see it.</h2><div><p>What you could spend. Why you want to go so far away. What would make you turn round. Write it in the private brief and this page weighs the houses against it on your own device.</p><p>The assistant is given the names that fit. Your figure and your reasons stay where you typed them.</p><p><a class="act" href="/west/brief/">Write a private brief</a></p></div></section>
+<section class="brief-call" aria-labelledby="brief-title"><h2 id="brief-title">Tell the page. <span>We never see it.</span></h2><div><p>What you could spend. Why you want to go so far away. What would make you turn round. Write it in the private brief and this page weighs the houses against it on your own device.</p><p>The assistant is given the names that fit. Your figure and your reasons stay where you typed them.</p><p><a class="act" href="/west/brief/">Write a private brief</a></p></div></section>
 ${scene(small, small.photos[0], "tall", 1.5)}
 <section class="far" aria-labelledby="far-title"><header><h2 id="far-title">The other end of the road</h2><p class="tiny">Ten houses in London and the English country.</p></header><ul class="far-list">${houses.filter(house => !isWest(house)).map(house => `<li><a href="${url(house)}"><span>${esc(house.name)}</span><small>${esc(house.place)}</small></a></li>`).join("")}</ul></section>`;
 }
@@ -88,14 +89,33 @@ export function index({ houses }) {
 ${group("west", "The West")}${group("london", "London and the country")}`;
 }
 
-const ORDER = [["bleed", 1.9], ["small-right", 1.25], ["wide-left", 1.6], ["bleed", 2.2], ["small-left", 0.85]];
+/**
+ * Each house's own order. Ranches run the width of the window; cabins keep to a small lit
+ * patch in the dark. In a row the number is a photograph's place in the set.
+ */
+const REEL = {
+  "hard-winter": ["1bleed", "drawn", "2wide", "3right", "4bleed"],
+  "dark-timber": ["1mid", "drawn", "2bleed", "3tall"],
+  snowline: ["drawn", "1bleed", "2tall", "3wide", "4bleed"],
+  "small-hours": ["1mid", "2small", "drawn", "3mid"],
+  "old-place": ["1wide", "2right", "drawn", "3bleed", "4tall", "5mid"],
+  "lame-horse": ["drawn", "1small", "2right", "3bleed"],
+  cottonwood: ["1wide", "2bleed", "drawn", "3bleed", "4right", "5wide"],
+  lodgepole: ["1wide", "drawn", "2right", "3bleed"],
+  "timber-section": ["1mid", "2tall", "drawn", "3bleed"],
+  "sage-flat": ["2bleed", "drawn", "1wide", "3right", "4bleed"],
+};
+const ENGLISH = [["1bleed", "2right", "drawn", "3wide", "4mid", "5bleed"], ["drawn", "1wide", "2tall", "3bleed", "4right", "5mid"], ["1mid", "drawn", "2bleed", "3right", "4wide", "5tall"]];
+const SHAPE = { bleed: [2.1, "100vw"], wide: [1.6, "75vw"], mid: [1.5, "60vw"], right: [1.25, "44vw"], tall: [0.8, "44vw"], small: [1.4, "38vw"] };
 
 export function house({ house, houses, next }) {
-  const [first, ...rest] = house.photos;
+  const [first] = house.photos;
   const west = isWest(house);
-  const figures = rest.map((photo, i) => {
-    const [cls, ratio] = ORDER[(i + (house.id.length % 2) * 2) % ORDER.length];
-    return frame(photo, { cls, ratio: photo.ratio >= 1.7 && ratio < 1.2 ? 1.4 : ratio, sizes: cls === "bleed" ? "100vw" : "(max-width: 800px) 100vw, 60vw" });
+  const reel = (west ? REEL[house.id] : ENGLISH[house.name.length % 3]).map(row => {
+    if (row === "drawn") return figure(house);
+    const photo = house.photos[Number(row[0])];
+    const [ratio, sizes] = SHAPE[row.slice(1)];
+    return photo ? frame(photo, { cls: row.slice(1), ratio, sizes: `(max-width: 800px) 100vw, ${sizes}` }) : "";
   });
   const lead = west
     ? [["Deeded", "deeded"], ["Leased", "leased"], ["Water", "water"], ["Winter road", "winter"]]
@@ -107,9 +127,9 @@ export function house({ house, houses, next }) {
   <h1 style="--n:${Math.max(...house.name.split(" ").map(word => word.length), house.name.length * 0.62).toFixed(1)}">${esc(house.name)}</h1>
   <div class="hero-foot"><p class="tiny">${esc(house.place)}</p><p class="tiny">${house.acres ? `${house.acres.toLocaleString("en-US")} acres${west ? " deeded" : ""}` : esc(house.period)}</p><p class="tiny">${money(house.price)}</p><p class="tiny demo">${PHOTO_NOTE}</p></div>
 </header>
-<nav class="tabs" aria-label="On this page"><svg class="tabs-line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="${profile(house)}" vector-effect="non-scaling-stroke"/></svg><ul>${[["intro", "House"], ["land", west ? "Land" : "Record"], ["rooms", "Rooms"], ["worth", "What is hard"], ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
-<section class="opening" id="intro" aria-label="Description"><p class="line">${esc(house.line)}</p><div><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}<p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/west/compare/?a=${house.id}">Compare it</a></p></div></section>
-<section class="reel" aria-label="Photographs">${figures.join("")}</section>
+<nav class="tabs" aria-label="On this page"><svg class="tabs-line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="land-fill" d="${profile(house)}V60H0z"/><path class="land-far" d="${profile(house)}"/><path class="land-walked" d="${profile(house)}"/></svg><ul>${[["intro", "House"], ["land", west ? "Land" : "Record"], ["rooms", "Rooms"], ["worth", "What is hard"], ["near", "Nearby"], ["view", "Visit"]].map(([to, text]) => `<li><a href="#${to}">${text}</a></li>`).join("")}</ul></nav>
+<section class="opening" id="intro" aria-label="Description"><p class="line">${esc(house.line)}</p><div><p class="intro">${esc(house.intro)}</p>${dl(keyFacts(house), "key")}<p class="keep-row"><button type="button" class="plain" data-keep="${house.id}" aria-pressed="false">Keep this house</button><a href="/west/compare/?a=${house.id}">Compare it</a><button type="button" class="plain" data-print>Print it</button></p></div></section>
+<div class="reel${west && house.acres < 700 ? " close" : ""}">${reel.join("")}</div>
 <section class="land" id="land" aria-labelledby="land-title"><h2 id="land-title">${west ? "The land" : "The record"}</h2><dl class="blunt">${lead.map(([label, key]) => `<div><dt>${esc(label)}</dt><dd>${esc(fact(house, key))}</dd></div>`).join("")}</dl>
 <details class="all-facts"><summary>Everything on record, with sources</summary>${factTable(house)}</details></section>
 <section class="inside" id="rooms" aria-labelledby="rooms-title"><h2 id="rooms-title">${west ? "House and ground" : "The house in timber"}</h2>${rooms(house)}</section>

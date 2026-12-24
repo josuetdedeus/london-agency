@@ -97,3 +97,14 @@ test("_headers opens the public agent files to other sites, and nothing else", (
   assert.deepEqual(cors.sort(), ["/.well-known/nsdeploy-agent.json", "/.well-known/nsdeploy.json", "/agent-manifest.json", "/agent-mcp.json", "/droveway.network.json", "/links.json"]);
   cors.forEach(file => JSON.parse(read(`site${file}`)));
 });
+
+test("every house has one drawing made from a sourced line of its own record", async () => {
+  const { figure } = await import("../scripts/templates/figures.mjs");
+  const titles = new Set();
+  for (const house of JSON.parse(readFileSync(new URL("../site/houses.json", import.meta.url), "utf8")).houses) {
+    const drawn = figure(house);
+    assert.match(drawn, /class="source"/, house.id);
+    titles.add(drawn.match(/<h2[^>]*>([^<]+)/)[1]);
+  }
+  assert.equal(titles.size, 20);
+});

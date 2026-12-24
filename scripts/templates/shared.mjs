@@ -59,17 +59,18 @@ export function rooms(house, base) {
   return `<div class="rooms" data-rooms="${house.id}">
   <div class="stage">
     <div class="model" data-model="${house.id}"><img src="/stills/${house.id}.webp" width="1400" height="850" loading="lazy" decoding="async" alt="Timber model of ${esc(house.name)} and its land, lit at dusk."></div>
+    <div class="room-card" data-room-card aria-live="polite" hidden></div>
     <div class="stage-bar" data-model-bar hidden>
       <div class="floors" role="group" aria-label="Open the model at a floor">
         <button type="button" data-level="" aria-pressed="true">Whole house</button>${levels.map((level, i) => `<button type="button" data-level="${i}" aria-pressed="false">${esc(level.name)}</button>`).join("")}
       </div>
+      <label class="hour"><span>Day</span><input type="range" min="0" max="2" step="0.05" value="1" data-hour aria-label="Light on the model" aria-valuetext="Dusk"><span>Night</span></label>
       <div class="turns" role="group" aria-label="Move the model">
         <button type="button" data-turn="-1" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><button type="button" data-turn="1" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button><button type="button" data-zoom="-1" aria-label="Move closer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" data-zoom="1" aria-label="Move back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
       </div>
     </div>
     <p class="stage-hint" data-model-hint>Drag to turn it. Open a floor, then choose a room.</p>
   </div>
-  <div class="room-card" data-room-card aria-live="polite" hidden></div>
   <div class="plans">${levels.map((level, i) => `<figure class="plan-figure" data-plan-level="${i}"${i === first ? " data-first" : ""}>${planSvg(house, level, { imperial, interactive: true, frame: bounds(roomsOf(house)) })}<figcaption>${esc(level.name)}</figcaption></figure>`).join("")}</div>
   <div class="room-list">${levels.map(level => `<section><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button><p>${esc(room.note ?? "")}</p></li>`).join("")}</ul></section>`).join("")}</div>
 </div>`;
