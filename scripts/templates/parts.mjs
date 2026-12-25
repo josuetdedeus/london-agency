@@ -52,12 +52,12 @@ export function note() {
   if (HAND) return `<img class="hand" src="/brand/${HAND}" alt="${NOTE.says}">`;
   let at = 0;
   const words = NOTE.words.map(([from, to, d], i) => {
-    const time = Math.max(0.1, (to - from) / 900);
+    const time = Math.max(0.1, (to - from) / 1700);
     const start = at;
-    at += time + (i > NOTE.words.length - 3 ? 0.25 : 0.03);
-    return `<g style="--at:${start.toFixed(2)}s;--for:${time.toFixed(2)}s"><clipPath id="w${i}"><rect x="${from - 12}" y="-20" width="${to - from + 26}" height="${NOTE.height + 60}"/></clipPath><path clip-path="url(#w${i})" d="${d}"/></g>`;
+    at += time + (i > NOTE.words.length - 3 ? 0.16 : 0.02);
+    return `<g style="--at:${start.toFixed(2)}s;--for:${time.toFixed(2)}s"><mask id="w${i}" maskUnits="userSpaceOnUse" x="${from - 12}" y="-20" width="${Math.round((to - from + 26) * 1.25)}" height="${NOTE.height + 60}"><rect x="${from - 12}" y="-20" width="${Math.round((to - from + 26) * 1.25)}" height="${NOTE.height + 60}" fill="url(#ink)"/></mask><path mask="url(#w${i})" d="${d}"/></g>`;
   });
-  return `<svg class="hand" viewBox="0 0 ${NOTE.width} ${NOTE.height}" role="img" aria-label="${NOTE.says}">${words.join("")}</svg>`;
+  return `<svg class="hand" viewBox="0 0 ${NOTE.width} ${NOTE.height}" role="img" aria-label="${NOTE.says}"><linearGradient id="ink"><stop offset="0.8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>${words.join("")}</svg>`;
 }
 
 const MENU = [

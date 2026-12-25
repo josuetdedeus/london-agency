@@ -20,6 +20,12 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **The split says three things.** London and The West, then a library and a horse, then rain and a fire. That is the idea of the site without a sentence to explain it.
 
+**The evening sky ends the home page only.** On other pages it was half of what there was to see. They end with the name and the links.
+
+**A house opens in full light.** Only its name has a shade behind it, dark enough for white words over a pure white picture.
+
+**Two of the ten pairs on the Houses page meet edge to edge,** with their words across them. The other pictures there are lower than they were, so the page is shorter.
+
 **One pair goes past sideways.** The library and the view move from side to side while the page is held still, so the pairs do not all have one shape. With less motion switched on, it stands still.
 
 **The list says "London and England".** The brief asked for London. Four of the ten are in Norfolk, Suffolk, Oxfordshire and Rutland, and a buyer would call them that. The menu and the home page still say London.

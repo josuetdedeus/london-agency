@@ -57,10 +57,10 @@ function focus(scope, signal) {
 
 /** Dark ink over pale things and pale ink over dark ones, for the parts that never scroll. */
 function tones() {
-  const grounds = $$("[data-under]").map(box => ({ box, dark: box.dataset.under === "dark", over: box.matches(".stay > .melt") }));
+  const grounds = $$("[data-under]").map(box => ({ box, dark: box.dataset.under === "dark", over: box.matches(".stay > .melt"), aside: box.closest("[data-sideways]") }));
   const items = $$("[data-tone]");
   return () => {
-    const rects = grounds.map(ground => ({ ...ground, rect: ground.box.getBoundingClientRect() })).filter(({ rect }) => rect.bottom > 0 && rect.top < innerHeight && rect.width);
+    const rects = grounds.map(ground => ({ ...ground, rect: ground.box.getBoundingClientRect() })).filter(({ rect, aside }) => !aside && rect.bottom > 0 && rect.top < innerHeight && rect.width);
     const tone = items.map(item => {
       const own = item.getBoundingClientRect();
       const [x, y] = [own.left + own.width / 2, own.top + own.height / 2];

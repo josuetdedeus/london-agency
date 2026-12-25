@@ -52,3 +52,15 @@ Design 8, usability 6.5, creativity 7.5, content 9. The juror found the pages to
 9. **The pairs all had one rhythm.** One of them now goes past sideways.
 
 Also changed: a mistake in the enquiry form is explained above the button, where a phone shows it.
+
+## Round 3: a third juror, on looks and motion against the references, 25 December 2026
+
+Design 8.0, usability 7.6, creativity 7.7, content 8.3. "Very nearly" the work of a studio that belongs beside the nine. Real pictures would carry the layouts. Seven faults:
+
+1. **Dark smudges on the rail.** The discs behind its controls are gone. In the sideways passage the pictures start below the header, so the header and rail stay off-white.
+2. **Houses opened too dark.** The shade covers the name only.
+3. **The Houses page had no rhythm.** Lower pictures, and two pairs that meet edge to edge. It is now 8.6 screens on a desk with the ending, and 12.5 on a phone, down from 15.
+4. **The ending outweighed short pages.** The sky is on the home page only.
+5. **Captions sat against the rail.** Framed pictures have the same margin on both sides.
+6. **Captions on a phone changed shape from house to house.** They no longer do.
+7. **The note could leave before it was written.** It takes half the time, and each word fades in at its edge.
