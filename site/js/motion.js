@@ -105,7 +105,7 @@ function sideways(scope, signal) {
     scrollTo({ top: box.getBoundingClientRect().top + scrollY + want * long() });
   }, { signal });
   return () => {
-    track.style.translate = `${(-far() * clamp(-box.getBoundingClientRect().top / Math.max(1, long()))).toFixed(1)}px 0`;
+    track.parentElement.style.setProperty("--x", `${(-far() * clamp(-box.getBoundingClientRect().top / Math.max(1, long()))).toFixed(1)}px`);
   };
 }
 

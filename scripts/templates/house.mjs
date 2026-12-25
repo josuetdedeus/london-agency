@@ -1,10 +1,12 @@
 // One house: a full-screen picture, one sentence and three facts on green beside a picture, the rest of the pictures, and everything
 // else folded away. The record behind the folds is whole, drawbacks included.
-import { arrow, film, foot, headline, label, PAIRS, pic, short, under } from "./parts.mjs";
+import { arrow, film, foot, headline, label, PAIRS, pic, shade, short, under } from "./parts.mjs";
 import { area, by, dl, esc, factTable, img, keeping, keyFacts, measure, money, month, papers, rooms, secondOpinion, worth, year } from "./record.mjs";
 
 // A film opens a house only where it shows what the house has: this river, horses, a fire.
 const TOPS = { "sage-flat": ["river", 1, 0], cottonwood: ["horses", 1, 0], "small-hours": ["fire", 3, 0] };
+// This picture is shown at its full height in a wide window, because the house fills it from top to bottom.
+const ENTIRE = new Set(["dark-timber"]);
 // Town houses have no acres, so the third fact is what they do have.
 const OUTSIDE = { "weavers-house": ["38 sq m", "Yard"], "long-library": ["41 sq m", "Terrace"], "tide-house": ["46 sq m", "River terrace"], "halter-mews": ["None", "Garden"], "lantern-house": ["0.42 acres", "Garden"], "narrow-house": ["47 sq m", "Walled garden"] };
 
@@ -43,7 +45,7 @@ export function house({ house, houses }) {
     ["nearby", "Nearby", `<p class="part-lead">${esc(house.neighbourhood)}</p>${year(house)}`],
   ];
   return `<article class="one-house" data-house-page="${house.id}" data-side="${house.office}">
-<div class="stay"><header class="opening melt house-top said" data-under="dark">${top ? film([top], { eager: true }) : `<div class="whole">${img(house.photos[0], { ratio: 1.6, eager: true })}</div>`}${foot}
+<div class="stay"><header class="opening melt house-top said" data-under="dark"${top ? (top[0] === "fire" ? ' style="--shade:0.42"' : "") : ` style="${shade(house.photos[0])}"`}>${top ? film([top], { eager: true }) : `<div class="whole${ENTIRE.has(house.id) ? " entire" : ""}">${ENTIRE.has(house.id) ? img(house.photos[0], { widths: [640], sizes: "1px", cls: "haze", alt: "", eager: true }) : ""}${img(house.photos[0], { ratio: ENTIRE.has(house.id) ? 1.5 : 1.6, eager: true })}</div>`}${foot}
 <div class="opening-words"><h1 class="headline">${esc(house.name)}</h1><p class="house-where"><span>${esc(house.place)}</span><span>${money(house.price)}</span></p></div></header>
 <section class="house-line"><div class="house-said" data-under="dark"><p>${esc(house.line)}</p><dl aria-label="At a glance"><div><dt>Bedrooms</dt><dd>${size.bedrooms}</dd></div><div><dt>Size</dt><dd>${area(house)}</dd></div><div><dt>${land[1]}</dt><dd>${land[0]}</dd></div></dl></div>${first}</section></div>
 ${rows}

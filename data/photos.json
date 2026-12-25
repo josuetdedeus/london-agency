@@ -18,7 +18,12 @@
    "alt": "Long laid table, candelabra, leaded windows, gold curtains.",
    "ratio": 1.5,
    "tone": "#b19565",
-   "house": "weavers-house"
+   "house": "weavers-house",
+   "keep": {
+    "crop": "right",
+    "ratio": 1
+   },
+   "fit": "50% 62%"
   },
   "1797324565079": {
    "url": "https://images.unsplash.com/photo-1797324565079-728bf89e7363",
@@ -667,7 +672,11 @@
    "alt": "Two horses in backlit frost.",
    "ratio": 1.76,
    "tone": "#23222a",
-   "house": "cottonwood"
+   "house": "cottonwood",
+   "keep": {
+    "crop": "bottom",
+    "ratio": 2.5
+   }
   },
   "1681918117367": {
    "url": "https://images.unsplash.com/photo-1681918117367-47f6611dd115",

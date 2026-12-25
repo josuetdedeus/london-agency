@@ -509,3 +509,27 @@ test("the sideways pair can be reached by keyboard, and the phone bar steps asid
   await page.waitForSelector(".rail:not(.away)");
   await page.context().close();
 });
+
+test("on a short screen the menu fits, and the sideways title is whole at each end", async () => {
+  for (const [width, height] of [[1536, 695], [390, 844]]) {
+    const page = await open("", { viewport: { width, height } });
+    for (const end of [0, 1]) {
+      await page.evaluate(end => {
+        const box = document.querySelector("[data-sideways]");
+        scrollTo(0, box.getBoundingClientRect().top + scrollY + end * (box.offsetHeight - innerHeight));
+      }, end);
+      await page.waitForTimeout(200);
+      const [left, right, edge] = await page.evaluate(() => {
+        const words = [...document.querySelectorAll(".side-stage > .headline > *")].map(word => { const range = document.createRange(); range.selectNodeContents(word); return range.getBoundingClientRect(); });
+        return [Math.min(...words.map(box => box.left)), Math.max(...words.map(box => box.right)), document.querySelector(".side-stage").getBoundingClientRect().left];
+      });
+      assert.ok(left >= edge && right <= width, `${width} wide, end ${end}: ${left} to ${right}`);
+    }
+    if (width > 900) {
+      await page.click(".rail-menu");
+      const over = await page.locator(".menu-words").evaluate(box => box.scrollHeight - box.clientHeight);
+      assert.ok(over <= 0, `the menu is ${over}px too tall`);
+    }
+    await page.context().close();
+  }
+});

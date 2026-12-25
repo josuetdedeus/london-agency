@@ -10,7 +10,8 @@
    "seconds": 9,
    "side": "west",
    "place": null,
-   "shows": "Rider in silhouette, horse rearing, orange sunset and dust"
+   "shows": "Rider in silhouette, horse rearing, orange sunset and dust",
+   "warm": true
   },
   "herd": {
    "large": "https://videos.pexels.com/video-files/18360106/18360106-hd_1920_1080_30fps.mp4",
@@ -21,7 +22,8 @@
    "seconds": 10,
    "side": "west",
    "place": null,
-   "shows": "Rider and dog with a herd of horses in dust, low sun"
+   "shows": "Rider and dog with a herd of horses in dust, low sun",
+   "warm": true
   },
   "road": {
    "large": "https://videos.pexels.com/video-files/25460961/11901574_1920_1080_30fps.mp4",
@@ -54,7 +56,8 @@
    "seconds": 7,
    "side": "west",
    "place": null,
-   "shows": "Antelope crossing gold grass under a mountain"
+   "shows": "Antelope crossing gold grass under a mountain",
+   "warm": true
   },
   "cabin": {
    "large": "https://videos.pexels.com/video-files/6507556/6507556-hd_1920_1080_25fps.mp4",
@@ -76,7 +79,8 @@
    "seconds": 21,
    "side": "both",
    "place": null,
-   "shows": "Fire burning in the dark"
+   "shows": "Fire burning in the dark",
+   "warm": true
   },
   "horses": {
    "large": "https://videos.pexels.com/video-files/26737869/11997583_1920_1080_60fps.mp4",
@@ -87,7 +91,8 @@
    "seconds": 11,
    "side": "west",
    "place": null,
-   "shows": "Horses in black silhouette against gold dust"
+   "shows": "Horses in black silhouette against gold dust",
+   "warm": true
   },
   "eye": {
    "large": "https://videos.pexels.com/video-files/5206798/5206798-hd_1920_1080_25fps.mp4",
@@ -101,17 +106,16 @@
    "shows": "Horse's eye close up, blurred green field behind",
    "fit": "60% 40%"
   },
-  "street": {
-   "large": "https://videos.pexels.com/video-files/3037170/3037170-hd_1920_1080_30fps.mp4",
-   "small": "https://videos.pexels.com/video-files/3037170/3037170-hd_1280_720_30fps.mp4",
-   "still": "https://images.pexels.com/videos/3037170/free-video-3037170.jpg?auto=compress",
+  "mansions": {
+   "large": "https://videos.pexels.com/video-files/3105031/3105031-hd_1920_1080_30fps.mp4",
+   "small": "https://videos.pexels.com/video-files/3105031/3105031-hd_1280_720_30fps.mp4",
+   "still": "https://images.pexels.com/videos/3105031/free-video-3105031.jpg?auto=compress",
    "by": "George Morina",
-   "page": "https://www.pexels.com/video/3037170/",
-   "seconds": 37,
+   "page": "https://www.pexels.com/video/3105031/",
+   "seconds": 10.9,
    "side": "london",
    "place": "London",
-   "shows": "Black cab and lights reflected in a wet street at night, very low angle",
-   "fit": "50% 60%"
+   "shows": "A row of mansion houses in red brick and white stone, a black door, a man walking a dog past"
   },
   "terraces": {
    "large": "https://videos.pexels.com/video-files/3971957/3971957-hd_1920_1080_25fps.mp4",
@@ -157,7 +161,8 @@
    "seconds": 14,
    "side": "both",
    "place": null,
-   "shows": "Candles, open book and a china teacup on a windowsill at night"
+   "shows": "Candles, open book and a china teacup on a windowsill at night",
+   "warm": true
   },
   "rain": {
    "large": "https://videos.pexels.com/video-files/6252535/6252535-hd_1920_1080_25fps.mp4",
@@ -168,7 +173,8 @@
    "seconds": 47,
    "side": "both",
    "place": null,
-   "shows": "Candle in soft focus, rain on the window behind"
+   "shows": "Candle in soft focus, rain on the window behind",
+   "warm": true
   },
   "evening": {
    "large": "https://videos.pexels.com/video-files/5936434/5936434-hd_1920_1080_30fps.mp4",
@@ -179,7 +185,8 @@
    "seconds": 24,
    "side": "both",
    "place": null,
-   "shows": "Open field and moving clouds at evening"
+   "shows": "Open field and moving clouds at evening",
+   "warm": true
   }
  }
 }

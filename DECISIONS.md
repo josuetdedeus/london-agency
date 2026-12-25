@@ -20,9 +20,17 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **The split says three things.** London and The West, then a library and a horse, then rain and a fire. That is the idea of the site without a sentence to explain it.
 
+**The film opens on a row of London mansion houses.** The wet street at night showed road signs, a trade mark and number plates, so it is gone from the whole site.
+
+**The green grade is half what it was, and warm clips have none.** The shade behind white words is now a neutral dark, because a green one turned gold to olive.
+
+**Dark Timber shows its whole picture.** In a wide window the photograph stands at full height on the right and melts into a soft copy of its own edge, with the name on the soft part. Cropped to the window, it lost the porch.
+
+**The library title never leaves the screen.** On a desk it travels with the pictures and is whole at each end. On a phone it stands still above them.
+
 **The evening sky ends the home page only.** On other pages it was half of what there was to see. They end with the name and the links.
 
-**A house opens in full light.** Only its name has a shade behind it, dark enough for white words over a pure white picture.
+**A house opens in full light.** Only its name has a shade behind it, dark enough for white words over a pure white picture. A dark photograph gets less.
 
 **Two of the ten pairs on the Houses page meet edge to edge,** with their words across them. The other pictures there are lower than they were, so the page is shorter.
 

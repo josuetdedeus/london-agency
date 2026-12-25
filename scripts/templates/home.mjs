@@ -4,7 +4,7 @@ import { findForm } from "./find.mjs";
 import { esc, img } from "./record.mjs";
 
 /** Seven cuts. London and the West take turns, and each pair is matched by shape or by light. */
-const CUTS = [["street", 6, 3], ["rider", 1, 3.2], ["thames", 3, 3], ["river", 1, 3.2], ["manor", 6, 3.4], ["road", 1, 3.4], ["candles", 2, 2.8], ["eye", 1, 3.6]];
+const CUTS = [["mansions", 2, 3], ["rider", 1, 3.2], ["thames", 3, 3], ["river", 1, 3.2], ["manor", 6, 3.4], ["road", 1, 3.4], ["candles", 2, 2.8], ["eye", 1, 3.6]];
 
 export function home({ houses, pools }) {
   const by = id => houses.find(house => house.id === id);
@@ -32,8 +32,8 @@ ${half("right", ["The West", "A horse", "A fire"], "/houses/#west", [film([["fir
 <section class="pair corner">${house("weavers-house", 3, { ratio: 1.5, sizes: "100vw", cls: "big" })}${words("table")}${house("lame-horse", 2, { ratio: 1.2, sizes: "34vw", cls: "small" })}</section>
 </div>
 <div class="stay"><section class="between melt" data-under="dark">${film([["horses", 1, 0]])}${foot}${words("horses", "over")}</section>
-<div class="pairs"><section class="pair even">${house("halter-mews", 0, { ratio: 0.8, sizes: "48vw" })}${house("cottonwood", 2, { ratio: 0.8, sizes: "48vw" })}</section></div></div>
-<section class="sideways" data-sideways><div class="side-stage"><div class="side-track">${house("long-library", 2, { ratio: 1, sizes: "56vw" })}<div class="side-words">${words("library")}${pic(photo("long-library", 1), { ratio: 1.2, sizes: "30vw" })}</div>${house("sage-flat", 0, { ratio: 1.5, sizes: "80vw" })}</div></div></section>
+<div class="pairs"><section class="pair even">${house("halter-mews", 0, { ratio: 0.8, sizes: "48vw" })}${house("cottonwood", 5, { ratio: 0.8, sizes: "48vw" })}</section></div></div>
+<section class="sideways" data-sideways><div class="side-stage">${words("library")}<div class="side-track">${house("long-library", 2, { ratio: 1, sizes: "56vw" })}<div class="side-words">${pic(photo("long-library", 1), { ratio: 1.2, sizes: "30vw" })}</div>${house("sage-flat", 0, { ratio: 1.5, sizes: "80vw" })}</div></div></section>
 <div class="pairs"><section class="pair corner turned">${house("fallow-court", 0, { ratio: 1.2, sizes: "34vw", cls: "small" })}${words("winter")}${house("snowline", 0, { ratio: 1.5, sizes: "100vw", cls: "big" })}</section></div>
 <section class="pair joined" data-under="dark">${house("lantern-house", 1, { ratio: 0.8, sizes: "50vw" })}${words("light", "over")}${house("small-hours", 0, { ratio: 0.8, sizes: "50vw" })}</section>
 

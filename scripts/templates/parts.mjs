@@ -16,20 +16,22 @@ const light = photo => {
   const value = Number.parseInt(photo.tone.slice(1), 16);
   return 0.2126 * (value >> 16) + 0.7152 * ((value >> 8) & 255) + 0.0722 * (value & 255);
 };
+/** A dark picture needs less shade behind white words than a pale one. */
+export const shade = photo => `--shade:${(light(photo) < 70 ? 0.42 : 0.68)}`;
 export const under = photo => `data-under="${light(photo) > 128 ? "pale" : "dark"}"`;
 
 const still = (film, w) => `${film.still}&amp;w=${w}`;
 /**
- * A film of one or more cuts: ["street", 4, 3] is the clip, the second it starts at and how
+ * A film of one or more cuts: ["mansions", 2, 3] is the clip, the second it starts at and how
  * long it stays. The first still is ordinary HTML, so the page has its picture before any script.
  */
 export function film(cuts, { eager = false, cls = "", alt = "", sizes = "100vw" } = {}) {
   const list = cuts.map(([name, from = 0, stay = 0]) => {
-    const { large, small, still: image, fit, zoom } = FILMS[name] ?? {};
-    return { large, small, still: image, from, stay, fit, zoom };
+    const { large, small, still: image, fit, zoom, warm } = FILMS[name] ?? {};
+    return { large, small, still: image, from, stay, fit, zoom, warm };
   });
   const first = FILMS[cuts[0][0]];
-  return `<div class="film ${cls}" data-film="${esc(JSON.stringify(list))}"><div class="scene on"><img src="${still(first, 1280)}" srcset="${[640, 960, 1280, 1920].map(w => `${still(first, w)} ${w}w`).join(", ")}" sizes="${sizes}" width="1280" height="720" alt="${esc(alt)}" style="${first.fit ? `object-position:${first.fit};` : ""}${first.zoom ? `scale:${first.zoom};transform-origin:${first.fit}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div></div>`;
+  return `<div class="film ${cls}" data-film="${esc(JSON.stringify(list))}"><div class="scene on${first.warm ? " warm" : ""}"><img src="${still(first, 1280)}" srcset="${[640, 960, 1280, 1920].map(w => `${still(first, w)} ${w}w`).join(", ")}" sizes="${sizes}" width="1280" height="720" alt="${esc(alt)}" style="${first.fit ? `object-position:${first.fit};` : ""}${first.zoom ? `scale:${first.zoom};transform-origin:${first.fit}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div></div>`;
 }
 
 /** The foot of a full-width picture, going out of focus in steps. */

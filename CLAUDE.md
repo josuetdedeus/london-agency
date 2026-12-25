@@ -38,4 +38,4 @@ Hotel plain: short, warm, exact. British English on both sides, with US units an
 
 ## Pictures and film
 
-Real photographs from Unsplash and clips from Pexels, loaded from their own addresses, under the one light grade in `site.css`. Each has its maker and a link in `data/photos.json` or `data/films.json`. One photograph belongs to one house. Never name a place for a clip unless `films.json` does.
+Real photographs from Unsplash and clips from Pexels, loaded from their own addresses, under the one light grade in `site.css`. Clips marked `warm` in `films.json` carry no grade, so that gold stays gold. `keep` and `fit` in `photos.json` say which part of a photograph to show. Each has its maker and a link in `data/photos.json` or `data/films.json`. One photograph belongs to one house. Never name a place for a clip unless `films.json` does.

@@ -64,3 +64,15 @@ Design 8.0, usability 7.6, creativity 7.7, content 8.3. "Very nearly" the work o
 5. **Captions sat against the rail.** Framed pictures have the same margin on both sides.
 6. **Captions on a phone changed shape from house to house.** They no longer do.
 7. **The note could leave before it was written.** It takes half the time, and each word fades in at its edge.
+
+## Seen in a real browser with the real film and photographs, 25 December 2026
+
+The user looked at `e65799b` in Chrome at 1536 by 695. The opening, the note, the split, the pairs, the menu and the ending work, and every clip that was seen played. Seven faults, all of them now changed:
+
+1. **The first cut showed road signs, a trade mark and number plates.** The clip is gone. The film opens on London mansion houses.
+2. **The green grade turned gold to olive.** It is halved, warm clips have none, and the shade behind words is neutral.
+3. **Dark Timber was too dark, and its foot covered the porch.** Its whole picture shows, with less shade. The soft foot is lower on every house page, and a fifth of the height or less on short screens. All twenty openings were looked at again, with stand-in pictures.
+4. **A third of the Weaver's House picture was black.** It is cropped to its right two thirds. The words now say that dinner is by candlelight.
+5. **A pink flare topped Cottonwood Fork.** The home page has the saddled horse instead, and the frost picture is cut below the flare on the house page.
+6. **The library title was cut at each end of the slide.** It is whole at both, on a desk and on a phone.
+7. **The menu had a scrollbar.** Its words fit the height of the window.

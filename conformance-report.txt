@@ -15,7 +15,8 @@ Page check:   model request 9 from front_desk (10 tools); the check's script ans
 Page check:   model request 10 from front_desk (10 tools); the check's script answered: call website_request_viewing {"houseId":"weavers-house","date":"2027-02-15","slot":"morning","name":"The Weaver's House","email":"check@example.invalid"}.
 Page check:   the page asked "Request this viewing? We will record this request on your page. This is a demonstration, so nothing is sent and no viewi…".
 Page check:   model request 11 from front_desk (10 tools); the check's script answered: its final text.
-Page check: turn B ended: the page showed the answer.
+Page check:   the check answered No to "Request this viewing? We will record thi…" (pressed Escape).
+Page check: turn B ended: the page finished.
 Conformance check, published files: http://127.0.0.1:8123/
 Read: http://127.0.0.1:8123/agent-manifest.json (200)
 Read: http://127.0.0.1:8123/links.json (200)

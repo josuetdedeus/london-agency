@@ -41,7 +41,7 @@ export class Film extends EventTarget {
   build(i) {
     const cut = this.cuts[i];
     const style = `${cut.fit ? `object-position:${cut.fit};` : ""}${cut.zoom ? `scale:${cut.zoom};transform-origin:${cut.fit};` : ""}`;
-    const scene = el("div", { class: "scene" }, el("img", { src: `${cut.still}&w=${this.box.clientWidth > 900 ? 1600 : 960}`.replaceAll("&amp;", "&"), alt: "", decoding: "async", style }));
+    const scene = el("div", { class: `scene${cut.warm ? " warm" : ""}` }, el("img", { src: `${cut.still}&w=${this.box.clientWidth > 900 ? 1600 : 960}`.replaceAll("&amp;", "&"), alt: "", decoding: "async", style }));
     scene.cut = i;
     return scene;
   }

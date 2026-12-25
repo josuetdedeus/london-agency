@@ -131,7 +131,7 @@ const heavy = wordmark(19);
 write("brand/name-heavy.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${heavy.width} 100" preserveAspectRatio="none">${heavy.parts}</svg>\n`);
 write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 124"><style>path{fill:#2c3d2f}@media (prefers-color-scheme:dark){path{fill:#f6f1e9}}</style><path transform="translate(0 12)" d="${DOORS}"/></svg>\n`);
 
-const slim = ({ url, rect, by, credit, alt, caption, room, ratio, tone, id }) => ({ id, url, rect, by, credit, alt, caption, room, ratio, tone });
+const slim = ({ url, rect, by, credit, alt, caption, room, ratio, tone, id, keep, fit }) => ({ id, url, rect, keep, fit, by, credit, alt, caption, room, ratio, tone });
 write("houses.json", `${JSON.stringify({ about: `The demonstration houses of ${brand.name} ${brand.descriptor}. All fictional. Built from data/houses by scripts/pages.mjs.`, photoNote: PHOTO_NOTE, houses: houses.map(house => ({ ...house, photos: house.photos.map(slim) })) })}\n`);
 
 const names = Object.fromEntries(houses.map(house => [house.id, house.name]));

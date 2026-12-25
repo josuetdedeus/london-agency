@@ -156,3 +156,10 @@ test("a photograph with its own crop has that crop at every width", () => {
     for (const address of asked) assert.match(address, new RegExp(`\\?auto=format&amp;rect=${rect}&amp;w=\\d+&amp;q=75$`));
   }
 });
+
+test("the clip with street signs and number plates is gone from every page", () => {
+  const films = readFileSync(new URL("../data/films.json", import.meta.url), "utf8");
+  const home = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  for (const text of [films, home]) assert.ok(!text.includes("3037170"));
+  assert.match(home, /data-film="\[\{&quot;large&quot;:&quot;[^&]*3105031/);
+});
