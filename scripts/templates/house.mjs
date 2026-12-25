@@ -1,4 +1,4 @@
-// One house: a full-screen picture, one sentence, the pictures, three facts, and everything
+// One house: a full-screen picture, one sentence on green beside a picture, the rest of the pictures, three facts, and everything
 // else folded away. The record behind the folds is whole, drawbacks included.
 import { arrow, film, foot, headline, label, PAIRS, pic, short, under } from "./parts.mjs";
 import { area, by, dl, esc, factTable, img, keeping, keyFacts, measure, money, month, papers, rooms, secondOpinion, worth, year } from "./record.mjs";
@@ -13,17 +13,17 @@ const last = inside => `<div class="melt last-picture">${inside}${foot}</div>`;
 /** The same few shapes, chosen by how many pictures a house has. The last one always fills the window. */
 function story(house, pictures) {
   if (!pictures.length) {
-    return { rows: `<div class="story"><div class="made" data-under="dark"><img src="/stills/${house.id}.webp" width="1400" height="850" loading="lazy" decoding="async" alt="Timber model of ${esc(house.name)}, lit at dusk."></div></div>`, end: last(film([["candles", 2, 0]])) };
+    return { first: `<div class="made" data-under="dark"><img src="/stills/${house.id}.webp" width="1400" height="850" loading="lazy" decoding="async" alt="Timber model of ${esc(house.name)}, lit at dusk."></div>`, rows: "", end: last(film([["candles", 2, 0]])) };
   }
   const end = last(`<div class="whole" ${under(pictures.at(-1))}>${img(pictures.at(-1), { ratio: 1.6 })}</div>`);
-  const rest = pictures.slice(0, -1);
-  const two = (a, b, cls = "") => `<div class="row-two ${cls}">${rich(a, { ratio: 1.15 })}${rich(b, { ratio: 0.86, sizes: "(max-width: 860px) 80vw, 40vw" })}</div>`;
+  const [first, ...rest] = pictures.slice(0, -1);
+  const two = (a, b) => `<div class="row-two">${rich(a, { ratio: 1.15 })}${rich(b, { ratio: 0.86, sizes: "(max-width: 860px) 80vw, 40vw" })}</div>`;
   const three = (a, b, c) => `<div class="row-three">${rich(a, { ratio: 0.92 })}${rich(b, { ratio: 1.5, sizes: "(max-width: 860px) 50vw, 40vw" })}${rich(c, { ratio: 1.5, sizes: "(max-width: 860px) 50vw, 40vw" })}</div>`;
   const tall = (a, b) => `<div class="row-tall">${rich(a, { ratio: 0.9, sizes: "(max-width: 860px) 100vw, 52vw" })}${rich(b, { ratio: 1.3, sizes: "(max-width: 860px) 60vw, 26vw" })}</div>`;
   const wide = a => `<div class="row-wide">${rich(a, { ratio: 1.7, sizes: "94vw" })}</div>`;
-  const [a, b, c, d, e] = rest;
-  const rows = { 0: () => "", 1: () => wide(a), 2: () => two(a, b), 3: () => three(a, b, c), 4: () => two(a, b) + tall(c, d), 5: () => three(a, b, c) + two(d, e, "turned") }[rest.length]();
-  return { rows: `<div class="story">${rows}</div>`, end };
+  const [a, b, c, d] = rest;
+  const rows = { 0: () => "", 1: () => wide(a), 2: () => two(a, b), 3: () => three(a, b, c), 4: () => two(a, b) + tall(c, d) }[rest.length]();
+  return { first: rich(first, { ratio: 0.9 }), rows: rows && `<div class="story">${rows}</div>`, end };
 }
 
 const pictures = house => `<h3>The pictures</h3><p class="small">They show other real homes and places.</p><ul class="credits">${house.photos.map(photo => `<li>${esc(photo.caption)} <span>${by(photo)}</span></li>`).join("")}</ul>`;
@@ -31,7 +31,7 @@ const pictures = house => `<h3>The pictures</h3><p class="small">They show other
 export function house({ house, houses }) {
   const size = measure(house);
   const top = TOPS[house.id];
-  const { rows, end } = story(house, top ? house.photos : house.photos.slice(1));
+  const { first, rows, end } = story(house, top ? house.photos : house.photos.slice(1));
   const land = OUTSIDE[house.id] ?? [`${house.acres.toLocaleString("en-GB")} acres`, "Land"];
   const pair = PAIRS.find(item => [item.left, item.right].includes(house.id));
   const other = houses.find(item => item.id === (pair.left === house.id ? pair.right : pair.left));
@@ -45,7 +45,7 @@ export function house({ house, houses }) {
   return `<article class="one-house" data-house-page="${house.id}" data-side="${house.office}">
 <div class="stay"><header class="opening melt house-top said" data-under="dark">${top ? film([top], { eager: true }) : `<div class="whole">${img(house.photos[0], { ratio: 1.6, eager: true })}</div>`}${foot}
 <div class="opening-words"><h1 class="headline">${esc(house.name)}</h1><p class="house-where"><span>${esc(house.place)}</span><span>${money(house.price)}</span></p></div></header>
-<section class="house-line"><p>${esc(house.line)}</p></section></div>
+<section class="house-line"><p data-under="dark">${esc(house.line)}</p>${first}</section></div>
 ${rows}
 <div class="stay">${end}
 <section class="three" aria-label="At a glance"><dl><div><dt>Bedrooms</dt><dd>${size.bedrooms}</dd></div><div><dt>Size</dt><dd>${area(house)}</dd></div><div><dt>${land[1]}</dt><dd>${land[0]}</dd></div></dl></section></div>

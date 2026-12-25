@@ -94,7 +94,7 @@ img.lost { visibility: hidden; }
 .enquire-top[data-tone="pale"] { background: rgb(16 26 20 / 0.36); }
 .rail { position: fixed; z-index: 41; inset: 0 auto 0 0; width: var(--rail); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 0 26px; }
 .rail::before { content: ""; position: absolute; inset: 0; z-index: -1; backdrop-filter: blur(16px) saturate(1.1); }
-.rail::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 1px; background: rgb(248 244 236 / 0.22); mix-blend-mode: soft-light; }
+.rail::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 1px; background: linear-gradient(#96a48c, #96a48c) 0 0 / 1px calc(var(--read, 0) * 100%) no-repeat, rgb(150 164 140 / 0.28); }
 .rail > * { display: grid; place-items: center; min-width: 48px; min-height: 48px; text-decoration: none; }
 .rail-mark svg { height: 36px; width: auto; }
 .rail-menu svg { width: 30px; fill: none; stroke: currentColor; stroke-width: 1.4; overflow: visible; }
@@ -106,7 +106,6 @@ img.lost { visibility: hidden; }
 /* The road: one fine line down the page, behind every picture. */
 .road { position: absolute; inset: 0; width: 100%; z-index: 0; pointer-events: none; overflow: visible; }
 .road path { fill: none; stroke: var(--sage); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.road .road-bed { opacity: 0.22; }
 main { position: relative; }
 main > * { position: relative; }
 main > :not(.road) { z-index: 1; }
@@ -165,7 +164,6 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 
 /* The pairs. London and England on the left, the West on the right. */
 .pairs { padding: var(--gap) var(--gap) 0 var(--rail); display: grid; gap: 7svh; padding-bottom: 7svh; }
-.stay .pairs { padding-top: calc(var(--band) + var(--gap)); }
 .pair { position: relative; display: grid; gap: 0 var(--gap); }
 .house { display: block; color: inherit; text-decoration: none; position: relative; }
 .label { position: relative; background: var(--page); display: flex; flex-wrap: wrap; gap: 0 18px; padding: 12px 2px 0; font-size: 15px; line-height: 1.5; color: var(--soft); }
@@ -271,13 +269,14 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 .whole img, .other-side > img { filter: saturate(0.92) contrast(0.96) brightness(1.01); }
 .house-top .opening-words { gap: 14px; }
 .house-where { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 18px; font-weight: 500; }
-.house-line { display: grid; place-items: center; min-height: 74svh; padding: calc(var(--band) + 2svh) 24px 9svh calc(var(--rail) + 24px); text-align: center; }
-.house-line p { font: 200 clamp(34px, 4.3vw, 72px)/1.1 var(--display); letter-spacing: -0.015em; max-width: 19em; text-wrap: balance; }
+/* One sentence on green, beside a picture. In the West the two change places. */
+.house-line { display: grid; grid-template-columns: 6fr 5fr; gap: var(--gap); padding: var(--gap) var(--gap) 9svh var(--rail); }
+.house-line > * { height: 96svh; }
+.house-line p { background: var(--sage); color: var(--pale); border-radius: var(--round); display: grid; align-content: end; padding: clamp(28px, 3.4vw, 60px); order: 2; font: 200 clamp(36px, 3.7vw, 64px)/1.08 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
+[data-side="west"] .house-line { grid-template-columns: 5fr 6fr; } [data-side="west"] .house-line p { order: 0; }
 .story { padding: 0 var(--gap) 9svh var(--rail); display: grid; gap: 9svh; }
 .row-two { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); align-items: end; }
 .row-two .pic { height: 96svh; } .row-two .pic:last-child { height: 66svh; }
-.row-two.turned { grid-template-columns: 5fr 7fr; }
-.row-two.turned .pic { height: 66svh; } .row-two.turned .pic:last-child { height: 96svh; }
 .row-three { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--gap); height: calc(100svh - var(--gap) * 2); }
 .row-three .pic:first-child { grid-row: 1 / 3; }
 .row-three .pic { min-height: 0; }
@@ -285,9 +284,9 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 .row-tall .pic:first-child { grid-column: 3; grid-row: 1; height: 104svh; }
 .row-tall .pic:last-child { grid-column: 1; grid-row: 1; height: 46svh; }
 .row-wide .pic { height: 92svh; }
-.made { background: var(--deep); border-radius: var(--round); height: 92svh; display: grid; place-items: center; }
+.made { background: var(--deep); border-radius: var(--round); display: grid; place-items: center; }
 .made img { width: min(100%, 150svh); height: auto; max-height: 100%; object-fit: contain; }
-.three { padding: calc(var(--band) + 9svh) var(--gap) 9svh calc(var(--rail) + 24px); }
+.three { padding: 13svh var(--gap) 7svh calc(var(--rail) + 24px); }
 .three dl { display: grid; grid-template-columns: 1fr 1.7fr 1.5fr; gap: 40px 4vw; }
 .three div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .three dd { font: 200 clamp(48px, 6.2vw, 112px)/1 var(--display); letter-spacing: -0.03em; font-feature-settings: "lnum"; white-space: nowrap; }
@@ -436,6 +435,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
 .menu-words li a { display: inline-block; font: 200 clamp(44px, 6vw, 104px)/1.12 var(--display); letter-spacing: -0.02em; text-decoration: none; transition: opacity 0.4s; }
 .menu-words ul:hover a:not(:hover) { opacity: 0.62; }
 .menu-close { position: absolute; z-index: 3; left: calc(var(--rail) + 40px); top: 24px; min-height: 44px; text-decoration: underline; text-underline-offset: 0.28em; }
+.menu-quiet { display: flex; gap: 28px; padding-top: 5svh; } .menu-quiet button { min-height: 44px; font-size: 15px; }
 .menu-films { position: relative; }
 .menu-films .film { position: absolute; inset: 0; opacity: 0; filter: blur(20px); transition: opacity 0.7s, filter 0.8s; }
 .menu-films .film.on { opacity: 1; filter: none; }
@@ -567,16 +567,16 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .over { font-size: clamp(48px, 15vw, 84px); }
   .find { padding: 34svh 8px 8px; min-height: 0; }
   .find-form { padding: 32px 18px 18px; gap: 22px; }
-  .house-line { min-height: 74svh; padding: calc(var(--band) + 4svh) 24px 9svh; }
+  .house-line, [data-side="west"] .house-line { grid-template-columns: 1fr; padding: 8px; }
+  .house-line p { order: 0; height: auto; min-height: 44svh; padding: 28px 20px; font-size: clamp(34px, 9.4vw, 52px); } .house-line > div { height: 66svh; } .house-line > .made { height: 44svh; }
   .story { padding: 0 8px 7svh; gap: 8px; }
-  .row-two, .row-two.turned, .row-tall { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  .row-two .pic, .row-two.turned .pic:last-child, .row-tall .pic:first-child, .row-wide .pic { height: 74svh; grid-column: 1; }
-  .row-two .pic:last-child, .row-two.turned .pic, .row-tall .pic:last-child { height: 46svh; width: 78%; grid-column: 1; }
-  .row-two .pic:last-child, .row-tall .pic:last-child { justify-self: end; } .row-two.turned .pic:last-child { width: 100%; }
+  .row-two, .row-tall { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .row-two .pic, .row-tall .pic:first-child, .row-wide .pic { height: 74svh; grid-column: 1; }
+  .row-two .pic:last-child, .row-tall .pic:last-child { height: 46svh; width: 78%; grid-column: 1; }
+  .row-two .pic:last-child, .row-tall .pic:last-child { justify-self: end; }
   .row-tall .pic:last-child { grid-row: 2; }
   .row-three { grid-template-rows: 62svh 30svh; height: auto; gap: 8px; } .row-three .pic:first-child { grid-row: 1; grid-column: 1 / -1; }
-  .made { height: 56svh; }
-  .three { padding: calc(var(--band) + 7svh) 20px 9svh; } .three dl { grid-template-columns: 1fr; gap: 30px; } .three dd { font-size: 64px; }
+  .three { padding: 7svh 20px 5svh; } .three dl { grid-template-columns: 1fr; gap: 0; } .three div { flex-direction: row; justify-content: space-between; align-items: center; min-height: 72px; } .three div + div { border-top: 1px solid var(--rule); } .three dt { padding: 0; } .three dd { font-size: 44px; order: 2; }
   .parts { display: block; padding: 0 20px; }
   .part-name { font-size: 28px; border-top: 1px solid var(--rule); } .part-name:first-child { border: 0; } .part-name button { min-height: 72px; justify-content: space-between; padding: 0; }
   .part { padding: 6px 0 40px; } .part-two, .keeping, .worth { grid-template-columns: minmax(0, 1fr); gap: 28px; } .worth { gap: 0; }
@@ -590,7 +590,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .plan-figure .plan { min-width: var(--wide); max-height: none; } .plan-figure figcaption { position: sticky; left: 0; width: max-content; }
   .plans.long .slide-hint { display: inline; }
   .plans.long .plan-figure:not(.slid) { mask-image: linear-gradient(90deg, #000 86%, transparent); }
-  .house-acts { padding: 10svh 20px; } .house-acts .button { width: 100%; justify-content: space-between; }
+  .house-acts { padding: 6svh 20px 7svh; } .house-acts .button { width: 100%; justify-content: space-between; }
   .other-side { margin: 0 8px 8px; }
   .other-side .headline, .other-side .label { left: 20px; right: 20px; } .other-side .headline { bottom: 24svh; } .other-side .label { bottom: 16svh; }
   .sides-pick { padding: 104px 20px 20px; gap: 0 24px; } .sides-pick a { font-size: 40px; min-height: 48px; }
@@ -626,6 +626,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   main *::before, main *::after { display: none !important; }
   .house-top, .house-line, .three, .last-picture { height: auto !important; min-height: 0 !important; padding: 0 0 8mm !important; display: block !important; }
   .whole, .whole img { position: static !important; display: block; } .house-top :is(.whole, .whole img) { height: 110mm !important; } .house-top .opening-words { position: static !important; color: #111 !important; padding: 6mm 0 !important; }
+  .house-line p { background: none; color: #111; height: auto; min-height: 0; padding: 0 0 6mm; } .house-line > div { height: 85mm; }
   .story { padding: 0 !important; gap: 5mm !important; } .story .pic, .last-picture :is(.whole, .whole img) { height: 85mm !important; position: static !important; width: 100% !important; }
   .pic img, .whole img { filter: none !important; transform: none !important; }
   .parts { display: block !important; padding: 0 !important; border: 0; } .part[hidden], .js .shut { display: block !important; } .part { padding: 0 0 8mm !important; } .part-name button { min-height: 0; padding: 6mm 0 2mm; font-size: 20pt; }

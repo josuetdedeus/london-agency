@@ -25,4 +25,4 @@ ${fold("Filmmakers", `<ul class="credits">${Object.values(FILMS).map(item => `<l
 </article>`;
 }
 
-export const missing = () => `<section class="opening missing melt" data-under="dark">${film([["antelope", 1, 0]], { eager: true })}<div class="opening-words said">${headline(["Nothing", "out here"], "h1")}<a class="button solid" href="/houses/"><span>See the houses</span></a></div></section>`;
+export const missing = () => `<section class="opening missing melt" data-under="dark">${film([["antelope", 1, 0]], { eager: true })}<div class="opening-words said">${headline(["No page", "at this address"], "h1")}<a class="button solid" href="/houses/"><span>See the houses</span></a></div></section>`;

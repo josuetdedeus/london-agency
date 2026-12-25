@@ -99,65 +99,41 @@ function lines() {
 }
 
 /**
- * The road. One line leaves the opening, parts in two at the split, and the two run down either
- * side of the page behind the pictures until they meet again at the end.
+ * The road. One line leaves the rail under the opening, crosses the note and becomes the edge
+ * between the two halves of the split. The rail's own line carries on, and fills as the page is read.
  */
 function road(scope, signal) {
+  const rail = document.querySelector(".rail");
+  const run = () => rail?.style.setProperty("--read", clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
   const from = scope.querySelector(".note");
   const fork = scope.querySelector(".split");
-  const to = scope.querySelector(".find");
-  if (!from || !fork || !to || calm()) return () => {};
+  if (!from || !fork || calm()) return run;
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", "road");
   svg.setAttribute("aria-hidden", "true");
-  const paths = [0, 1, 2].map(() => {
-    const path = document.createElementNS(NS, "path");
-    svg.append(path);
-    return path;
-  });
+  const path = document.createElementNS(NS, "path");
+  svg.append(path);
   scope.prepend(svg);
-  let spans = [];
+  let [a, b, length] = [0, 0, 0];
   const draw = () => {
-    const base = scope.getBoundingClientRect().top;
-    const y = node => node.getBoundingClientRect().top - base;
     const w = scope.clientWidth;
-    const [a, b, c] = [innerHeight * 0.9, y(fork) + 40, y(to) + 40];
-    const start = y(fork) + fork.offsetHeight - 40;
-    const mid = w / 2;
-    const narrow = w < 861;
-    const left = narrow ? w * 0.04 : w * 0.42;
-    const right = narrow ? w * 0.97 : w * 0.955;
-    svg.setAttribute("height", scope.scrollHeight);
-    svg.setAttribute("viewBox", `0 0 ${w} ${scope.scrollHeight}`);
-    const sway = (x0, x1, by, end) => {
-      const [y0, y1] = [start, end];
-      const n = 5;
-      let d = `M${x0} ${y0}`;
-      for (let i = 1; i <= n; i++) {
-        const t = y0 + ((y1 - y0) * i) / n;
-        const x = i === n ? x1 : x0 + (i % 2 ? by : -by * 0.6);
-        const h = (y1 - y0) / n / 2;
-        d += `S${x} ${t - h} ${x} ${t}`;
-      }
-      return d;
-    };
-    paths[0].setAttribute("d", narrow ? `M${w * 0.05} ${a}V${b - 150}C${w * 0.05} ${b - 60} ${mid} ${b - 110} ${mid} ${b}` : `M72 ${a}C${w * 0.16} ${a + (b - a) * 0.62} ${mid} ${a + (b - a) * 0.52} ${mid} ${b}`);
-    paths[1].setAttribute("d", sway(left, mid, narrow ? 2 : w * 0.03, c));
-    paths[2].setAttribute("d", sway(right, mid, narrow ? -2 : -w * 0.02, c));
-    spans = paths.map((path, i) => {
-      const length = path.getTotalLength();
-      path.style.strokeDasharray = `${length}`;
-      return { path, length, from: i ? start : a, to: i ? c : b, base: 0 };
-    });
+    a = innerHeight * 0.9;
+    b = fork.getBoundingClientRect().top - scope.getBoundingClientRect().top + 40;
+    svg.setAttribute("height", b);
+    svg.setAttribute("viewBox", `0 0 ${w} ${b}`);
+    path.setAttribute("d", w < 861 ? `M9 ${a}V${b - 150}C9 ${b - 60} ${w / 2} ${b - 110} ${w / 2} ${b}` : `M72 ${a}C${w * 0.16} ${a + (b - a) * 0.62} ${w / 2} ${a + (b - a) * 0.52} ${w / 2} ${b}`);
+    length = path.getTotalLength();
+    path.style.strokeDasharray = `${length}`;
   };
   draw();
   const again = new ResizeObserver(draw);
   again.observe(scope);
   signal.addEventListener("abort", () => again.disconnect());
   return () => {
+    run();
     const line = innerHeight * 0.72 - scope.getBoundingClientRect().top;
-    for (const span of spans) span.path.style.strokeDashoffset = (span.length * (1 - clamp((line - span.from) / (span.to - span.from)))).toFixed(1);
+    path.style.strokeDashoffset = (length * (1 - clamp((line - a) / (b - a)))).toFixed(1);
   };
 }
 
@@ -176,7 +152,7 @@ function menuFilms() {
 function holding() {
   const word = () => $$("[data-hold]").forEach(button => {
     button.setAttribute("aria-pressed", String(isHeld()));
-    button.querySelector("span").textContent = isHeld() ? "Play" : "Pause";
+    button.querySelector("span").textContent = `${isHeld() ? "Play" : "Pause"} ${button.dataset.hold}`.trim();
   });
   if (!document.body.dataset.holding) {
     document.body.dataset.holding = "on";

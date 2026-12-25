@@ -15,7 +15,7 @@
 | `melt` | The foot of a full-width film or picture goes soft in steps, and that soft band stays at the top while the next part arrives |
 | `film` | Two stacked videos, a still first, a short blur between cuts, only this clip and the next one loaded |
 | `pic` | A framed photograph with the grade, arriving slightly out of focus |
-| `road` | One fine line down the page, behind the pictures, which parts at the split and joins again |
+| `road` | One fine line from the rail, across the note, to the edge between the two halves. The line on the rail fills as the page is read. |
 | `rail` | Mark, menu and Ask on the left edge, blurring what is behind them |
 
 **Home.** Opening film, note, split, six pairs, find your house, ending. Under 200 words. All ten pairs are on the Houses page.

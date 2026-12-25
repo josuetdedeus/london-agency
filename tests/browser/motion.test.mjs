@@ -20,3 +20,18 @@ test("every drawing and picture appears as the page is scrolled, at common windo
     await page.context().close();
   }));
 });
+
+test("film and sound can be stopped from any page", async () => {
+  const page = await open("houses/tide-house/");
+  await page.click(".rail-menu");
+  const film = page.locator('#menu [data-hold="film"]');
+  await film.click();
+  assert.equal(await film.innerText(), "Play film");
+  assert.equal(await film.getAttribute("aria-pressed"), "true");
+  const sound = page.locator("#menu [data-sound]");
+  for (const pressed of ["true", "false"]) {
+    await sound.click();
+    await page.waitForFunction(want => document.querySelector("#menu [data-sound]").getAttribute("aria-pressed") === want, pressed);
+  }
+  await page.context().close();
+});
