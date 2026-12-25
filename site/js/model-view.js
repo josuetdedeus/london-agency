@@ -94,7 +94,7 @@ export class ModelView {
     }
     const rooms = this.house.plan.levels[this.level].rooms;
     const span = Math.max(Math.max(...rooms.map(r => r.at[0] + r.size[0])) - Math.min(...rooms.map(r => r.at[0])), Math.max(...rooms.map(r => r.at[1] + r.size[1])) - Math.min(...rooms.map(r => r.at[1])));
-    return Math.max(24, span * 2.5) * narrow;
+    return Math.max(26, span * 3) * narrow;
   }
 
   fit() {
@@ -182,7 +182,7 @@ export class ModelView {
       this.model.open(level);
       this.stage.renderer.shadowMap.needsUpdate = true;
       this.goalFar = this.rest();
-      this.goalUp = level === null ? 0.36 : 0.82;
+      this.goalUp = level === null ? 0.36 : 0.95;
       this.wake();
     }
   }

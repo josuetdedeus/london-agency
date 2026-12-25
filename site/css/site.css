@@ -19,7 +19,7 @@ a { color: inherit; text-underline-offset: 0.28em; text-decoration-thickness: 1p
 button, input, select, textarea { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-[data-under="dark"], .menu { --focus: var(--pale); }
+[data-under="dark"], [data-tone="pale"], .menu { --focus: var(--pale); }
 [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; z-index: 90; left: 12px; top: -80px; padding: 12px 18px; background: var(--ink); color: var(--pale); }
@@ -196,6 +196,19 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 .corner.turned .big .label { justify-content: end; }
 .corner > .headline { position: absolute; z-index: 2; left: 0; top: 0; background: var(--page); padding: 0 clamp(20px, 2.4vw, 40px) clamp(18px, 2.4vw, 36px) 6px; border-radius: 0 0 var(--round) 0; }
 .corner.turned > .headline { left: auto; right: 0; text-align: right; padding: 0 6px clamp(18px, 2.4vw, 36px) clamp(20px, 2.4vw, 40px); border-radius: 0 0 0 var(--round); }
+/* One pair goes past from side to side. Without a script, or with less motion, it stands still. */
+.sideways { padding: var(--gap) var(--gap) 7svh var(--rail); }
+.side-track { display: grid; grid-template-columns: 5fr 3fr; gap: 5svh var(--gap); }
+.side-track > .house .pic { height: 78svh; } .side-track > .house:last-child { grid-column: 1 / -1; }
+.side-words { display: flex; flex-direction: column; justify-content: space-between; gap: 5svh; } .side-words .pic { height: 42svh; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  .js .sideways { height: 250svh; padding-block: 0; margin-bottom: 7svh; padding-right: 0; }
+  .js .side-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  .js .side-track { display: flex; gap: var(--gap); width: max-content; padding: var(--gap) var(--gap) 0 0; will-change: transform; }
+  .js .side-track > .house .pic { height: calc(100svh - var(--gap) - 58px); }
+  .js .side-track > .house:first-child { width: 52vw; } .js .side-track > .house:last-child { width: 82vw; }
+  .js .side-words { width: 30vw; height: calc(100svh - var(--gap) - 58px); padding: 100px 0 0; } .js .side-words .headline { padding-left: 2vw; } .js .side-words .pic { height: 52svh; }
+}
 .even { grid-template-columns: 1fr 1fr; }
 .even .pic { height: 96svh; }
 .joined { grid-template-columns: 1fr 1fr; gap: 0; margin-top: 5svh; color: var(--pale); }
@@ -335,6 +348,7 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 /* The timber model and the plans */
 .rooms { display: grid; gap: 40px; }
 .rooms .pair { grid-template-columns: 8fr 4fr; gap: 24px 3vw; align-items: start; }
+.beside { display: grid; gap: 32px; min-width: 0; }
 .stage { position: sticky; top: 100px; }
 .model { position: relative; height: min(64svh, 680px); background: var(--deep); border-radius: var(--round); overflow: hidden; }
 .model > img { width: 100%; height: 100%; object-fit: cover; transition: opacity 1.2s; }
@@ -456,6 +470,8 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
 .enquiry { display: grid; gap: 24px; }
 .enquiry label:not(.choice), .enquiry legend { font-size: 15px; font-weight: 500; }
 .enquiry :is(input:not([type="radio"]), select, textarea) { display: block; width: 100%; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--soft); font-size: 17px; font-weight: 400; }
+.done { display: grid; gap: 18px; outline: none; } .done .pic { height: 38svh; } .done-next { display: flex; flex-wrap: wrap; gap: 6px 28px; } .done-next > * { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline; text-underline-offset: 0.28em; }
+.enquiry .form-status:empty { display: none; } .enquiry :is(input, select, textarea):focus-visible { outline-offset: 1px; }
 .enquiry [aria-invalid] { border-bottom-width: 3px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .choice { display: inline-flex; gap: 8px; align-items: center; min-height: 48px; margin-right: 18px; }
@@ -527,6 +543,12 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
 @keyframes leave { to { opacity: 0; filter: blur(18px); } }
 @keyframes enter { from { opacity: 0; filter: blur(18px); } }
 
+/* Between a tablet and a desk the scenes go under the words, so that nothing meets the headline. */
+@media (min-width: 861px) and (max-width: 1240px) {
+  .opening-side { left: calc(var(--rail) + 40px); display: flex; justify-content: space-between; align-items: end; }
+  .opening-words { bottom: calc(var(--band) + 4svh + 92px); }
+}
+
 /* Phone and small tablet: the rail becomes a floating pill at the foot of the window. */
 @media (max-width: 860px) {
   :root { --rail: 8px; --gap: 8px; --band: 13svh; }
@@ -535,7 +557,9 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .name-top svg { width: 104px; }
   .name-top small { font-size: 10px; }
   .enquire-top { display: none; }
-  .rail { inset: auto auto calc(14px + env(safe-area-inset-bottom)) 50%; translate: -50% 0; width: auto; flex-direction: row; padding: 0 8px; border-radius: 40px; overflow: hidden; color: var(--pale); }
+  .rail { inset: auto auto calc(14px + env(safe-area-inset-bottom)) 50%; translate: -50% 0; width: auto; flex-direction: row; padding: 0 8px; border-radius: 40px; overflow: hidden; color: var(--pale); --focus: var(--pale); transition: translate 0.5s var(--ease); }
+  .rail.away:not(:focus-within) { translate: -50% calc(100% + 40px + env(safe-area-inset-bottom)); }
+  .rail :focus-visible { outline-offset: -6px; }
   .rail::before { background: rgb(28 42 32 / 0.62); backdrop-filter: blur(18px) saturate(1.2); border-radius: 40px; }
   .rail::after, .rail > [data-tone]::before { display: none; }
   .rail > *, .rail > [data-tone] { color: var(--pale); padding: 0 20px; min-height: 52px; font: 500 15px/1 var(--text); }
@@ -549,6 +573,12 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .opening-side { left: 20px; right: 20px; bottom: calc(var(--band) + 14px); justify-items: stretch; }
   .strip { gap: 6px; } .strip button { flex: 1; width: auto; height: 34px; } .strip button[aria-current="true"] { flex: 2.4; width: auto; height: 44px; }
   .opening-keys { position: absolute; right: 0; bottom: calc(100% + 20px); gap: 16px; }
+  .side-track { grid-template-columns: 1fr; }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+    .js .sideways { height: 270svh; }
+    .js .side-track > .house:first-child { width: 86vw; } .js .side-track > .house:last-child { width: 128vw; } .js .side-words { width: 62vw; }
+    .js .side-track > .house .pic, .js .side-words { height: calc(100svh - 92px); } .side-track > .house:last-child .label { justify-content: end; }
+  }
   .note { min-height: 74svh; padding: 8svh 20px 18svh; }
   .hand { width: min(520px, 90vw); }
   .split { height: 320svh; }
@@ -603,7 +633,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .house-acts { padding: 6svh 20px 7svh; } .house-acts .button { width: 100%; justify-content: space-between; }
   .other-side { margin: 0 8px 8px; }
   .other-side .headline, .other-side .label { left: 20px; right: 20px; } .other-side .headline { bottom: 24svh; } .other-side .label { bottom: 16svh; }
-  .sides-pick { padding: 104px 20px 20px; gap: 0 24px; } .sides-pick a { font-size: 40px; min-height: 48px; }
+  .sides-pick { padding: 104px 20px 20px; gap: 0 4.4vw; flex-wrap: nowrap; white-space: nowrap; } .sides-pick a { font-size: 6.9vw; min-height: 48px; display: flex; align-items: center; }
   .list { padding: 0 8px 7svh; gap: 26px; } .list-row, .js .list:not([data-list="all"]) .list-row { grid-template-columns: 1fr; gap: 26px; } .list .pic, .js .list:not([data-list="all"]) .pic { height: 66svh; }
   .finder { grid-template-columns: 1fr; padding: 8px 8px 6svh; }
   .finder .find-form { min-height: 0; padding-top: 88px; }
@@ -621,6 +651,13 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .sheet { padding-top: 86px; }
   .office { inset: 0; width: 100%; border-radius: 0; padding: 20px 20px 14px; background: var(--page); }
 }
+@media (max-height: 560px) {
+  .menu[open] { grid-template: 1fr / 1fr; } .menu-films { display: none; }
+  .menu-words { display: block; padding: 76px 20px 20px calc(var(--rail) + 20px); }
+  .menu-words ul { columns: 2; max-width: 620px; } .menu-words li a { font-size: 34px; line-height: 1.4; }
+  .menu-close { left: calc(var(--rail) + 20px); top: 18px; } .menu-quiet { padding-top: 14px; }
+}
+@media (max-width: 380px) { .opening-keys { position: static; justify-content: end; } .opening-words { bottom: calc(var(--band) + 136px); } }
 @media (max-width: 860px) and (max-height: 640px) { .opening-words .headline { font-size: 40px; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -641,6 +678,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .story { padding: 0 !important; gap: 5mm !important; } .story .pic, .last-picture :is(.whole, .whole img) { height: 85mm !important; position: static !important; width: 100% !important; }
   .pic img, .whole img { filter: none !important; transform: none !important; }
   .parts { display: block !important; padding: 0 !important; border: 0; } .part[hidden], .js .shut { display: block !important; } .part { padding: 0 0 8mm !important; } .part-name button { min-height: 0; padding: 6mm 0 2mm; font-size: 20pt; }
+  .js .sideways, .js .side-words, .js .side-stage { height: auto !important; position: static !important; } .js .side-track { display: grid !important; width: auto; translate: none !important; } .js .side-track > *, .js .side-track > .house:is(:first-child, :last-child) { width: auto !important; } .js .side-track .pic { height: 70mm !important; }
   .stage { position: static !important; } .model { height: 90mm !important; } .model > img { opacity: 1 !important; } .model canvas { display: none; }
   .facts tr, .worth li, .plan-figure, .story > * { break-inside: avoid; } .plan-figure { overflow: visible; mask: none !important; } .part-name, .part h3, .keeping-sum { break-after: avoid; } .slide-hint { display: none !important; }
 }

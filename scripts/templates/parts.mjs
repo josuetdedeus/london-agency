@@ -87,5 +87,5 @@ export const enquiry = (houses, chosen) => `<form class="enquiry" data-viewing n
 <div class="row"><label>Day<input type="date" name="date" required></label><fieldset><legend>Time</legend><label class="choice"><input type="radio" name="slot" value="morning" checked><span>Morning</span></label><label class="choice"><input type="radio" name="slot" value="afternoon"><span>Afternoon</span></label></fieldset></div>
 <div class="row"><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label><label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label></div>
 <label>Anything you would like to ask<textarea name="question" rows="2" maxlength="400"></textarea></label>
-<button class="button solid" type="submit"><span>Review and send</span>${arrow}</button><p class="small">This is a demonstration. Nothing is sent.</p><p class="form-status" role="status"></p></form>`;
+<p class="form-status" role="status"></p><button class="button solid" type="submit"><span>Review and send</span>${arrow}</button><p class="small">This is a demonstration. Nothing is sent.</p></form>`;
 export { DEMO_LABEL, DOORS, markSvg, money, nameSvg };

@@ -54,7 +54,19 @@ function setUpEnquiry(form) {
       return;
     }
     const { request } = state.agency.requestViewing(input);
-    form.replaceChildren(el("div", { class: "done", tabindex: "-1" }, el("h3", {}, `Recorded as ${request.reference}`), el("p", {}, `${request.house}, ${request.day}, in the ${request.slot}. ${request.note}`)));
+    const house = state.agency.find(input.houseId);
+    const fields = [...form.children];
+    const again = () => {
+      form.replaceChildren(...fields);
+      form.elements.houseId.value = "";
+      say(form, "");
+      form.elements.houseId.focus();
+    };
+    form.replaceChildren(el("div", { class: "done", tabindex: "-1" },
+      el("div", { class: "pic" }, picture(house.photos[0], 1.4, "(max-width: 860px) 100vw, 560px", [640, 960, 1280])),
+      el("h3", {}, `Recorded as ${request.reference}`),
+      el("p", {}, `${request.house}, ${request.day}, in the ${request.slot}. ${request.note}`),
+      el("p", { class: "done-next" }, el("a", { href: `/houses/${house.id}/`, onclick: () => form.closest("dialog")?.close() }, "Back to the house"), el("button", { type: "button", onclick: again }, "Ask about another house"))));
     $(".done", form).focus();
   });
 }

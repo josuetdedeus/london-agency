@@ -86,8 +86,8 @@ export function rooms(house) {
     </div>
     <p class="stage-hint" data-model-hint>Drag to turn it. Open a floor, then choose a room.</p>
   </div>
-  ${wide > 560 ? "" : plans}
-  <div class="room-list">${levels.map((level, i) => `<section ${floor(i)}><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button>${room.note ? `<p>${esc(room.note)}</p>` : ""}</li>`).join("")}</ul></section>`).join("")}</div>
+  <div class="beside">${wide > 560 ? "" : plans}
+  <div class="room-list">${levels.map((level, i) => `<section ${floor(i)}><h3>${esc(level.name)}</h3><ul>${level.rooms.filter(room => !["stair", "void"].includes(room.kind)).map(room => `<li><button type="button" data-room="${room.id}"><span class="room-name">${esc(room.name)}</span><span class="room-size">${roomSize(room, imperial)}</span></button>${room.note ? `<p>${esc(room.note)}</p>` : ""}</li>`).join("")}</ul></section>`).join("")}</div></div>
   </div>
 ${wide > 560 ? plans : ""}
 </div>`;

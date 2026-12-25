@@ -33,8 +33,8 @@ ${half("right", ["The West", "A horse", "A fire"], "/houses/#west", [film([["fir
 </div>
 <div class="stay"><section class="between melt" data-under="dark">${film([["horses", 1, 0]])}${foot}${words("horses", "over")}</section>
 <div class="pairs"><section class="pair even">${house("halter-mews", 0, { ratio: 0.8, sizes: "48vw" })}${house("cottonwood", 2, { ratio: 0.8, sizes: "48vw" })}</section></div></div>
-<div class="pairs"><section class="pair offset turned">${house("long-library", 2, { ratio: 1, sizes: "42vw" })}${words("library")}${house("sage-flat", 0, { ratio: 1.1, sizes: "56vw" })}</section>
-<section class="pair corner turned">${house("fallow-court", 0, { ratio: 1.2, sizes: "34vw", cls: "small" })}${words("winter")}${house("snowline", 0, { ratio: 1.5, sizes: "100vw", cls: "big" })}</section></div>
+<section class="sideways" data-sideways><div class="side-stage"><div class="side-track">${house("long-library", 2, { ratio: 1, sizes: "56vw" })}<div class="side-words">${words("library")}${pic(photo("long-library", 1), { ratio: 1.2, sizes: "30vw" })}</div>${house("sage-flat", 0, { ratio: 1.5, sizes: "80vw" })}</div></div></section>
+<div class="pairs"><section class="pair corner turned">${house("fallow-court", 0, { ratio: 1.2, sizes: "34vw", cls: "small" })}${words("winter")}${house("snowline", 0, { ratio: 1.5, sizes: "100vw", cls: "big" })}</section></div>
 <section class="pair joined" data-under="dark">${house("lantern-house", 1, { ratio: 0.8, sizes: "50vw" })}${words("light", "over")}${house("small-hours", 0, { ratio: 0.8, sizes: "50vw" })}</section>
 
 <section class="find" aria-labelledby="find-title"><div class="find-picture" data-find-picture>${pic(photo("small-hours", 1), { ratio: 1, sizes: "100vw" })}</div>

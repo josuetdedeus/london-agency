@@ -36,3 +36,19 @@ Design 8.0, usability 6.5, creativity 7.5, content 7.5. The juror found the site
 9. **The split screen did not develop.** Its words now change with its pictures.
 
 Also changed: the last picture of a house page is named as its pair, and the opening headline was too faint over a pure white frame.
+
+## Round 2: a second juror, on a phone and at odd sizes, 25 December 2026
+
+Design 8, usability 6.5, creativity 7.5, content 9. The juror found the pages to be mostly pictures, and finished all five tasks. Enquiring from a phone, the yearly cost of a house, and reaching an answer with the keyboard alone each worked the first time.
+
+1. **On nine houses the list of rooms slid under the model.** The plan and the rooms now share the right-hand column.
+2. **At 1024 wide the film strip covered the end of the headline.** Below 1240 it sits under the button.
+3. **On a phone held sideways the menu was cut off.** It has two columns there, and Close has its own row.
+4. **The keyboard ring was dark on dark pictures.** It turns pale with the control.
+5. **Norfolk was listed under "London".** The list says "London and England".
+6. **An enquiry ended on a blank sheet.** It ends with the house's picture, a way back and a way to ask about another.
+7. **The bar on a phone sat over names and prices.** It steps aside while the page is read.
+8. **An open floor was cropped, and a basement was a black hole.** The camera stands further back and higher, and a floor below ground is lifted clear of the land.
+9. **The pairs all had one rhythm.** One of them now goes past sideways.
+
+Also changed: a mistake in the enquiry form is explained above the button, where a phone shows it.

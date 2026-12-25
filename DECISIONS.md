@@ -20,6 +20,12 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **The split says three things.** London and The West, then a library and a horse, then rain and a fire. That is the idea of the site without a sentence to explain it.
 
+**One pair goes past sideways.** The library and the view move from side to side while the page is held still, so the pairs do not all have one shape. With less motion switched on, it stands still.
+
+**The list says "London and England".** The brief asked for London. Four of the ten are in Norfolk, Suffolk, Oxfordshire and Rutland, and a buyer would call them that. The menu and the home page still say London.
+
+**The bar at the foot of a phone steps aside** while the page is read, and returns on the way back up, at the top and at the end.
+
 **Find your house always shows houses.** If nothing fits, it shows the nearest three and says what each one misses. Each house that fits says which wishes it meets.
 
 **The Narrow House shows its timber model among its pictures.** It has one photograph, because two others had paintings in them and the challenge bans third-party artwork.

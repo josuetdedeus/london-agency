@@ -92,6 +92,37 @@ function split() {
   };
 }
 
+/** One pair goes past from side to side while the page is held still. */
+function sideways(scope, signal) {
+  const box = scope.querySelector("[data-sideways]");
+  if (!box || calm()) return () => {};
+  const track = box.querySelector(".side-track");
+  const far = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+  const long = () => box.offsetHeight - innerHeight;
+  // The keyboard can reach a picture that is still off to the side, so the page goes to it.
+  track.addEventListener("focusin", ({ target }) => {
+    const want = clamp((target.offsetLeft + target.offsetWidth / 2 - track.parentElement.clientWidth / 2) / Math.max(1, far()));
+    scrollTo({ top: box.getBoundingClientRect().top + scrollY + want * long() });
+  }, { signal });
+  return () => {
+    track.style.translate = `${(-far() * clamp(-box.getBoundingClientRect().top / Math.max(1, long()))).toFixed(1)}px 0`;
+  };
+}
+
+/** On a phone the bar at the foot steps aside while the page is read, and returns on the way back up. */
+function bar() {
+  const rail = document.querySelector(".rail");
+  let last = scrollY;
+  rail?.classList.remove("away");
+  return () => {
+    const now = scrollY;
+    if (Math.abs(now - last) < 8) return;
+    const end = document.documentElement.scrollHeight - innerHeight * 1.5;
+    rail?.classList.toggle("away", now > last && now > innerHeight * 0.5 && now < end);
+    last = now;
+  };
+}
+
 function lines() {
   const boxes = calm() ? [] : $$(".between");
   return () => boxes.forEach(box => {
@@ -173,7 +204,7 @@ export function setUpMotion(scope, signal) {
   holding();
   opening(signal);
   focus(document, signal);
-  const steps = [tones(), split(), lines(), road(scope, signal)];
+  const steps = [tones(), split(), sideways(scope, signal), bar(), lines(), road(scope, signal)];
   const run = () => steps.forEach(step => step());
   let waiting = false;
   const ask = () => {

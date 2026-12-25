@@ -478,3 +478,34 @@ test("Find your house is never a dead end, and says what each house has", async 
   await page.waitForFunction(() => document.querySelector(".found-head").getBoundingClientRect().top < innerHeight / 2);
   await page.context().close();
 });
+
+test("the rooms never slide under the model, and an enquiry ends with somewhere to go", async () => {
+  const page = await open("houses/weavers-house/#plans", { viewport: { width: 1440, height: 900 } });
+  await page.locator(".room-list").evaluate(list => list.scrollIntoView({ block: "end" }));
+  const [stage, list] = await page.evaluate(() => [".stage", ".room-list"].map(name => document.querySelector(name).getBoundingClientRect().toJSON()));
+  assert.ok(list.left >= stage.right, "the list stands beside the model");
+  await page.click('.enquire-top');
+  const form = page.locator("#enquire form");
+  await form.locator('[name="date"]').evaluate(field => { field.value = field.min; });
+  await form.locator('[name="name"]').fill("A Visitor");
+  await form.locator('[name="email"]').fill("visitor@example.com");
+  await form.locator('[type="submit"]').click();
+  await page.locator("dialog[open] .act").last().click();
+  await form.getByText("Recorded as DEMO-").waitFor();
+  assert.equal(await form.locator(".pic img").count(), 1);
+  await form.getByText("Ask about another house").click();
+  assert.equal(await form.locator('[name="houseId"]').inputValue(), "");
+  await page.context().close();
+});
+
+test("the sideways pair can be reached by keyboard, and the phone bar steps aside", async () => {
+  const page = await open("", { viewport: { width: 1440, height: 900 } });
+  await page.locator(".side-track > .house").last().focus();
+  await page.waitForFunction(() => { const box = document.querySelector(".side-track > .house:last-child").getBoundingClientRect(); return box.left < innerWidth / 2 && box.top >= 0 && box.top < 100; });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => scrollTo(0, 2000));
+  await page.waitForSelector(".rail.away", { state: "attached" });
+  await page.evaluate(() => scrollTo(0, 1500));
+  await page.waitForSelector(".rail:not(.away)");
+  await page.context().close();
+});

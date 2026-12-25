@@ -112,6 +112,8 @@ export class HouseModel {
     this.base = this.base.map(value => value - drop + 0.12);
     this.sunk = sunk;
     this.land();
+    // A floor below ground is lifted clear of the land, which would otherwise cover it.
+    this.above = [...this.group.children];
     house.plan.levels.forEach((level, index) => this.level(level, index));
     this.roofs();
   }
@@ -470,6 +472,7 @@ export class HouseModel {
 
   /** Show the house whole (level null), or lifted open at one floor. */
   open(level) {
+    for (const item of this.above) item.visible = level === null || level >= this.sunk;
     this.roof.visible = this.next.visible = level === null;
     this.levels.forEach((item, index) => {
       item.group.visible = level === null ? index < this.under : index <= level;
