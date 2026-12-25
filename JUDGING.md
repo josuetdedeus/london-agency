@@ -227,4 +227,19 @@ All 21 opening crops were looked at with the real pictures. Seventeen were right
 4. **The Tide House's first picture was said to look to the City.** The caption says that it is the river and the Shard from high above.
 5. **The western headline left one word alone on a phone.** It now takes three lines from 320 to 430 pixels.
 
-Every other caption and introduction was then read against its picture's description. Nine more captions claimed something that the description does not show, such as candlelight, a creek or flowers from the garden. They now say what is there.
+Every other caption and introduction was then read against its picture's description. Nine more captions claimed something that the description does not show, such as candlelight, a creek or flowers from the garden. They now say what is there. Two introductions had the same fault, at Sallow Hall and Fallow Court.
+
+## Round 11: a hostile security tester, 25 December 2026
+
+Scores: privacy of the brief 9, the assistant's resistance 8.5, the bridge and other sites 8, hosting and the local server 7.5, robustness 5.5. Overall 7.5.
+
+The tester read every request made to a model with a full brief in place. None held the ceiling, the bedrooms, the reasons or the notes. Invented tools, extra arguments, planted scripts and `javascript:` links all failed.
+
+Four faults were found, and each is fixed with a test:
+
+1. **A link in the chat such as `//other.test/p/` was fetched from the other computer** and its words shown inside our page. No script could run. The browser now treats it as an ordinary address on this site.
+2. **One damaged value in the browser's storage stopped the whole page.** Damaged and blocked storage now cost the visitor their notes and nothing else.
+3. **A sum written with spaces, such as 7 200 000, was sent without a warning.** It is now caught, as are sums with dots or apostrophes. The visitor's own ceiling was already caught when written with spaces.
+4. **The local server gave out its header file** when the request was written with an encoded slash.
+
+The tester did not get to these: swapping the details of a viewing between the question and the record, hostile spreadsheets in the kit for other agencies, very long or right-to-left text, and working offline.

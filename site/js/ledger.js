@@ -16,7 +16,8 @@ export class Ledger extends EventTarget {
   static stored() {
     try {
       const { entries, images } = JSON.parse(sessionStorage.getItem("left-record"));
-      return { entries, images };
+      const whole = entry => typeof entry?.host === "string" && Array.isArray(entry.found) && Array.isArray(entry.sent) && !Number.isNaN(Date.parse(entry.at));
+      return { entries: entries.filter(whole), images: images.filter(image => Array.isArray(image) && image.length === 2) };
     } catch {
       return { entries: [], images: [] };
     }

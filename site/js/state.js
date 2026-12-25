@@ -3,17 +3,18 @@
 import { Agency } from "./agency.js";
 import { readBrief, STORE } from "./brief.js";
 
+// A store is named, not passed: where the browser blocks it, even to mention it is an error.
 const read = (store, key) => {
   try {
-    return JSON.parse(store.getItem(key));
+    return JSON.parse(globalThis[store].getItem(key));
   } catch {
     return null;
   }
 };
 const write = (store, key, value) => {
   try {
-    if (value === null) store.removeItem(key);
-    else store.setItem(key, JSON.stringify(value));
+    if (value === null) globalThis[store].removeItem(key);
+    else globalThis[store].setItem(key, JSON.stringify(value));
   } catch {
     // A full or blocked store means the page forgets when it closes. Nothing else breaks.
   }
@@ -22,9 +23,10 @@ const write = (store, key, value) => {
 class State extends EventTarget {
   constructor() {
     super();
-    this.brief = readBrief(read(localStorage, STORE) ?? read(sessionStorage, STORE) ?? {});
-    this.remember = Boolean(read(localStorage, STORE));
-    this.kept = (read(localStorage, "kept-houses") ?? []).filter(id => typeof id === "string");
+    this.brief = readBrief(read("localStorage", STORE) ?? read("sessionStorage", STORE) ?? {});
+    this.remember = Boolean(read("localStorage", STORE));
+    const kept = read("localStorage", "kept-houses");
+    this.kept = (Array.isArray(kept) ? kept : []).filter(id => typeof id === "string");
     /** Set by the page: opens the timber model at a room. */
     this.openRoom = null;
   }
@@ -55,22 +57,22 @@ class State extends EventTarget {
   setBrief(raw, remember) {
     this.brief = readBrief(raw);
     this.remember = remember;
-    write(sessionStorage, STORE, this.brief);
-    write(localStorage, STORE, remember ? this.brief : null);
+    write("sessionStorage", STORE, this.brief);
+    write("localStorage", STORE, remember ? this.brief : null);
     this.dispatchEvent(new Event("brief"));
   }
 
   clearBrief() {
     this.brief = readBrief({});
     this.remember = false;
-    write(sessionStorage, STORE, null);
-    write(localStorage, STORE, null);
+    write("sessionStorage", STORE, null);
+    write("localStorage", STORE, null);
     this.dispatchEvent(new Event("brief"));
   }
 
   keep(id) {
     this.kept = this.kept.includes(id) ? this.kept.filter(item => item !== id) : [...this.kept, id];
-    write(localStorage, "kept-houses", this.kept);
+    write("localStorage", "kept-houses", this.kept);
     this.dispatchEvent(new Event("kept"));
   }
 }

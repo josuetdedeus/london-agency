@@ -72,7 +72,7 @@ export async function serve({ port = 4173, host = "127.0.0.1", name = host, site
     response.setHeader("Cache-Control", "no-cache");
     let status = 200;
     try {
-      if (path === "/_headers") throw new Error("The host keeps this file to itself");
+      if (file === join(site, "_headers")) throw new Error("The host keeps this file to itself");
       if ((await stat(file)).isDirectory()) {
         if (!path.endsWith("/")) {
           response.writeHead(308, { Location: `${path.replace(/^[\/\\]+/, "/")}/` }).end();

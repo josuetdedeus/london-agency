@@ -318,3 +318,54 @@ test("on a phone the brief shows its answer at once and accounts for every house
   assert.match(await page.locator("[data-brief-fits]").textContent(), new RegExp(`${20 - all} ruled out`));
   await page.context().close();
 });
+
+test("damaged or blocked storage costs the visitor their notes and nothing else", async () => {
+  const damaged = () => {
+    for (const store of [localStorage, sessionStorage]) {
+      store.setItem("kept-houses", "{}");
+      store.setItem("left-record", JSON.stringify({ entries: [{}], images: 4 }));
+      store.setItem("private-brief", "[7]");
+    }
+  };
+  const blocked = () => {
+    for (const store of ["localStorage", "sessionStorage"]) Object.defineProperty(window, store, { get() { throw new DOMException("Blocked", "SecurityError"); } });
+  };
+  for (const harm of [damaged, blocked]) {
+    const context = await browser.newContext();
+    await context.addInitScript(harm);
+    await context.route(/images\.unsplash\.com/, route => route.abort());
+    const page = await context.newPage();
+    const faults = [];
+    page.on("pageerror", error => faults.push(error.message));
+    await page.goto(`${url}brief/`);
+    await page.fill("[name=ceiling]", "15,000,000");
+    await page.locator(".fits li").first().waitFor();
+    await page.goto(`${url}left/`);
+    await page.locator("[data-ledger] h2").first().waitFor();
+    assert.equal(await page.locator(".trouble").count(), 0, harm.name);
+    assert.deepEqual(faults, [], harm.name);
+    await context.close();
+  }
+});
+
+test("a link that only looks like a page of this site is never fetched from another", async () => {
+  const page = await open("");
+  const asked = [];
+  await page.exposeFunction("heard", address => asked.push(address));
+  await page.evaluate(() => {
+    const send = window.fetch;
+    window.fetch = (input, options) => { window.heard(new URL(input?.url ?? input, location.href).host); return send(input, options); };
+    const link = document.createElement("a");
+    link.href = `${location.origin}//other.test/p/`;
+    document.querySelector("main").append(link);
+    link.click();
+  });
+  await page.waitForTimeout(1200);
+  assert.ok(!asked.includes("other.test"), "the page asked another computer");
+  assert.equal(new URL(page.url()).host, new URL(url).host);
+  await page.context().close();
+});
+
+test("the server keeps its header file to itself, however it is asked for", async () => {
+  for (const path of ["_headers", "%2f_headers", "west/%2e%2e%2f_headers"]) assert.equal((await fetch(url + path)).status, 404, path);
+});

@@ -91,7 +91,7 @@ test("the brief form survives broken and hostile input", () => {
 });
 
 test("private figures in a chat message are caught, and ordinary questions are not", () => {
-  for (const text of ["We can go to £4.2m", "my budget is tight", "up to 6 million dollars", "around 750k", "we could afford it", "after my divorce", "I have 3,500,000 pounds", "leaving after a long illness", "about two million to spend", "we are divorcing", "my wife left me", "one and a half million at most", "max 4.2 mill", "my dad has dementia", "I lost my job in march", "I am hiding this purchase from my wife", "nobody knows we are selling", "my mother can no longer manage the stairs"]) {
+  for (const text of ["We can go to £4.2m", "my budget is tight", "up to 6 million dollars", "around 750k", "we could afford it", "after my divorce", "I have 3,500,000 pounds", "leaving after a long illness", "about two million to spend", "we are divorcing", "my wife left me", "one and a half million at most", "max 4.2 mill", "my dad has dementia", "I lost my job in march", "I am hiding this purchase from my wife", "nobody knows we are selling", "my mother can no longer manage the stairs", "7 200 000 at most", "up to 900 000", "about 6.500.000"]) {
     assert.ok(looksPrivate(text, brief).length, text);
   }
   for (const text of ["Which houses have three bedrooms?", "Has The Tide House ever flooded?", "What happened in the 2021 fire?", "Is the road open in January 2027?", "Compare Hard Winter Ranch and The Old Place", "Do the nine thousand books stay?", "Does the wall have 2 million bricks?", "Are all 4,180 acres deeded?", "Has one family kept the house since 1802?", "Do the owners keep the horses away from the road?", "Who looks after the place?", "Did the owner lose the lease?"]) {

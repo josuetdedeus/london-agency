@@ -650,6 +650,11 @@ let turning;
 /** Turn to another page of this take without losing the chat or the sound. */
 async function go(href, { back = false } = {}) {
   const to = new URL(href, location.href);
+  // "//name/" is a page here in the address bar but another computer to fetch, so the browser goes there itself.
+  if (to.origin !== location.origin || to.pathname.startsWith("//")) {
+    if (!back) location.href = to.href;
+    return;
+  }
   turning?.abort();
   turning = new AbortController();
   root.classList.add("turning");

@@ -13,7 +13,7 @@
   "acres": 41,
   "tenure": "Freehold",
   "line": "A pale stone manor with its Flemish hangings still on the walls.",
-  "intro": "You eat under beams here, beside a hearth you could stand in. The hall is stone and dark timber, lit by tall windows. Woven hangings cover the walls of the next room, and the state bed is hung in blue. Heat comes from a biomass boiler in the dairy. One bedroom is on the ground floor, level with the yard.",
+  "intro": "You eat under beams here, beside a hearth you could stand in. The hall is stone and dark timber, and one window lights most of it. Woven hangings cover the walls of the next room, and the state bed is hung in blue. Heat comes from a biomass boiler in the dairy. One bedroom is on the ground floor, level with the yard.",
   "history": "Built in 1634 for a wool family, with parts of an earlier farmhouse in the kitchen wing. Two families have owned it since 1802.",
   "facts": [
     {"key": "plot", "label": "Land", "value": "41 acres of pasture and orchard", "source": "Title file", "date": "2026-06"},

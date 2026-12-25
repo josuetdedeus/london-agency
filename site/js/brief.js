@@ -109,7 +109,7 @@ export function told(brief, houses) {
   };
 }
 
-const MONEY = /(?:[£$€]\s?\d[\d,.]*\s?(?:k|m|bn|mill?|million|thousand)?\b)|(?:\b\d[\d,.]*\s?(?:k|m|mill?|million|thousand|grand)\b)|(?:\b\d{1,3}(?:,\d{3}){1,3}\b\s?(?:pounds|dollars|gbp|usd)?)|(?:\b\d+(?:\.\d+)?\s?(?:pounds|dollars|gbp|usd|quid)\b)|(?:\b\d{6,9}\b)/gi;
+const MONEY = /(?:[£$€]\s?\d[\d,.]*\s?(?:k|m|bn|mill?|million|thousand)?\b)|(?:\b\d[\d,.]*\s?(?:k|m|mill?|million|thousand|grand)\b)|(?:\b\d{1,3}(?:,\d{3}){1,3}\b\s?(?:pounds|dollars|gbp|usd)?)|(?:\b\d+(?:\.\d+)?\s?(?:pounds|dollars|gbp|usd|quid)\b)|(?:\b[1-9]\d{0,2}(?:([\s'’.])\d{3})(?:\1\d{3}){1,2}\b)|(?:\b[1-9]\d{1,2}[\s'’]000\b)|(?:\b\d{6,9}\b)/gi;
 const WORDED = /\b(?:(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|half a|a couple of|several|few)[\s-]+(?:and a half[\s-]+)?(?:hundred[\s-]+)?(?:thousand|million|mill?|billion))\b/gi;
 /** A count of something is not a figure anybody is hiding. */
 const COUNTED = /^\s*(?:acres?|books?|bricks?|years?|miles?|feet|foot|ft|met(?:re|er)s?|sq|square|people|visitors?|cattle|cows|head|trees|tiles|stitches|gallons?|litres?|tonnes?)\b/i;
