@@ -131,3 +131,13 @@ test("no word is printed over an opening picture in The West", () => {
   assert.doesNotMatch(css, /\.(?:hero|opener)[^{]*::after/);
   for (const house of houses) assert.match(read(`site/west/houses/${house.id}/index.html`), /<header class="hero beside/);
 });
+
+test("a photograph with its own crop has that crop at every width", () => {
+  const { rect } = photos["1787674860115"];
+  assert.equal(rect, "0.42,0.3,0.58,0.62");
+  for (const page of ["houses/lodgepole", "west/houses/lodgepole", "houses", "west/houses"]) {
+    const asked = read(`site/${page}/index.html`).match(/photo-1787674860115[^" ]*/g);
+    assert.ok(asked.length > 1, page);
+    for (const address of asked) assert.match(address, new RegExp(`\\?auto=format&amp;rect=${rect}&amp;w=\\d+&amp;q=75$`));
+  }
+});

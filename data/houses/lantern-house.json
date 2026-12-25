@@ -12,7 +12,7 @@
   "price": {"amount": 9750000, "currency": "GBP"},
   "tenure": "Freehold",
   "line": "A painter's house of 1884, built round a studio with north light.",
-  "intro": "A landscape painter wanted north light, and in 1884 built a house to get it. The door is green, arched, and set back up dark steps. The main room is the green of moss, with a stove that stays lit from October. Upstairs is the studio, and a glass lantern in the roof lights the stair. Four bedrooms are on the first floor and a fifth is in the attic.",
+  "intro": "A landscape painter wanted north light, and in 1884 built a house to get it. The arched door is dark slate, up dark steps. The main room is the green of moss, with a stove that stays lit from October. Upstairs is the studio, and a glass lantern in the roof lights the stair. Four bedrooms are on the first floor and a fifth is in the attic.",
   "history": "Built in 1884 as a house and studio for a landscape painter. Used as a school from 1941 to 1946. The lantern was releaded in 2011.",
   "facts": [
     {"key": "plot", "label": "Garden", "value": "0.42 acres, falling west", "source": "Measured survey", "date": "2026-09"},
@@ -72,7 +72,7 @@
   "questions": ["What is wrong with the lantern?", "Could I replace the windows?", "When is the light good in the studio?"],
   "answers": [["The lantern leaks", "Repairs due:"], ["Listed building consent"], ["In winter.", "Studio, "]],
   "photos": [
-    ["1689784606948", "", "The green door, up dark steps."],
+    ["1689784606948", "", "The arched slate door, up dark steps."],
     ["1671966550483", "drawing", "The green room with the stove lit."],
     ["1685514126702", "hall", "The same room, seen from the stair hall."],
     ["1640348307485", "kitchen", "The kitchen window at the end of the day."],

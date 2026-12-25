@@ -11,7 +11,7 @@
   "price": {"amount": 4950000, "currency": "GBP"},
   "view": 2.4,
   "line": "A captain's house with a terrace on the Thames.",
-  "intro": "Twice a day the river rises against the wall below the terrace. A captain built the house in 1788 so that he could see his ship from bed. His window now looks towards the City. The street side is grey-blue, with railings and too much ivy. Oak panels and a brick hearth remain, and the kitchen has a long scarred table. The cellar has a sump and an alarm.",
+  "intro": "Twice a day the river rises against the wall below the terrace. A captain built the house in 1788 so that he could see his ship from bed. His window still looks on the river. The street side is grey-blue, with railings and too much ivy. Oak panels and a brick hearth remain, and the kitchen has a long scarred table. The cellar has a sump and an alarm.",
   "history": "Built in 1788 for a ship's master. A sailmaker's store from 1870. Bombed on one side in 1940 and made whole in 1958. Restored in 2014.",
   "facts": [
     {"key": "plot", "label": "Outdoor space", "value": "River terrace, 46 square metres", "source": "Measured survey", "date": "2026-08"},
@@ -72,7 +72,7 @@
   "questions": ["Has it ever flooded?", "Who pays for the river wall?", "How loud are the boats?"],
   "answers": [["The cellar took in", "Flood:"], ["The river wall belongs"], ["Party boats"]],
   "photos": [
-    ["1697615235353", "", "The river at dusk, looking to the City."],
+    ["1697615235353", "", "The river and the Shard at dusk, from high above."],
     ["1580336590050", "", "The street door, and the ivy."],
     ["1748881882313", "study", "Oak panels and the brick hearth."],
     ["1774597997646", "dining", "The dining room at nightfall."],
@@ -97,7 +97,7 @@
         "height": 2.9,
         "rooms": [
           {"id": "terrace", "name": "River terrace", "kind": "outside", "at": [0, -3.3], "size": [14, 3.3], "note": "Old deck boards, and steps to the foreshore."},
-          {"id": "dining", "name": "Dining room", "kind": "living", "at": [0, 0], "size": [6.6, 5], "note": "Dark walls, and tall windows on the river."},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [0, 0], "size": [6.6, 5], "note": "Dark walls and tall windows."},
           {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [6.6, 0], "size": [7.4, 5], "note": "A scarred table, and a model ship that came with the house."},
           {"id": "study", "name": "Captain's study", "kind": "study", "at": [0, 5], "size": [5.2, 4.8], "note": "Oak panelling and a brick hearth."},
           {"id": "hall", "name": "Hall", "kind": "hall", "at": [5.2, 5], "size": [3, 4.8], "note": "Stone floor, worn in the middle, two steps up from the street."},

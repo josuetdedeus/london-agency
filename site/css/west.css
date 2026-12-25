@@ -419,7 +419,8 @@ main:has(.house) + .foot .foot-word { display: none; }
   .menu-small :is(a, button) { min-height: 46px; }
   .menu-small li:nth-child(5) { margin-left: 0; }
   .menu-small li:nth-child(-n+4) a { font-size: 20px; }
-  .opener h1 { font-size: 12.4vw !important; }
+  .opener h1 { font-size: 11.1vw !important; }
+  .opener h1 span { white-space: nowrap; }
   .opener-photo img { aspect-ratio: 1.5 !important; }
   .fit-bar { width: 100%; justify-content: center; background: var(--ink); color: var(--ground); font-weight: 700; }
   .opener-acts .plain { display: none; }

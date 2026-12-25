@@ -41,7 +41,13 @@ function setUpRooms(holder) {
     view.open(level);
     const shown = String(level ?? holder.dataset.first);
     $$("[data-floor]", holder).forEach(item => item.classList.toggle("shut", item.dataset.floor !== shown));
-    $$("[data-level]", holder).forEach(button => button.setAttribute("aria-pressed", String(button.dataset.level === String(level ?? ""))));
+    // On a phone a small floor can stand past the edge of its own plan. Slide to its first room.
+    const plan = $$(".plan-figure", holder).find(item => item.dataset.floor === shown);
+    if (plan && plan.scrollWidth > plan.clientWidth + 1) {
+      const lefts = $$(".plan-room", plan).map(room => room.getBoundingClientRect().left);
+      plan.scrollLeft += Math.min(...lefts) - plan.getBoundingClientRect().left - 24;
+    }
+    $$("[data-level]", holder).forEach(button => button.setAttribute("aria-pressed",String(button.dataset.level === String(level ?? ""))));
     if (hint) hint.textContent = level === null ? "Drag to turn it. Open a floor, then choose a room." : `${levels[level].name}. Choose a room.`;
     if (level === null) choose(null);
   }

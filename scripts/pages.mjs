@@ -130,7 +130,7 @@ ${after}
 `;
 }
 
-const slim = ({ url, by, credit, alt, caption, room, ratio, tone, id }) => ({ id, url, by, credit, alt, caption, room, ratio, tone });
+const slim = ({ url, rect, by, credit, alt, caption, room, ratio, tone, id }) => ({ id, url, rect, by, credit, alt, caption, room, ratio, tone });
 write("houses.json", `${JSON.stringify({ about: "The demonstration houses of Droveway. All fictional. Built from data/houses by scripts/pages.mjs.", photoNote: PHOTO_NOTE, houses: houses.map(house => ({ ...house, photos: house.photos.map(slim) })) })}\n`);
 
 const names = Object.fromEntries(houses.map(house => [house.id, house.name]));

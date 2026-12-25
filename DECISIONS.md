@@ -48,7 +48,11 @@ These were made without the owner, who was asleep. Each can be undone.
 
 **A national park barn is not the ranch's barn.** Two of Sage Flat's pictures show Grand Teton National Park, and both captions say so.
 
-**Lodgepole Camp opens on its great room.** The picture of the lodge by the water showed flagpoles and a paved path, so it looked like a public building. We could not see the picture here to crop it, so it is out. The timber model shows the outside.
+**Lodgepole Camp opens on its lake.** The picture is always one fixed part of the photograph, tested by eye with the real image, which leaves out flagpoles, a path, a fence and a sign. The crop is the `rect` in `data/photos.json`, and any photograph can have one. A picture of a white modern room was taken out, because the house is a camp of 1936. No picture claims to show the great room.
+
+**Dark Timber has a short upper floor.** Its opening photograph shows one at the right-hand end, so the plan, the model, the rooms and the access line now have it. The fourth bedroom moved up there.
+
+**A caption says what the picture shows.** Each was read against its description. The Tide House opens on the river seen from high above, and says so.
 
 ## The records
 

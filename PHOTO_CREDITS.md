@@ -18,7 +18,7 @@ This file is written by scripts/pages.mjs from data/photos.json. The site's own 
 | Halter Mews | [@johnnyboylee](https://unsplash.com/@johnnyboylee) | Same room, wider. | https://images.unsplash.com/photo-1678705387084-9593dc56ade5 |
 | Halter Mews | [@claybanks](https://unsplash.com/@claybanks) | Navy bedroom, brick chimney breast, rust cover. | https://images.unsplash.com/photo-1721146609543-491c1ec04240 |
 | Halter Mews | [@ruslbyrusl](https://unsplash.com/@ruslbyrusl) | Very dark kitchen, stone worktop. | https://images.unsplash.com/photo-1784650064030-e54f861bb4f6 |
-| Lantern House | [@benjamin_photography](https://unsplash.com/@benjamin_photography) | Arched green door, dark steps, clipped trees, flint and brick. | https://images.unsplash.com/photo-1689784606948-9bc7c9c9084d |
+| Lantern House | [@benjamin_photography](https://unsplash.com/@benjamin_photography) | Arched dark slate door, dark steps, clipped trees, flint and brick. | https://images.unsplash.com/photo-1689784606948-9bc7c9c9084d |
 | Lantern House | [@anniespratt](https://unsplash.com/@anniespratt) | Green room, lit stove, winter lights. | https://images.unsplash.com/photo-1671966550483-bed07f4c93b4 |
 | Lantern House | [@anniespratt](https://unsplash.com/@anniespratt) | Same green room through a doorway. | https://images.unsplash.com/photo-1685514126702-da2f752017f2 |
 | Lantern House | [@anniespratt](https://unsplash.com/@anniespratt) | Kitchen window glowing in a dark room. | https://images.unsplash.com/photo-1640348307485-7b92a048281f |
@@ -28,7 +28,7 @@ This file is written by scripts/pages.mjs from data/photos.json. The site's own 
 | The Long Library | [@brettwharton](https://unsplash.com/@brettwharton) | Large library under a green ceiling. | https://images.unsplash.com/photo-1739918075668-fc7844c6d921 |
 | The Long Library | [@brettwharton](https://unsplash.com/@brettwharton) | Red velvet sofa, lamp and bookshelves. | https://images.unsplash.com/photo-1739918069081-78dddf3240a6 |
 | The Long Library | [@tama66](https://unsplash.com/@tama66) | Iron balustrade in amber light. | https://images.unsplash.com/photo-1767436620092-7cab0404e444 |
-| The Tide House | [@marckleen](https://unsplash.com/@marckleen) | The Thames and city from above at dusk. | https://images.unsplash.com/photo-1697615235353-8547a571f0ea |
+| The Tide House | [@marckleen](https://unsplash.com/@marckleen) | The Thames at dusk from high above, with the Shard at the left. | https://images.unsplash.com/photo-1697615235353-8547a571f0ea |
 | The Tide House | [@dawlab](https://unsplash.com/@dawlab) | Grey-blue door, railings and ivy. | https://images.unsplash.com/photo-1580336590050-94a01638ff80 |
 | The Tide House | [@andrewtneel](https://unsplash.com/@andrewtneel) | Old table with a model ship. | https://images.unsplash.com/photo-1474866585491-c646d51dc360 |
 | The Tide House | [@adrienolichon](https://unsplash.com/@adrienolichon) | Dark room, table and trees through tall windows. | https://images.unsplash.com/photo-1774597997646-789e4e62a8a2 |
@@ -77,7 +77,7 @@ This file is written by scripts/pages.mjs from data/photos.json. The site's own 
 | Lame Horse Camp | [@claybanks](https://unsplash.com/@claybanks) | Barnwood wall and iron stove. | https://images.unsplash.com/photo-1697807713050-b0e7d00956a2 |
 | Lame Horse Camp | [@claybanks](https://unsplash.com/@claybanks) | Plank table in a dark timber corner. | https://images.unsplash.com/photo-1697807713040-b5fb60d6f012 |
 | Lodgepole Camp | [@natalienicks](https://unsplash.com/@natalienicks) | River bending through brown country under heavy cloud. | https://images.unsplash.com/photo-1604087472033-cae0bd418fec |
-| Lodgepole Camp | [@claybanks](https://unsplash.com/@claybanks) | High timber ceiling and stone fire. | https://images.unsplash.com/photo-1757023177496-131ded651c01 |
+| Lodgepole Camp | [@gennady107](https://unsplash.com/@gennady107) | Timber lodge on stone footings beside a flat grey lake, spruce at the left. | https://images.unsplash.com/photo-1787674860115-90601376ece0 |
 | Lodgepole Camp | [@claybanks](https://unsplash.com/@claybanks) | Range, kettle and pines through the window. | https://images.unsplash.com/photo-1761657456935-2e9fcb390cf3 |
 | Cottonwood Fork | [@thinspacesproductions](https://unsplash.com/@thinspacesproductions) | Horses grazing below snow peaks at last light. | https://images.unsplash.com/photo-1563555286126-e754eb936d0d |
 | Cottonwood Fork | [@dns419](https://unsplash.com/@dns419) | Two horses in backlit frost. | https://images.unsplash.com/photo-1666460390906-5da98df878b8 |

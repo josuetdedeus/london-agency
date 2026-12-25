@@ -96,7 +96,7 @@
    "url": "https://images.unsplash.com/photo-1689784606948-9bc7c9c9084d",
    "by": "@benjamin_photography",
    "credit": "https://unsplash.com/@benjamin_photography",
-   "alt": "Arched green door, dark steps, clipped trees, flint and brick.",
+   "alt": "Arched dark slate door, dark steps, clipped trees, flint and brick.",
    "ratio": 1.5,
    "tone": "#1f2827",
    "house": "lantern-house"
@@ -186,7 +186,7 @@
    "url": "https://images.unsplash.com/photo-1697615235353-8547a571f0ea",
    "by": "@marckleen",
    "credit": "https://unsplash.com/@marckleen",
-   "alt": "The Thames and city from above at dusk.",
+   "alt": "The Thames at dusk from high above, with the Shard at the left.",
    "ratio": 1.5,
    "tone": "#1e1e20",
    "house": "tide-house"
@@ -632,13 +632,14 @@
    "tone": "#6f5f46",
    "house": "lodgepole"
   },
-  "1757023177496": {
-   "url": "https://images.unsplash.com/photo-1757023177496-131ded651c01",
-   "by": "@claybanks",
-   "credit": "https://unsplash.com/@claybanks",
-   "alt": "High timber ceiling and stone fire.",
-   "ratio": 1.5,
-   "tone": "#ceb49d",
+  "1787674860115": {
+   "url": "https://images.unsplash.com/photo-1787674860115-90601376ece0",
+   "rect": "0.42,0.3,0.58,0.62",
+   "by": "@gennady107",
+   "credit": "https://unsplash.com/@gennady107",
+   "alt": "Timber lodge on stone footings beside a flat grey lake, spruce at the left.",
+   "ratio": 1.4,
+   "tone": "#494844",
    "house": "lodgepole"
   },
   "1761657456935": {

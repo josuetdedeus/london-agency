@@ -11,7 +11,7 @@
   "price": {"amount": 7900000, "currency": "GBP"},
   "view": 0.42,
   "line": "A red-brick hall that is at its best in the third week of October.",
-  "intro": "For fifty weeks this is a plain red-brick house. For the other two the Boston ivy on the west front turns, and people stop their cars. Tea is at four, at the tall window that gets the last sun. The library is the colour of old bindings. The chandelier on the landing takes real candles. Two cottages come with the house, and one is let.",
+  "intro": "For fifty weeks this is a plain red-brick house. For the other two the Boston ivy on the west front turns, and people stop their cars. Tea is at four, at the tall window that gets the last sun. The library is the colour of old bindings. A chandelier hangs over the carved landing. Two cottages come with the house, and one is let.",
   "history": "Built in 1698 around the frame of an older house, which is why the landing has beams. A hospital in both wars. Reroofed in 2009.",
   "facts": [
     {"key": "plot", "label": "Land", "value": "96 acres of parkland, wood and one walled garden", "source": "Title plan", "date": "2026-10"},
@@ -76,9 +76,9 @@
   "answers": [["Oil for the winter"], ["Staff:"], ["The Boston ivy is lifting"]],
   "photos": [
     ["1763976434973", "", "The west front in the third week of October."],
-    ["1777896067223", "library", "The library, late in the day."],
+    ["1777896067223", "library", "The library and its red-brown shelves."],
     ["1790163088010", "sitting", "The armchair, the tea table, the black mantel."],
-    ["1657639404987", "landing", "The carved landing by candlelight."],
+    ["1657639404987", "landing", "The carved landing and its chandelier."],
     ["1657639398998", "sitting", "Tea at the tall window."]
   ],
   "plan": {
@@ -138,7 +138,7 @@
         "name": "First floor",
         "height": 3.1,
         "rooms": [
-          {"id": "landing", "name": "Carved landing", "kind": "hall", "at": [8, 6.4], "size": [6, 6.6], "note": "Beams from the older house, and a chandelier for real candles."},
+          {"id": "landing", "name": "Carved landing", "kind": "hall", "at": [8, 6.4], "size": [6, 6.6], "note": "Beams from the older house, and a chandelier."},
           {"id": "bed-1", "name": "West bedroom", "kind": "bed", "at": [0, 6.4], "size": [8, 6.6], "note": "Ivy round the windows. It taps in the wind."},
           {"id": "bed-2", "name": "South bedroom", "kind": "bed", "at": [14, 6.4], "size": [8, 6.6], "note": "Two windows down the avenue."},
           {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [8, 0], "size": [6, 6.4]},

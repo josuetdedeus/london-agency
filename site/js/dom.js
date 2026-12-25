@@ -28,6 +28,7 @@ export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** A photograph from the library, sized by its address. */
 export function picture(photo, ratio, sizes, widths = [480, 800, 1200], alt = photo.alt) {
-  const at = w => `${photo.url}?auto=format&fit=crop&w=${w}&h=${Math.round(w / ratio)}&q=75`;
+  if (photo.rect) ratio = photo.ratio;
+  const at = w => photo.rect ? `${photo.url}?auto=format&rect=${photo.rect}&w=${w}&q=75` : `${photo.url}?auto=format&fit=crop&w=${w}&h=${Math.round(w / ratio)}&q=75`;
   return el("img", { src: at(widths[1]), srcset: widths.map(w => `${at(w)} ${w}w`).join(", "), sizes, width: widths[1], height: Math.round(widths[1] / ratio), alt, loading: "lazy", decoding: "async", style: `background-color:${photo.tone}` });
 }

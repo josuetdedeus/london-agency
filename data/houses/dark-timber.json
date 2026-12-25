@@ -12,7 +12,7 @@
   "price": {"amount": 27500000, "currency": "USD"},
   "tenure": "Fee simple",
   "line": "A black house on 380 acres. At dusk it is only its windows.",
-  "intro": "Dark timber is what elk hunters call the thick woods where the animals go to be left alone. The house does the same job. It is black, long and gabled, and all on one floor. A stone chimney rises through the main room between dark walls and pale linen. You can go from the car to every room without a step.",
+  "intro": "Dark timber is what elk hunters call the thick woods where the animals go to be left alone. The house does the same job. It is black, long and gabled, with a short upper floor at the east end. A stone chimney rises through the main room between dark walls and pale linen. The main rooms and three of the four bedrooms are level with the car.",
   "history": "Built in 2021 on land that was logged until 1988. The present owners planned it as a winter house and now stay most of the year.",
   "facts": [
     {"key": "deeded", "label": "Deeded land", "value": "380 acres, most of it standing timber", "source": "Title file", "date": "2026-07"},
@@ -29,7 +29,7 @@
     {"key": "wildlife", "label": "Seen here", "value": "Elk, moose, mule deer, black and grizzly bear", "source": "Owner's statement", "date": "2026-07"},
     {"key": "buildings", "label": "Buildings", "value": "Garage barn, small stable, and a caretaker's house that stands empty", "source": "Agency visit", "date": "2026-08"},
     {"key": "heating", "label": "Heating", "value": "Ground loop, heated floors, one large wood fire", "source": "Agency visit", "date": "2026-08"},
-    {"key": "access", "label": "Level access", "value": "Level throughout, from the car to every room", "source": "Measured survey", "date": "2026-08"}
+    {"key": "access", "label": "Level access", "value": "Level from the car to the main rooms and three bedrooms. The fourth bedroom is up one flight of stairs.", "source": "Measured survey", "date": "2026-08"}
   ],
   "worth": [
     {"text": "The house sits in thick timber, and that is a fire risk. The fire district asked for 100 feet of clearing. Sixty have been done.", "source": "Fire district letter", "date": "2026-05"},
@@ -83,7 +83,7 @@
   "questions": ["How serious is the fire risk?", "What does the shared road cost?", "Does the sun reach the house in winter?"],
   "answers": [["The house sits in thick timber", "Repairs due:"], ["The road is shared by five"], ["Winter sun leaves"]],
   "photos": [
-    ["1724931420584", "", "The house at dusk, mostly windows."],
+    ["1724931420584", "", "The house at dusk, with the upper floor at the right."],
     ["1696860740793", "living", "The great room in the evening."],
     ["1724931282671", "", "The gable and its glowing doors."],
     ["1696860740767", "living", "The stone chimney in the great room."]
@@ -108,9 +108,9 @@
           {"id": "bed-2", "name": "Guest bedroom", "kind": "bed", "at": [39.4, 0], "size": [4, 5.4], "note": "Faces the timber."},
           {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [43.4, 0], "size": [3, 2.7], "note": "For the first guest room."},
           {"id": "bed-3", "name": "Guest bedroom two", "kind": "bed", "at": [46.4, 0], "size": [4, 5.4], "note": "The same size as the first."},
-          {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [50.4, 0], "size": [5, 5.4], "note": "The first room to get the sun."},
+          {"id": "snug", "name": "East sitting room", "kind": "living", "at": [50.4, 0], "size": [5, 5.4], "note": "For guests who are up early. It gets the first sun."},
           {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [43.4, 2.7], "size": [3, 2.7], "note": "For the second guest room. Lit from the roof."},
-          {"id": "bath-4", "name": "Bathroom", "kind": "bath", "at": [51.6, 5.4], "size": [3.8, 1.8], "note": "A shower, and a window to the south."}
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [51.6, 5.4], "size": [3.8, 1.8]}
         ],
         "doors": [
           ["bed-1", "bath-1", 0.5],
@@ -127,8 +127,8 @@
           ["bed-2", "bath-2", 0.5],
           ["hall-e", "bed-3", 0.5],
           ["bath-3", "bed-3", 0.5],
-          ["hall-e", "bed-4", 0.5],
-          ["bath-4", "bed-4", 0.5]
+          ["hall-e", "snug", 0.5],
+          ["hall-e", "stair-g", 0.5]
         ],
         "windows": [
           ["bed-1", "W", 0.5, 4.6],
@@ -143,17 +143,40 @@
           ["bed-2", "N", 0.5, 2.2],
           ["bath-2", "N", 0.5, 1],
           ["bed-3", "N", 0.5, 2.2],
+          ["snug", "E", 0.5, 3],
+          ["snug", "N", 0.5, 2.2],
+          ["hall-e", "S", 0.5, 5]
+        ]
+      },
+      {
+        "name": "Upper floor",
+        "height": 2.6,
+        "rooms": [
+          {"id": "bath-4", "name": "Bathroom", "kind": "bath", "at": [46.4, 0], "size": [4, 3], "note": "A shower, and a window into the trees."},
+          {"id": "linen", "name": "Linen room", "kind": "service", "at": [46.4, 3], "size": [4, 2.4], "note": "Shelves on three sides."},
+          {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [50.4, 0], "size": [5, 5.4], "note": "The one bedroom upstairs. First sun, and the view over the trees."},
+          {"id": "landing", "name": "Landing", "kind": "hall", "at": [46.4, 5.4], "size": [5.2, 1.8], "note": "A long window to the south."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [51.6, 5.4], "size": [3.8, 1.8]}
+        ],
+        "doors": [
+          ["bath-4", "bed-4", 0.5],
+          ["landing", "linen", 0.5],
+          ["landing", "bed-4", 0.5],
+          ["landing", "stair-1", 0.5]
+        ],
+        "windows": [
           ["bed-4", "E", 0.5, 3],
           ["bed-4", "N", 0.5, 2.2],
-          ["hall-e", "S", 0.5, 5],
-          ["bath-4", "S", 0.5, 0.9]
+          ["bath-4", "N", 0.5, 1],
+          ["landing", "S", 0.5, 3.4]
         ]
       }
     ],
     "roofs": [
       {"type": "gable", "axis": "x", "at": [0, 0], "size": [15.4, 7.2], "level": 1, "rise": 4, "over": 0.4},
       {"type": "gable", "axis": "y", "at": [15.4, 0], "size": [12.6, 7.2], "level": 1, "rise": 6.2, "over": 0.5},
-      {"type": "gable", "axis": "x", "at": [28, 0], "size": [27.4, 7.2], "level": 1, "rise": 4, "over": 0.4},
+      {"type": "gable", "axis": "x", "at": [28, 0], "size": [18.4, 7.2], "level": 1, "rise": 4, "over": 0.4},
+      {"type": "gable", "axis": "x", "at": [46.4, 0], "size": [9, 7.2], "level": 2, "rise": 3.4, "over": 0.4},
       {"type": "flat", "at": [15.4, 7.2], "size": [12.6, 3], "level": 1}
     ],
     "chimneys": [[21.6, 1.2, 8]],

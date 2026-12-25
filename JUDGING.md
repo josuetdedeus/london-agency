@@ -216,3 +216,15 @@ The juror called London an Honourable Mention and The West just under the line f
 The private brief is now in large type in the western menu. The second type and colour setting has been switched off, because it read as a decision not yet made. Printed apostrophes are used throughout.
 
 We did not take out "Demo, not for sale" from the assistant's answers. It is there on purpose.
+
+## A third outside review with the real photographs, 25 December 2026
+
+All 21 opening crops were looked at with the real pictures. Seventeen were right. Five faults, all fixed:
+
+1. **Lodgepole Camp opened on a white modern room with an art print.** It is out. The lake is back, with the reviewer's exact crop at every width.
+2. **Dark Timber was "all on one floor" under a picture with two.** It has a small upper floor at the east end, in the plan, the model, the rooms, the access line and the introduction.
+3. **Lantern House has a dark slate door, and the words said green.** The introduction, caption and description are corrected, and the assistant reads from those.
+4. **The Tide House's first picture was said to look to the City.** The caption says that it is the river and the Shard from high above.
+5. **The western headline left one word alone on a phone.** It now takes three lines from 320 to 430 pixels.
+
+Every other caption and introduction was then read against its picture's description. Nine more captions claimed something that the description does not show, such as candlelight, a creek or flowers from the garden. They now say what is there.

@@ -65,7 +65,7 @@ export function home({ houses, pools }) {
   const opener = pools["1622797377969"];
   return `<section class="opener" aria-labelledby="opener-title">
   <figure class="opener-photo">${img(opener, { eager: true, sizes: "(max-width: 1000px) 100vw, 72vw" })}${poolCaption(opener, "First light.")}</figure>
-  <h1 id="opener-title">Find a ranch. <span>Keep your budget to yourself.</span></h1>
+  <h1 id="opener-title"><span>Find a ranch.</span> <span>Keep your budget</span> <span>to yourself.</span></h1>
   <div class="opener-words"><p class="opener-note">${PRIVATE}</p>
   <p class="opener-acts"><a class="act" href="/west/brief/">Write a private brief</a> <button type="button" class="plain" data-open="office" aria-expanded="false">Ask about a house</button></p>
   <p class="tiny demo">${DEMO_LABEL}. Every house is made up, and every record lists what is wrong with it.</p></div>
