@@ -2,18 +2,20 @@
 // the assistant, and page turns that keep the talk with the assistant alive.
 import { Ledger } from "./ledger.js";
 import { isEmpty, weigh } from "./brief.js";
-import { money } from "./agency.js";
+import { DEMO_LABEL, money } from "./agency.js";
+import { roomSize } from "./plan.js";
+import { setUpRooms } from "./rooms.js";
 import { askToConfirm, VIEWING_WORDS, viewingDetails } from "./confirm-dialog.js";
 import { calm, el, parse, picture } from "./dom.js";
 import { setUpFilms } from "./film.js";
 import { setUpMotion } from "./motion.js";
 import { Office } from "./office.js";
+import { setUpKnock, setUpLedger, setUpSecond, setUpTold } from "./open-book.js";
 import { refreshSound, setUpSound } from "./sound.js";
 import { state } from "./state.js";
 
 const ledger = new Ledger(() => state.brief);
 ledger.watch();
-const root = document.documentElement;
 const $ = (selector, from = document) => from.querySelector(selector);
 const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
 const main = () => $("#main");
@@ -126,11 +128,73 @@ function setUpFind(form) {
   show();
 }
 
+// --- One house ------------------------------------------------------------------------
+let rooms = null;
+/** The parts of the record are folded away until somebody opens one. Only one is open at a time. */
+function setUpParts(box) {
+  const buttons = $$(".part-name button", box);
+  const panel = button => document.getElementById(button.getAttribute("aria-controls"));
+  const show = chosen => {
+    buttons.forEach(button => {
+      button.setAttribute("aria-expanded", String(button === chosen));
+      panel(button).hidden = button !== chosen;
+    });
+    // A plan wider than the window slides, so the keyboard must be able to reach it.
+    if (chosen) $$(".plan-figure", panel(chosen)).forEach(figure => figure.scrollWidth > figure.clientWidth + 1 && figure.setAttribute("tabindex", "0"));
+  };
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const opening = button.getAttribute("aria-expanded") !== "true";
+    show(opening ? button : null);
+    const top = button.getBoundingClientRect().top;
+    if (opening && (top < 90 || top > innerHeight * 0.4)) scrollBy({ top: top - 110, behavior: calm() ? "auto" : "smooth" });
+  }));
+  box.addEventListener("open-part", ({ detail }) => show(buttons.find(button => button.parentElement.id === detail)));
+  show(buttons.find(button => `#${button.parentElement.id}` === location.hash) ?? null);
+}
+
+/** For the assistant: turn to the house, open its plans and light the room. */
+state.openRoom = async (houseId, roomId) => {
+  const house = state.agency.find(houseId);
+  const level = house?.plan.levels.find(item => item.rooms.some(room => room.id === roomId));
+  if (!level) return { ok: false, reason: "There is no such room in that house's record." };
+  if (state.current() !== houseId) await go(`/houses/${houseId}/`);
+  await ready;
+  // On a phone the talk covers the page, so it steps aside and lets the room be seen.
+  if (innerWidth <= 860 && $("#office").classList.contains("on")) setTimeout(() => office.close(), 1400);
+  $("[data-parts]").dispatchEvent(new CustomEvent("open-part", { detail: "plans" }));
+  $("[data-rooms]").scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
+  rooms.choose(roomId);
+  const room = level.rooms.find(item => item.id === roomId);
+  return { ok: true, house: house.name, label: DEMO_LABEL, room: { name: room.name, floor: level.name, size: roomSize(room, house.office === "west"), note: room.note ?? "" } };
+};
+
+/** The list of houses: both sides in pairs, or one side alone. The address says which. */
+function setUpList(list) {
+  const picks = $$("[data-pick]", main());
+  const show = () => {
+    const side = ["london", "west"].find(name => location.hash === `#${name}`) ?? "all";
+    list.dataset.list = side;
+    $$("[data-side]", list).forEach(card => { card.hidden = side !== "all" && card.dataset.side !== side; });
+    picks.forEach(pick => pick.dataset.pick === side ? pick.setAttribute("aria-current", "true") : pick.removeAttribute("aria-current"));
+  };
+  picks.forEach(pick => pick.addEventListener("click", event => {
+    event.preventDefault();
+    history.replaceState(history.state, "", pick.dataset.pick === "all" ? location.pathname : `#${pick.dataset.pick}`);
+    show();
+  }));
+  addEventListener("hashchange", show, { signal: page.signal });
+  show();
+}
+
 // --- Page turns ----------------------------------------------------------------------
 let ready = Promise.resolve();
 function setUpPage() {
   page.abort();
   page = new AbortController();
+  rooms?.view.dispose();
+  rooms = null;
+  $$("[data-parts]", main()).forEach(setUpParts);
+  $$("[data-list]", main()).forEach(setUpList);
   setUpFilms();
   setUpMotion(main(), page.signal);
   refreshSound();
@@ -142,6 +206,12 @@ function setUpPage() {
   ready = state.load().then(() => {
     $$("[data-viewing]").forEach(setUpEnquiry);
     $$("form[data-find]", main()).forEach(setUpFind);
+    const holder = $("[data-rooms]", main());
+    if (holder) rooms = setUpRooms(holder, state.agency.find(holder.dataset.rooms));
+    $$("[data-told]", main()).forEach(box => setUpTold(box, state, page.signal));
+    $$("[data-ledger]", main()).forEach(box => setUpLedger(box, ledger, state, page.signal));
+    $$("[data-knock]", main()).forEach(setUpKnock);
+    $$("[data-second]", main()).forEach(setUpSecond);
   }).catch(error => {
     console.error(error);
     main().prepend(el("p", { class: "trouble", role: "alert" }, "The records could not be read just now. ", el("button", { type: "button", class: "plain", onclick: () => location.reload() }, "Try again")));
@@ -164,7 +234,7 @@ async function go(href, { back = false } = {}) {
   try {
     const response = await fetch(to.pathname, { signal: turning.signal });
     next = parse(await response.text());
-    if (!next.querySelector("#main") || next.documentElement.dataset.site !== root.dataset.site) throw new Error("Not a page of this site");
+    if (!next.querySelector("#main")) throw new Error("Not a page of this site");
   } catch (error) {
     if (error.name !== "AbortError") location.href = to.href;
     return;
@@ -178,7 +248,8 @@ async function go(href, { back = false } = {}) {
     for (const [selector, attribute] of [['meta[name="description"]', "content"], ['meta[property="og:title"]', "content"]]) $(selector).setAttribute(attribute, next.querySelector(selector).getAttribute(attribute));
     main().replaceWith(document.adoptNode(next.querySelector("#main")));
     $$("dialog[open]").forEach(dialog => dialog.close());
-    const spot = to.hash && document.getElementById(to.hash.slice(1));
+    const spot = document.getElementById(to.hash.slice(1));
+    spot?.closest("details")?.setAttribute("open", "");
     setUpPage();
     if (spot) spot.scrollIntoView();
     else scrollTo({ top: back ? history.state?.y ?? 0 : 0, behavior: "instant" });
@@ -192,8 +263,15 @@ async function go(href, { back = false } = {}) {
 document.addEventListener("click", event => {
   const link = event.target.closest("a[href]");
   if (link && !event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && link.origin === location.origin && !link.target) {
-    if (link.pathname === location.pathname && link.hash) {
+    if (link.pathname === location.pathname && (link.hash || location.hash)) {
       link.closest("dialog")?.close();
+      if (link.hash) document.getElementById(link.hash.slice(1))?.closest("details")?.setAttribute("open", "");
+      else {
+        event.preventDefault();
+        history.replaceState(history.state, "", link.pathname);
+        dispatchEvent(new Event("hashchange"));
+        scrollTo({ top: 0 });
+      }
       return;
     }
     if (link.pathname.endsWith("/")) {
@@ -229,6 +307,7 @@ addEventListener("offline", wire);
 wire();
 
 setUpSound();
+document.getElementById(location.hash.slice(1))?.closest("details")?.setAttribute("open", "");
 setUpPage();
 // The assistant waits until the page is quiet, or until somebody reaches for it. It must start
 // by itself: the official check opens the page, touches nothing and expects a running assistant.

@@ -78,7 +78,7 @@ function fail(error, again) {
 function inWords({ name, args }) {
   const id = Object.values(args)[0];
   const house = [...$("#house").options].find(option => option.value.endsWith(`/${id}`))?.textContent.split(",")[0];
-  return name.startsWith("search_") ? "Which houses do you have?" : name.startsWith("read_") ? `Read the record of ${house ?? id}.` : name === "match_brief" ? "What is in this visitor's private brief?" : "";
+  return name.startsWith("search_") ? "Which houses do you have?" : name.startsWith("read_") ? `Read the record of ${house ?? id}.` : name === "match_brief" ? "What did this visitor write in Find your house?" : "";
 }
 
 onCall(() => {
@@ -92,10 +92,10 @@ $("#try").addEventListener("click", async () => {
   const says = $("#tried");
   says.textContent = "Asking.";
   try {
-    await agency("droveway").call("match_brief");
-    says.textContent = "It answered. It should not have. Please tell Droveway.";
+    await agency("homes").call("match_brief");
+    says.textContent = "It answered. It should not have. Please tell the agency.";
   } catch (error) {
-    says.replaceChildren(`Refused. Droveway's bridge said: “${error.message}” It shares three questions with other sites, and this is not one of them.`);
+    says.replaceChildren(`Refused. The bridge said: “${error.message}” It shares three questions with other sites, and this is not one of them.`);
   }
 });
 

@@ -25,8 +25,6 @@ class State extends EventTarget {
     super();
     this.brief = readBrief(read("localStorage", STORE) ?? read("sessionStorage", STORE) ?? {});
     this.remember = Boolean(read("localStorage", STORE));
-    const kept = read("localStorage", "kept-houses");
-    this.kept = (Array.isArray(kept) ? kept : []).filter(id => typeof id === "string");
     // Two tabs hold a copy each, so a wipe in one is told to the others. Only the word is sent.
     this.tabs = globalThis.window && globalThis.BroadcastChannel ? new BroadcastChannel("private-brief") : null;
     this.tabs?.addEventListener("message", ({ data }) => {
@@ -82,12 +80,6 @@ class State extends EventTarget {
     write("sessionStorage", STORE, null);
     write("localStorage", STORE, null);
     this.dispatchEvent(new Event("brief"));
-  }
-
-  keep(id) {
-    this.kept = this.kept.includes(id) ? this.kept.filter(item => item !== id) : [...this.kept, id];
-    write("localStorage", "kept-houses", this.kept);
-    this.dispatchEvent(new Event("kept"));
   }
 }
 

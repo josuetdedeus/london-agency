@@ -1,7 +1,7 @@
 // Find your house: the private brief as one calm panel. Page code reads it in place, and the
 // form is never sent. The names of its fields are the ones site/js/brief.js reads.
 import { arrow, film, headline } from "./parts.mjs";
-import { esc } from "./shared.mjs";
+import { esc } from "./record.mjs";
 import { PLACES } from "../../site/js/brief.js";
 
 const MATTER = [

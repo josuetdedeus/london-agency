@@ -14,7 +14,7 @@
 # agent files, so those send Access-Control-Allow-Origin: *.
 /agent-manifest.json
   Access-Control-Allow-Origin: *
-/droveway.network.json
+/homes.network.json
   Access-Control-Allow-Origin: *
 /links.json
   Access-Control-Allow-Origin: *

@@ -1,14 +1,15 @@
 // The pieces every page is made of: film, picture, blur, note and the frame round the page.
 // Each returns HTML. site/css/site.css dresses them and site/js/ moves them.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { DEMO_LABEL, money } from "../../site/js/agency.js";
 import { DOORS, markSvg, nameSvg } from "./brand.mjs";
-import { esc, img } from "./shared.mjs";
+import { esc, img } from "./record.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), "utf8"));
 export const FILMS = read("films.json").films;
 export const PAIRS = read("pairs.json");
 const NOTE = read("brand/note.json");
+export const HAND = ["handwriting.svg", "handwriting.png"].find(file => existsSync(new URL(`../../data/brand/${file}`, import.meta.url)));
 
 /** How light a picture is, from 0 to 255, so the words over it can be dark or pale. */
 const light = photo => {
@@ -47,6 +48,8 @@ export const label = house => `<span class="label"><b>${esc(house.name)}</b><spa
 
 /** The handwritten note. Each word waits behind its own shutter and is written in turn. */
 export function note() {
+  // Real handwriting wins: save it as data/brand/handwriting.svg or .png and build again.
+  if (HAND) return `<img class="hand" src="/brand/${HAND}" alt="${NOTE.says}">`;
   let at = 0;
   const words = NOTE.words.map(([from, to, d], i) => {
     const time = Math.max(0.1, (to - from) / 620);

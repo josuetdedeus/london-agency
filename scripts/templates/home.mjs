@@ -1,7 +1,7 @@
 // The home page: opening film, note, split, six pairs, find your house. The frame adds the ending.
 import { DOORS, button, film, foot, headline, label, note, PAIRS, pic, under } from "./parts.mjs";
 import { findForm } from "./find.mjs";
-import { esc, img } from "./shared.mjs";
+import { esc, img } from "./record.mjs";
 
 /** Seven cuts. London and the West take turns, and each pair is matched by shape or by light. */
 const CUTS = [["street", 6, 3], ["rider", 1, 3.2], ["thames", 3, 3], ["river", 1, 3.2], ["manor", 6, 3.4], ["road", 1, 3.4], ["candles", 2, 2.8], ["eye", 1, 3.6]];

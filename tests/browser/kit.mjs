@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { after, before } from "node:test";
+import { after, afterEach, before } from "node:test";
 import { serve } from "../../scripts/start.mjs";
 
 const { chromium } = createRequire(join(process.env.NODE_PATH ?? process.cwd(), "x"))("playwright");
@@ -19,6 +19,8 @@ export function start(port) {
     ({ server, url } = await serve({ port }));
     browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   });
+  // A page left open goes on drawing its film and its model, and slows the tests after it.
+  afterEach(() => Promise.all(browser.contexts().map(context => context.close())));
   after(async () => { await browser.close(); server.close(); });
 }
 

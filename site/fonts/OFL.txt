@@ -10,21 +10,6 @@ Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrumen
 The handwriting in data/brand/note.json is drawn from outlines of La Belle Aurore
 Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com kimberlygeswein@gmail.com)
 
-london-text, london-italic: Sorts Mill Goudy
-Copyright (c) 2010, Barry Schwartz (chemoelectric@chemoelectric.org) SortsMillGoudy-Italic.ttf: Copyright (c) 2010, Barry Schwartz (chemoelectric@chemoelectric.org)
-
-london-alternate-display: Libre Caslon Condensed
-Copyright 2020 The Libre Caslon Condensed Project Authors (https://github.com/ertekinno/libre-caslon-condensed) LibreCaslonCondensed-Italic[wght].ttf: Copyright 2020 The Libre Caslon Condensed Project Authors (https://github.com/ertekinno/l
-
-london-alternate-text, london-alternate-italic: Libre Caslon Text
-Copyright 2012 The Libre Caslon Text Project Authors (https://github.com/impallari/Libre-Caslon-Text) LibreCaslonText-Italic.ttf: Copyright 2012 The Libre Caslon Text Project Authors (https://github.com/impallari/Libre-Caslon-Text) LibreCas
-
-west-text: Schibsted Grotesk
-Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk) SchibstedGrotesk-Italic[wght].ttf: Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
-
-west-alternate: Archivo
-Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) Archivo-Italic[wdth,wght].ttf: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
-
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL

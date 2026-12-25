@@ -29,8 +29,9 @@ function opening(signal) {
     for (const name of ["scroll", "keydown", "pointerdown"]) addEventListener(name, say, { once: true, passive: true, signal });
   }
 
-  const film = filmOf(box.querySelector("[data-film]"));
   const strip = box.querySelector("[data-strip]");
+  if (!strip) return;
+  const film = filmOf(box.querySelector("[data-film]"));
   const buttons = film.cuts.map((cut, i) => el("button", { type: "button", "aria-label": `Scene ${i + 1} of ${film.cuts.length}`, "aria-current": String(i === 0), onclick: () => film.go(i) }, el("img", { src: `${cut.still}&w=220`.replaceAll("&amp;", "&"), alt: "", width: 110, height: 70 })));
   strip.replaceChildren(...buttons);
   film.addEventListener("cut", ({ detail }) => buttons.forEach((button, i) => { button.setAttribute("aria-current", String(i === detail)); button.style.setProperty("--run", 0); }));

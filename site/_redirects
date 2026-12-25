@@ -1,0 +1,16 @@
+# Written by scripts/pages.mjs.
+/brief/ /find/ 301
+/west/brief/ /find/ 301
+/compare/ /houses/ 301
+/west/compare/ /houses/ 301
+/day/ /houses/ 301
+/west/day/ /houses/ 301
+/kept/ /houses/ 301
+/west/kept/ /houses/ 301
+/left/ /about/#device 301
+/west/left/ /about/#device 301
+/agents/ /about/#assistants 301
+/west/agents/ /about/#assistants 301
+/colophon/ /about/ 301
+/west/colophon/ /about/ 301
+/west/* /:splat 301

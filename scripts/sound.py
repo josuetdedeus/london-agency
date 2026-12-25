@@ -1,8 +1,8 @@
 """Makes the two background sounds in site/sound/. Everything here is synthesised from
 nothing: no recording, sample or existing tune is used.
 
-west.m4a    a slow sad western instrumental at 60 beats a minute. Draft.
-london.m4a  rain on a window and a clock in the room.
+far.m4a     a slow sad western instrumental at 60 beats a minute. Draft.
+town.m4a    rain on a window and a clock in the room.
 
 Run: python3 scripts/sound.py   (needs numpy and ffmpeg; the site itself needs neither)
 Everything is written round a circle, so the end of each file runs into its start.
@@ -144,7 +144,7 @@ LINES = [
 ]
 
 
-def west():
+def far():
     length = 96 * RATE
     guitar, pan, line = np.zeros(length), np.zeros(length), np.zeros(length)
     for verse in range(3):
@@ -167,7 +167,7 @@ def west():
         dry = near * 0.8 + far * 0.5 + line * 0.42
         wet = room(guitar * 0.6 + pan * 0.6 + line * 1.5, 4.2, 2300, 40 + seed)
         sides.append(dry + wet * 0.6 + wind(length, 60 + seed) * 0.2 + crackle(length, 5, 80 + seed) * 0.05)
-    save("west.m4a", *sides, -3)
+    save("far.m4a", *sides, -3)
 
 
 def ring(pitches, seconds, decay):
@@ -175,7 +175,7 @@ def ring(pitches, seconds, decay):
     return sum(np.sin(2 * np.pi * p * t) * np.exp(-t * decay * (1 + i * 0.6)) / (i + 1) for i, p in enumerate(pitches))
 
 
-def london():
+def town():
     length = 64 * RATE
     clock = np.zeros(length)
     for second in range(64):
@@ -193,10 +193,10 @@ def london():
             lay(drops, ring([pitch, pitch * 1.51], 0.05, own.uniform(90, 190)), own.uniform(0, 64), own.uniform(0.1, 1) ** 3 * 0.35)
         street = shape(own.standard_normal(length), lambda f: np.exp(-(((f - 110) / 70) ** 2)))
         sides.append(rain + drops * 0.5 + street / np.std(street) * 0.028 + clock * 0.13 + room(clock + drops * 0.3, 1.1, 2600, seed) * 0.12)
-    save("london.m4a", *sides, -7)
+    save("town.m4a", *sides, -7)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    west()
-    london()
+    far()
+    town()

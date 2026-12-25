@@ -73,10 +73,11 @@ test("each photograph is used by one house, credited, and loaded from the librar
   }
 });
 
-test("every house page carries its label, and nothing runs from another site", () => {
+test("every page says that it is a demonstration, and nothing runs from another site", () => {
   for (const file of pages) {
     const html = read(file);
     if (/houses\/[a-z-]+\/index/.test(file)) assert.ok(html.includes("Demonstration house, not for sale. Photographs show other real homes."), file);
+    assert.match(html, /<a href="\/about\/">[^<]+ is a demonstration\. The houses are not for sale\.<\/a>/, `${file}: the line at the foot`);
     assert.ok(!/<(script|link rel="stylesheet")[^>]+(src|href)="(https?:)?\/\//.test(html), file);
     assert.match(html, /require-trusted-types-for 'script'/);
     assert.equal((html.match(/<h1/g) ?? []).length, 1, file);
@@ -102,19 +103,39 @@ test("_headers opens the public agent files to other sites, and nothing else", (
     if (line.startsWith("/")) path = line.trim();
     else if (line.trim() === "Access-Control-Allow-Origin: *") cors.push(path);
   }
-  assert.deepEqual(cors.sort(), ["/.well-known/nsdeploy-agent.json", "/.well-known/nsdeploy.json", "/agent-manifest.json", "/agent-mcp.json", "/droveway.network.json", "/links.json"]);
+  assert.deepEqual(cors.sort(), ["/.well-known/nsdeploy-agent.json", "/.well-known/nsdeploy.json", "/agent-manifest.json", "/agent-mcp.json", "/homes.network.json", "/links.json"]);
   cors.forEach(file => JSON.parse(read(`site${file}`)));
 });
 
-test("every house has one drawing made from a sourced line of its own record", async () => {
-  const { figure } = await import("../scripts/templates/figures.mjs");
-  const titles = new Set();
-  for (const house of JSON.parse(readFileSync(new URL("../site/houses.json", import.meta.url), "utf8")).houses) {
-    const drawn = figure(house);
-    assert.match(drawn, /class="source"/, house.id);
-    titles.add(drawn.match(/<h2[^>]*>([^<]+)/)[1]);
+test("a house page is mostly pictures: under sixty words until something is opened", () => {
+  for (const house of houses) {
+    const html = read(`site/houses/${house.id}/index.html`).match(/<main[\s\S]*<\/main>/)[0];
+    const [before, rest] = html.split("<section class=\"parts\"");
+    const names = [...rest.matchAll(/<h2 class="part-name"[\s\S]*?<\/h2>/g)].map(([name]) => visible(name)).join(" ");
+    const after = rest.slice(rest.lastIndexOf('<div class="house-acts"'));
+    const words = visible(`${before} ${names} ${after}`).replace(/[£$][\d,]+/g, "price");
+    assert.ok(count(words) < 60, `${house.id}: ${count(words)} words`);
+    const good = html.match(/id="part-good-to-know"[\s\S]*?<\/ul>/)[0];
+    assert.equal((good.match(/<li>/g) ?? []).length, house.worth.length, `${house.id}: every drawback is under Good to know`);
   }
-  assert.equal(titles.size, 20);
+});
+
+test("the name is set in one place, and nothing of the two old designs is left", () => {
+  const { name, descriptor } = JSON.parse(read("settings.json"));
+  assert.equal(JSON.parse(read("site/agent-manifest.json")).brand, `${name} ${descriptor}`);
+  const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(file => file && existsSync(new URL(file, root)) && !/^site\/runtime|\.(woff2|webp|jpg|m4a|png)$/.test(file));
+  const old = new RegExp(["drove" + "way", "private " + "office", "data-" + "take"].join("|"), "i");
+  for (const file of files) assert.doesNotMatch(read(file), old, file);
+});
+
+test("every old address leads to a page that exists", () => {
+  const rules = read("site/_redirects").split("\n").filter(line => line.startsWith("/")).map(line => line.split(" "));
+  assert.deepEqual(rules.at(-1), ["/west/*", "/:splat", "301"]);
+  for (const [, to] of rules.slice(0, -1)) {
+    const [path, id] = to.split("#");
+    const html = read(`site${path}index.html`);
+    if (id) assert.ok(html.includes(`id="${id}"`), to);
+  }
 });
 
 test("introductions do not share one shape", () => {
@@ -126,18 +147,12 @@ test("introductions do not share one shape", () => {
   assert.ok(hushed.length <= 2, hushed.join(" / "));
 });
 
-test("no word is printed over an opening picture in The West", () => {
-  const css = read("site/css/west.css");
-  assert.doesNotMatch(css, /\.(?:hero|opener)[^{]*::after/);
-  for (const house of houses) assert.match(read(`site/west/houses/${house.id}/index.html`), /<header class="hero beside/);
-});
-
 test("a photograph with its own crop has that crop at every width", () => {
   const { rect } = photos["1787674860115"];
   assert.equal(rect, "0.42,0.3,0.58,0.62");
-  for (const page of ["houses/lodgepole", "west/houses/lodgepole", "houses", "west/houses"]) {
+  for (const page of ["houses/lodgepole", "houses"]) {
     const asked = read(`site/${page}/index.html`).match(/photo-1787674860115[^" ]*/g);
-    assert.ok(asked.length > 1, page);
+    assert.ok(asked?.length > 1, page);
     for (const address of asked) assert.match(address, new RegExp(`\\?auto=format&amp;rect=${rect}&amp;w=\\d+&amp;q=75$`));
   }
 });

@@ -1,4 +1,4 @@
-// The page: the private brief, and the official assistant.
+// The page: the visitor's own answers, and the official assistant.
 import { Listings } from "./listings.js";
 
 const { records } = await (await fetch("listings.json")).json();
@@ -15,7 +15,7 @@ globalThis.privateBrief = brief;
 form.addEventListener("input", () => {
   const result = listings.match(brief());
   answer.textContent = !result.ok ? "Fill in anything above and the matches appear here."
-    : result.matches.length ? `These fit: ${result.matches.map(match => `${match.name} (worth knowing: ${match.drawback})`).join(" ")}` : "Nothing fits all of that.";
+    : result.matches.length ? `These fit: ${result.matches.map(match => `${match.name} (good to know: ${match.drawback})`).join(" ")}` : "Nothing fits all of that.";
 });
 form.addEventListener("submit", event => event.preventDefault());
 try {

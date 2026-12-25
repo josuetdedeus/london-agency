@@ -1,6 +1,6 @@
 // What this site shares with other sites' assistants: three reads of the public records.
 // Each runs in a hidden frame on this site's origin with a fresh copy of the records. It
-// cannot see a visitor's private brief, chat, kept houses or viewing requests.
+// cannot see a visitor's private brief, chat, or viewing requests.
 import { Agency } from "../js/agency.js";
 import { readActions } from "../js/shared-reads.js";
 

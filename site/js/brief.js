@@ -90,7 +90,7 @@ export function weigh(brief, houses) {
 /** What the assistant is told: the houses that fit, and public facts about them. */
 export function told(brief, houses) {
   if (isEmpty(brief)) {
-    return { ok: false, reason: "There is no private brief yet. You can write one on the private brief page, where it stays in this browser.", note: "Do not ask for private figures in the chat." };
+    return { ok: false, reason: "There are no answers yet. Find your house takes them, and they stay in this browser.", note: "Do not ask for private figures in the chat." };
   }
   const fits = weigh(brief, houses).filter(item => !item.out).slice(0, 4);
   return {
@@ -105,7 +105,7 @@ export function told(brief, houses) {
     }),
     note: fits.length
       ? "Matched on the visitor's own device. Their figures and reasons were not shared with you. Do not guess or ask about them."
-      : "No house fits the whole brief. The page shows the visitor why. Do not ask for their figures.",
+      : "No house fits all of the answers. The page shows the visitor why. Do not ask for their figures.",
   };
 }
 

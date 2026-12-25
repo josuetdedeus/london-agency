@@ -96,7 +96,7 @@ const property = record => `<article class="property" id="${record.id}">
   <h2>${esc(record.name)}</h2>
   <p class="dim">${esc([record.place, money(record.price), record.bedrooms !== undefined && `${record.bedrooms} bedrooms`, record.status].filter(Boolean).join(". "))}</p>
   <p>${esc(record.summary)}</p>
-  <h3>Worth knowing</h3>
+  <h3>Good to know</h3>
   ${record.worth.length ? `<ul>${record.worth.map(item => `<li>${esc(item.text)}. ${source(item)}</li>`).join("").replaceAll("..", ".")}</ul>` : "<p>Nothing is recorded. Ask before you visit.</p>"}
   <dl>${record.facts.map(fact => `<div><dt>${esc(fact.label)}</dt><dd>${esc(fact.value)}</dd><dd>${source(fact)}</dd></div>`).join("")}</dl>
   ${record.link ? `<p><a href="${esc(record.link)}">The agency's page for ${esc(record.name)}</a></p>` : ""}
@@ -122,8 +122,8 @@ const html = `<!doctype html>
 <p>${records.length} ${records.length === 1 ? "property" : "properties"}. Every fact shows who said it and when.</p>
 ${records.map(property).join("\n")}
 <form id="brief" autocomplete="off">
-  <h2>Your private brief</h2>
-  <p>This is read in your browser and sent nowhere. The assistant is told only which properties fit.</p>
+  <h2>Find a house</h2>
+  <p>Your answers stay in this browser. The assistant is told only which properties fit.</p>
   <label>The most you would pay <input name="ceiling" inputmode="numeric"></label>
   <label>Currency <select name="currency">${[...new Set(records.map(record => record.price.currency))].map(code => `<option>${code}</option>`).join("")}</select></label>
   <label>Fewest bedrooms <input name="bedrooms" type="number" min="0" max="50"></label>
@@ -154,14 +154,14 @@ const manifest = JSON.parse(readFileSync(join(root, "site/agent-manifest.json"),
 manifest.brand = name;
 Object.assign(manifest.networks[0], {
   name: "agency", front_man: "front_desk", hocon: "./agency.network.json",
-  description: `Answers questions about ${name}'s listed properties from their records, with sources, dates and drawbacks. Compares two and matches a private brief on the visitor's own device.`,
-  sample_queries: ["What do you have?", `What is wrong with ${plainFirst}?`, "Match my private brief."],
+  description: `Answers questions about ${name}'s listed properties from their records, with sources, dates and drawbacks. Compares two and matches the visitor's own answers on their own device.`,
+  sample_queries: ["What do you have?", `What is wrong with ${plainFirst}?`, "Which fit my answers?"],
 });
 Object.assign(manifest.agent_mcp, { network: "agency", front_man: "front_desk" });
 manifest.linking.exports = [{ network: "agency", front_man: "front_desk", aliases: ["agency", "front_desk"], url: "agency" }];
 manifest.actions.agentTools = ["search_properties", "read_property", "compare_properties", "match_brief"];
 write("agent-manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);
 write("links.json", `${JSON.stringify({ version: 1, networks: { agency: {} } }, null, 2)}\n`);
-write("_headers", readFileSync(join(root, "site/_headers"), "utf8").replace(/\/droveway\./g, "/agency."));
+write("_headers", readFileSync(join(root, "site/_headers"), "utf8").replace(/\/homes\./g, "/agency."));
 execFileSync(process.execPath, [builder, join(target, "agency.hocon"), "--manifest", join(target, "agent-manifest.json"), "--runtime", join(root, "site/runtime")], { stdio: "inherit" });
 console.log(`\n${records.length} properties written to ${out}.\nLook at it with:\n  npm start -- --site "${out}"`);

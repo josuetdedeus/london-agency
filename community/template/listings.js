@@ -58,10 +58,10 @@ export class Listings {
     };
   }
 
-  /** Match a private brief. Runs in the visitor's browser; the assistant sees only this. */
+  /** Match a visitor's answers. Runs in the visitor's browser; the assistant sees only this. */
   match({ ceiling, currency, bedrooms, wants = [], avoid = [] } = {}) {
     if (!ceiling && !bedrooms && !wants.length && !avoid.length) {
-      return refuse("There is no private brief yet. The visitor can write one on the page. Do not ask for private figures in the chat.");
+      return refuse("There are no answers yet. The visitor can give them on the page. Do not ask for private figures in the chat.");
     }
     const fits = this.records.filter(record =>
       (!ceiling || (record.price.currency === currency && record.price.amount <= ceiling))

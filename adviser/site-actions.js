@@ -3,7 +3,7 @@
 import { agencies, agency } from "./agencies.js";
 import { secondReading } from "./questions.js";
 
-const which = { type: "string", enum: agencies.map(item => item.id), description: "The agency: droveway, or agency for Harbour & Fell." };
+const which = { type: "string", enum: agencies.map(item => item.id), description: "The agency: homes, the one with twenty houses, or agency for Harbour & Fell." };
 const line = ({ ask, says, source, date }) => ({ ask, ...(says && { recordSays: says, source, date }) });
 
 export function registerActions(actions) {

@@ -39,4 +39,4 @@
 
 **Moved out of sight.** The demonstration notice, sources, credits, what has left this page, the bridge for other assistants, the second site and the agency kit go to About this site. Comparing two houses, planning a day and asking for a viewing stay inside Ask. Drawbacks, costs and papers stay on each house, folded.
 
-**Order.** Parts, then home, then push. Then house, houses, find, about, menu and Ask. Then every trace of the old two designs goes.
+**Order.** Parts, then home, then the rest, then judging. `JUDGING.md` has the log.

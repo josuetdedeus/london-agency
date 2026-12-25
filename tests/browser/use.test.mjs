@@ -5,28 +5,58 @@ import { browser, houses, lastReply, open, send, start, url } from "./kit.mjs";
 
 start(4320);
 
-test("the switch keeps the visitor on the same house, and page turns keep the chat", async () => {
+test("page turns keep the chat, and Back returns to the same house", async () => {
   const page = await open("houses/snowline/");
-  await page.click('.switch a[data-take="west"]');
-  await page.waitForURL("**/west/houses/snowline/");
-  await page.click('[data-open="office"]');
+  await page.click('[data-open="office"]:visible');
   await send(page, "Who clears the road?");
   await page.getByText("61 mornings").last().waitFor();
   await page.keyboard.press("Escape");
-  await page.click('[data-open="contents"]');
-  await page.click('#contents a[href="/west/houses/cottonwood/"]');
-  await page.waitForFunction(() => document.querySelector("h1").textContent === "Cottonwood Fork");
-  await page.click('[data-open="office"]');
+  await page.locator(".other-side").click();
+  await page.waitForFunction(() => document.querySelector("h1").textContent !== "Snowline");
+  await page.click('[data-open="office"]:visible');
   assert.match(await page.locator("#ns-msgs").innerText(), /61 mornings/);
   await page.keyboard.press("Escape");
   await page.goBack();
   await page.waitForFunction(() => document.querySelector("h1").textContent === "Snowline");
   assert.deepEqual(page.faults, []);
+  await page.context().close();
+});
+
+test("the parts of a house are closed until one is opened, one at a time, by mouse and by keyboard", async () => {
+  const page = await open("houses/sallow-hall/");
+  assert.equal(await page.locator(".part:visible").count(), 0);
+  await page.getByRole("button", { name: "Running costs" }).click();
+  assert.equal(await page.locator(".part:visible").count(), 1);
+  await page.getByRole("button", { name: "Good to know" }).focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator(".part:visible").count(), 1);
+  assert.ok(await page.locator("#part-good-to-know .worth li").first().isVisible());
+  await page.keyboard.press("Enter");
+  assert.equal(await page.locator(".part:visible").count(), 0);
+  await page.goto(`${url}houses/sallow-hall/#nearby`);
+  await page.reload();
+  await page.locator("#part-nearby").waitFor();
+  await page.context().close();
+});
+
+test("the list of houses shows both sides, or one, and the address remembers which", async () => {
+  const page = await open("houses/");
+  const shown = () => page.locator("[data-list] a.house:visible").count();
+  assert.equal(await shown(), 20);
+  await page.locator('[data-pick="west"]').click();
+  assert.equal(await shown(), 10);
+  assert.ok(page.url().endsWith("#west"));
+  await page.reload();
+  assert.equal(await shown(), 10);
+  assert.ok(await page.locator('.list a[href="/houses/snowline/"]').isVisible());
+  await page.locator('[data-pick="all"]').click();
+  assert.equal(await shown(), 20);
+  await page.context().close();
 });
 
 test("with no key, a question about price is answered without a warning, and the page says it stayed here", async () => {
   const page = await open("houses/tide-house/");
-  await page.click(".ask-open");
+  await page.click('[data-open="office"]:visible');
   await page.waitForSelector('#office[data-mode="clerk"]');
   await send(page, "Which houses are up to nine million pounds?");
   await page.getByText("houses fit").waitFor();
@@ -42,7 +72,7 @@ test("with a key, a private figure typed in the chat is stopped before it is sen
     const chunks = [{ choices: [{ index: 0, delta: { role: "assistant", content: "You will know every song." } }], model: "stand-in" }, { choices: [{ index: 0, delta: {}, finish_reason: "stop" }], model: "stand-in" }];
     return route.fulfill({ contentType: "text/event-stream", headers: { "Access-Control-Allow-Origin": "*" }, body: `${chunks.map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n` });
   });
-  await page.click(".ask-open");
+  await page.click('[data-open="office"]:visible');
   await page.click(".office-key summary");
   await page.fill("#ns-key", "otk_not_a_real_key");
   await page.click("#ns-apply");
@@ -70,7 +100,7 @@ test("with a key, a form drawn by the assistant is checked as well, and the mode
     const chunks = [{ choices: [{ index: 0, delta: { role: "assistant", ...delta } }], model: "stand-in" }, { choices: [{ index: 0, delta: {}, finish_reason: step ? "tool_calls" : "stop" }], model: "stand-in" }];
     return route.fulfill({ contentType: "text/event-stream", headers: { "Access-Control-Allow-Origin": "*" }, body: `${chunks.map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n` });
   });
-  await page.click(".ask-open");
+  await page.click('[data-open="office"]:visible');
   await page.click(".office-key summary");
   await page.fill("#ns-key", "otk_not_a_real_key");
   await page.click("#ns-apply");
@@ -91,7 +121,7 @@ test("with a key, a form drawn by the assistant is checked as well, and the mode
 
 test("the private brief never leaves, even with a real key and a model that fishes for it", async () => {
   const sent = [];
-  const page = await open("brief/");
+  const page = await open("find/");
   await page.context().route(/api\.otari\.ai/, async route => {
     const body = route.request().postData() ?? "";
     sent.push(body);
@@ -102,28 +132,30 @@ test("the private brief never leaves, even with a real key and a model that fish
     return route.fulfill({ contentType: "text/event-stream", headers: { "Access-Control-Allow-Origin": "*" }, body: `${chunks.map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n` });
   });
   await page.fill('[name="ceiling"]', "9,350,000");
+  await page.locator("form[data-find] details summary").click();
   await page.fill('[name="reasons"]', "My mother can no longer manage the stairs");
-  await page.fill('[name="other"]', "Nowhere near my former business partner");
-  await page.check('[name="wants"][value="stepFree"]');
-  const told = await page.locator("[data-brief-told]").evaluate(box => box.textContent);
-  for (const secret of ["9,350,000", "9350000", "mother", "former business"]) {
-    assert.ok(!told.includes(secret), secret);
-  }
-  await page.click(".ask-open");
+  await page.check('[name="wants"][value="stepFree"]', { force: true });
+  await page.click('[data-open="office"]:visible');
   await page.click(".office-key summary");
   await page.fill("#ns-key", "otk_not_a_real_key");
   await page.click("#ns-apply");
   await page.waitForSelector('#office[data-mode="key"]');
-  await send(page, "Match my private brief");
+  await send(page, "Which houses fit my answers?");
   await page.getByText("Those are the ones").waitFor();
   const result = JSON.parse(sent.at(-1)).messages.findLast(message => message.role === "tool").content;
   assert.match(result, /Fallow Court/, "the brief was still matched, in the page");
-  for (const secret of ["9350000", "9,350,000", "9.35", "My mother", "former business partner", "no longer manage"]) {
+  for (const secret of ["9350000", "9,350,000", "9.35", "My mother", "no longer manage"]) {
     assert.ok(!sent.join().includes(secret), secret);
   }
   await page.keyboard.press("Escape");
-  await page.click('.foot a[href="/left/"]');
-  await page.getByText("Nothing from your private brief was found in it").first().waitFor();
+  await page.locator('.ending a[href="/about/"]').last().click();
+  await page.waitForURL("**/about/");
+  await page.locator("#device summary").first().click();
+  await page.getByText("Nothing from your answers was found in it").first().waitFor();
+  const given = await page.locator("[data-told]").evaluate(box => box.textContent);
+  assert.match(given, /Fallow Court/);
+  for (const secret of ["9,350,000", "9350000", "mother"]) assert.ok(!given.includes(secret), secret);
+  await page.context().close();
 });
 
 test("Find your house answers in pictures, from the home page to its own, and writes nothing private anywhere", async () => {
@@ -183,58 +215,65 @@ test("the enquiry form asks first and says that nothing is sent", async () => {
 });
 
 test("the page for other assistants uses the real bridge, which refuses what is private", async () => {
-  const page = await open("agents/");
+  const page = await open("about/#assistants");
   await page.getByRole("button", { name: /Read me the record/ }).click();
   await page.getByText("was answered").waitFor();
   assert.match(await page.locator("[data-knock-reply]").innerText(), /Lantern House/);
-  for (const name of [/private brief\?/, /Book a viewing/]) {
+  for (const name of [/Find your house\?/, /Book a viewing/]) {
     await page.getByRole("button", { name }).click();
     await page.getByText("was refused").waitFor();
     assert.match(await page.locator("[data-knock-reply]").innerText(), /not exposed/);
   }
 });
 
-test("a viewing asks first, from the form and from the chat", async () => {
+test("on a house page the enquiry is about that house, and going back records nothing", async () => {
   const page = await open("houses/marsh-rectory/");
-  await page.fill('[data-viewing] [name="name"]', "Ada King");
-  await page.fill('[data-viewing] [name="email"]', "ada@example.com");
-  const day = await page.locator('[data-viewing] [name="date"]').getAttribute("max");
-  await page.fill('[data-viewing] [name="date"]', day);
-  await page.click('[data-viewing] button[type="submit"]');
+  await page.locator(".house-acts [data-open='enquire']").click();
+  const form = page.locator("#enquire [data-viewing]");
+  assert.equal(await form.locator("select").inputValue(), "marsh-rectory");
+  await form.locator('[name="name"]').fill("Ada King");
+  await form.locator('[name="email"]').fill("ada@example.com");
+  await form.locator('[name="date"]').fill(await form.locator('[name="date"]').getAttribute("max"));
+  await form.locator('button[type="submit"]').click();
   await page.getByRole("button", { name: "Go back" }).click();
-  await page.getByText("Nothing was requested").waitFor();
-  await page.click('[data-viewing] button[type="submit"]');
-  await page.getByRole("button", { name: "Request the viewing" }).click();
-  await page.getByText("Recorded as DEMO-001").waitFor();
+  await form.getByText("Nothing was requested").waitFor();
+  await page.context().close();
 });
 
 test("the model opens a floor and a room by mouse, by keyboard and by asking", async () => {
   const page = await open("houses/fallow-court/");
+  await page.getByRole("button", { name: "Floor plans and model" }).click();
   await page.locator(".model").scrollIntoViewIfNeeded();
   await page.waitForSelector(".model.live canvas");
   await page.locator(".room-list button", { hasText: "Great hall" }).click();
   await page.locator("[data-room-card] h3", { hasText: "Great hall" }).waitFor();
   await page.locator(".model canvas").focus();
   await page.keyboard.press("ArrowRight");
-  await page.click(".ask-open");
+  await page.click('[data-open="office"]:visible');
   await page.waitForSelector("#office[data-mode]");
   await send(page, "Show me the library");
   await page.locator("[data-room-card] h3", { hasText: "Library" }).waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Running costs" }).click();
+  await page.click('[data-open="office"]:visible');
+  await send(page, "Show me the great hall");
+  await page.locator("[data-room-card] h3", { hasText: "Great hall" }).waitFor();
+  assert.ok(await page.locator("#part-plans").isVisible(), "asking for a room opens the part it is in");
   assert.deepEqual(page.faults, []);
 });
 
 test("with reduced motion the model waits as a still, and the page still works", async () => {
-  const page = await open("west/houses/hard-winter/", { reducedMotion: "reduce" });
+  const page = await open("houses/hard-winter/", { reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Floor plans and model" }).click();
   assert.equal(await page.locator(".model canvas").count(), 0);
   assert.equal(await page.locator(".model img").count(), 1);
-  assert.equal(await page.locator(".wait").count(), 0);
   await page.getByRole("button", { name: "Open the model" }).click();
   await page.waitForSelector(".model.live canvas");
 });
 
 test("without JavaScript every house page still reads in full", async () => {
   const page = await open("houses/pightle-farm/", { javaScriptEnabled: false });
-  for (const text of ["Worth knowing", "1.78 metres", "Demonstration house, not for sale"]) {
+  for (const text of ["Good to know", "1.78 metres", "Drove is a demonstration. The houses are not for sale."]) {
     assert.ok(await page.getByText(text).first().isVisible(), text);
   }
 });
@@ -258,11 +297,12 @@ test("when the network drops, the page says so and keeps its words", async () =>
   await page.getByText("You are offline").waitFor({ state: "hidden" });
 });
 
-test("another site reads a house through the bridge, asks its assistant after a yes, and is refused the private brief", async () => {
+test("another site reads a house through the bridge, asks its assistant after a yes, and is refused what is private", async () => {
   const all = await together({ port: 4270 });
   try {
     const page = await open("", {});
     await page.goto(`${all.url}houses/snowline/`);
+    await page.getByRole("button", { name: "Good to know" }).click();
     const link = page.locator("[data-second] a");
     await link.waitFor();
     await link.click();
@@ -275,14 +315,14 @@ test("another site reads a house through the bridge, asks its assistant after a 
     await page.locator("#talk-note", { hasText: "No AI key" }).waitFor();
 
     const asked = [];
-    page.on("request", request => { if (request.url().endsWith("/droveway.network.json")) asked.push(request.url()); });
+    page.on("request", request => { if (request.url().endsWith("/homes.network.json")) asked.push(request.url()); });
     await send(page, "Does The Weaver's House have a lift?");
     await page.locator('#ns-msgs [data-d="decline"]').click();
-    await page.locator("#ns-msgs", { hasText: "Nothing was sent to Droveway" }).waitFor();
+    await page.locator("#ns-msgs", { hasText: "Nothing was sent to Drove Homes" }).waitFor();
     assert.equal(asked.length, 0, "a no means that nothing was fetched");
     await send(page, "Does The Weaver's House have a lift?");
     await page.locator('#ns-msgs [data-d="allow"]').click();
-    await page.locator("#ns-msgs", { hasText: "Droveway's own assistant says" }).waitFor();
+    await page.locator("#ns-msgs", { hasText: "Drove Homes's own assistant says" }).waitFor();
     assert.match(await lastReply(page).innerText(), /No lift/);
     assert.equal(asked.length, 1);
     await send(page, "What should I ask about Quay Cottage?");
@@ -311,16 +351,12 @@ test("a site made by the community kit answers without a key", async () => {
   }
 });
 
-test("a comparison says nothing false, and the yearly cost is the sum of its bills", async () => {
-  const page = await open("compare/?a=sallow-hall&b=fallow-court");
-  const out = page.locator("[data-compared]");
-  await out.locator("table").waitFor();
-  assert.doesNotMatch(await out.innerText(), /nothing the other lacks/i);
-  for (const label of ["Tenure", "Yearly cost", "Repairs due", "Last sold", "Why it is for sale"]) assert.equal(await out.locator("th", { hasText: label }).count(), 1, label);
-  await page.goto(`${url}houses/fallow-court/`);
+test("the yearly cost is the sum of the bills beside it", async () => {
+  const page = await open("houses/fallow-court/");
+  await page.getByRole("button", { name: "Running costs" }).click();
   const sum = text => Number(text.replace(/\D/g, ""));
   const bills = (await page.locator(".keeping .sum").allInnerTexts()).map(sum);
-  assert.equal(bills.reduce((a, b) => a + b, 0), sum(await page.locator(".keeping-sum").innerText()), "the figure is the sum of the bills beside it");
+  assert.equal(bills.reduce((a, b) => a + b, 0), sum(await page.locator(".keeping-sum").innerText()));
   await page.context().close();
 });
 
@@ -328,7 +364,7 @@ test("a photograph that fails before the scripts arrive still leaves readable wo
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   await context.route(/images\.unsplash\.com/, route => route.abort());
   const page = await context.newPage();
-  for (const path of ["", "west/"]) {
+  for (const path of ["houses/lantern-house/", "houses/"]) {
     await page.goto(url + path);
     await page.waitForFunction(() => document.querySelector("main img").classList.contains("lost"));
   }
@@ -337,30 +373,28 @@ test("a photograph that fails before the scripts arrive still leaves readable wo
 
 test("on a phone a wide plan says that it slides, and stops fading once it has", async () => {
   const page = await open("houses/fallow-court/", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-  const plan = page.locator(".plan-figure").first();
+  await page.getByRole("button", { name: "Floor plans and model" }).click();
+  const plan = page.locator(".plan-figure:visible").first();
   assert.ok(await plan.locator(".slide-hint").isVisible());
   await plan.evaluate(figure => { figure.scrollLeft = 80; });
-  await page.waitForFunction(() => document.querySelector(".plan-figure").classList.contains("slid"));
+  await page.waitForFunction(() => document.querySelector(".plan-figure.slid"));
   await page.context().close();
 });
 
-test("on a phone the brief shows its answer at once and accounts for every house", async () => {
-  const page = await open("brief/", { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
-  await page.fill("[name=ceiling]", "15,000,000");
-  const bar = page.locator("[data-fit-bar]");
-  await bar.waitFor();
-  const all = Number((await bar.textContent()).match(/^\d+/)[0]);
-  await bar.click();
-  assert.equal(await page.locator(".fits li").count(), 6);
-  assert.equal(await page.locator("[data-rest] li").count(), all - 6);
-  assert.match(await page.locator("[data-brief-fits]").textContent(), new RegExp(`${20 - all} ruled out`));
+test("on a phone the assistant steps aside to show a room, and gives the page back", async () => {
+  const page = await open("houses/tide-house/", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.locator('.rail [data-open="office"]').click();
+  await page.waitForSelector("#office[data-mode]");
+  await send(page, "Show me the kitchen");
+  await page.waitForFunction(() => document.querySelector("#office").hidden, null, { timeout: 15000 });
+  await page.locator("[data-room-card] h3", { hasText: "Kitchen" }).waitFor();
+  assert.equal(await page.locator("main").evaluate(part => part.inert), false);
   await page.context().close();
 });
 
 test("damaged or blocked storage costs the visitor their notes and nothing else", async () => {
   const damaged = () => {
     for (const store of [localStorage, sessionStorage]) {
-      store.setItem("kept-houses", "{}");
       store.setItem("left-record", JSON.stringify({ entries: [{}], images: 4 }));
       store.setItem("private-brief", "[7]");
     }
@@ -375,12 +409,11 @@ test("damaged or blocked storage costs the visitor their notes and nothing else"
     const page = await context.newPage();
     const faults = [];
     page.on("pageerror", error => faults.push(error.message));
-    await page.goto(`${url}brief/`);
+    await page.goto(`${url}find/`);
     await page.fill("[name=ceiling]", "15,000,000");
-    await page.locator(".fits li").first().waitFor();
-    await page.goto(`${url}left/`);
-    await page.locator("[data-ledger] h2").first().waitFor();
-    assert.equal(await page.locator(".trouble").count(), 0, harm.name);
+    await page.locator("[data-find-results] a.house").first().waitFor();
+    await page.goto(`${url}about/#device`);
+    await page.locator("[data-ledger] p").first().waitFor();
     assert.deepEqual(faults, [], harm.name);
     await context.close();
   }
@@ -405,28 +438,29 @@ test("a link that only looks like a page of this site is never fetched from anot
 });
 
 test("the server keeps its header file to itself, however it is asked for", async () => {
-  for (const path of ["_headers", "%2f_headers", "west/%2e%2e%2f_headers"]) assert.equal((await fetch(url + path)).status, 404, path);
+  for (const path of ["_headers", "%2f_headers", "_redirects", "%2f_redirects", "find/%2e%2e%2f_headers"]) assert.equal((await fetch(url + path)).status, 404, path);
 });
 
 test("a brief wiped in one tab is gone from every tab, and stays gone", async () => {
-  const first = await open("brief/");
+  const first = await open("find/");
+  await first.locator("form[data-find] details summary").click();
   await first.check("[name=remember]");
   await first.fill("[name=ceiling]", "6,543,000");
   await first.fill("[name=reasons]", "We are selling because of the divorce");
   const second = await first.context().newPage();
-  await second.goto(`${url}west/brief/`);
-  await second.locator(".fits li").first().waitFor();
-  await first.click("[data-brief-clear]");
+  await second.goto(`${url}find/`);
+  await second.locator("[data-find-results] a.house").first().waitFor();
+  await first.locator("[data-find-clear]").click();
   await second.waitForFunction(() => !document.querySelector("[name=ceiling]").value);
-  await second.locator("[name=wants]").first().check();
+  await second.locator("[name=wants]").first().check({ force: true });
   assert.doesNotMatch(await second.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }])), /6543000|divorce/);
   await first.context().close();
 });
 
 test("no page can be framed by another site, the missing page included, and the bridge still can", async () => {
   const policy = async path => (await fetch(url + path)).headers.get("content-security-policy");
-  for (const path of ["", "brief/", "no-such-page", "404.html", "index.html", "west/none", "houses/tide-house/"]) assert.match(await policy(path), /frame-ancestors 'none'/, path);
+  for (const path of ["", "find/", "no-such-page", "404.html", "index.html", "about/", "houses/tide-house/"]) assert.match(await policy(path), /frame-ancestors 'none'/, path);
   for (const path of ["bridge/action-bridge.html", "runtime/sandbox-worker.js"]) assert.doesNotMatch(await policy(path) ?? "", /frame-ancestors/, path);
-  const { headers } = await fetch(`${url}%09/other.test/..%2f..%2fbrief`, { redirect: "manual" });
-  assert.equal(headers.get("location"), "/brief/");
+  const { headers } = await fetch(`${url}%09/other.test/..%2f..%2ffind`, { redirect: "manual" });
+  assert.equal(headers.get("location"), "/find/");
 });

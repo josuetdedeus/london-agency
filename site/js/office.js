@@ -7,10 +7,9 @@ import { el } from "./dom.js";
 import { ReadingClerk } from "./reader.js";
 import { state } from "./state.js";
 
-const GREETING = "Ask about any of the twenty houses, or two of them together. I read from their records and say so when a record is silent. Every house is a demo, not for sale.";
-const WEST = document.documentElement.dataset.take === "west";
+const GREETING = "Ask about any of the twenty houses, or two of them together. I read from their records and say so when a record is silent. This is a demonstration, and the houses are not for sale.";
 const NOTES = {
-  clerk: "Reading from the houses’ records on this device. No AI provider, no key, nothing sent.",
+  clerk: "Answers come from the houses’ records, on this device. Nothing is sent.",
   kept: "That stayed on this device. No AI is connected, so nothing you typed was sent. It will be gone when you leave the page.",
   key: "Using your own AI model. What you type here goes to your provider, with the public records it reads.",
 };
@@ -45,7 +44,7 @@ export class Office {
 
   /** On a phone the panel is the whole window, so nothing behind it can be reached. */
   cover(on) {
-    document.querySelectorAll("body > .skip, body > .top, body > .rail, body > .ending, body > .head, body > .switch, body > main, body > .foot").forEach(part => { part.inert = on && innerWidth <= 860; });
+    document.querySelectorAll("body > .skip, body > .top, body > .rail, body > .ending, body > main").forEach(part => { part.inert = on && innerWidth <= 860; });
   }
 
   /** Start the runtime. Safe to call often: it starts once. */
@@ -69,7 +68,7 @@ export class Office {
     this.clerk = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
     if (this.clerk) {
       engine.mockLLM = true;
-      engine.top.llm = new ReadingClerk({ houses: state.houses, today: () => state.agency.viewingDays().today, current: () => state.current(), trace: engine.trace ?? engine.top.trace, base: new URL(document.documentElement.dataset.base, location.href).href, checkDay: date => state.agency.checkDay(date) });
+      engine.top.llm = new ReadingClerk({ houses: state.houses, today: () => state.agency.viewingDays().today, current: () => state.current(), trace: engine.trace ?? engine.top.trace, base, checkDay: date => state.agency.checkDay(date) });
     } else {
       this.watch(engine);
     }
@@ -111,7 +110,7 @@ export class Office {
       return;
     }
     const house = state.agency.find(state.current());
-    const questions = house ? house.questions.map(question => `About ${house.name}: ${question}`) : WEST ? ["Which ranches are open to cars all winter?", "Compare Hard Winter Ranch and The Old Place", "What does deeded land mean?"] : ["Which London houses have a garden?", "Compare Fallow Court and Sallow Hall", "What does Grade II* mean?"];
+    const questions = house ? house.questions.map(question => `About ${house.name}: ${question}`) : ["Which London houses have a garden?", "Which ranches are open to cars all winter?", "Compare Fallow Court and Snowline"];
     messages.append(el("ul", { class: "office-start" }, questions.map(question => el("li", {}, el("button", { type: "button", onclick: () => this.open(question) }, question.replace(/^About [^:]+: /, ""))))));
     this.tidy ??= new MutationObserver(() => {
       if (messages.querySelector(".ns-msg.user")) messages.querySelector(".office-start")?.remove();
@@ -185,10 +184,10 @@ export class Office {
     };
     this.warn.replaceChildren(
       el("h3", { id: "warn-title" }, "That looks private"),
-      el("p", { id: "warn-text" }, `Your message mentions ${found.slice(0, 3).map(part => `“${part}”`).join(", ")}. It would go to the AI provider you chose. The private brief can use it without anyone reading it.`),
+      el("p", { id: "warn-text" }, `Your message mentions ${found.slice(0, 3).map(part => `“${part}”`).join(", ")}. It would go to the AI provider you chose. Find your house can use it without anyone reading it.`),
       el("p", { class: "warn-buttons" },
         el("button", { type: "button", onclick: () => done(() => answer?.(false)) }, answer ? "Do not send it" : "Go back and edit"),
-        el("a", { href: `${document.documentElement.dataset.base}brief/`, onclick: () => done(() => { input.value = ""; answer?.(false); }) }, "Use the private brief"),
+        el("a", { href: "/find/", onclick: () => done(() => { input.value = ""; answer?.(false); }) }, "Find your house"),
         el("button", { type: "button", class: "plain", onclick: () => done(() => { if (answer) { answer(true); return; } this.passed = input.value.trim(); this.cleared = input.value; document.querySelector("#ns-send").click(); }) }, "Send it anyway")),
     );
     this.warn.hidden = false;

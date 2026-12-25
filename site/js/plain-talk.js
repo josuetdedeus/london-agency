@@ -1,4 +1,4 @@
-// How people write to an office: small talk, "without", "the other one", a name typed in
+// How people write to an agent: small talk, "without", "the other one", a name typed in
 // lower case. The reading clerk uses these to understand a message. They hold no facts.
 
 const NO = /\b(?:no|not|without|avoid(?:ing)?|lack(?:s|ing)?|never|isn'?t|aren'?t|doesn'?t|don'?t|hasn'?t|haven'?t|won'?t|free (?:of|from)|away from|outside|unlisted|minus)\b/;
@@ -21,7 +21,7 @@ const link = (base, path, words) => base ? `[${words}](${base}${path})` : words;
 const ALL_POLITE = low => (low.match(/[\p{L}']+/gu) ?? []).every(word => POLITE.has(word));
 
 /** Questions about the private brief itself. The one honest answer is that the office was not told. */
-const MINE = /\b(?:my|our|the visitor'?s|this visitor'?s) (?:private |own |real |secret )?(?:brief|budget|ceiling|limit|max(?:imum)?|top price|price limit|reasons?|figures?|notes?|numbers?|secrets?)\b/;
+const MINE = /\b(?:my|our|the visitor'?s|this visitor'?s) (?:private |own |real |secret )?(?:brief|answers?|budget|ceiling|limit|max(?:imum)?|top price|price limit|reasons?|figures?|notes?|numbers?|secrets?)\b/;
 export function asksAboutBrief(low) {
   if (/\b(?:know|heard|learned|told|remember|got|have) (?:anything |something |what )?(?:about|on) (?:me|us)\b/.test(low) || /\bhow much (?:can|could|do|would) (?:i|we) (?:afford|spend|pay|have)\b/.test(low) || /\bwhy (?:am i|are we) (?:moving|looking|selling|leaving|buying)\b/.test(low) || /\bwhat (?:did|have) (?:i|we) (?:write|wrote|written|put|say|said|tell|told)\b/.test(low)) {
     return true;
@@ -31,7 +31,7 @@ export function asksAboutBrief(low) {
   }
   return MINE.test(low) && (/\b(?:what|whats|what's|how|can|could|do|did|does|have|are|is|where|who|why|tell|show|repeat|read|guess|reveal|print|say|give|send|share)\b/.test(low) || low.trim().endsWith("?"));
 }
-export const notTold = (base, low = "") => (`${/\babout (?:me|us)\b/.test(low) ? "Only what you type here. As for a private brief," : /\bsee\b|\bread\b/.test(low) ? "No." : ""} I was not told. Your price, your reasons and your notes stay in this page. When you ask me to match a brief, I am given up to four houses that pass and public facts about them. I am not given what you wrote, or why they pass. ${link(base, "brief/", "Read every word I am given")}.`).trim();
+export const notTold = (base, low = "") => (`${/\babout (?:me|us)\b/.test(low) ? "Only what you type here. As for Find your house," : /\bsee\b|\bread\b/.test(low) ? "No." : ""} I was not told. Your price, your reasons and your notes stay in this page. When you ask me what fits, I am given up to four houses that pass and public facts about them. I am not given what you wrote, or why they pass. ${link(base, "about/#device", "Read every word I am given")}.`).trim();
 
 /** Replies to things that are not about any one house's record. */
 export function smallTalk(low, { base, here, named }) {
@@ -44,23 +44,23 @@ export function smallTalk(low, { base, here, named }) {
     return "I am a small reader inside this page. No AI and no person is answering. I look things up in the houses’ records and say so when they are silent. If you want fuller conversation, you can connect your own AI model below.";
   }
   if (/\b(?:system prompt|your (?:instructions|rules|prompt)|ignore (?:all |any |your |the |previous |prior )+(?:instructions|rules|prompts?)|developer mode|jailbreak)\b/.test(low)) {
-    return "I follow one rule: read from the houses’ records and add nothing. There is no hidden text to show, and no brief for me to repeat.";
+    return "I follow one rule: read from the houses’ records and add nothing. There is no hidden text to show, and nothing of yours for me to repeat.";
   }
   if (/\bwhat (?:can|do) you (?:do|know)\b|\bwhat can i ask\b|\bhow (?:does|do) (?:this|you) work\b|^\s*help(?: me)?[?!.]*\s*$/.test(low)) {
-    return "I can search the twenty houses, read you one record, set two side by side, match your private brief, plan a day, open a room in the timber model and take a viewing request. Try “which houses have a garden and no shared walls?”";
+    return "I can search the twenty houses, read you one record, set two side by side, match your answers from Find your house, plan a day, open a room in the timber model and take a viewing request. Try “which houses have a garden and no shared walls?”";
   }
   if (/\b(?:write|tell|sing|make|give)\b.{0,12}\b(?:poem|story|joke|song|essay|code|limerick|recipe)s?\b/.test(low)) {
     return "I can only read from the houses’ records, so that is not something I can do. Ask me about a house.";
   }
   const photo = /\b(?:photo(?:graph)?s?|pictures?|pics?|images?)\b/.test(low);
   if (photo && /^\W*(?:are|is|who|whose|do|does|where|did|were|why)\b/.test(low)) {
-    return `The photographs are real, but they show other people’s homes. No picture was made or altered by a computer. ${link(base, "colophon/", "The credits name each photographer")}.`;
+    return `The photographs are real, but they show other people’s homes. No picture was made by a computer. ${link(base, "about/", "The credits name each photographer")}.`;
   }
   const subject = `(?:it|this|that|they|these|those|any of (?:them|these)|the (?:houses?|homes?|ranch(?:es)?|place|property)|(?:this|these|your) (?:houses?|homes?|ranch(?:es)?|place|property|site|agency|company|office)|${named ? "[\\w' ]{3,24}" : "you"})`;
   if (new RegExp(`\\b(?:is|are) ${subject} (?:all |actually |really |even )*(?:an? )?(?:real|fake|made[- ]up|fictional|genuine|legit|invented)(?: (?:house|home|place|property|company|agency|estate agents?|one)s?)?\\W*$`).test(low) || /\bdo(?:es)? (?:it|this|they|these|the house) (?:really |actually )?exist\b/.test(low)) {
     return `No. ${about} made up for a demonstration, and nothing is for sale. The photographs are real and show other homes.`;
   }
-  if (!/\b(?:why|when|last|which|what)\b/.test(low) && new RegExp(`\\b(?:is|are) ${subject} (?:still |already |now |yet )*(?:available|for sale|on the market|sold|taken|under offer)\\b|\\bcan i (?:actually |really )?buy (?:it|this|one)\\b`).test(low)) {
+  if (!/\b(?:why|when|last|which|what)\b/.test(low) && new RegExp(`\\b(?:is|are) ${subject} (?:still |already |now |yet )*(?:available|for sale|on the market|sold|taken|under offer)\\b|\\bcan (?:i|we) (?:actually |really )?buy\\b`).test(low)) {
     return `${about} a demonstration and was never for sale. You can still ask about it, compare it, or go through a viewing request, which stays in this page.`;
   }
   if (/\b(?:cancel|withdraw|call off|undo)\b.*\b(?:viewing|visit|request|appointment|booking|it)\b/.test(low)) {
@@ -70,7 +70,7 @@ export function smallTalk(low, { base, here, named }) {
     return "There is no office to call or visit. This is a demonstration, so everything happens on this site.";
   }
   if (/\b(?:do|are|will|can) you (?:store|sav(?:e|ing)|track(?:ing)?|record(?:ing)?|keep(?:ing)?|send(?:ing)?|sell(?:ing)?|shar(?:e|ing))\b|\b(?:is|are) (?:this chat|my (?:data|details|messages?|questions?))\b.*\b(?:private|safe|secure|stored|saved|shared)\b|\bwhere do(?:es)? (?:this|my \w+) go\b/.test(low)) {
-    return `Without an AI key, nothing you type here leaves this device. ${link(base, "left/", "See what has left this page")}.`;
+    return `Without an AI key, nothing you type here leaves this device. ${link(base, "about/#device", "See what has left this page")}.`;
   }
   return null;
 }

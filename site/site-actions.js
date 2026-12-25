@@ -24,7 +24,7 @@ const currentPage = {
 
 const matchBrief = {
   name: "match_brief",
-  description: "Match the houses to the visitor's private brief, on the visitor's own device. Returns only the names that fit, public facts in their favour and one drawback each. It never returns the visitor's figures or reasons, and you must not guess at them. Call it when the visitor asks what suits them or mentions their brief.",
+  description: "Match the houses to the answers the visitor gave in Find your house, on the visitor's own device. Returns only the names that fit, public facts in their favour and one drawback each. It never returns the visitor's figures or reasons, and you must not guess at them. Call it when the visitor asks what suits them or mentions their answers or their brief.",
   effect: "read",
   inputSchema: none,
   execute: () => told(state.brief, state.houses),

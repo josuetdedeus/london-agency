@@ -1,11 +1,11 @@
 {
-  "brand": "Droveway",
+  "brand": "Drove Homes",
   "networks": [
     {
-      "name": "droveway",
-      "front_man": "house_office",
-      "hocon": "./droveway.network.json",
-      "description": "Answers questions about twenty demonstration houses in London, the English countryside, Montana and Wyoming from their dated, sourced records, drawbacks included. Compares two, matches a private brief on the visitor's own device, plans a day of viewings and requests a demonstration viewing. Nothing is for sale.",
+      "name": "homes",
+      "front_man": "front_desk",
+      "hocon": "./homes.network.json",
+      "description": "Answers questions about twenty demonstration houses in London, the English countryside, Montana and Wyoming from their dated, sourced records, drawbacks included. Compares two, matches the visitor's own answers on their own device, plans a day of viewings and requests a demonstration viewing. Nothing is for sale.",
       "tags": [
         "agentified-website"
       ],
@@ -13,7 +13,7 @@
         "What is wrong with Lantern House?",
         "Compare Hard Winter Ranch and The Old Place.",
         "Which ranches stay open to cars all winter?",
-        "Match my private brief.",
+        "Which houses fit my answers?",
         "Plan a day at Marsh Rectory and Pightle Farm two weeks from today."
       ]
     }
@@ -31,25 +31,25 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "droveway",
-    "front_man": "house_office",
+    "network": "homes",
+    "front_man": "front_desk",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#6b7449"
+    "primary": "#2c3d2f"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "droveway",
-        "front_man": "house_office",
+        "network": "homes",
+        "front_man": "front_desk",
         "aliases": [
-          "droveway",
-          "house_office"
+          "homes",
+          "front_desk"
         ],
-        "url": "droveway"
+        "url": "homes"
       }
     ],
     "imports": [],

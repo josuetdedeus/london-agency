@@ -5,14 +5,14 @@
       "name": "agency",
       "front_man": "front_desk",
       "hocon": "./agency.network.json",
-      "description": "Answers questions about Harbour & Fell's listed properties from their records, with sources, dates and drawbacks. Compares two and matches a private brief on the visitor's own device.",
+      "description": "Answers questions about Harbour & Fell's listed properties from their records, with sources, dates and drawbacks. Compares two and matches the visitor's own answers on their own device.",
       "tags": [
         "agentified-website"
       ],
       "sample_queries": [
         "What do you have?",
         "What is wrong with Quay Cottage?",
-        "Match my private brief."
+        "Which fit my answers?"
       ]
     }
   ],
@@ -35,7 +35,7 @@
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#6b7449"
+    "primary": "#2c3d2f"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

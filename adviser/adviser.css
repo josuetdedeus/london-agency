@@ -13,6 +13,7 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .head, main, .foot { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 60px); }
 .head { display: flex; justify-content: space-between; gap: 40px; padding-top: 26px; align-items: baseline; }
 .name { font-size: 22px; white-space: nowrap; }
+.who b, .side b { font-weight: 400; }
 .who { font-size: 16px; color: #48443a; text-align: right; }
 .ask { display: grid; grid-template-columns: 1fr 400px; gap: 60px; align-items: end; padding: 70px 0 44px; }
 h1 { font-size: clamp(31px, 4vw, 56px); line-height: 1.08; letter-spacing: -0.045em; }
@@ -83,7 +84,8 @@ button:hover { background: var(--red); }
 }
 @media (max-width: 700px) {
   .head, .foot { display: block; }
-  .who { text-align: left; padding-top: 6px; }
+  .who b, .side b { font-weight: 400; }
+.who { text-align: left; padding-top: 6px; }
   main { padding: 0; }
   .ask, .side, .talk > div:first-child { padding-left: 20px; padding-right: 20px; }
   .side { grid-template-columns: 1fr; }

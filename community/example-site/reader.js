@@ -35,10 +35,10 @@ export function answerFrom(record, question) {
   const facts = (record.facts ?? []).map(fact => ({ fact, score: hit(fact.label) * 3 + (all(`${fact.label} ${fact.value}`) ? 2 : 0) })).filter(({ score }) => score).sort((x, y) => y.score - x.score);
   const warned = against.filter(item => all(item.text)).map(item => ({ item }));
   if (facts.length || warned.length) {
-    return [who, facts[0] && `${facts[0].fact.label}: ${end(facts[0].fact.value)} (${from(facts[0].fact)})`, warned[0] && `Worth knowing: ${end(warned[0].item.text)} (${from(warned[0].item)})`].filter(Boolean).join("\n\n");
+    return [who, facts[0] && `${facts[0].fact.label}: ${end(facts[0].fact.value)} (${from(facts[0].fact)})`, warned[0] && `Good to know: ${end(warned[0].item.text)} (${from(warned[0].item)})`].filter(Boolean).join("\n\n");
   }
   if (asked.length) return `${who} ${SILENT}. Ask the agency.`;
-  return [who, end(record.summary ?? record.inOneLine ?? ""), `The price is ${record.price}.`, against[0] && `Worth knowing: ${end(against[0].text)} (${from(against[0])})`].filter(Boolean).join("\n\n");
+  return [who, end(record.summary ?? record.inOneLine ?? ""), `The price is ${record.price}.`, against[0] && `Good to know: ${end(against[0].text)} (${from(against[0])})`].filter(Boolean).join("\n\n");
 }
 
 export class RecordReader {
@@ -77,11 +77,11 @@ export class RecordReader {
   next({ question, earlier, results, tool, tools }) {
     const failed = results.find(result => result.ok === false);
     if (failed) return { say: failed.reason };
-    if (/\b(my|private|our) (private )?(brief|budget|ceiling|limit)\b|suits? me|would fit me/i.test(question)) {
+    if (/\b(my|private|our) (private )?(answers|brief|budget|ceiling|limit)\b|suits? me|would fit me/i.test(question)) {
       const match = tool("match_");
       if (!match) return { say: "Nobody has told me that, and I cannot look it up. It stays with the visitor." };
       if (!results.length) return { tool: match, args: {} };
-      return { say: results[0].matches.length ? `These fit your private brief:\n\n${results[0].matches.map(item => `- ${item.name}. ${item.status}. Worth knowing: ${end(item.drawback)}`).join("\n")}\n\nI was not told your figures.` : "Nothing fits all of your private brief. I was not told your figures." };
+      return { say: results[0].matches.length ? `These fit your answers:\n\n${results[0].matches.map(item => `- ${item.name}. ${item.status}. Good to know: ${end(item.drawback)}`).join("\n")}\n\nI was not told your figures.` : "Nothing fits all of your answers. I was not told your figures." };
     }
     const [search, read] = [tool("search_"), tool("read_")];
     if (!search || !read) return { say: `${SILENT}. This site shares no records with me.` };

@@ -2,13 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "droveway",
-      "front_man": "house_office",
+      "network": "homes",
+      "front_man": "front_desk",
       "aliases": [
-        "droveway",
-        "house_office"
+        "homes",
+        "front_desk"
       ],
-      "url": "droveway"
+      "url": "homes"
     }
   ],
   "imports": [],

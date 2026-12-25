@@ -30,6 +30,14 @@ async function headerRules(site) {
   return rules.map(rule => ({ ...rule, test: new RegExp(`^${rule.path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".*")}$`) }));
 }
 
+/** Old addresses, read from site/_redirects as the host does. A star keeps whatever it stood for. */
+async function movedRules(site) {
+  return (await readFile(join(site, "_redirects"), "utf8").catch(() => "")).split("\n").filter(line => line.startsWith("/")).map(line => {
+    const [from, to, status] = line.split(/\s+/);
+    return { test: new RegExp(`^${from.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\/$/, "/?").replace("*", "(.*)")}$`), to, status: Number(status) };
+  });
+}
+
 /**
  * Serve one folder. A folder without its own runtime/ borrows the one in site/. "swap" puts
  * the real address in place of the usual one when a neighbour had to take another port, and
@@ -37,6 +45,7 @@ async function headerRules(site) {
  */
 export async function serve({ port = 4173, host = "127.0.0.1", name = host, site = SITE, swap = {}, extra = {} } = {}) {
   const rules = await headerRules(site);
+  const moved = await movedRules(site);
   const hasRuntime = await stat(join(site, "runtime")).then(() => true, () => false);
   const server = createServer(async (request, response) => {
     let path;
@@ -53,6 +62,13 @@ export async function serve({ port = 4173, host = "127.0.0.1", name = host, site
     if (extra[path]) {
       response.setHeader("Content-Type", "application/json; charset=utf-8");
       response.end(JSON.stringify(extra[path]()));
+      return;
+    }
+    const old = moved.find(rule => rule.test.test(path));
+    if (old) {
+      // Never "//somewhere": a browser would take that for another computer.
+      const to = old.to.replace(":splat", () => old.test.exec(path)[1] ?? "").replace(/^\/+/, "/");
+      response.writeHead(old.status, { Location: encodeURI(to) }).end();
       return;
     }
     const folder = path.startsWith("/runtime/") && !hasRuntime ? SITE : site;
@@ -73,7 +89,7 @@ export async function serve({ port = 4173, host = "127.0.0.1", name = host, site
     response.setHeader("Cache-Control", "no-cache");
     let status = 200;
     try {
-      if (file === join(site, "_headers")) throw new Error("The host keeps this file to itself");
+      if ([join(site, "_headers"), join(site, "_redirects")].includes(file)) throw new Error("The host keeps these files to itself");
       if ((await stat(file)).isDirectory()) {
         if (!path.endsWith("/")) {
           response.writeHead(308, { Location: `/${file.slice(folder.length + 1).split(sep).map(encodeURIComponent).join("/")}/` }).end();
@@ -84,7 +100,7 @@ export async function serve({ port = 4173, host = "127.0.0.1", name = host, site
       await stat(file);
     } catch {
       status = 404;
-      file = join(site, path.startsWith("/west/") ? "west" : "", "404.html");
+      file = join(site, "404.html");
     }
     let body = await readFile(file).catch(() => Buffer.from("Page missing"));
     if (extname(file) === ".json" && Object.entries(swap).some(([from, to]) => from !== to)) {
@@ -115,7 +131,7 @@ export async function serve({ port = 4173, host = "127.0.0.1", name = host, site
 }
 
 /**
- * Droveway, and the two small sites that show it being read by others: an agency made by
+ * The site, and the two small sites that show it being read by others: an agency made by
  * the community kit, and a buyer's adviser. Each has its own address, as it would online.
  */
 export async function together({ port = 4173 } = {}) {
@@ -144,7 +160,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else {
     const all = await together(wanted ? { port: wanted } : {});
     url = all.url;
-    more = `  The West is at ${url}west/\n  A buyer's adviser that questions it is at ${all.adviser}\n`;
+    more = `  A buyer's adviser that questions it is at ${all.adviser}\n`;
   }
   console.log(`\n  The site is running at ${url}\n${more}\n  Keep this window open while you look round. Close it to stop.\n`);
   if (!process.argv.includes("--quiet")) openBrowser(url);
