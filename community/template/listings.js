@@ -71,7 +71,7 @@ export class Listings {
       .sort((a, b) => b.met.length - a.met.length);
     return {
       ok: true,
-      matches: fits.slice(0, 5).map(({ record, met }) => ({ id: record.id, name: record.name, status: record.status, has: met, drawback: record.worth[0]?.text ?? "None is recorded." })),
+      matches: fits.slice(0, 5).map(({ record }) => ({ id: record.id, name: record.name, status: record.status, has: record.has, drawback: record.worth[0]?.text ?? "None is recorded." })),
       note: "Matched on the visitor's own device. Their figures and reasons were not shared with you. Do not guess or ask about them.",
     };
   }

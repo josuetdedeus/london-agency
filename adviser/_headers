@@ -1,4 +1,16 @@
-# Cloudflare Pages reads this file. Other sites' browsers must be able to read the public
+# Cloudflare Pages reads this file from the top. "!" takes a header off again.
+
+# No other site may put a page in a frame, the missing page included. The rest of the page rules
+# (which scripts may run, where pictures may come from) are in each page's own head.
+# bridge/ stays frameable on purpose: that is how other sites' assistants put a question.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'none'
+/bridge/*
+  ! Content-Security-Policy
+
+# Other sites' browsers must be able to read the public
 # agent files, so those send Access-Control-Allow-Origin: *.
 /agent-manifest.json
   Access-Control-Allow-Origin: *
@@ -15,12 +27,5 @@
 
 # Required by the official runtime.
 /runtime/sandbox-worker.js
+  ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
-
-# No other site may put the page in a frame. bridge/ stays frameable on purpose.
-/
-  Content-Security-Policy: frame-ancestors 'none'
-
-/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin

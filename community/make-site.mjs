@@ -162,6 +162,6 @@ manifest.linking.exports = [{ network: "agency", front_man: "front_desk", aliase
 manifest.actions.agentTools = ["search_properties", "read_property", "compare_properties", "match_brief"];
 write("agent-manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);
 write("links.json", `${JSON.stringify({ version: 1, networks: { agency: {} } }, null, 2)}\n`);
-write("_headers", readFileSync(join(root, "site/_headers"), "utf8").replace(/\/droveway\./g, "/agency.").replace(/# No other site may put[\s\S]*?\n\/\*\n/, "# No other site may put the page in a frame. bridge/ stays frameable on purpose.\n/\n  Content-Security-Policy: frame-ancestors 'none'\n\n/*\n"));
+write("_headers", readFileSync(join(root, "site/_headers"), "utf8").replace(/\/droveway\./g, "/agency."));
 execFileSync(process.execPath, [builder, join(target, "agency.hocon"), "--manifest", join(target, "agent-manifest.json"), "--runtime", join(root, "site/runtime")], { stdio: "inherit" });
 console.log(`\n${records.length} properties written to ${out}.\nLook at it with:\n  npm start -- --site "${out}"`);

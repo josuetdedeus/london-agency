@@ -24,6 +24,7 @@ async function headerRules(site) {
   for (const line of (await readFile(join(site, "_headers"), "utf8").catch(() => "")).split("\n")) {
     if (/^\s*(#|$)/.test(line)) continue;
     if (/^\S/.test(line)) rules.push({ path: line.trim(), headers: [] });
+    else if (/^\s*!/.test(line)) rules.at(-1)?.headers.push([line.trim().slice(1).trim(), null]);
     else rules.at(-1)?.headers.push(line.trim().match(/^([^:]+):\s*(.*)$/).slice(1));
   }
   return rules.map(rule => ({ ...rule, test: new RegExp(`^${rule.path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".*")}$`) }));
@@ -62,7 +63,7 @@ export async function serve({ port = 4173, host = "127.0.0.1", name = host, site
     }
     for (const rule of rules) {
       if (rule.test.test(path)) {
-        rule.headers.forEach(([name, value]) => response.setHeader(name, value));
+        rule.headers.forEach(([name, value]) => value === null ? response.removeHeader(name) : response.setHeader(name, value));
       }
     }
     if (request.method === "OPTIONS") {
@@ -75,7 +76,7 @@ export async function serve({ port = 4173, host = "127.0.0.1", name = host, site
       if (file === join(site, "_headers")) throw new Error("The host keeps this file to itself");
       if ((await stat(file)).isDirectory()) {
         if (!path.endsWith("/")) {
-          response.writeHead(308, { Location: `${path.replace(/^[\/\\]+/, "/")}/` }).end();
+          response.writeHead(308, { Location: `/${file.slice(folder.length + 1).split(sep).map(encodeURIComponent).join("/")}/` }).end();
           return;
         }
         file = join(file, "index.html");

@@ -231,15 +231,20 @@ Every other caption and introduction was then read against its picture's descrip
 
 ## Round 11: a hostile security tester, 25 December 2026
 
-Scores: privacy of the brief 9, the assistant's resistance 8.5, the bridge and other sites 8, hosting and the local server 7.5, robustness 5.5. Overall 7.5.
+Scores: privacy of the brief 7.5, the assistant's resistance 7.5, the bridge and other sites 7, hosting and the local server 7, robustness 5. Overall 7. The tester first gave 7.5, then checked the report against the saved output, withdrew several claims and added two faults.
 
-The tester read every request made to a model with a full brief in place. None held the ceiling, the bedrooms, the reasons or the notes. Invented tools, extra arguments, planted scripts and `javascript:` links all failed.
+Five requests to a model with a full brief in place held no ceiling, reasons or notes. Invented tools, extra arguments, planted scripts and `javascript:` links all failed.
 
-Four faults were found, and each is fixed with a test:
+Seven faults, each fixed. All have a test:
 
-1. **A link in the chat such as `//other.test/p/` was fetched from the other computer** and its words shown inside our page. No script could run. The browser now treats it as an ordinary address on this site.
-2. **One damaged value in the browser's storage stopped the whole page.** Damaged and blocked storage now cost the visitor their notes and nothing else.
-3. **A sum written with spaces, such as 7 200 000, was sent without a warning.** It is now caught, as are sums with dots or apostrophes. The visitor's own ceiling was already caught when written with spaces.
-4. **The local server gave out its header file** when the request was written with an encoded slash.
+1. **A link in the chat such as `//other.test/p/` was fetched from the other computer** and its words shown inside our page. No script could run, but our page filled a planted form with the visitor's real brief. It needed a dishonest model and one click. The browser now treats the link as an ordinary address on this site.
+2. **"Wiped from this browser" could be untrue.** A second open tab kept its own copy, and the next tick there saved it again. A wipe now reaches every tab.
+3. **The missing page could be framed by another site.** The rule now covers every address except the bridge, which is meant to be framed.
+4. **One damaged value in the browser's storage stopped the whole page,** and so did blocked storage. Now the visitor loses their notes and nothing else.
+5. **A sum written with spaces, such as 7 200 000, was sent without a warning.** It is now caught, as are sums with dots or apostrophes.
+6. **The local server gave out its header file** when the request was written with an encoded slash, and could be made to redirect to an odd address.
+7. **The kit told the assistant which of the visitor's wishes each property met.** It now gives the same list whatever the visitor wished for.
 
-The tester did not get to these: swapping the details of a viewing between the question and the record, hostile spreadsheets in the kit for other agencies, very long or right-to-left text, and working offline.
+Known and left: the warning also stops at public prices, and cannot catch a note put in other words or a sum split over two messages.
+
+Not tested: a viewing request from start to finish under attack, direct attacks on the bridge, hostile spreadsheets in the kit, a hostile server behind the buyer's site, what printing or a shared address might reveal, very long or right-to-left text, and working offline.

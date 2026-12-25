@@ -27,6 +27,14 @@ class State extends EventTarget {
     this.remember = Boolean(read("localStorage", STORE));
     const kept = read("localStorage", "kept-houses");
     this.kept = (Array.isArray(kept) ? kept : []).filter(id => typeof id === "string");
+    // Two tabs hold a copy each, so a wipe in one is told to the others. Only the word is sent.
+    this.tabs = globalThis.window && globalThis.BroadcastChannel ? new BroadcastChannel("private-brief") : null;
+    this.tabs?.addEventListener("message", ({ data }) => {
+      if (data === "wiped") {
+        this.forget();
+        this.dispatchEvent(new Event("wiped"));
+      }
+    });
     /** Set by the page: opens the timber model at a room. */
     this.openRoom = null;
   }
@@ -62,7 +70,13 @@ class State extends EventTarget {
     this.dispatchEvent(new Event("brief"));
   }
 
+  /** Wipe the brief from this browser, in every tab. */
   clearBrief() {
+    this.forget();
+    this.tabs?.postMessage("wiped");
+  }
+
+  forget() {
     this.brief = readBrief({});
     this.remember = false;
     write("sessionStorage", STORE, null);

@@ -46,5 +46,8 @@ test("the kit's brief gives the assistant names, never figures", () => {
   assert.deepEqual(result.matches.map(match => match.id), ["a"]);
   assert.ok(!JSON.stringify(result).includes("612345"));
   assert.equal(listings.match({}).ok, false);
+  // What a house has is the same list whatever the visitor wished for.
+  const tags = brief => Object.fromEntries(listings.match(brief).matches.map(item => [item.id, item.has]));
+  assert.deepEqual(tags({ ceiling: 612345, currency: "GBP", wants: ["garden"] }), tags({ ceiling: 612345, currency: "GBP" }));
   assert.equal(listings.compare("a", "a").ok, false);
 });

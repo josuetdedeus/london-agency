@@ -369,3 +369,26 @@ test("a link that only looks like a page of this site is never fetched from anot
 test("the server keeps its header file to itself, however it is asked for", async () => {
   for (const path of ["_headers", "%2f_headers", "west/%2e%2e%2f_headers"]) assert.equal((await fetch(url + path)).status, 404, path);
 });
+
+test("a brief wiped in one tab is gone from every tab, and stays gone", async () => {
+  const first = await open("brief/");
+  await first.check("[name=remember]");
+  await first.fill("[name=ceiling]", "6,543,000");
+  await first.fill("[name=reasons]", "We are selling because of the divorce");
+  const second = await first.context().newPage();
+  await second.goto(`${url}west/brief/`);
+  await second.locator(".fits li").first().waitFor();
+  await first.click("[data-brief-clear]");
+  await second.waitForFunction(() => !document.querySelector("[name=ceiling]").value);
+  await second.locator("[name=wants]").first().check();
+  assert.doesNotMatch(await second.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }])), /6543000|divorce/);
+  await first.context().close();
+});
+
+test("no page can be framed by another site, the missing page included, and the bridge still can", async () => {
+  const policy = async path => (await fetch(url + path)).headers.get("content-security-policy");
+  for (const path of ["", "brief/", "no-such-page", "404.html", "index.html", "west/none", "houses/tide-house/"]) assert.match(await policy(path), /frame-ancestors 'none'/, path);
+  for (const path of ["bridge/action-bridge.html", "runtime/sandbox-worker.js"]) assert.doesNotMatch(await policy(path) ?? "", /frame-ancestors/, path);
+  const { headers } = await fetch(`${url}%09/other.test/..%2f..%2fbrief`, { redirect: "manual" });
+  assert.equal(headers.get("location"), "/brief/");
+});

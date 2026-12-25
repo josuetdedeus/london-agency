@@ -338,13 +338,20 @@ function setUpBrief(form) {
       if ($(".form-status", form).classList.contains("bad")) say(form, "");
     }
   });
-  $("[data-brief-clear]", form).addEventListener("click", () => {
-    form.reset();
-    if (root.dataset.take === "west") form.currency.value = "USD";
-    state.clearBrief();
+  const wiped = text => {
+    for (const field of form.elements) {
+      if (field.type === "checkbox") field.checked = false;
+      else if (field.matches("input, textarea")) field.value = "";
+    }
+    form.currency.value = root.dataset.take === "west" ? "USD" : "GBP";
     show();
-    say(form, "Wiped from this browser.");
+    say(form, text);
+  };
+  $("[data-brief-clear]", form).addEventListener("click", () => {
+    state.clearBrief();
+    wiped("Wiped from this browser.");
   });
+  state.addEventListener("wiped", () => wiped("Wiped from another tab."), { signal: page.signal });
   show();
 }
 

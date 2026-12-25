@@ -13,10 +13,10 @@
 | Challenge judge | 7.6 | 6.1 |
 | Wealthy buyer | 6.7 | 5 |
 | Copy editor | 5.8 | 6.5 |
-| Security | 7.5 | 8 |
+| Security | 7 | 8 |
 | Accessibility and speed | 7 | |
 
-The newest design juror was told to be harsher. The security tester found four small faults and no leak of the private brief. Every score came before the fixes that followed it, and nobody has scored the site as it is now. The log is in `JUDGING.md`.
+The newest design juror was told to be harsher. The security tester found seven faults, two of them breaking what the site promises about the private brief. All are fixed and tested. Every score came before the fixes that followed it, and nobody has scored the site as it is now. The log is in `JUDGING.md`.
 
 **The stronger design: The West,** narrowly. Its large type and empty space are harder to mistake for another agency's site. London reads better on a long page.
 
@@ -24,7 +24,7 @@ The newest design juror was told to be harsher. The security tester found four s
 1. **A real AI model.** None has answered a question here, because there was no key. The official check passed without that step. Connect your key and try "What is wrong with Lantern House?", then "Match my private brief".
 2. **The photographs, on this machine.** It cannot load them. Look at Lodgepole Camp's opening, at Dark Timber's model beside its picture, and at captions generally, since I had only the written descriptions.
 3. **Windows itself.** `Start site.bat` was read and its command was run on Linux. The double-click was not tried.
-4. **A few attacks.** The security tester did not reach hostile spreadsheets in the kit, or swapping a viewing's details after you approve it.
+4. **A few attacks.** The security tester did not reach direct attacks on the bridge, viewing requests or hostile spreadsheets in the kit. `JUDGING.md` has the full list.
 5. **The music is a draft,** made by code: a slow guitar, wind and a stove. To replace it, put another file at `site/sound/west.m4a`.
 
 **Three decisions for you**
