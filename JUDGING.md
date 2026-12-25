@@ -20,3 +20,19 @@ Faults, worst first, with what was done:
 3. **Film and sound could be stopped only from the home page.** Both controls are in the menu on every page, with a test.
 4. **On a phone the three facts of a house took a whole screen.** They are three rows now.
 5. **The page for a wrong address said "Nothing out here".** It now says what has happened.
+
+## Round 1 of the redesign: a harsh juror, from scratch, 25 December 2026
+
+Design 8.0, usability 6.5, creativity 7.5, content 7.5. The juror found the site to be mostly pictures. A stranger would be lost in three places: Ask, Find your house, and why a London house ends on a Montana one. Nine faults, with what was done:
+
+1. **Ask answered "I have 5 million pounds, what do you suggest?" with the record of the open house.** It now searches all twenty, shows three at most with a picture of each, and keeps the question in sight.
+2. **Find your house looked broken when nothing fitted.** It now says so at the top and shows the nearest three, each with what it misses.
+3. **Wishes seemed to do nothing.** Each house now says "Water, yes. Livestock, no." On a phone a button with the count stays in sight.
+4. **Enquire could not be reached on a phone.** It is in the bar at the foot of every house page, and in the menu.
+5. **The Tide House opened on the Houses of Parliament.** It opens on its own photograph.
+6. **The green panel was blank for most of a screen.** The sentence is at its top and the three facts at its foot. The separate band of facts is gone.
+7. **The line crossed out the handwritten note.** It goes round. The note is written faster, in less space.
+8. **Small finish.** The rail's words have a soft shade behind them over bright film, room names keep clear of walls, and the model has more room.
+9. **The split screen did not develop.** Its words now change with its pictures.
+
+Also changed: the last picture of a house page is named as its pair, and the opening headline was too faint over a pure white frame.

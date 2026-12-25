@@ -24,10 +24,10 @@ ${headline(["Find", "your house"], title).replace('class="headline', 'id="find-t
 <fieldset><legend>Where?</legend>${chips(Object.entries(PLACES).map(([key, words]) => ["places", key, words.replace("countryside", "country")]))}</fieldset>
 <fieldset><legend>Three things that matter</legend>${chips(MATTER, " data-three")}</fieldset>
 ${more ? "" : further}
-<p class="find-end">${more ? `<a class="button solid" href="/find/"><span data-find-count>See your houses</span>${arrow}</a>` : '<span class="find-count" data-find-count role="status"></span>'}<button type="button" class="plain" data-find-clear hidden>Clear</button></p>
+<p class="find-end">${more ? `<a class="button solid" href="/find/"><span data-find-count>See your houses</span>${arrow}</a>` : `<a class="button solid" href="#found" data-find-go hidden><span data-find-count role="status"></span>${arrow}</a>`}<button type="button" class="plain" data-find-clear hidden>Clear</button></p>
 <p class="small">Your answers stay on this device.</p>
 </form>`;
 
 /** The page of its own: the panel stays, and the houses arrive beside it as pictures. */
 export const find = () => `<section class="finder" aria-labelledby="find-title"><div class="finder-panel">${findForm()}</div>
-<div class="finder-out"><div class="finder-film" data-under="dark" data-find-empty>${film([["rain", 4, 0]], { eager: true })}</div><div data-find-results aria-live="polite" aria-label="Houses that fit"></div></div></section>`;
+<div class="finder-out"><div class="finder-film" data-under="dark" data-find-empty>${film([["rain", 4, 0]], { eager: true })}</div><div id="found" data-find-results></div></div></section>`;

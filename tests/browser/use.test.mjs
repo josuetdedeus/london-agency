@@ -464,3 +464,17 @@ test("no page can be framed by another site, the missing page included, and the 
   const { headers } = await fetch(`${url}%09/other.test/..%2f..%2ffind`, { redirect: "manual" });
   assert.equal(headers.get("location"), "/find/");
 });
+
+test("Find your house is never a dead end, and says what each house has", async () => {
+  const page = await open("find/", { viewport: { width: 390, height: 844 } });
+  await page.check('[name="places"][value="london"]', { force: true });
+  await page.check('[name="wants"][value="stock"]', { force: true });
+  assert.match(await page.locator(".found-note").first().innerText(), /Livestock, no\./);
+  await page.fill('[name="ceiling"]', "300,000");
+  assert.match(await page.locator(".found-head").innerText(), /No house fits all of that/);
+  assert.equal(await page.locator("[data-find-results] a.house").count(), 3);
+  assert.match(await page.locator(".found-note").first().innerText(), /above your ceiling/i);
+  await page.click("[data-find-go]");
+  await page.waitForFunction(() => document.querySelector(".found-head").getBoundingClientRect().top < innerHeight / 2);
+  await page.context().close();
+});

@@ -3,7 +3,7 @@
 // the same runtime, so the network's instructions, tools and confirmations still apply.
 import { looksPrivate } from "./brief.js";
 import { askToConfirm, VIEWING_WORDS, viewingDetails } from "./confirm-dialog.js";
-import { el } from "./dom.js";
+import { el, picture } from "./dom.js";
 import { ReadingClerk } from "./reader.js";
 import { state } from "./state.js";
 
@@ -94,9 +94,26 @@ export class Office {
     messages.setAttribute("role", "log");
     messages.setAttribute("aria-label", "Conversation");
     messages.tabIndex = 0;
+    this.dress(messages);
     this.guard(input);
     this.suggest();
     return engine;
+  }
+
+  /** Put a picture beside each house in an answer, and keep the question in sight above a long one. */
+  dress(messages) {
+    let wait;
+    new MutationObserver(() => {
+      clearTimeout(wait);
+      wait = setTimeout(() => {
+        for (const name of messages.querySelectorAll(".ns-msg.bot p > strong:first-child")) {
+          const house = name.parentElement.textContent.startsWith(name.textContent) && !name.parentElement.querySelector(".office-pic") && state.houses.find(one => one.name === name.textContent);
+          if (house) name.before(el("a", { class: "office-pic", href: `/houses/${house.id}/`, "aria-label": `Open ${house.name}` }, picture(house.photos[0], 1.9, "360px", [400, 720])));
+        }
+        const asked = [...messages.querySelectorAll(".ns-msg.user")].at(-1);
+        if (asked) messages.scrollTop = Math.min(messages.scrollTop, asked.offsetTop - messages.offsetTop - 8);
+      }, 120);
+    }).observe(messages, { childList: true, subtree: true });
   }
 
   /** Before the first question, offer some that this page's record can answer. */

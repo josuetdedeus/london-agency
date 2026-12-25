@@ -1,10 +1,10 @@
-// One house: a full-screen picture, one sentence on green beside a picture, the rest of the pictures, three facts, and everything
+// One house: a full-screen picture, one sentence and three facts on green beside a picture, the rest of the pictures, and everything
 // else folded away. The record behind the folds is whole, drawbacks included.
 import { arrow, film, foot, headline, label, PAIRS, pic, short, under } from "./parts.mjs";
 import { area, by, dl, esc, factTable, img, keeping, keyFacts, measure, money, month, papers, rooms, secondOpinion, worth, year } from "./record.mjs";
 
-// A film opens a house only where it shows what the house has: this river, these horses, a fire.
-const TOPS = { "tide-house": ["thames", 3, 0], "sage-flat": ["river", 1, 0], cottonwood: ["horses", 1, 0], "small-hours": ["fire", 3, 0] };
+// A film opens a house only where it shows what the house has: this river, horses, a fire.
+const TOPS = { "sage-flat": ["river", 1, 0], cottonwood: ["horses", 1, 0], "small-hours": ["fire", 3, 0] };
 // Town houses have no acres, so the third fact is what they do have.
 const OUTSIDE = { "weavers-house": ["38 sq m", "Yard"], "long-library": ["41 sq m", "Terrace"], "tide-house": ["46 sq m", "River terrace"], "halter-mews": ["None", "Garden"], "lantern-house": ["0.42 acres", "Garden"], "narrow-house": ["47 sq m", "Walled garden"] };
 
@@ -45,13 +45,12 @@ export function house({ house, houses }) {
   return `<article class="one-house" data-house-page="${house.id}" data-side="${house.office}">
 <div class="stay"><header class="opening melt house-top said" data-under="dark">${top ? film([top], { eager: true }) : `<div class="whole">${img(house.photos[0], { ratio: 1.6, eager: true })}</div>`}${foot}
 <div class="opening-words"><h1 class="headline">${esc(house.name)}</h1><p class="house-where"><span>${esc(house.place)}</span><span>${money(house.price)}</span></p></div></header>
-<section class="house-line"><p data-under="dark">${esc(house.line)}</p>${first}</section></div>
+<section class="house-line"><div class="house-said" data-under="dark"><p>${esc(house.line)}</p><dl aria-label="At a glance"><div><dt>Bedrooms</dt><dd>${size.bedrooms}</dd></div><div><dt>Size</dt><dd>${area(house)}</dd></div><div><dt>${land[1]}</dt><dd>${land[0]}</dd></div></dl></div>${first}</section></div>
 ${rows}
-<div class="stay">${end}
-<section class="three" aria-label="At a glance"><dl><div><dt>Bedrooms</dt><dd>${size.bedrooms}</dd></div><div><dt>Size</dt><dd>${area(house)}</dd></div><div><dt>${land[1]}</dt><dd>${land[0]}</dd></div></dl></section></div>
+<div class="stay">${end}<div class="breath"></div></div>
 <section class="parts" data-parts aria-label="The record">${parts.map(([id, title, inside]) => `<h2 class="part-name" id="${id}"><button type="button" aria-expanded="true" aria-controls="part-${id}">${title}</button></h2><div class="part" id="part-${id}" role="region" aria-labelledby="${id}">${inside}</div>`).join("\n")}</section>
 <section class="house-acts" aria-label="Enquire or ask"><button type="button" class="button deep" data-open="enquire"><span>Enquire</span>${arrow}</button><button type="button" class="button" data-open="office"><span>Ask about this house</span>${arrow}</button></section>
-<a class="other-side" href="/houses/${other.id}/" data-under="dark">${img(other.photos[0], { ratio: 1.6 })}${headline(pair.words)}${label(other)}</a>
+<a class="other-side" href="/houses/${other.id}/" data-under="dark">${img(other.photos[0], { ratio: 1.6 })}${headline(pair.words)}${label(other).replace("<b>", "<b>Its pair, ")}</a>
 </article>`;
 }
 export { short };

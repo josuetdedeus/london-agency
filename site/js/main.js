@@ -59,12 +59,15 @@ function setUpEnquiry(form) {
   });
 }
 
+const SAYS = { garden: "Garden", land: "Land", water: "Water", quiet: "Quiet", stock: "Livestock", study: "Room to work in", old: "Old house", modern: "Modern house", parking: "Room for cars" };
+const capital = text => text[0].toUpperCase() + text.slice(1);
 /** Find your house. The answers go into the private brief in this browser, and nowhere else. */
 function setUpFind(form) {
   const count = $("[data-find-count]", form);
   const clear = $("[data-find-clear]", form);
   const beside = $("[data-find-picture]", main());
   const results = $("[data-find-results]", main());
+  const go = $("[data-find-go]", form);
   const MOST = 3;
   const by = id => state.agency.find(id);
   const fill = () => {
@@ -88,7 +91,8 @@ function setUpFind(form) {
     const all = weigh(brief, state.houses);
     const fits = all.filter(item => !item.out);
     const list = isEmpty(brief) ? [] : fits;
-    count.textContent = isEmpty(brief) ? (results ? "" : "See your houses") : fits.length ? `${fits.length === 1 ? "One house" : `${fits.length} houses`}` : "No house fits all of that";
+    if (go) go.hidden = isEmpty(brief);
+    count.textContent = isEmpty(brief) ? (results ? "" : "See your houses") : fits.length ? `See ${fits.length === 1 ? "one house" : `${fits.length} houses`}` : "See the nearest";
     if (beside && list.length && list[0].id !== shown) {
       shown = list[0].id;
       const photo = by(shown).photos[0];
@@ -98,16 +102,22 @@ function setUpFind(form) {
       setTimeout(() => { while (beside.children.length > 1) beside.firstElementChild.remove(); }, 900);
     }
     if (results) answer(all, list);
+    // What lies under the header has changed, though nothing has scrolled.
+    dispatchEvent(new Event("scroll"));
   };
-  /** The houses that fit, as pictures. Below them, the others and the plain reason for each. */
+  /** The houses that fit, as pictures, each with what it has and lacks. If none fits, the nearest ones. */
   const answer = (all, list) => {
-    $("[data-find-empty]", main()).hidden = list.length > 0;
+    const { brief } = state;
+    $("[data-find-empty]", main()).hidden = !isEmpty(brief);
     const open = $("details", results)?.open;
-    const out = all.filter(item => item.out);
-    const line = house => el("span", { class: "label" }, el("b", {}, house.name), el("span", {}, house.place), el("span", {}, money(house.price)));
+    const near = isEmpty(brief) || list.length ? [] : all.toSorted((a, b) => a.against.length - b.against.length || b.score - a.score).slice(0, 3);
+    const out = all.filter(item => item.out && !near.includes(item));
+    const why = item => item.against.length ? capital(`${item.against.join(", ")}.`) : [...item.met.map(want => `${SAYS[want]}, yes.`), ...item.missed.map(want => `${SAYS[want]}, no.`)].join(" ");
+    const line = item => el("span", { class: "label" }, el("b", {}, by(item.id).name), el("span", {}, by(item.id).place), el("span", {}, money(by(item.id).price)));
     results.replaceChildren(...[
-      ...list.map(({ id }, i) => el("a", { class: `house found-${i % 3}`, href: `/houses/${id}/` }, el("div", { class: "pic" }, picture(by(id).photos[0], i % 3 ? 0.9 : 1.5, i % 3 ? "(max-width: 860px) 100vw, 30vw" : "(max-width: 860px) 100vw, 62vw", [640, 960, 1400])), line(by(id)))),
-      !isEmpty(state.brief) && out.length > 0 && el("details", { class: "fold", open }, el("summary", {}, list.length ? "The others" : "Why each one is out"), el("ul", { class: "fold-in" }, out.map(item => el("li", {}, el("a", { href: `/houses/${item.id}/` }, by(item.id).name), `: ${item.against.join(", ")}`)))),
+      !isEmpty(brief) && el("h2", { class: "found-head" }, near.length ? "No house fits all of that. These are the nearest." : list.length === 1 ? "One house" : `${list.length} houses`),
+      ...[...list, ...near].map((item, i) => el("a", { class: `house found-${i % 3}`, href: `/houses/${item.id}/` }, el("div", { class: "pic" }, picture(by(item.id).photos[0], i % 3 ? 0.9 : 1.5, i % 3 ? "(max-width: 860px) 100vw, 30vw" : "(max-width: 860px) 100vw, 62vw", [640, 960, 1400])), line(item), why(item) && el("span", { class: "found-note" }, why(item)))),
+      !isEmpty(brief) && out.length > 0 && el("details", { class: "fold", open }, el("summary", {}, "The others"), el("ul", { class: "fold-in" }, out.map(item => el("li", {}, el("a", { href: `/houses/${item.id}/` }, by(item.id).name), `: ${item.against.join(", ")}`)))),
     ].filter(Boolean));
   };
   form.addEventListener("input", () => {
@@ -288,6 +298,7 @@ document.addEventListener("click", event => {
     $("#office").classList.contains("on") ? office.close() : office.open();
   } else if (opener) {
     const dialog = document.getElementById(opener);
+    $("#menu").close();
     const house = state.current();
     if (opener === "enquire" && house && dialog.querySelector("select")) dialog.querySelector("select").value = house;
     dialog.showModal();

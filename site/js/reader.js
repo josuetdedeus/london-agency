@@ -208,7 +208,7 @@ const NUMBERS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, 
 const COST_WORDS = /^(price|cost|costs|asking|guide|pounds|dollars|million)$/;
 const PERSON = /\b((phone|telephone|mobile) number|contact details|(home|street|full|exact|email) address|owner'?s? (name|number|email)|who owns (it|this|that|the house)|who is the owner)\b/;
 const PLACE_IN_LIST = { first: 0, "1st": 0, former: 0, second: 1, "2nd": 1, third: 2, "3rd": 2, fourth: 3, "4th": 3, fifth: 4, "5th": 4 };
-const SHOWN = 5;
+const SHOWN = 3;
 /** Things buyers ask about that no record here may mention. Asking for one is still a house question. */
 const ASKED_FOR = "helicopter helipad pool swimming gym tennis court sauna cinema cellar ghost ghosts haunted mould asbestos radon subsidence crime pub church restaurant shop shops school nursery vet dog dogs cat cats pets electric charger insurance survey surveyor rent rented tenant tenants furniture carpets curtains smell damp mice rats woodworm bats bees gas meter bills alarm security gate gates fence hunting shooting golf skiing ski weather sun light view views direction facing south north east west noise neighbours".split(" ");
 const HAS = [["garden", /\bgardens?\b/, "a garden"], ["parking", /\b(?:parking|park (?:a|my|the) car|garage)\b/, "room for cars"], ["water", /\b(?:river|creek|lake|stream)\b/, "water on or beside it"], ["stock", /\b(?:livestock|cattle|cows)\b/, "working livestock"], ["stepFree", /\b(?:level access|step-?free|wheelchair)\b/, "level access"], ["listed", /\blisted\b/, "listed building protection"], ["study", /\b(?:study|work from home)\b/, "a room to work in"]];
@@ -441,7 +441,7 @@ export class ReadingClerk {
     if (OUT_OF_BOUNDS.test(low) && !/drawback|(?:worth|good to) know/.test(low) && !RANKS.slice(0, 4).some(([test]) => test.test(low)) && !(acrossAll && TOPICS.some(([test]) => test.test(low)))) {
       return { say: "I can't value a house, say what an owner would accept, or advise on lending, tax or law. I can read you its record, including the drawbacks and why it is for sale, or compare it with another house." };
     }
-    if (/\b(?:within|in|under|for|on) my (?:budget|price|price range|limit)\b/.test(low) || /\b(brief|(?:fit|fits|match|matches|suit|suits|with|from) my answers|suit me|suits me|for me|match(es)? me|fit me|recommend)\b/.test(low)) {
+    if (/\b(?:within|in|under|for|on) my (?:budget|price|price range|limit)\b/.test(low) || /\b(brief|(?:fit|fits|match|matches|suit|suits|with|from) my answers|suit me|suits me|for me|match(es)? me|fit me)\b/.test(low)) {
       return { tool: "match_brief", args: {} };
     }
     if (MEANS.test(low) && !houses.length && Object.values(TERMS).some(test => test.test(low)) && (/\b(mean|means|meaning|explain|define|difference)\b/.test(low) || /\bwhat (is|are) (an? |the )?[\w* ]{3,24}\??$/.test(low))) {
@@ -482,8 +482,11 @@ export class ReadingClerk {
         return { tool: "open_room", args: { houseId: about.id, roomId: room.id } };
       }
     }
+    // Somebody shopping, by what they can spend or by asking what we suggest, means all twenty too.
+    const spending = low.match(/(?:([£$])\s?([\d.,]*\d)\s?(m|million|k|thousand)?|\b([\d.,]*\d)\s?(m|million|k|thousand)?\s?(dollars|usd|pounds|gbp|quid))\b/);
+    const shopping = !houses.length && (/\b(?:suggest|recommend|looking (?:for|to buy)|what (?:can|could) (?:i|we) (?:get|buy|have)|what (?:do|have) you (?:got|have))\b/.test(low) || Boolean(spending) && /\b(?:i|we)(?:'ve)? (?:have|got|can|could|want|need)\b|^\W*(?:for|with|around|about)\b/.test(low));
     // "Anything by the sea?" is about all twenty, whatever page is open.
-    const general = !houses.length && /\b(houses|ranches|homes|anything|something|somewhere|anywhere|any others?|others|(?:is there|have you|got) (?:one|any)|which (?:house|ranch|place|ones?)|(?:do )?you (?:have|got)|oldest|newest)\b/.test(low) && !(here && /\b(?:it|its)\b/.test(low));
+    const general = shopping || !houses.length && /\b(houses|ranches|homes|anything|something|somewhere|anywhere|any others?|others|(?:is there|have you|got) (?:one|any)|which (?:house|ranch|place|ones?)|(?:do )?you (?:have|got)|oldest|newest)\b/.test(low) && !(here && /\b(?:it|its)\b/.test(low));
     // On a house's own page a question is about that house, unless it asks for others.
     const known = /\b(of|between) (those|these|them)\b/.test(low) ? null : here ?? (/\b(want|somewhere|something|anything|looking)\b|\b(?:i|we|you)(?:'d| \w+)? need\b|^\W*need\b/.test(low) ? null : recent().length === 1 ? recent()[0] : null);
     if (known && !general && !houses.length && !/\b(which(?! (?:floor|room|rooms|side|way|part|months?|season|wall|windows?)\b)|houses|ranches|homes|others?|elsewhere|list|all|every|similar|under|below|up to|at least|or more bed(room)?s|cheapest|largest|biggest|smallest)\b/.test(low) && (here || /\b(it|its|there|this|that)\b/.test(low) || /^\W*(?:(?:and|so|but|ok|okay|also)\W+)?(?:is|are|what|what's|whats|how|hows|does|do|has|can|who|when|where|why)\b/.test(low)) && this.understood(low, false)) {
@@ -554,6 +557,11 @@ export class ReadingClerk {
       filters[/over|above|more|least/.test(most[1]) && !/no more/.test(most[1]) ? "minPrice" : "maxPrice"] = Number(most[3].replace(/,/g, "")) * ({ m: 1e6, million: 1e6, k: 1e3, thousand: 1e3 }[most[4]] ?? 1);
       filters.currency = most[2] === "$" || /dollar|usd/.test(most[5] ?? "") || (!most[2] && !most[5] && filters.office === "west") ? "USD" : "GBP";
     }
+    if (shopping && spending && !filters.maxPrice && !filters.minPrice) {
+      const dollars = spending[1] === "$" || /dollar|usd/.test(spending[6] ?? "");
+      filters.maxPrice = Number((spending[2] ?? spending[4]).replace(/,/g, "")) * ({ m: 1e6, million: 1e6, k: 1e3, thousand: 1e3 }[spending[3] ?? spending[5]] ?? 1);
+      filters.currency = dollars ? "USD" : "GBP";
+    }
     if (!houses.length && (RANKS.some(([test]) => test.test(low)) || TROUBLE.test(low) && /\b(which|all|every|each|houses|ranches)\b/.test(low))) {
       return { tool: "search_houses", args: filters };
     }
@@ -572,6 +580,9 @@ export class ReadingClerk {
     }
     if (narrowed && general) {
       return { tool: "search_houses", args: filters };
+    }
+    if (shopping) {
+      return { tool: "match_brief", args: {} };
     }
     if (general) {
       return { say: LOST };
@@ -694,7 +705,7 @@ export class ReadingClerk {
         if (!result.count) return "None of those, by their records.";
       }
       if (!result.houses.length) {
-        return "No house here fits that. There are twenty in all, ten in England and ten in Montana and Wyoming.";
+        return "No house here fits all of that. Ask again with one thing fewer, or use Find your house, which shows the nearest.";
       }
       const low = asked.toLowerCase();
       const rank = this.tell ? null : RANKS.find(([test]) => test.test(low));
@@ -705,7 +716,7 @@ export class ReadingClerk {
       const head = this.tell ? "From each record." : rank?.[3] ?? (trouble ? "I do not rank them. This is the first thing against each." : roads ? `${["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "All"][result.count]} of the ten western houses ${result.count === 1 ? "stays" : "stay"} open to cars in a normal winter.` : result.count === 1 ? "One house fits." : `${["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][result.count] ?? result.count} houses fit.`);
       const steps = turn.some(item => item.tool_calls?.some(call => /"stepFree":true/.test(call.function.arguments)));
       if (this.tell) return `${this.lead}${head}\n\n${list.map(house => `**${house.name}**, ${house.place}. ${this.tell(whole(house))}`).join("\n\n")}`;
-      const line = house => `**${house.name}**, ${house.place}. ${house.price}. ${roads ? `${house.winterRoad.replace(/\.$/, "")}. ` : trouble ? "" : steps ? `${house.levelAccess.replace(/\.$/, "")}. ` : rank?.[4] ? rank[4](house, whole(house)) : `${house.inOneLine} `}${roads ? "" : `Against it: ${house.drawback}`}`;
+      const line = house => `**${house.name}**, ${house.place}. ${house.price}. ${roads ? `${house.winterRoad.replace(/\.$/, "")}. ` : trouble ? "" : steps ? `${house.levelAccess.replace(/\.$/, "")}. ` : rank?.[4] ? rank[4](house, whole(house)) : `${house.inOneLine} `}${roads ? "" : `Against it: ${house.drawback.split(/(?<=\.)\s/)[0]}`}`;
       const rest = list.slice(SHOWN).map(house => house.name);
       return `${this.lead}${head}\n\n${list.slice(0, SHOWN).map(line).join("\n\n")}${rest.length ? `\n\nAlso: ${rest.join(", ")}. Ask about any of them by name.` : ""}`;
     }

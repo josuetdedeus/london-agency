@@ -87,6 +87,8 @@ function split() {
     const step = Math.floor(raw);
     const part = clamp((raw - step - 0.16) / 0.68);
     box.style.setProperty("--s", ((step + part * part * (3 - 2 * part)) / 2).toFixed(4));
+    const at = String(Math.min(2, step + Math.round(part)));
+    if (box.dataset.at !== at) box.dataset.at = at;
   };
 }
 
@@ -122,7 +124,7 @@ function road(scope, signal) {
     b = fork.getBoundingClientRect().top - scope.getBoundingClientRect().top + 40;
     svg.setAttribute("height", b);
     svg.setAttribute("viewBox", `0 0 ${w} ${b}`);
-    path.setAttribute("d", w < 861 ? `M9 ${a}V${b - 150}C9 ${b - 60} ${w / 2} ${b - 110} ${w / 2} ${b}` : `M72 ${a}C${w * 0.16} ${a + (b - a) * 0.62} ${w / 2} ${a + (b - a) * 0.52} ${w / 2} ${b}`);
+    path.setAttribute("d", w < 861 ? `M9 ${a}V${b - 150}C9 ${b - 60} ${w / 2} ${b - 110} ${w / 2} ${b}` : `M72 ${a}V${b - 260}C72 ${b - 90} ${w / 2} ${b - 170} ${w / 2} ${b}`);
     length = path.getTotalLength();
     path.style.strokeDasharray = `${length}`;
   };

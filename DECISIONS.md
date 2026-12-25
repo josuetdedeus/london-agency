@@ -14,7 +14,13 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **One grade over everything.** Clips from sixteen people have to feel like one place. It is a few percent of colour and contrast in CSS, and the files are untouched.
 
-**Film at the top of four houses only:** The Tide House, Sage Flat, Cottonwood Fork and Small Hours. Those four clips are true to the house. A clip that shows some other kind of place would mislead.
+**Film at the top of three houses only:** Sage Flat, Cottonwood Fork and Small Hours. Those clips are true to the house. The Tide House had the Thames clip until we saw that it shows the Houses of Parliament, which is not Rotherhithe.
+
+**The three facts of a house sit with its one sentence,** on green beside a picture. The brief put them after the pictures, where they left most of a screen empty.
+
+**The split says three things.** London and The West, then a library and a horse, then rain and a fire. That is the idea of the site without a sentence to explain it.
+
+**Find your house always shows houses.** If nothing fits, it shows the nearest three and says what each one misses. Each house that fits says which wishes it meets.
 
 **The Narrow House shows its timber model among its pictures.** It has one photograph, because two others had paintings in them and the challenge bans third-party artwork.
 
@@ -40,7 +46,7 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **No key needed.** Most visitors have no AI key. Without one, a reader written for this site stands where the model would, inside the official runtime, so the same tools and the same confirmation apply. The panel says which of the two is answering.
 
-**It says once that this is a demonstration.** The first message says so, and answers do not repeat it. It says it again when somebody wants to buy, asks if a house is real or asks for a viewing. The records it reads still carry the label.
+**It says once that this is a demonstration.** The first message says so, and answers do not repeat it. A question about what we suggest, or what a sum will buy, searches all twenty houses and shows a picture of each one it names. It says it again when somebody wants to buy, asks if a house is real or asks for a viewing. The records it reads still carry the label.
 
 **Two agents.** The second explains words such as *fee simple* or *Grade II\**. It has no house facts and no tools, so it cannot be used to make a claim about a house.
 

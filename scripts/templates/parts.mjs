@@ -52,7 +52,7 @@ export function note() {
   if (HAND) return `<img class="hand" src="/brand/${HAND}" alt="${NOTE.says}">`;
   let at = 0;
   const words = NOTE.words.map(([from, to, d], i) => {
-    const time = Math.max(0.1, (to - from) / 620);
+    const time = Math.max(0.1, (to - from) / 900);
     const start = at;
     at += time + (i > NOTE.words.length - 3 ? 0.25 : 0.03);
     return `<g style="--at:${start.toFixed(2)}s;--for:${time.toFixed(2)}s"><clipPath id="w${i}"><rect x="${from - 12}" y="-20" width="${to - from + 26}" height="${NOTE.height + 60}"/></clipPath><path clip-path="url(#w${i})" d="${d}"/></g>`;
@@ -70,8 +70,8 @@ export function frame({ site, houses }) {
   const before = `<header class="top"><div class="top-blur" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="name-top" href="/" aria-label="${site.name} ${site.descriptor}, home page" data-tone>${nameSvg({ weight: 7.5 })}<small>${site.descriptor}</small></a>
 <button type="button" class="button enquire-top" data-open="enquire" data-tone><span>Enquire</span>${arrow}</button></header>
-<nav class="rail" aria-label="Main"><a class="rail-mark" href="/" aria-label="Home" data-tone>${markSvg()}</a><button type="button" class="rail-menu" data-open="menu" aria-haspopup="dialog" data-tone>${lines}<span>Menu</span></button><a class="rail-houses" href="/houses/" data-tone>Houses</a><button type="button" class="rail-ask" data-open="office" aria-expanded="false" aria-controls="office" data-tone>Ask</button></nav>`;
-  const after = `<dialog class="menu" id="menu" aria-label="Menu"><div class="menu-words"><button type="button" class="menu-close" data-close>Close</button><ul>${MENU.map(([words, href, name], i) => `<li><a href="${href}" data-shows="${i}">${words}</a></li>`).join("")}</ul><p class="menu-quiet"><button type="button" data-hold="film" aria-pressed="false"><span>Pause film</span></button><button type="button" class="sound" data-sound aria-pressed="false"><span>Sound</span></button></p></div>
+<nav class="rail" aria-label="Main"><a class="rail-mark" href="/" aria-label="Home" data-tone>${markSvg()}</a><button type="button" class="rail-menu" data-open="menu" aria-haspopup="dialog" data-tone>${lines}<span>Menu</span></button><a class="rail-houses" href="/houses/" data-tone>Houses</a><button type="button" class="rail-enquire" data-open="enquire" data-tone>Enquire</button><button type="button" class="rail-ask" data-open="office" aria-expanded="false" aria-controls="office" data-tone>Ask</button></nav>`;
+  const after = `<dialog class="menu" id="menu" aria-label="Menu"><div class="menu-words"><button type="button" class="menu-close" data-close>Close</button><ul>${MENU.map(([words, href, name], i) => `<li><a href="${href}" data-shows="${i}">${words}</a></li>`).join("")}</ul><p class="menu-quiet"><button type="button" data-open="enquire">Enquire</button><button type="button" data-hold="film" aria-pressed="false"><span>Pause film</span></button><button type="button" class="sound" data-sound aria-pressed="false"><span>Sound</span></button></p></div>
 <div class="menu-films" aria-hidden="true">${MENU.map(([, , name], i) => film([[name, 1, 0]], { cls: i ? "" : "on" })).join("")}</div></dialog>
 <dialog class="sheet" id="enquire" aria-labelledby="enquire-title"><button type="button" class="menu-close" data-close>Close</button><h2 class="headline" id="enquire-title">Enquire</h2>${enquiry(houses)}</dialog>
 <footer class="ending"><div class="ending-film melt" data-under="dark">${film([["evening", 2, 0]])}${foot}</div>

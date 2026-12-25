@@ -336,3 +336,14 @@ test("each model call stays small", t => {
   t.diagnostic(`${instructions.length} characters of instructions; one record is about ${JSON.stringify(state.agency.record("hard-winter")).length}.`);
   assert.ok(instructions.length < 6000);
 });
+
+test("a sum or a request for a suggestion looks at every house, even on one house's page", async () => {
+  const on = { current: "tide-house" };
+  const london = await ask("I have 5 million pounds, what do you suggest in London?", on);
+  assert.match(london, /Two houses fit/);
+  assert.match(london, /The Narrow House/);
+  assert.match(await ask("What can I get for 8 million dollars in Montana?", on), /One house fits[^]*Timber Section/);
+  assert.match(await ask("Suggest a house with a garden", on), /houses fit/);
+  assert.match(await ask("Something quiet in London under 7 million", on), /No house here fits all of that/);
+  assert.match(await ask("Can I afford it with 5 million pounds?", on), /The Tide House[^]*within the figure/);
+});

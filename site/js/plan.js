@@ -252,7 +252,7 @@ function label(room, imperial, most, swings) {
   const longest = Math.max(...room.name.split(" ").map(word => word.length));
   const size = round(Math.min(most, Math.max(0.3, (room.size[0] * 0.86) / (longest * 0.56))));
   const words = room.name.split(" ");
-  const fit = Math.max(6, Math.floor((room.size[0] * 0.92) / (size * 0.55)));
+  const fit = Math.max(6, Math.floor((room.size[0] * 0.84) / (size * 0.55)));
   const lines = [];
   for (const word of words) {
     if (lines.length && `${lines.at(-1)} ${word}`.length <= fit) {

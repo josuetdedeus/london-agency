@@ -90,7 +90,7 @@ export function weigh(brief, houses) {
 /** What the assistant is told: the houses that fit, and public facts about them. */
 export function told(brief, houses) {
   if (isEmpty(brief)) {
-    return { ok: false, reason: "There are no answers yet. Find your house takes them, and they stay in this browser.", note: "Do not ask for private figures in the chat." };
+    return { ok: false, reason: "There are no answers yet. Find your house takes them, and they stay in this browser. You can also ask here for a place, a price or a need, such as water or a library.", note: "Do not ask for private figures in the chat." };
   }
   const fits = weigh(brief, houses).filter(item => !item.out).slice(0, 4);
   return {

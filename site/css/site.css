@@ -100,7 +100,12 @@ img.lost { visibility: hidden; }
 .rail-menu svg { width: 30px; fill: none; stroke: currentColor; stroke-width: 1.4; overflow: visible; }
 .rail-menu path { transition: transform 0.5s var(--ease); }
 .rail-menu span { position: absolute; opacity: 0; width: 1px; overflow: hidden; }
-.rail-houses { display: none !important; }
+.rail-houses, .rail-enquire { display: none !important; }
+/* A soft shade behind each pale control, for the moment something bright passes under it. */
+.rail > [data-tone]::before { content: ""; position: absolute; z-index: -1; width: 72px; height: 110px; translate: 0; background: radial-gradient(closest-side, rgb(16 26 20 / 0.42) 20%, transparent); opacity: 0; transition: opacity 0.45s; }
+.rail > [data-tone="pale"]::before { opacity: 1; }
+.rail::before { transition: background-color 0.45s; }
+@media (min-width: 861px) { .rail:not(:has([data-tone="ink"]))::before { background: rgb(16 26 20 / 0.3); } }
 .rail-ask { writing-mode: vertical-rl; rotate: 180deg; font-size: 15px; font-weight: 500; padding: 10px 0; }
 
 /* The road: one fine line down the page, behind every picture. */
@@ -112,7 +117,7 @@ main > :not(.road) { z-index: 1; }
 
 /* Opening */
 .opening { color: var(--pale); }
-.opening::before, .between::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgb(16 26 20 / 0.4), transparent 20%), radial-gradient(74% 70% at 12% 74%, rgb(16 26 20 / 0.5) 30%, transparent), linear-gradient(transparent 44%, rgb(16 26 20 / 0.68) 72%); }
+.opening::before, .between::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgb(16 26 20 / 0.4), transparent 20%), radial-gradient(74% 74% at 12% 72%, rgb(16 26 20 / 0.6) 36%, transparent), linear-gradient(transparent 44%, rgb(16 26 20 / 0.68) 72%); }
 .between::before { background: linear-gradient(rgb(16 26 20 / 0.36), transparent 20%), linear-gradient(transparent 36%, rgb(16 26 20 / 0.62) 56%); }
 .opening .foot, .between .foot { z-index: 2; }
 .opening-words { position: absolute; z-index: 3; left: calc(var(--rail) + 40px); bottom: calc(var(--band) + 4svh); display: grid; gap: 30px; justify-items: start; }
@@ -144,7 +149,7 @@ main > :not(.road) { z-index: 1; }
 @keyframes post { 0%, 30% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
 
 /* The note */
-.note { min-height: 104svh; display: grid; place-items: center; padding: calc(var(--band) + 6svh) 24px 10svh calc(var(--rail) + 24px); }
+.note { min-height: 82svh; display: grid; place-items: center; padding: 8svh 24px 18svh calc(var(--rail) + 24px); }
 .hand { width: min(700px, 74vw); fill: var(--ink); overflow: visible; }
 .js .hand.wait rect { transform: scaleX(0); transition: none; }
 img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat; transition: mask-position 3.4s linear; }
@@ -161,6 +166,8 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 .half::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 26%, rgb(16 26 20 / 0.54) 44% 56%, transparent 74%), linear-gradient(rgb(16 26 20 / 0.36), transparent 24%); }
 .half-word { position: absolute; z-index: 2; top: 50%; left: 0; right: 0; translate: 0 -50%; text-align: center; font: 200 clamp(38px, 7.4vw, 132px)/1 var(--display); letter-spacing: -0.02em; }
 .half-left .half-word { padding-left: var(--rail); }
+.half-word { opacity: 0; filter: blur(14px); transition: opacity 0.6s var(--ease), filter 0.6s var(--ease); }
+.split[data-at="0"] .half-word:nth-of-type(1), .split[data-at="1"] .half-word:nth-of-type(2), .split[data-at="2"] .half-word:nth-of-type(3) { opacity: 1; filter: none; }
 
 /* The pairs. London and England on the left, the West on the right. */
 .pairs { padding: var(--gap) var(--gap) 0 var(--rail); display: grid; gap: 7svh; padding-bottom: 7svh; }
@@ -249,7 +256,10 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 [data-find-results] .pic { height: 60svh; }
 [data-find-results] > :is(.found-0, .fold) { grid-column: 1 / -1; }
 [data-find-results] .found-0 .pic { height: 82svh; }
-.find-count { font: 200 30px/1.1 var(--display); }
+/* On a phone the count stays in sight while the questions are answered, and leads to the houses. */
+@media (min-width: 861px) { [data-find-go] { display: none; } }
+.found-head { grid-column: 1 / -1; font: 200 clamp(34px, 3.4vw, 58px)/1.05 var(--display); letter-spacing: -0.015em; padding: 100px 0 14px 4px; max-width: 16em; text-wrap: balance; scroll-margin-top: 0; }
+.found-note { display: block; font-size: 15px; padding: 2px 2px 0; }
 .field { display: grid; gap: 4px; font-size: 15px; font-weight: 500; }
 .field :is(input, textarea) { border-bottom: 1px solid currentColor; min-height: 44px; padding: 6px 0; font-size: 17px; font-weight: 400; }
 
@@ -271,9 +281,14 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 .house-where { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 18px; font-weight: 500; }
 /* One sentence on green, beside a picture. In the West the two change places. */
 .house-line { display: grid; grid-template-columns: 6fr 5fr; gap: var(--gap); padding: var(--gap) var(--gap) 9svh var(--rail); }
-.house-line > * { height: 96svh; }
-.house-line p { background: var(--sage); color: var(--pale); border-radius: var(--round); display: grid; align-content: end; padding: clamp(28px, 3.4vw, 60px); order: 2; font: 200 clamp(36px, 3.7vw, 64px)/1.08 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
-[data-side="west"] .house-line { grid-template-columns: 5fr 6fr; } [data-side="west"] .house-line p { order: 0; }
+.house-line > * { height: calc(85svh - var(--gap) * 2); }
+.breath { height: 9svh; }
+.house-said { background: var(--sage); color: var(--pale); border-radius: var(--round); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 3.4vw, 60px); order: 2; }
+.house-said dl { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 20px; border-top: 1px solid rgb(248 244 236 / 0.4); padding-top: 26px; }
+.house-said dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.house-said dd { font: 200 clamp(30px, 2.7vw, 46px)/1.05 var(--display); font-feature-settings: "lnum"; white-space: nowrap; } .house-said dt { font-size: 15px; font-weight: 500; padding-top: 8px; }
+.house-line p { font: 200 clamp(36px, 3.7vw, 64px)/1.08 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
+[data-side="west"] .house-line { grid-template-columns: 5fr 6fr; } [data-side="west"] .house-said { order: 0; }
 .story { padding: 0 var(--gap) 9svh var(--rail); display: grid; gap: 9svh; }
 .row-two { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); align-items: end; }
 .row-two .pic { height: 96svh; } .row-two .pic:last-child { height: 66svh; }
@@ -286,11 +301,6 @@ img.hand { height: auto; mask: linear-gradient(90deg, #000 45%, transparent 55%)
 .row-wide .pic { height: 92svh; }
 .made { background: var(--deep); border-radius: var(--round); display: grid; place-items: center; }
 .made img { width: min(100%, 150svh); height: auto; max-height: 100%; object-fit: contain; }
-.three { padding: 13svh var(--gap) 7svh calc(var(--rail) + 24px); }
-.three dl { display: grid; grid-template-columns: 1fr 1.7fr 1.5fr; gap: 40px 4vw; }
-.three div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.three dd { font: 200 clamp(48px, 6.2vw, 112px)/1 var(--display); letter-spacing: -0.03em; font-feature-settings: "lnum"; white-space: nowrap; }
-.three dt { padding-top: 14px; color: var(--soft); font-size: 15px; font-weight: 500; }
 
 /* One row of folded parts. The chosen one opens below the row; on a phone, below its own name. */
 .parts { padding: 0 var(--gap) 0 calc(var(--rail) + 24px); display: grid; grid-template-columns: 1fr 1.9fr 1.35fr 1.35fr 0.9fr; border-block: 1px solid var(--rule); }
@@ -477,6 +487,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
 #agent-app .ns-msg.user::before { content: "You asked: "; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #agent-app .ns-msg.bot { align-self: stretch; }
 #agent-app .ns-msg :is(p, ul, ol) { margin: 0 0 0.7em; }
+.office-pic { display: block; height: 170px; border-radius: var(--round); overflow: hidden; margin-bottom: 10px; } .office-pic img { width: 100%; height: 100%; object-fit: cover; }
 #agent-app .ns-msg table { font-size: 0.92em; margin: 0.4em 0 1em; display: table; }
 #agent-app .ns-msg :is(th, td) { border: 0; border-top: 1px solid var(--rule); padding: 8px 12px 8px 0; vertical-align: top; background: none; text-align: left; }
 #agent-app .ns-turn-status-spinner { border: 0; border-radius: 0; width: 6px; height: 6px; background: currentColor; animation: wait 1.6s ease-in-out infinite; }
@@ -526,11 +537,11 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .enquire-top { display: none; }
   .rail { inset: auto auto calc(14px + env(safe-area-inset-bottom)) 50%; translate: -50% 0; width: auto; flex-direction: row; padding: 0 8px; border-radius: 40px; overflow: hidden; color: var(--pale); }
   .rail::before { background: rgb(28 42 32 / 0.62); backdrop-filter: blur(18px) saturate(1.2); border-radius: 40px; }
-  .rail::after { display: none; }
+  .rail::after, .rail > [data-tone]::before { display: none; }
   .rail > *, .rail > [data-tone] { color: var(--pale); padding: 0 20px; min-height: 52px; font: 500 15px/1 var(--text); }
   .rail-mark, .rail-menu svg { display: none; }
   .rail-menu span { position: static; opacity: 1; width: auto; }
-  .rail-houses { display: grid !important; border-inline: 1px solid rgb(248 244 236 / 0.22); min-height: 24px !important; }
+  body:has([data-house-page]) .rail-enquire, body:not(:has([data-house-page])) .rail-houses { display: grid !important; border-inline: 1px solid rgb(248 244 236 / 0.22); min-height: 24px !important; }
   .rail-ask { writing-mode: horizontal-tb; rotate: none; }
   .opening-words { left: 20px; right: 20px; bottom: calc(var(--band) + 82px); gap: 22px; }
   .opening-words .headline { font-size: clamp(44px, 13.2vw, 72px); }
@@ -538,7 +549,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .opening-side { left: 20px; right: 20px; bottom: calc(var(--band) + 14px); justify-items: stretch; }
   .strip { gap: 6px; } .strip button { flex: 1; width: auto; height: 34px; } .strip button[aria-current="true"] { flex: 2.4; width: auto; height: 44px; }
   .opening-keys { position: absolute; right: 0; bottom: calc(100% + 20px); gap: 16px; }
-  .note { min-height: 96svh; padding: calc(var(--band) + 6svh) 20px 10svh; }
+  .note { min-height: 74svh; padding: 8svh 20px 18svh; }
   .hand { width: min(520px, 90vw); }
   .split { height: 320svh; }
   .half-word { font-size: clamp(34px, 10vw, 60px); }
@@ -568,7 +579,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .find { padding: 34svh 8px 8px; min-height: 0; }
   .find-form { padding: 32px 18px 18px; gap: 22px; }
   .house-line, [data-side="west"] .house-line { grid-template-columns: 1fr; padding: 8px; }
-  .house-line p { order: 0; height: auto; min-height: 44svh; padding: 28px 20px; font-size: clamp(34px, 9.4vw, 52px); } .house-line > div { height: 66svh; } .house-line > .made { height: 44svh; }
+  .house-said { order: 0; min-height: 62svh; padding: 30px 20px 22px; } .house-line > .house-said { height: auto; } .house-line p { font-size: clamp(34px, 9.4vw, 52px); } .house-said dl { gap: 12px; padding-top: 18px; } .house-said dd { font-size: clamp(23px, 6.6vw, 32px); } .house-line > div { height: 66svh; } .house-line > .made { height: 44svh; }
   .story { padding: 0 8px 7svh; gap: 8px; }
   .row-two, .row-tall { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .row-two .pic, .row-tall .pic:first-child, .row-wide .pic { height: 74svh; grid-column: 1; }
@@ -576,7 +587,6 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .row-two .pic:last-child, .row-tall .pic:last-child { justify-self: end; }
   .row-tall .pic:last-child { grid-row: 2; }
   .row-three { grid-template-rows: 62svh 30svh; height: auto; gap: 8px; } .row-three .pic:first-child { grid-row: 1; grid-column: 1 / -1; }
-  .three { padding: 7svh 20px 5svh; } .three dl { grid-template-columns: 1fr; gap: 0; } .three div { flex-direction: row; justify-content: space-between; align-items: center; min-height: 72px; } .three div + div { border-top: 1px solid var(--rule); } .three dt { padding: 0; } .three dd { font-size: 44px; order: 2; }
   .parts { display: block; padding: 0 20px; }
   .part-name { font-size: 28px; border-top: 1px solid var(--rule); } .part-name:first-child { border: 0; } .part-name button { min-height: 72px; justify-content: space-between; padding: 0; }
   .part { padding: 6px 0 40px; } .part-two, .keeping, .worth { grid-template-columns: minmax(0, 1fr); gap: 28px; } .worth { gap: 0; }
@@ -597,6 +607,7 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   .list { padding: 0 8px 7svh; gap: 26px; } .list-row, .js .list:not([data-list="all"]) .list-row { grid-template-columns: 1fr; gap: 26px; } .list .pic, .js .list:not([data-list="all"]) .pic { height: 66svh; }
   .finder { grid-template-columns: 1fr; padding: 8px 8px 6svh; }
   .finder .find-form { min-height: 0; padding-top: 88px; }
+  .finder .find-end { position: sticky; z-index: 2; bottom: calc(78px + env(safe-area-inset-bottom)); margin: 0 -4px; padding: 14px 4px; background: var(--sage); } .finder .find-end:not(:has(a:not([hidden]))) { position: static; padding: 0; } .finder .find-end .button { flex: 1; justify-content: space-between; } .found-head { padding: 40px 12px 10px; }
   .finder-film { height: 60svh; position: relative; top: 0; }
   [data-find-results] { grid-template-columns: 1fr; } [data-find-results] .pic, [data-find-results] .found-0 .pic { height: 66svh; }
   .about { padding: 0 20px 8svh; } .about-words { margin: 0; } .plain-head { padding: 17svh 0 5svh; }
@@ -624,9 +635,9 @@ dialog::backdrop { background: rgb(24 36 28 / 0.35); backdrop-filter: blur(14px)
   html, body, main, .stay, .one-house, .part, .opening, .melt { background: #fff !important; color: #111 !important; position: static !important; }
   main *, main *::before, main *::after { animation: none !important; transition: none !important; }
   main *::before, main *::after { display: none !important; }
-  .house-top, .house-line, .three, .last-picture { height: auto !important; min-height: 0 !important; padding: 0 0 8mm !important; display: block !important; }
+  .house-top, .house-line, .last-picture { height: auto !important; min-height: 0 !important; padding: 0 0 8mm !important; display: block !important; }
   .whole, .whole img { position: static !important; display: block; } .house-top :is(.whole, .whole img) { height: 110mm !important; } .house-top .opening-words { position: static !important; color: #111 !important; padding: 6mm 0 !important; }
-  .house-line p { background: none; color: #111; height: auto; min-height: 0; padding: 0 0 6mm; } .house-line > div { height: 85mm; }
+  .house-said { background: none; color: #111; height: auto !important; min-height: 0; padding: 0 0 6mm; } .house-line > div { height: 85mm; }
   .story { padding: 0 !important; gap: 5mm !important; } .story .pic, .last-picture :is(.whole, .whole img) { height: 85mm !important; position: static !important; width: 100% !important; }
   .pic img, .whole img { filter: none !important; transform: none !important; }
   .parts { display: block !important; padding: 0 !important; border: 0; } .part[hidden], .js .shut { display: block !important; } .part { padding: 0 0 8mm !important; } .part-name button { min-height: 0; padding: 6mm 0 2mm; font-size: 20pt; }

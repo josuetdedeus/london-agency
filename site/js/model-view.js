@@ -88,9 +88,9 @@ export class ModelView {
   /** How far back to stand: the whole land, or close enough to read a floor. */
   rest() {
     const wide = this.holder.clientWidth / Math.max(1, this.holder.clientHeight);
-    const narrow = wide < 1.1 ? 1.35 : 1;
+    const narrow = wide < 1.1 ? 1.24 : 1;
     if (this.level === null) {
-      return this.stage.reach * (this.house.plan.site.hills ? 3.02 : 3.2) * narrow;
+      return this.stage.reach * (this.house.plan.site.hills ? 3.25 : 3.5) * narrow;
     }
     const rooms = this.house.plan.levels[this.level].rooms;
     const span = Math.max(Math.max(...rooms.map(r => r.at[0] + r.size[0])) - Math.min(...rooms.map(r => r.at[0])), Math.max(...rooms.map(r => r.at[1] + r.size[1])) - Math.min(...rooms.map(r => r.at[1])));
