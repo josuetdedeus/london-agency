@@ -274,7 +274,7 @@ test("a model with a key can find out which house is open", async () => {
 
 test("without a key: every question the site suggests gets a real answer", async () => {
   const empty = /did not follow|I read the houses' records aloud|Tell me the houses|Unexpected|Do not ask/;
-  const pages = ["index.html", "west/index.html"].map(read).join("");
+  const pages = ["west/index.html", "houses/lodgepole/index.html"].map(read).join("");
   const asked = [...pages.matchAll(/data-ask="([^"]+)"/g)].map(([, text]) => text.replaceAll("&#39;", "'").replaceAll("&quot;", '"'));
   assert.ok(asked.length > 3);
   const starters = [...read("js/office.js").matchAll(/\? \[("[^\]]+)\] : \[("[^\]]+)\]/g)].flatMap(([, a, b]) => JSON.parse(`[${a},${b}]`));

@@ -198,9 +198,8 @@ test("days are read the usual ways", () => {
   assert.equal(findDay("soon", "2027-01-05"), null);
 });
 
-test("the sentence on both home pages is true of told()", () => {
-  const words = "Your budget and your reasons stay on your own device, and the assistant is told only which houses match.";
-  for (const page of ["index.html", "west/index.html"]) assert.ok(read(page).includes(words), page);
+test("the line under Find your house is true of told()", () => {
+  for (const page of ["index.html", "find/index.html"]) assert.ok(read(page).includes("Your answers stay on this device."), page);
   const brief = readBrief({ ceiling: "9,123,456", currency: "GBP", places: ["country"], reasons: "The lease on Orchard Street ends in June", other: "My sister has the dog" });
   const given = told(brief, houses);
   assert.deepEqual(Object.keys(given).sort(), ["matches", "note", "ok"]);

@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serve } from "./start.mjs";
+import { wordmark } from "./templates/brand.mjs";
 
 const require = createRequire(join(process.env.NODE_PATH ?? process.cwd(), "x"));
 const { chromium } = require("playwright");
@@ -69,7 +70,11 @@ for (const house of houses.filter(item => !wanted.length || wanted.includes(item
   console.log(house.id);
 }
 if (!wanted.length || wanted.includes("home")) {
-  const page = await browser.newPage();
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  const { width, parts } = wordmark(17);
+  await page.setContent(`<body style="margin:0;background:#2c3d2f"><svg viewBox="0 0 1200 630" width="1200" height="630"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fa0a4"/><stop offset=".55" stop-color="#e6c79c"/><stop offset=".78" stop-color="#d9dea8"/><stop offset="1" stop-color="#5f7058"/></linearGradient></defs><svg x="90" y="190" width="1020" height="${1020 / width * 100}" viewBox="0 0 ${width} 100" fill="url(#g)">${parts}</svg></svg></body>`);
+  await page.screenshot({ path: "/tmp/card.png" });
+  encode("/tmp/card.png", join(site, "share/home.jpg"), "-q:v", "3");
   for (const [take, name, still] of [["london", "Find a house without telling us your budget", "fallow-court"], ["west", "Find a ranch. Keep your budget to yourself", "hard-winter"]]) {
     await card(page, take, name, "London, Montana and Wyoming. Demo, not for sale.", `/stills/${still}.webp`);
     await page.screenshot({ path: "/tmp/card.png" });

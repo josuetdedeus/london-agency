@@ -126,22 +126,60 @@ test("the private brief never leaves, even with a real key and a model that fish
   await page.getByText("Nothing from your private brief was found in it").first().waitFor();
 });
 
-test("the home pages show both sides of a brief, and only the page reads the private one", async () => {
-  for (const [path, figure, reason, first] of [["", "£4.2m", "The divorce is not public", null], ["west/", "$9m", "I am retiring early", "Lame Horse Camp"]]) {
-    const page = await open(path);
-    const theirs = page.locator("[data-sides-told]");
-    assert.match(await theirs.innerText(), /Neither is there/);
-    await page.fill('.sides [name="ceiling"]', figure);
-    await page.fill('.sides [name="reasons"]', reason);
-    await page.getByText("Your words now").waitFor();
-    const shown = await theirs.textContent();
-    assert.ok(!shown.includes(reason));
-    if (first) assert.match(shown, new RegExp(first));
-    await page.click("[data-sides-on]");
-    await page.waitForSelector("form[data-brief], [data-brief]");
-    assert.equal(await page.locator('[data-brief] [name="reasons"], [name="reasons"]').first().inputValue(), reason);
-    assert.deepEqual(page.faults, []);
-  }
+test("Find your house answers in pictures, from the home page to its own, and writes nothing private anywhere", async () => {
+  const page = await open("");
+  const asked = [];
+  page.on("request", request => asked.push(request.url() + (request.postData() ?? "")));
+  const form = page.locator("form[data-find]");
+  await form.locator('[name="ceiling"]').fill("9,350,000");
+  await form.locator('[name="wants"][value="water"]').check({ force: true });
+  await page.locator("[data-find-count]", { hasText: "houses" }).click();
+  await page.waitForURL("**/find/");
+  assert.equal(await page.locator('[name="ceiling"]').inputValue(), "9,350,000");
+  await page.locator("form[data-find] details summary").click();
+  await page.fill('[name="reasons"]', "I am retiring early");
+  await page.locator("[data-find-results] a.house").first().waitFor();
+  assert.ok(await page.locator("[data-find-results] a.house img").count() > 0);
+  await page.locator("[data-find-results] .fold summary").click();
+  assert.match(await page.locator("[data-find-results] .fold").innerText(), /Sage Flat: /);
+  const sent = asked.join(" ");
+  for (const secret of ["9350000", "9,350,000", "retiring"]) assert.ok(!sent.includes(secret), secret);
+  assert.deepEqual(page.faults, []);
+  await page.context().close();
+});
+
+test("the home page runs without film, without motion and without script", async () => {
+  const still = await open("", { reducedMotion: "reduce" });
+  assert.equal(await still.locator("main video[src]").count(), 0);
+  assert.ok(await still.getByText("A house in town").isVisible());
+  await still.context().close();
+  const plain = await open("", { javaScriptEnabled: false });
+  assert.ok(await plain.getByText("A house in town").isVisible());
+  assert.ok(await plain.getByText("Drove is a demonstration. The houses are not for sale.").isVisible());
+  await plain.context().close();
+  const page = await open("");
+  await page.keyboard.press("Tab");
+  await page.locator('[data-open="menu"]').first().click();
+  await page.locator('#menu a[href="/about/"]').first().click();
+  await page.getByRole("heading", { name: "About this site" }).waitFor();
+  assert.deepEqual(page.faults, []);
+  await page.context().close();
+});
+
+test("the enquiry form asks first and says that nothing is sent", async () => {
+  const page = await open("");
+  await page.locator('[data-open="enquire"]:visible').first().click();
+  const form = page.locator("#enquire [data-viewing]");
+  await form.getByText("This is a demonstration. Nothing is sent.").waitFor();
+  await form.locator("select").selectOption("snowline");
+  await form.locator('[name="name"]').fill("Ada King");
+  await form.locator('[name="email"]').fill("ada@example.com");
+  await form.locator('[name="date"]').fill(await form.locator('[name="date"]').getAttribute("max"));
+  await form.locator('button[type="submit"]').click();
+  await page.getByRole("button", { name: "Request the viewing" }).click();
+  await form.getByText("DEMO-001").waitFor();
+  assert.deepEqual(page.faults, []);
+  await page.context().close();
 });
 
 test("the page for other assistants uses the real bridge, which refuses what is private", async () => {

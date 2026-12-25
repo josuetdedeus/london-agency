@@ -1,7 +1,7 @@
 // One quiet sound for each take, off until the visitor asks for it. To change a track,
 // replace site/sound/london.m4a or site/sound/west.m4a.
 const KEY = "sound";
-const take = document.documentElement.dataset.take;
+const take = document.documentElement.dataset.take ?? "london";
 const LEVEL = take === "west" ? 0.55 : 0.4;
 let audio;
 let fade;
@@ -15,6 +15,7 @@ const saved = () => {
 };
 const show = on => document.querySelectorAll("[data-sound]").forEach(button => {
   button.setAttribute("aria-pressed", String(on));
+  if (button.firstElementChild) return;
   button.dataset.words ??= button.textContent;
   button.textContent = on ? "Stop the sound" : button.dataset.words;
 });
@@ -51,7 +52,7 @@ export function setUpSound() {
     try {
       localStorage.setItem(KEY, on ? "on" : "off");
     } catch {}
-    if (on) play().catch(() => { show(false); button.textContent = "The sound could not be played"; });
+    if (on) play().catch(() => { show(false); if (!button.firstElementChild) button.textContent = "The sound could not be played"; });
     else stop();
   });
   if (saved()) {

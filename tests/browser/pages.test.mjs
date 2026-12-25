@@ -5,10 +5,11 @@ import { houses, open, start, url } from "./kit.mjs";
 start(4260);
 
 test("every page of both takes loads with no error, no overflow and every link sound", async () => {
-  const paths = ["", "houses/", "compare/", "brief/", "day/", "kept/", "left/", "colophon/", ...houses.map(house => `houses/${house.id}/`)];
+  const paths = ["", "find/", "about/", "houses/", "compare/", "brief/", "day/", "kept/", "left/", "colophon/", ...houses.map(house => `houses/${house.id}/`)];
   const links = new Set();
   await Promise.all([[1280, ""], [1280, "west/"], [390, ""], [390, "west/"]].map(async ([width, base]) => {
     for (const path of paths) {
+      if (base && ["find/", "about/"].includes(path)) continue;
       const page = await open(base + path, { viewport: { width, height: 800 } });
       assert.deepEqual(page.faults, [], `${base}${path} at ${width}`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${base}${path} is wider than ${width}`);

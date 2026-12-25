@@ -1,6 +1,6 @@
 // Shared by the browser tests, which need Playwright. The site itself does not:
 //   npm run test:browser
-// Photographs are answered with plain colours, and a stand-in plays the AI provider, so
+// Photographs and films are answered with plain colours, and a stand-in plays the AI provider, so
 // nothing here reaches the internet.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -28,6 +28,9 @@ export async function open(path, options = {}) {
     const size = new URL(route.request().url()).searchParams;
     return route.fulfill({ contentType: "image/svg+xml", body: `<svg xmlns="http://www.w3.org/2000/svg" width="${size.get("w")}" height="${size.get("h")}"><rect width="100%" height="100%" fill="#333"/></svg>` });
   });
+  await context.route(/images\.pexels\.com/, route => route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="100%" height="100%" fill="#453"/></svg>' }));
+  // No clip plays here, so every test also shows that the stills carry the page on their own.
+  await context.route(/videos\.pexels\.com/, route => route.fulfill({ status: 204 }));
   const page = await context.newPage();
   page.faults = [];
   page.on("pageerror", error => page.faults.push(error.message));

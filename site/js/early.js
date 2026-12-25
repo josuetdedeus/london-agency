@@ -8,3 +8,10 @@ try {
     document.documentElement.dataset.setting = "alternate";
   }
 } catch {}
+// The mark opens onto the film once in a visit. Pages without an opening have nothing to open.
+try {
+  if (location.pathname === "/" && !sessionStorage.getItem("opened") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("intro-on");
+    sessionStorage.setItem("opened", "1");
+  }
+} catch {}

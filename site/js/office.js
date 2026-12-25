@@ -45,7 +45,7 @@ export class Office {
 
   /** On a phone the panel is the whole window, so nothing behind it can be reached. */
   cover(on) {
-    document.querySelectorAll("body > .skip, body > .head, body > .switch, body > main, body > .foot").forEach(part => { part.inert = on && innerWidth <= 800; });
+    document.querySelectorAll("body > .skip, body > .top, body > .rail, body > .ending, body > .head, body > .switch, body > main, body > .foot").forEach(part => { part.inert = on && innerWidth <= 860; });
   }
 
   /** Start the runtime. Safe to call often: it starts once. */
@@ -149,7 +149,7 @@ export class Office {
       const link = event.target.closest("#ns-msgs a[href]");
       if (link?.origin === location.origin) {
         link.removeAttribute("target");
-        if (innerWidth <= 800) this.close();
+        if (innerWidth <= 860) this.close();
       }
     }, true);
     // Applying a key reloads the page. Come back to the open panel, where the visitor was.

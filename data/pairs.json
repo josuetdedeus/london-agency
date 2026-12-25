@@ -1,0 +1,12 @@
+[
+ {"id": "water", "words": ["Water", "beside the house"], "left": "tide-house", "right": "lodgepole"},
+ {"id": "table", "words": ["Room at", "the table"], "left": "weavers-house", "right": "lame-horse"},
+ {"id": "horses", "words": ["Horses,", "then and now"], "left": "halter-mews", "right": "cottonwood"},
+ {"id": "library", "words": ["A library,", "and a view"], "left": "long-library", "right": "sage-flat"},
+ {"id": "winter", "words": ["Winter,", "near and far"], "left": "fallow-court", "right": "snowline"},
+ {"id": "light", "words": ["One light", "left on"], "left": "lantern-house", "right": "small-hours"},
+ {"id": "black", "words": ["Black,", "all through"], "left": "narrow-house", "right": "dark-timber"},
+ {"id": "farm", "words": ["A farm", "that works"], "left": "pightle-farm", "right": "hard-winter"},
+ {"id": "kitchen", "words": ["A warm", "kitchen"], "left": "marsh-rectory", "right": "old-place"},
+ {"id": "october", "words": ["Best", "in October"], "left": "sallow-hall", "right": "timber-section"}
+]

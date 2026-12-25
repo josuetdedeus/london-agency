@@ -4,6 +4,11 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import * as london from "./templates/london.mjs";
+import { frame } from "./templates/parts.mjs";
+import { home } from "./templates/home.mjs";
+import { find } from "./templates/find.mjs";
+import { about } from "./templates/about.mjs";
+import { DOORS, wordmark } from "./templates/brand.mjs";
 import * as west from "./templates/west.mjs";
 import { esc, PHOTO_NOTE } from "./templates/shared.mjs";
 import { checkPlan } from "../site/js/plan.js";
@@ -28,10 +33,9 @@ function write(path, text) {
   }
 }
 
-const site = read("settings.json");
-if (!["both", "london", "west"].includes(site.show)) {
-  throw new Error('settings.json: "show" must be "both", "london" or "west".');
-}
+const brand = read("settings.json");
+// The pages that have not been rebuilt yet still use the two old designs and the old name.
+const site = { name: "Droveway", descriptor: { london: "Estate Agents", west: "Real Estate" }, show: "both", otherTypeAndColour: false };
 // With one side only, that side takes the front door and the other is not built.
 const TAKES = { both: [[london, west], [west, london]], london: [[london, west]], west: [[west, london]] }[site.show];
 // Printed apostrophes in the words of a page. Tags, scripts and the exact text the assistant is given stay as they are.
@@ -78,7 +82,7 @@ const pools = Object.fromEntries(Object.entries(library).filter(([, item]) => !i
 // The visitor's AI key lives in this page's browser storage, so only this site's own scripts
 // may run. connect-src stays open to https because visitors choose their own AI provider.
 const CSP = [
-  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://images.unsplash.com",
+  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://images.unsplash.com https://images.pexels.com", "media-src 'self' https://videos.pexels.com",
   "connect-src 'self' https: http://localhost:* http://127.0.0.1:*", "worker-src 'self' blob:", "frame-src 'self'", "object-src 'none'",
   "base-uri 'self'", "form-action 'self'", "require-trusted-types-for 'script'", "trusted-types agentify-website",
 ].join("; ");
@@ -130,6 +134,56 @@ ${after}
 `;
 }
 
+/** A page of the one design. */
+function sheet({ path, title, description, main, status, image }) {
+  const { before, after } = frame({ site: brand, houses });
+  return `<!doctype html>
+<html lang="en-GB" data-site="drove" data-base="/">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#f6f1e9">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${brand.url ?? ""}/share/${image ?? "home"}.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+${status ? '<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="/fonts/drove-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/drove-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/early.js"></script>
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+${before}
+<main id="main" tabindex="-1">
+${main}
+</main>
+${after}
+<aside class="office" id="office" aria-labelledby="office-title" hidden>
+  <div class="office-top"><h2 id="office-title">Ask</h2><button type="button" class="plain" data-close-office>Close</button></div>
+  <p class="office-note" data-office-note>Reading the records.</p>
+  <div class="office-warn" data-office-warn role="alertdialog" aria-labelledby="warn-title" aria-describedby="warn-text" hidden></div>
+  <div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div>
+  <details class="office-key"><summary>Use your own AI model</summary><p>Optional. If you add a key, what you type here goes to the provider you choose. The key stays in this browser.</p><div data-ns-slot="settings"></div></details></div>
+</aside>
+<div class="offline" data-offline role="status" hidden>You are offline. The text still works. The pictures will return when you reconnect.</div>
+</body>
+</html>
+`;
+}
+const heavy = wordmark(19);
+write("brand/name-heavy.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${heavy.width} 100" preserveAspectRatio="none">${heavy.parts}</svg>\n`);
+write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 124"><style>path{fill:#2c3d2f}@media (prefers-color-scheme:dark){path{fill:#f6f1e9}}</style><path transform="translate(0 12)" d="${DOORS}"/></svg>\n`);
+write("index.html", curled(sheet({ path: "/", title: `${brand.name} ${brand.descriptor}`, description: "Houses in London and the English country, and houses a long way from it in Montana and Wyoming. A demonstration. The houses are not for sale.", main: home({ houses, pools }) })));
+
 const slim = ({ url, rect, by, credit, alt, caption, room, ratio, tone, id }) => ({ id, url, rect, by, credit, alt, caption, room, ratio, tone });
 write("houses.json", `${JSON.stringify({ about: "The demonstration houses of Droveway. All fictional. Built from data/houses by scripts/pages.mjs.", photoNote: PHOTO_NOTE, houses: houses.map(house => ({ ...house, photos: house.photos.map(slim) })) })}\n`);
 
@@ -153,6 +207,9 @@ ${photos.map(photo => `| ${photo.on ?? "Home pages"} | [${photo.by}](${photo.cre
 `;
 write("../PHOTO_CREDITS.md", creditFile);
 
+write("find/index.html", curled(sheet({ path: "/find/", title: `Find your house, ${brand.name}`, description: "Say what you can spend and what matters. Your answers stay on this device.", main: find() })));
+write("about/index.html", curled(sheet({ path: "/about/", title: `About this site, ${brand.name}`, description: `${brand.name} is a demonstration. The houses are made up and not for sale.`, main: about({ site: brand, photos }) })));
+
 const PAGES = [
   ["", "home", null, "Twenty demonstration houses in London, the English country, Montana and Wyoming, each with its drawbacks on record. Not for sale."],
   ["houses/", "index", "The houses", "All twenty demonstration houses, with prices, places and plans."],
@@ -167,6 +224,7 @@ const PAGES = [
 for (const [take, other] of TAKES) {
   const base = take.root.slice(1);
   for (const [path, build, title, description] of PAGES) {
+    if (build === "home" && take === london) continue;
     pageAt(`${base}${path}index.html`, page(take, {
       path: `${take.root}${path}`, twin: `${other.root}${path}`, description,
       title: build === "home" ? `${site.name} ${site.descriptor[take === west ? "west" : "london"]}` : `${title}, ${site.name}`,
