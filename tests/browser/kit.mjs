@@ -1,0 +1,43 @@
+// Shared by the browser tests, which need Playwright. The site itself does not:
+//   npm run test:browser
+// Photographs are answered with plain colours, and a stand-in plays the AI provider, so
+// nothing here reaches the internet.
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { after, before } from "node:test";
+import { serve } from "../../scripts/start.mjs";
+
+const { chromium } = createRequire(join(process.env.NODE_PATH ?? process.cwd(), "x"))("playwright");
+export const { houses } = JSON.parse(readFileSync(new URL("../../site/houses.json", import.meta.url)));
+let server;
+export let browser, url;
+
+/** Start the site and a browser for one file of tests. Each file has its own port, so they run at once. */
+export function start(port) {
+  before(async () => {
+    ({ server, url } = await serve({ port }));
+    browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+  });
+  after(async () => { await browser.close(); server.close(); });
+}
+
+export async function open(path, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options });
+  await context.route(/images\.unsplash\.com/, route => {
+    const size = new URL(route.request().url()).searchParams;
+    return route.fulfill({ contentType: "image/svg+xml", body: `<svg xmlns="http://www.w3.org/2000/svg" width="${size.get("w")}" height="${size.get("h")}"><rect width="100%" height="100%" fill="#333"/></svg>` });
+  });
+  const page = await context.newPage();
+  page.faults = [];
+  page.on("pageerror", error => page.faults.push(error.message));
+  page.on("console", message => { if (message.type() === "error") page.faults.push(message.text()); });
+  await page.goto(url + path);
+  await page.waitForLoadState("networkidle");
+  return page;
+}
+export const send = async (page, text) => {
+  await page.fill("#ns-input", text);
+  await page.press("#ns-input", "Enter");
+};
+export const lastReply = page => page.locator("#ns-msgs .ns-msg.bot").last();

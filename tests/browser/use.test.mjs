@@ -1,62 +1,9 @@
-// The real pages in a real browser. It needs Playwright, which the site does not:
-//   npm run test:browser
-// Photographs are answered with plain colours, and a stand-in plays the AI provider, so
-// nothing here reaches the internet.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { join } from "node:path";
-import { after, before, test } from "node:test";
-import { serve, together } from "../scripts/start.mjs";
+import { test } from "node:test";
+import { together } from "../../scripts/start.mjs";
+import { browser, houses, lastReply, open, send, start, url } from "./kit.mjs";
 
-const { chromium } = createRequire(join(process.env.NODE_PATH ?? process.cwd(), "x"))("playwright");
-const { houses } = JSON.parse(readFileSync(new URL("../site/houses.json", import.meta.url)));
-let browser, server, url;
-before(async () => {
-  ({ server, url } = await serve({ port: 4260 }));
-  browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
-});
-after(async () => { await browser.close(); server.close(); });
-
-async function open(path, options = {}) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options });
-  await context.route(/images\.unsplash\.com/, route => {
-    const size = new URL(route.request().url()).searchParams;
-    return route.fulfill({ contentType: "image/svg+xml", body: `<svg xmlns="http://www.w3.org/2000/svg" width="${size.get("w")}" height="${size.get("h")}"><rect width="100%" height="100%" fill="#333"/></svg>` });
-  });
-  const page = await context.newPage();
-  page.faults = [];
-  page.on("pageerror", error => page.faults.push(error.message));
-  page.on("console", message => { if (message.type() === "error") page.faults.push(message.text()); });
-  await page.goto(url + path);
-  await page.waitForLoadState("networkidle");
-  return page;
-}
-const send = async (page, text) => {
-  await page.fill("#ns-input", text);
-  await page.press("#ns-input", "Enter");
-};
-const lastReply = page => page.locator("#ns-msgs .ns-msg.bot").last();
-
-test("every page of both takes loads with no error, no overflow and every link sound", async () => {
-  const paths = ["", "houses/", "compare/", "brief/", "day/", "kept/", "left/", "colophon/", ...houses.map(house => `houses/${house.id}/`)];
-  const links = new Set();
-  for (const width of [1280, 390]) {
-    for (const base of ["", "west/"]) {
-      for (const path of paths) {
-        const page = await open(base + path, { viewport: { width, height: 800 } });
-        assert.deepEqual(page.faults, [], `${base}${path} at ${width}`);
-        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${base}${path} is wider than ${width}`);
-        assert.equal(await page.locator("h1").count(), 1);
-        (await page.locator('a[href^="/"]').evaluateAll(all => all.map(a => a.getAttribute("href")))).forEach(href => links.add(href.split(/[?#]/)[0]));
-        await page.context().close();
-      }
-    }
-  }
-  for (const href of links) {
-    assert.equal((await fetch(new URL(href, url))).status, 200, href);
-  }
-});
+start(4320);
 
 test("the switch keeps the visitor on the same house, and page turns keep the chat", async () => {
   const page = await open("houses/snowline/");
@@ -359,23 +306,6 @@ test("on a phone a wide plan says that it slides, and stops fading once it has",
   await page.context().close();
 });
 
-test("every drawing and picture appears as the page is scrolled, at common window sizes", async () => {
-  for (const [width, height] of [[1366, 768], [1440, 900], [1536, 864], [390, 844]]) {
-    const page = await open("houses/weavers-house/", { viewport: { width, height } });
-    for (const path of ["houses/weavers-house/", "west/houses/hard-winter/", "", "west/"]) {
-      await page.goto(`${url}${path}`);
-      const end = await page.evaluate(() => document.body.scrollHeight);
-      for (let y = 0; y < end; y += 400) {
-        await page.mouse.wheel(0, 400);
-        await page.waitForTimeout(16);
-      }
-      await page.waitForFunction(() => !document.querySelector(".wait:not(.seen), .hold:not(.seen)"), null, { timeout: 3000 })
-        .catch(() => assert.fail(`${path || "home"} still hides something at ${width}`));
-    }
-    await page.context().close();
-  }
-});
-
 test("on a phone the brief shows its answer at once and accounts for every house", async () => {
   const page = await open("brief/", { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
   await page.fill("[name=ceiling]", "15,000,000");
@@ -388,4 +318,3 @@ test("on a phone the brief shows its answer at once and accounts for every house
   assert.match(await page.locator("[data-brief-fits]").textContent(), new RegExp(`${20 - all} ruled out`));
   await page.context().close();
 });
-

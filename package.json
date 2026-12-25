@@ -14,7 +14,7 @@
     "test": "node --test \"tests/*.test.mjs\"",
     "host": "npx --yes wrangler@4.177.0 pages dev site --ip 127.0.0.1 --port 8788",
     "conformance": "node .tools/agentic-web/conformance/check_site.mjs",
-    "test:browser": "node --test tests/browser.mjs",
+    "test:browser": "node --test \"tests/browser/*.test.mjs\"",
     "adviser": "node .tools/agentic-web/skills/agentify-website/scripts/build_network.mjs adviser/second_reading.hocon --manifest adviser/agent-manifest.json --runtime site/runtime"
   }
 }
