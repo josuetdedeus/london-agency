@@ -1,0 +1,37 @@
+:root { color-scheme: light dark; --ink: #17241b; --ground: #f6f1e9; --dim: #4f5d52; --rule: #17241b33; }
+@media (prefers-color-scheme: dark) { :root { --ink: #f0ece2; --ground: #1b271f; --dim: #b3bcae; --rule: #f0ece233; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.55 Georgia, serif; }
+.page { max-width: 1120px; margin: 0 auto; padding: 40px 24px 90px; }
+h1 { font-weight: 400; font-size: clamp(38px, 6vw, 72px); line-height: 1.05; margin: 0 0 12px; }
+h2 { font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0; }
+h3 { font-size: 18px; margin: 28px 0 4px; }
+.property { border-top: 1px solid var(--rule); padding: 34px 0 50px; }
+.property img { width: 100%; height: auto; margin-bottom: 18px; }
+.dim, cite { color: var(--dim); font-size: 16px; font-style: normal; }
+dl { margin: 18px 0 0; }
+dl div { display: grid; grid-template-columns: 1fr 2fr 1.3fr; gap: 16px; border-top: 1px solid var(--rule); padding: 8px 0; }
+dd { margin: 0; }
+form { border-top: 1px solid var(--rule); padding: 30px 0; }
+fieldset { border: 0; padding: 0; margin: 20px 0 0; }
+input:not([type=checkbox]), select { font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 6px 0; min-height: 44px; max-width: 100%; }
+form label { display: inline-flex; gap: 8px; align-items: center; margin: 8px 22px 0 0; min-height: 44px; }
+#assistant { border: 1px solid var(--rule); padding: 24px; margin-top: 30px; }
+/* The official chat, in this page's own colours. Its agent list is for developers. */
+#assistant :is([data-ns-slot="header"], [data-ns-slot="agents"]) { display: none; }
+#assistant [data-ns-slot="chat"] > .ns-chat { border: 0; background: none; min-height: 0; height: auto; }
+#assistant .ns-msgs { min-height: 200px; max-height: 560px; padding: 0 0 20px; }
+#assistant .ns-msg { max-width: 100%; align-self: stretch; background: none; color: inherit; font: inherit; border-radius: 0; padding: 0; overflow-wrap: anywhere; }
+#assistant .ns-msg.user { color: var(--dim); border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+#assistant .ns-msg :is(p, ul) { margin: 0 0 0.7em; }
+#assistant .ns-inputbar { border-top: 1px solid var(--ink); padding: 14px 0 0; flex-wrap: wrap; }
+#assistant .ns-inputbar input { flex: 1 1 240px; min-width: 0; font: inherit; color: inherit; background: none; border: 0; }
+#assistant .ns-inputbar input::placeholder { color: var(--dim); opacity: 1; }
+#assistant :is(.ns-inputbar button, .key button) { font: inherit; background: var(--ink); color: var(--ground); border: 0; border-radius: 0; min-height: 48px; padding: 8px 18px; }
+#assistant #ns-newchat { background: none !important; color: var(--ink) !important; border: 0 !important; text-decoration: underline; }
+#assistant .ns-inputbar input:focus-visible { outline-offset: -3px; box-shadow: none; }
+#assistant, #assistant .ns-app, #assistant .ns-main { font-family: Georgia, serif; }
+#assistant :is(summary, .ns-hint, .ns-chat > details, .ns-turn-status) { color: var(--dim); font-size: 16px; }
+.key summary { min-height: 44px; cursor: pointer; padding-top: 12px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 640px) { dl div { grid-template-columns: 1fr; gap: 2px; } }

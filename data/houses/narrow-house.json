@@ -1,0 +1,158 @@
+{
+  "id": "narrow-house",
+  "name": "The Narrow House",
+  "office": "london",
+  "place": "Canonbury, London",
+  "region": "London",
+  "coords": [51.544, -0.099],
+  "built": 1829,
+  "period": "Late Georgian, 1829",
+  "type": "Terraced house",
+  "price": {"amount": 4650000, "currency": "GBP"},
+  "view": 2.7,
+  "line": "A terraced house five metres wide, painted dark on purpose.",
+  "intro": "The house is 5.2 metres across outside and 4.8 at the widest inside. The owners answered that with paint. It is slate green upstairs and olive on the ground floor. The dining room is black, with a pale floor and yellow chairs. Every picture has its own small brass light. There are 58 stairs above the front door.",
+  "history": "Built in 1829 as one of a row of eleven. A boarding house after 1945. The dining room extension and the colours date from 2020.",
+  "facts": [
+    {"key": "plot", "label": "Garden", "value": "Walled, 47 square metres, facing south", "source": "Measured survey", "date": "2026-11"},
+    {"key": "heating", "label": "Heating", "value": "Gas boiler, 2020. One wood stove.", "source": "Agency visit", "date": "2026-11"},
+    {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Owner's papers", "date": "2026-11"},
+    {"key": "parking", "label": "Parking", "value": "Residents' permit only", "source": "Owner's statement", "date": "2026-11"},
+    {"key": "works", "label": "Works", "value": "Extended and rewired in 2020, with certificates", "source": "Building control file", "date": "2026-11"},
+    {"key": "width", "label": "Width", "value": "5.2 metres outside. Inside, 4.8 at the widest and 4.5 at the narrowest.", "source": "Measured survey", "date": "2026-11"},
+    {"key": "access", "label": "Level access", "value": "Three steps to the door and 58 stairs above it", "source": "Agency visit", "date": "2026-11"}
+  ],
+  "worth": [
+    {"text": "The stair is 90 centimetres wide and turns at every floor. A large sofa has to come apart, or stay on the ground floor.", "source": "Measured survey", "date": "2026-11"},
+    {"text": "The neighbour to the east has consent for a basement. Work could begin at any time before March 2028.", "source": "Planning file", "date": "2026-10"},
+    {"text": "The dark colours will not suit everyone. Repainting the panelled rooms was quoted at £19,000.", "source": "Decorator's quote", "date": "2026-09"},
+    {"text": "The single-glazed sash windows cannot be changed without listed building consent.", "source": "Owner's papers", "date": "2026-09"}
+  ],
+  "papers": [
+    {"label": "Council tax", "value": "Band H, about £4,000 this year", "source": "Council bill", "date": "2026-06"},
+    {"label": "Energy rating", "value": "D, 2020", "source": "Energy certificate", "date": "2026-07"},
+    {"label": "Drainage", "value": "Mains", "source": "Owner's statement", "date": "2026-08"},
+    {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-09"},
+    {"label": "Rights and covenants", "value": "No covenants found. The wall to the east is shared, and the basement works would need a party wall award.", "source": "Title file", "date": "2026-06"},
+    {"label": "Last sold", "value": "2019, for £4,150,000", "source": "Title file", "date": "2026-07"},
+    {"label": "Why it is for sale", "value": "The owners have a second child and want a house with fewer stairs.", "source": "Owner's statement", "date": "2026-08"},
+    {"label": "On the market", "value": "Since October 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 4000, "source": "Council bill", "date": "2026-06"},
+      {"label": "Gas and electricity", "amount": 2900, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 2700, "source": "Renewal letter", "date": "2026-09"}
+    ],
+    "due": ["None on record. Repainting the panelled rooms is a choice, at £19,000."]
+  },
+  "seasons": {
+    "winter": {"text": "The black dining room is used most in winter. The picture lights go on at three in the afternoon.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The garden faces south and is out of the wind. Lunch outside is possible on some days in March.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The top floor is hot in July. The ground floor never is.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The low sun reaches the back wall of the dining room for about twenty minutes, at breakfast.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "Canonbury has a square and a Tudor tower, and is quieter than Upper Street. The theatre and the restaurants are eight minutes away. The New River Walk is a narrow park with water and willows.",
+  "traits": {
+    "garden": true,
+    "quiet": false,
+    "study": true,
+    "parking": false,
+    "land": false,
+    "stepFree": false,
+    "listed": true,
+    "attached": true,
+    "needsWork": false,
+    "remote": false,
+    "modern": false,
+    "water": false,
+    "winterRoad": false
+  },
+  "questions": ["Would my sofa fit?", "What is next door planning?", "What would it cost to repaint?"],
+  "answers": [["The stair is 90"], ["The neighbour to the east", "Rights and covenants:"], ["The dark colours will"]],
+  "photos": [
+    ["1723894960978", "dining", "The black dining room, by day."]
+  ],
+  "plan": {
+    "north": 0,
+    "sunk": 1,
+    "levels": [
+      {
+        "name": "Lower ground",
+        "height": 2.5,
+        "rooms": [
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 0], "size": [4.8, 6], "note": "Range where the first range was."},
+          {"id": "stair-b", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [1.9, 3]},
+          {"id": "wash", "name": "Laundry", "kind": "service", "at": [1.9, 6], "size": [2.9, 3], "note": "Behind the stair."},
+          {"id": "dining", "name": "Black dining room", "kind": "living", "at": [0, 9], "size": [4.8, 4.4], "note": "Extended in 2020. The garden is through the glass."}
+        ],
+        "doors": [["kitchen", "stair-b", 0.4], ["kitchen", "wash", 0.5], ["stair-b", "dining", 0.5], ["dining", "S", 0.5, 3.2], ["kitchen", "N", 0.15, 1]],
+        "windows": [["kitchen", "N", 0.85, 1.4]]
+      },
+      {
+        "name": "Ground floor",
+        "height": 3,
+        "rooms": [
+          {"id": "hall", "name": "Hall", "kind": "hall", "at": [0, 0], "size": [1.5, 6], "note": "Olive, with a landscape over a cane cabinet."},
+          {"id": "sitting", "name": "Front room", "kind": "living", "at": [1.5, 0], "size": [3.3, 6], "note": "A wood stove and shutters that close."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [1.9, 3]},
+          {"id": "study", "name": "Study", "kind": "study", "at": [1.9, 6], "size": [2.9, 3], "note": "A desk for one, facing the garden."}
+        ],
+        "doors": [["hall", "N", 0.5, 1], ["hall", "sitting", 0.6], ["hall", "stair-g", 0.5], ["stair-g", "study", 0.5]],
+        "windows": [["sitting", "N", 0.15, 1.1], ["sitting", "N", 0.85, 1.1], ["study", "S", 0.5, 1.4]]
+      },
+      {
+        "name": "First floor",
+        "height": 3,
+        "rooms": [
+          {"id": "drawing", "name": "Green room", "kind": "living", "at": [0, 0], "size": [4.8, 6], "note": "Slate green to the ceiling. Two tall windows."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [1.9, 3]},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [1.9, 6], "size": [2.9, 3], "note": "Brass taps, left unpolished."}
+        ],
+        "doors": [["drawing", "stair-1", 0.5], ["stair-1", "bath-1", 0.5]],
+        "windows": [["drawing", "N", 0.12, 1.2], ["drawing", "N", 0.88, 1.2], ["bath-1", "S", 0.5, 1]]
+      },
+      {
+        "name": "Second floor",
+        "height": 2.7,
+        "rooms": [
+          {"id": "bed-1", "name": "Front bedroom", "kind": "bed", "at": [0, 0], "size": [4.8, 6], "note": "The full width of the house."},
+          {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [1.9, 3]},
+          {"id": "dress", "name": "Dressing room", "kind": "service", "at": [1.9, 6], "size": [2.9, 3], "note": "One rail each."}
+        ],
+        "doors": [["bed-1", "stair-2", 0.5], ["stair-2", "dress", 0.5]],
+        "windows": [["bed-1", "N", 0.12, 1.1], ["bed-1", "N", 0.88, 1.1], ["dress", "S", 0.5, 1]]
+      },
+      {
+        "name": "Top floor",
+        "height": 2.4,
+        "rooms": [
+          {"id": "bed-2", "name": "North bedroom", "kind": "bed", "at": [0, 0], "size": [4.8, 3.6], "note": "Under the parapet."},
+          {"id": "bath-2", "name": "Shower room", "kind": "bath", "at": [1.9, 3.6], "size": [2.9, 2.4], "note": "Lit from the roof."},
+          {"id": "hall-3", "name": "Landing", "kind": "hall", "at": [0, 3.6], "size": [1.9, 2.4], "note": "Skylight."},
+          {"id": "stair-3", "name": "Stair", "kind": "stair", "at": [0, 6], "size": [1.9, 3]},
+          {"id": "bed-3", "name": "Garden bedroom", "kind": "bed", "at": [1.9, 6], "size": [2.9, 3], "note": "Small, south-facing and usually chosen first."}
+        ],
+        "doors": [["bed-2", "hall-3", 0.5], ["hall-3", "bath-2", 0.5], ["hall-3", "stair-3", 0.5], ["stair-3", "bed-3", 0.5]],
+        "windows": [["bed-2", "N", 0.15, 1], ["bed-2", "N", 0.85, 1], ["bed-3", "S", 0.5, 1.2]]
+      }
+    ],
+    "roofs": [
+      {"type": "gable", "axis": "x", "at": [0, 0], "size": [4.8, 9], "level": 5, "rise": 1.7, "over": 0.1},
+      {"type": "flat", "at": [0, 9], "size": [4.8, 4.4], "level": 1}
+    ],
+    "chimneys": [[4.4, 3, 2.6], [4.4, 7, 2.6]],
+    "site": {
+      "size": [30, 36],
+      "centre": [2.6, 7],
+      "neighbours": [[-5.2, 0, 5.2, 9, 12.4, 1.7], [-10.4, 0, 5.2, 9, 12.4, 1.7], [5.2, 0, 5.2, 9, 12.4, 1.7], [10.4, 0, 5.2, 9, 12.4, 1.7]],
+      "terraces": [[0, 13.4, 5.2, 2.6]],
+      "moss": [[0.5, 16.2, 4.2, 5.4]],
+      "paths": [[-12, -5.4, 30, 3.8]],
+      "hedges": [[0, 13.4, 0, 22.4, 1.9, "wall"], [5.2, 13.4, 5.2, 22.4, 1.9, "wall"], [0, 22.4, 5.2, 22.4, 1.9, "wall"]],
+      "trees": [[4, 20.4, 3.4], [-3, 18, 5], [9, 19, 5]]
+    }
+  },
+  "country": "United Kingdom",
+  "tenure": "Freehold"
+}

@@ -1,0 +1,190 @@
+{
+  "id": "lantern-house",
+  "name": "Lantern House",
+  "office": "london",
+  "place": "Hampstead, London",
+  "region": "London",
+  "country": "United Kingdom",
+  "coords": [51.557, -0.178],
+  "built": 1884,
+  "period": "Victorian, 1884",
+  "type": "Studio house",
+  "price": {"amount": 9750000, "currency": "GBP"},
+  "tenure": "Freehold",
+  "line": "A painter's house of 1884, built round a studio with north light.",
+  "intro": "A landscape painter wanted north light, and in 1884 built a house to get it. The arched door is dark slate, up dark steps. The main room is the green of moss, with a stove that stays lit from October. Upstairs is the studio, and a glass lantern in the roof lights the stair. Four bedrooms are on the first floor and a fifth is in the attic.",
+  "history": "Built in 1884 as a house and studio for a landscape painter. Used as a school from 1941 to 1946. The lantern was releaded in 2011.",
+  "facts": [
+    {"key": "plot", "label": "Garden", "value": "0.42 acres, falling west", "source": "Measured survey", "date": "2026-09"},
+    {"key": "heating", "label": "Heating", "value": "Gas boiler, 2015, serving cast-iron radiators", "source": "Agency visit", "date": "2026-10"},
+    {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Owner's papers", "date": "2026-08"},
+    {"key": "parking", "label": "Parking", "value": "Garage for one car, forecourt for two", "source": "Agency visit", "date": "2026-10"},
+    {"key": "works", "label": "Last works", "value": "Lantern releaded 2011, kitchen refitted 2015", "source": "Owner's papers", "date": "2026-08"},
+    {"key": "access", "label": "Level access", "value": "Four steps to the front door. Four bedrooms are on the first floor and one is in the attic.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "walls", "label": "Walls", "value": "Brick with flint panels, 1884", "source": "Measured survey", "date": "2026-09"}
+  ],
+  "worth": [
+    {"text": "The lantern leaks at one corner in driving rain. The owner keeps a bowl on the landing. The lead needs attention within two years.", "source": "Agency visit", "date": "2026-10"},
+    {"text": "Listed building consent is needed for most changes, including the windows, which are single glazed.", "source": "Owner's papers", "date": "2026-08"},
+    {"text": "Schools at both ends of the road fill it with cars at half past eight and again at half past three.", "source": "Owner's statement", "date": "2026-08"}
+  ],
+  "papers": [
+    {"label": "Council tax", "value": "Band H, about £4,300 this year", "source": "Council bill", "date": "2026-07"},
+    {"label": "Energy rating", "value": "None. The owner relies on the listing, and your solicitor should test that.", "source": "Not on file", "date": "2026-08"},
+    {"label": "Drainage", "value": "Mains", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-06"},
+    {"label": "Rights and covenants", "value": "No second house may be built in the garden, under a covenant of 1884.", "source": "Title file", "date": "2026-07"},
+    {"label": "Last sold", "value": "2010, for £4,600,000", "source": "Title file", "date": "2026-08"},
+    {"label": "Why it is for sale", "value": "The children have left and three bedrooms are used for boxes.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since March 2026. One sale was agreed in July and fell through after a survey.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 4300, "source": "Council bill", "date": "2026-07"},
+      {"label": "Gas and electricity", "amount": 8200, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 6100, "source": "Renewal letter", "date": "2026-02"},
+      {"label": "Gardener, one day a week", "amount": 7800, "source": "Owner's statement", "date": "2026-08"}
+    ],
+    "due": ["The lead of the lantern, within two years. There is no quotation yet."]
+  },
+  "seasons": {
+    "winter": {"text": "The stove is lit all day. The studio is best between eleven and two, when there is enough light to paint by.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The magnolia over the wall belongs to next door and flowers mostly on this side. The bowl is taken off the landing in May.", "source": "House diary", "date": "2026-06"},
+    "summer": {"text": "The garden falls away to the west, so the light stays on the lawn until nearly nine.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The stove is lit again in the first week of October. The bowl goes back under the lantern.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "The streets round the house are steep. The Heath is ten minutes away on foot, with swimming ponds that stay open in winter. There is a bookshop, a butcher and a cinema in an old drill hall.",
+  "traits": {
+    "garden": true,
+    "quiet": false,
+    "study": true,
+    "parking": true,
+    "land": false,
+    "stepFree": false,
+    "listed": true,
+    "attached": false,
+    "needsWork": true,
+    "remote": false,
+    "modern": false,
+    "water": false,
+    "winterRoad": false
+  },
+  "questions": ["What is wrong with the lantern?", "Could I replace the windows?", "When is the light good in the studio?"],
+  "answers": [["The lantern leaks", "Repairs due:"], ["Listed building consent"], ["In winter.", "Studio, "]],
+  "photos": [
+    ["1689784606948", "", "The arched slate door, up dark steps."],
+    ["1671966550483", "drawing", "The green room with the stove lit."],
+    ["1685514126702", "hall", "The same room, seen from the stair hall."],
+    ["1640348307485", "kitchen", "The kitchen window at the end of the day."],
+    ["1777041097323", "dining", "The dining room under its vault."]
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 3.1,
+        "rooms": [
+          {"id": "drawing", "name": "Green room", "kind": "living", "at": [0, 0], "size": [6.2, 7.4], "note": "Moss-green walls, and a window seat facing west."},
+          {"id": "hall", "name": "Stair hall", "kind": "hall", "at": [6.2, 0], "size": [4.6, 4.8], "note": "Open to the lantern two floors above."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [6.2, 4.8], "size": [4.6, 1.3]},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [10.8, 0], "size": [5.4, 6.1], "note": "A long dark table under a shallow vault."},
+          {"id": "library", "name": "Library", "kind": "study", "at": [0, 7.4], "size": [6.2, 4.4], "note": "Shelves on three walls and a door to the garden."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [6.2, 6.1], "size": [6.8, 5.7], "note": "One big window over the garden, seen from the whole room."},
+          {"id": "larder", "name": "Larder", "kind": "service", "at": [13, 6.1], "size": [3.2, 2.6], "note": "Slate shelves and an east window."},
+          {"id": "boot", "name": "Boot room", "kind": "service", "at": [13, 8.7], "size": [3.2, 3.1], "note": "The side door, with hooks for a large family."}
+        ],
+        "doors": [
+          ["hall", "N", 0.5, 1.2],
+          ["drawing", "hall", 0.4],
+          ["hall", "dining", 0.4],
+          ["hall", "stair-g", 0.1, 1.1],
+          ["stair-g", "kitchen", 0.95],
+          ["drawing", "library", 0.8],
+          ["library", "W", 0.5, 1.2],
+          ["kitchen", "larder", 0.4],
+          ["kitchen", "S", 0.35, 2.4],
+          ["kitchen", "boot", 0.6],
+          ["boot", "E", 0.7]
+        ],
+        "windows": [
+          ["drawing", "N", 0.5, 2.4],
+          ["drawing", "W", 0.5, 3.6],
+          ["library", "S", 0.5, 2.2],
+          ["dining", "N", 0.5, 2.4],
+          ["dining", "E", 0.5, 1.8],
+          ["kitchen", "S", 0.95, 1.6],
+          ["larder", "E", 0.5, 0.7],
+          ["hall", "N", 0.02, 0.8],
+          ["hall", "N", 0.98, 0.8]
+        ]
+      },
+      {
+        "name": "First floor",
+        "height": 2.8,
+        "rooms": [
+          {"id": "bed-1", "name": "Garden bedroom", "kind": "bed", "at": [0, 5.6], "size": [6.2, 6.2], "note": "Two windows west and one south."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 2.8], "size": [3.6, 2.8], "note": "Copper bath under the window."},
+          {"id": "dress", "name": "Dressing room", "kind": "service", "at": [3.6, 2.8], "size": [2.6, 2.8], "note": "Fitted oak on both sides."},
+          {"id": "bed-2", "name": "West bedroom", "kind": "bed", "at": [0, 0], "size": [6.2, 2.8], "note": "The smallest of the five, and the warmest."},
+          {"id": "gallery", "name": "Gallery", "kind": "hall", "at": [6.2, 0], "size": [4.6, 6.1], "note": "Runs round the open stair."},
+          {"id": "bed-3", "name": "Front bedroom", "kind": "bed", "at": [10.8, 0], "size": [5.4, 6.1], "note": "Looks into the street trees."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [6.2, 6.1], "size": [4.6, 1.3]},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [6.2, 7.4], "size": [4.6, 4.4], "note": "Shared by the two east rooms."},
+          {"id": "bed-4", "name": "South bedroom", "kind": "bed", "at": [10.8, 6.1], "size": [5.4, 5.7], "note": "Corner room over the garden."}
+        ],
+        "doors": [
+          ["bed-2", "gallery", 0.5],
+          ["dress", "gallery", 0.5],
+          ["dress", "bath-1", 0.5],
+          ["dress", "bed-1", 0.5],
+          ["gallery", "bed-3", 0.6],
+          ["gallery", "stair-1", 0.1, 1.1],
+          ["stair-1", "bed-4", 0.5, 0.9],
+          ["stair-1", "bath-2", 0.9]
+        ],
+        "windows": [
+          ["bed-1", "W", 0.2, 1.4],
+          ["bed-1", "W", 0.8, 1.4],
+          ["bed-1", "S", 0.5, 2.2],
+          ["bath-1", "W", 0.5, 1.2],
+          ["bed-2", "N", 0.5, 2],
+          ["gallery", "N", 0.5, 2.6],
+          ["bed-3", "N", 0.5, 2.4],
+          ["bed-3", "E", 0.5, 1.4],
+          ["bath-2", "S", 0.5, 1.4],
+          ["bed-4", "S", 0.5, 2.2],
+          ["bed-4", "E", 0.5, 1.4],
+          ["bed-2", "W", 0.5, 1.1]
+        ]
+      },
+      {
+        "name": "Under the roof",
+        "height": 2.6,
+        "rooms": [
+          {"id": "painting", "name": "Studio", "kind": "study", "at": [2, 2], "size": [6.2, 7.8], "note": "North light. The first owner's paint is still on the boards."},
+          {"id": "landing-2", "name": "Lantern landing", "kind": "hall", "at": [8.2, 2], "size": [2.6, 5.4], "note": "Directly beneath the glass."},
+          {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [8.2, 7.4], "size": [2.6, 2.4]},
+          {"id": "bed-5", "name": "Attic bedroom", "kind": "bed", "at": [10.8, 2], "size": [3.8, 5.2], "note": "Sloping ceiling and a low window."},
+          {"id": "bath-3", "name": "Shower room", "kind": "bath", "at": [10.8, 7.2], "size": [3.8, 2.6], "note": "Added in 2015."}
+        ],
+        "doors": [["painting", "landing-2", 0.4], ["landing-2", "bed-5", 0.5], ["landing-2", "stair-2", 0.5], ["stair-2", "bath-3", 0.5]],
+        "windows": [["painting", "N", 0.5, 3.2], ["painting", "W", 0.5, 2.6], ["bed-5", "E", 0.5, 1.2], ["stair-2", "S", 0.5, 1.2]]
+      }
+    ],
+    "roofs": [
+      {"type": "hip", "at": [0, 0], "size": [16.2, 11.8], "level": 2, "rise": 5.4, "over": 0.6},
+      {"type": "lantern", "at": [7.4, 4.4], "size": [2.8, 2.8], "level": 2, "lift": 4.2, "rise": 1.2}
+    ],
+    "chimneys": [[1.2, 7.4, 7.4], [15.4, 5.4, 7]],
+    "site": {
+      "size": [38, 34],
+      "centre": [7, 8.5],
+      "terraces": [[5, 11.8, 9, 3.4]],
+      "paths": [[7.6, -8, 1.8, 8]],
+      "hedges": [[-11, -7.4, 6.4, -7.4, 1.3], [9.6, -7.4, 25, -7.4, 1.3], [-11, 24, 25, 24, 1.8]],
+      "trees": [[-6, 4, 6], [-7.5, 14, 8], [-3, 20.5, 6], [6, 21.5, 5], [15, 19, 7], [21.5, 6, 6], [20, -4, 5]]
+    }
+  },
+  "view": 2.6
+}

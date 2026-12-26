@@ -1,0 +1,200 @@
+{
+  "id": "dark-timber",
+  "name": "Dark Timber",
+  "office": "west",
+  "place": "Big Sky, Montana",
+  "region": "Montana",
+  "country": "United States",
+  "coords": [45.27, -111.35],
+  "built": 2021,
+  "period": "Contemporary, 2021",
+  "type": "Mountain house",
+  "price": {"amount": 27500000, "currency": "USD"},
+  "tenure": "Fee simple",
+  "line": "A black house on 380 acres. At dusk it is only its windows.",
+  "intro": "Dark timber is what elk hunters call the thick woods where the animals go to be left alone. The house does the same job. It is black, long and gabled, with a short upper floor at the east end. A stone chimney rises through the main room between dark walls and pale linen. The main rooms and three of the four bedrooms are level with the car.",
+  "history": "Built in 2021 on land that was logged until 1988. The present owners planned it as a winter house and now stay most of the year.",
+  "facts": [
+    {"key": "deeded", "label": "Deeded land", "value": "380 acres, most of it standing timber", "source": "Title file", "date": "2026-07"},
+    {"key": "leased", "label": "Leased land", "value": "None. National forest joins the south line.", "source": "Title file", "date": "2026-07"},
+    {"key": "water", "label": "Water rights", "value": "Two spring rights, dated 1934 and 1971, for the house and stock", "source": "Water file", "date": "2026-07"},
+    {"key": "creek", "label": "Creek", "value": "0.9 miles of Tin Cup Creek", "source": "Measured survey", "date": "2026-08"},
+    {"key": "elevation", "label": "Elevation", "value": "7,140 feet at the house", "source": "Measured survey", "date": "2026-08"},
+    {"key": "winter", "label": "Winter road", "value": "Shared private road, ploughed daily by the road association", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "town", "label": "Nearest town", "value": "Big Sky, 9 miles", "source": "Agency visit", "date": "2026-08"},
+    {"key": "airstrip", "label": "Air", "value": "Bozeman airport, 54 miles. No strip on the land.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "hospital", "label": "Hospital", "value": "Big Sky, 8 miles, small. Bozeman, 48 miles.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "stock", "label": "Livestock", "value": "None. Fenced ground for four horses.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "fence", "label": "Fencing", "value": "1.5 miles of pole fence around the meadow", "source": "Agency visit", "date": "2026-08"},
+    {"key": "wildlife", "label": "Seen here", "value": "Elk, moose, mule deer, black and grizzly bear", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "buildings", "label": "Buildings", "value": "Garage barn, small stable, and a caretaker's house that stands empty", "source": "Agency visit", "date": "2026-08"},
+    {"key": "heating", "label": "Heating", "value": "Ground loop, heated floors, one large wood fire", "source": "Agency visit", "date": "2026-08"},
+    {"key": "access", "label": "Level access", "value": "Level from the car to the main rooms and three bedrooms. The fourth bedroom is up one flight of stairs.", "source": "Measured survey", "date": "2026-08"}
+  ],
+  "worth": [
+    {"text": "The house sits in thick timber, and that is a fire risk. The fire district asked for 100 feet of clearing. Sixty have been done.", "source": "Fire district letter", "date": "2026-05"},
+    {"text": "The road is shared by five owners. Each paid $18,400 last year, and payment is compulsory.", "source": "Owner's papers", "date": "2026-07"},
+    {"text": "Winter sun leaves the main room at half past two.", "source": "Agency visit", "date": "2026-08"},
+    {"text": "Bears come through in autumn. Rubbish is locked up and the dogs come in at dusk.", "source": "Owner's statement", "date": "2026-07"}
+  ],
+  "papers": [
+    {"label": "Property tax", "value": "$96,800 in 2025", "source": "County bill", "date": "2026-09"},
+    {"label": "Mineral rights", "value": "Severed in 1911. Who holds them today is not known.", "source": "Title file", "date": "2026-06"},
+    {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-07"},
+    {"label": "Septic", "value": "One system, 2021. It is permitted for five bedrooms and the house has four.", "source": "County permit", "date": "2026-08"},
+    {"label": "Internet", "value": "Fibre along the shared road", "source": "Agency visit", "date": "2026-09"},
+    {"label": "Last sold", "value": "The land, in 2018. Montana does not publish prices.", "source": "Title file", "date": "2026-06"},
+    {"label": "Why it is for sale", "value": "The owners are building something smaller.", "source": "Owner's statement", "date": "2026-07"},
+    {"label": "On the market", "value": "Since July 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 96800, "source": "County bill", "date": "2026-09"},
+      {"label": "Insurance", "amount": 64000, "source": "Renewal letter", "date": "2026-06"},
+      {"label": "Road association", "amount": 18400, "source": "Owner's papers", "date": "2026-07"},
+      {"label": "Power and firewood", "amount": 14200, "source": "Bills for 2025", "date": "2026-01"}
+    ],
+    "due": ["Clearing the last 40 feet of trees that the fire district asked for. It has not been priced."]
+  },
+  "seasons": {
+    "winter": {"text": "The sun leaves the main room at half past two. The lamps are lit by three.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "Snow comes off the roof in one piece, usually at breakfast. The meadow shows green by the second week of May.", "source": "House diary", "date": "2026-06"},
+    "summer": {"text": "The house stays cool until about four in the afternoon. The deer lie in its shade.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "Elk bugle in the woods from the middle of September until early October.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "Big Sky is a ski town that has grown quickly, with good food and slow traffic on Saturdays. The Gallatin River is ten minutes down the hill. This country was travelled and hunted by many nations, among them the Apsáalooke, Shoshone and Salish, long before it had a road.",
+  "traits": {
+    "garden": false,
+    "quiet": true,
+    "study": true,
+    "parking": true,
+    "land": true,
+    "stepFree": true,
+    "listed": false,
+    "attached": false,
+    "needsWork": false,
+    "remote": false,
+    "modern": true,
+    "water": true,
+    "winterRoad": false,
+    "predators": true,
+    "stock": false
+  },
+  "questions": ["How serious is the fire risk?", "What does the shared road cost?", "Does the sun reach the house in winter?"],
+  "answers": [["The house sits in thick timber", "Repairs due:"], ["The road is shared by five"], ["Winter sun leaves"]],
+  "photos": [
+    ["1724931420584", "", "The house at dusk, with the upper floor at the right."],
+    ["1696860740793", "living", "The great room in the evening."],
+    ["1724931282671", "", "The gable and its glowing doors."],
+    ["1696860740767", "living", "The stone chimney in the great room."]
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 3,
+        "rooms": [
+          {"id": "bed-1", "name": "End bedroom", "kind": "bed", "at": [0, 0], "size": [6, 7.2], "note": "Glass west and north. The trees come close."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [6, 0], "size": [3.4, 5.4], "note": "Stone tub and a low window."},
+          {"id": "hall-w", "name": "West passage", "kind": "hall", "at": [6, 5.4], "size": [9.4, 1.8], "note": "South glass, warm floor."},
+          {"id": "dress", "name": "Closet", "kind": "service", "at": [9.4, 0], "size": [2.4, 5.4], "note": "Pine and felt."},
+          {"id": "office", "name": "Office", "kind": "study", "at": [11.8, 0], "size": [3.6, 5.4], "note": "Two desks and a door that shuts."},
+          {"id": "living", "name": "Great room", "kind": "living", "at": [15.4, 0], "size": [12.6, 7.2], "note": "Open to the roof, with seats on both sides of the chimney."},
+          {"id": "terrace", "name": "South porch", "kind": "outside", "at": [15.4, 7.2], "size": [12.6, 3], "note": "Out of the wind. The place for coffee."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [28, 0], "size": [7, 7.2], "note": "Black oak, with windows on both sides."},
+          {"id": "mud", "name": "Mud room", "kind": "service", "at": [35, 0], "size": [4.4, 7.2], "note": "The dog bath is here, with a drain in the floor."},
+          {"id": "hall-e", "name": "East passage", "kind": "hall", "at": [39.4, 5.4], "size": [12.2, 1.8], "note": "To the guest rooms."},
+          {"id": "bed-2", "name": "Guest bedroom", "kind": "bed", "at": [39.4, 0], "size": [4, 5.4], "note": "Faces the timber."},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [43.4, 0], "size": [3, 2.7], "note": "For the first guest room."},
+          {"id": "bed-3", "name": "Guest bedroom two", "kind": "bed", "at": [46.4, 0], "size": [4, 5.4], "note": "The same size as the first."},
+          {"id": "snug", "name": "East sitting room", "kind": "living", "at": [50.4, 0], "size": [5, 5.4], "note": "For guests who are up early. It gets the first sun."},
+          {"id": "bath-3", "name": "Bathroom", "kind": "bath", "at": [43.4, 2.7], "size": [3, 2.7], "note": "For the second guest room. Lit from the roof."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [51.6, 5.4], "size": [3.8, 1.8]}
+        ],
+        "doors": [
+          ["bed-1", "bath-1", 0.5],
+          ["bed-1", "hall-w", 0.5],
+          ["hall-w", "dress", 0.5],
+          ["hall-w", "office", 0.5],
+          ["hall-w", "living", 0.5, 1.2],
+          ["living", "terrace", 0.5, 5],
+          ["living", "kitchen", 0.5, 3.6],
+          ["kitchen", "mud", 0.7],
+          ["mud", "S", 0.5, 1.2],
+          ["mud", "hall-e", 0.5, 1],
+          ["hall-e", "bed-2", 0.5],
+          ["bed-2", "bath-2", 0.5],
+          ["hall-e", "bed-3", 0.5],
+          ["bath-3", "bed-3", 0.5],
+          ["hall-e", "snug", 0.5],
+          ["hall-e", "stair-g", 0.5]
+        ],
+        "windows": [
+          ["bed-1", "W", 0.5, 4.6],
+          ["bed-1", "N", 0.5, 3.6],
+          ["bath-1", "N", 0.5, 1.8],
+          ["hall-w", "S", 0.5, 6],
+          ["office", "N", 0.5, 2.2],
+          ["living", "N", 0.5, 9],
+          ["kitchen", "N", 0.5, 3.6],
+          ["kitchen", "S", 0.5, 3.6],
+          ["mud", "N", 0.5, 1.2],
+          ["bed-2", "N", 0.5, 2.2],
+          ["bath-2", "N", 0.5, 1],
+          ["bed-3", "N", 0.5, 2.2],
+          ["snug", "E", 0.5, 3],
+          ["snug", "N", 0.5, 2.2],
+          ["hall-e", "S", 0.5, 5]
+        ]
+      },
+      {
+        "name": "Upper floor",
+        "height": 2.6,
+        "rooms": [
+          {"id": "bath-4", "name": "Bathroom", "kind": "bath", "at": [46.4, 0], "size": [4, 3], "note": "A shower, and a window into the trees."},
+          {"id": "linen", "name": "Linen room", "kind": "service", "at": [46.4, 3], "size": [4, 2.4], "note": "Shelves on three sides."},
+          {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [50.4, 0], "size": [5, 5.4], "note": "The one bedroom upstairs. First sun, and the view over the trees."},
+          {"id": "landing", "name": "Landing", "kind": "hall", "at": [46.4, 5.4], "size": [5.2, 1.8], "note": "A long window to the south."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [51.6, 5.4], "size": [3.8, 1.8]}
+        ],
+        "doors": [
+          ["bath-4", "bed-4", 0.5],
+          ["landing", "linen", 0.5],
+          ["landing", "bed-4", 0.5],
+          ["landing", "stair-1", 0.5]
+        ],
+        "windows": [
+          ["bed-4", "E", 0.5, 3],
+          ["bed-4", "N", 0.5, 2.2],
+          ["bath-4", "N", 0.5, 1],
+          ["landing", "S", 0.5, 3.4]
+        ]
+      }
+    ],
+    "roofs": [
+      {"type": "gable", "axis": "x", "at": [0, 0], "size": [15.4, 7.2], "level": 1, "rise": 4, "over": 0.4},
+      {"type": "gable", "axis": "y", "at": [15.4, 0], "size": [12.6, 7.2], "level": 1, "rise": 6.2, "over": 0.5},
+      {"type": "gable", "axis": "x", "at": [28, 0], "size": [18.4, 7.2], "level": 1, "rise": 4, "over": 0.4},
+      {"type": "gable", "axis": "x", "at": [46.4, 0], "size": [9, 7.2], "level": 2, "rise": 3.4, "over": 0.4},
+      {"type": "flat", "at": [15.4, 7.2], "size": [12.6, 3], "level": 1}
+    ],
+    "chimneys": [[21.6, 1.2, 8]],
+    "site": {
+      "size": [132, 96],
+      "centre": [34, 4],
+      "step": 1.5,
+      "hills": [[-14, -40, 36, 15], [30, -56, 44, 22], [78, -40, 36, 17], [-34, 46, 28, 8], [92, 48, 26, 8]],
+      "creek": {"width": 2.6, "points": [[-34, 28], [-14, 34], [8, 30], [26, 36], [48, 31], [70, 39], [102, 35]]},
+      "pines": [[-10, -22, 12, 34], [32, -26, 20, 54], [76, -24, 14, 38], [-22, 34, 8, 18], [20, 42, 14, 18], [84, 36, 10, 22]],
+      "barns": [
+        {"name": "Garage barn", "at": [64, 10], "size": [13, 8], "height": 3.2, "rise": 3, "axis": "x"},
+        {"name": "Stable", "at": [84, 8], "size": [8, 6], "height": 2.8, "rise": 2.2, "axis": "x"},
+        {"name": "Caretaker's house", "at": [-24, 8], "size": [9, 6], "height": 2.7, "rise": 2.4, "axis": "x"}
+      ],
+      "fences": [[62, 22, 98, 22, 98, 34]]
+    }
+  },
+  "view": 0.5,
+  "acres": 380
+}

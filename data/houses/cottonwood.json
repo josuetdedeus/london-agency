@@ -1,0 +1,189 @@
+{
+  "id": "cottonwood",
+  "name": "Cottonwood Fork",
+  "office": "west",
+  "place": "Dubois, Wyoming",
+  "region": "Wyoming",
+  "country": "United States",
+  "coords": [43.6, -109.75],
+  "built": 2003,
+  "period": "House 2003, homestead cabin 1894",
+  "type": "Horse ranch",
+  "price": {"amount": 11900000, "currency": "USD"},
+  "tenure": "Fee simple",
+  "line": "A horse ranch on the Wind River, with the first cabin still in front.",
+  "intro": "Most mornings the horses are at the fence before you are, with frost on their backs. The cabin came first. Four people wintered in it in 1894, and the door is still low. The log house stands behind, with a tall room, a stone chimney and a long dark kitchen. At last light the whole herd comes down to the river.",
+  "history": "The cabin was raised in 1894 and lived in until 1961. The main house was built in 2003. The ranch has bred horses since 1978.",
+  "facts": [
+    {"key": "deeded", "label": "Deeded land", "value": "1,120 acres", "source": "Title file", "date": "2026-06"},
+    {"key": "leased", "label": "Leased land", "value": "2,400 acres of Forest Service allotment, 1 July to 30 September", "source": "Lease file", "date": "2026-06"},
+    {"key": "water", "label": "Water rights", "value": "Three ditch rights, the oldest dated 1896, for 160 acres", "source": "Water file", "date": "2026-06"},
+    {"key": "creek", "label": "River", "value": "1.1 miles of the Wind River, one bank. The other bank is public.", "source": "Measured survey", "date": "2026-07"},
+    {"key": "elevation", "label": "Elevation", "value": "7,050 feet", "source": "Measured survey", "date": "2026-07"},
+    {"key": "winter", "label": "Winter road", "value": "Ploughed to the mailbox by the county, 300 yards from the house", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "town", "label": "Nearest town", "value": "Dubois, 9 miles", "source": "Agency visit", "date": "2026-07"},
+    {"key": "airstrip", "label": "Air", "value": "Dubois airfield, 12 miles. Jackson Hole airport, 78 miles.", "source": "Agency visit", "date": "2026-07"},
+    {"key": "hospital", "label": "Hospital", "value": "Lander, 84 miles. A clinic in Dubois.", "source": "Agency visit", "date": "2026-07"},
+    {"key": "stock", "label": "Livestock", "value": "31 horses. Twenty-five are not in the price. The six oldest stay with the place.", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "fence", "label": "Fencing", "value": "9 miles. Jackleg pole fence near the house, wire beyond.", "source": "Agency visit", "date": "2026-07"},
+    {"key": "wildlife", "label": "Seen here", "value": "Bighorn sheep on the cliffs, moose, mule deer, mountain lion, grizzly bear", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "buildings", "label": "Buildings", "value": "Horse barn with twelve stalls, tack house, hay shed, one staff cabin", "source": "Agency visit", "date": "2026-07"},
+    {"key": "heating", "label": "Heating", "value": "Propane, two wood stoves, and a third in the cabin", "source": "Agency visit", "date": "2026-07"},
+    {"key": "garden", "label": "Garden", "value": "A fenced vegetable garden beside the cabin", "source": "Agency visit", "date": "2026-07"},
+    {"key": "access", "label": "Level access", "value": "The ground floor of the house is level. The cabin has two steps.", "source": "Agency visit", "date": "2026-07"}
+  ],
+  "worth": [
+    {"text": "The river moves. It took about two acres of the lower pasture in the high water of 2023.", "source": "Ranch log", "date": "2023-07"},
+    {"text": "Anglers may use the far bank, and in August you will see them from the main room.", "source": "Agency visit", "date": "2026-07"},
+    {"text": "Grizzly bears come down in autumn. Feed is kept in steel, and nobody walks to the barn after dark without a light.", "source": "Owner's statement", "date": "2026-07"},
+    {"text": "Smoke from fires to the west settled here for nineteen days in August 2024.", "source": "Ranch log", "date": "2024-08"}
+  ],
+  "papers": [
+    {"label": "Property tax", "value": "$32,700 in 2025. The pasture is taxed as agricultural land.", "source": "County bill", "date": "2026-08"},
+    {"label": "Mineral rights", "value": "None. They were kept back in a sale of 1939.", "source": "Title file", "date": "2026-09"},
+    {"label": "Grazing terms", "value": "Forest Service: 31 horses, 1 July to 30 September. The permit does not pass with the ranch, so a buyer applies for it.", "source": "Lease file", "date": "2026-06"},
+    {"label": "Septic", "value": "Two systems. The one at the cabin is a tank only.", "source": "County permit", "date": "2026-07"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-08"},
+    {"label": "Last sold", "value": "1978. Wyoming does not publish prices.", "source": "Title file", "date": "2026-09"},
+    {"label": "Why it is for sale", "value": "The owners have ridden for forty-eight years and have four new knees between them.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "On the market", "value": "Since July 2025. It was first offered at $12,900,000 and cut once, in April.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 32700, "source": "County bill", "date": "2026-08"},
+      {"label": "Hired hand, April to November", "amount": 38000, "source": "Owner's statement", "date": "2026-07"},
+      {"label": "Hay and feed for 31 horses", "amount": 34000, "source": "Ranch log", "date": "2026-05"},
+      {"label": "Insurance", "amount": 28500, "source": "Renewal letter", "date": "2026-03"},
+      {"label": "Propane and power", "amount": 9900, "source": "Bills for 2025", "date": "2026-01"}
+    ],
+    "due": ["The septic tank at the cabin has no drain field. A new one has not been priced."]
+  },
+  "seasons": {
+    "winter": {"text": "The horses are fed at seven and again before dark. You break the ice on the trough with the back of an axe.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The river goes brown and loud in late May. The lower pasture is left empty until it drops.", "source": "House diary", "date": "2026-06"},
+    "summer": {"text": "The horses go up to the forest allotment from July. One mare wears a bell so that the rest can be found.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The cottonwoods turn in the last week of September and are bare by the middle of October.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "Dubois has one main street, with a bakery and a bank. The Wind River Reservation, shared by the Eastern Shoshone and the Northern Arapaho, begins downriver. This was Shoshone country before any deed here was written, and the Mountain Shoshone lived in the high ground above it.",
+  "traits": {
+    "garden": true,
+    "quiet": true,
+    "study": true,
+    "parking": true,
+    "land": true,
+    "stepFree": true,
+    "listed": false,
+    "attached": false,
+    "needsWork": false,
+    "remote": true,
+    "modern": false,
+    "water": true,
+    "winterRoad": false,
+    "predators": true,
+    "stock": true
+  },
+  "questions": ["Is the river moving toward the house?", "Do the horses come with it?", "Who can fish here?"],
+  "answers": [["The river moves."], ["Livestock:"], ["Anglers may use", "River:"]],
+  "photos": [
+    ["1563555286126", "", "Horses below the peaks at last light."],
+    ["1645242075656", "great", "The tall room and its chimney."],
+    ["1666460390906", "", "Two of the thirty-one, in frost."],
+    ["1668015642405", "kitchen", "The kitchen with the copper lamps on."],
+    ["1668015642167", "kitchen", "The long counter by day."],
+    ["1681918117367", "", "Ready to go, foothills behind."]
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 2.9,
+        "rooms": [
+          {"id": "cabin", "name": "Homestead cabin", "kind": "study", "at": [0, 9], "size": [6.4, 5], "note": "One room, 1894. Used now as a library."},
+          {"id": "link", "name": "Glass passage", "kind": "hall", "at": [6.4, 9.8], "size": [2.6, 2], "note": "Four steps long, and cold in January."},
+          {"id": "hall", "name": "Hall", "kind": "hall", "at": [9, 5.4], "size": [3.4, 6.4], "note": "Slate floor and a bench."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [9, 3.2], "size": [3.4, 2.2]},
+          {"id": "great", "name": "Main room", "kind": "living", "at": [12.4, 0], "size": [8.6, 7], "note": "Log walls, and a stone chimney that goes up through the house."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [12.4, 7], "size": [8.6, 4.8], "note": "Dark logs, a long counter and copper lamps."},
+          {"id": "porch", "name": "Porch", "kind": "outside", "at": [12.4, 11.8], "size": [8.6, 2.6], "note": "Faces the horses."},
+          {"id": "bed-3", "name": "Ground bedroom", "kind": "bed", "at": [3.6, 0], "size": [5.4, 5.4], "note": "Level with the hall."},
+          {"id": "bath-g", "name": "Bathroom", "kind": "bath", "at": [9, 0], "size": [3.4, 3.2], "note": "Wide door, walk-in shower."},
+          {"id": "mud", "name": "Tack and boots", "kind": "service", "at": [21, 7], "size": [3.6, 4.8], "note": "Saddles inside in winter."}
+        ],
+        "doors": [
+          ["cabin", "S", 0.4, 0.9],
+          ["cabin", "link", 0.5],
+          ["link", "hall", 0.5],
+          ["hall", "S", 0.6, 1.2],
+          ["hall", "kitchen", 0.5, 1.2],
+          ["great", "kitchen", 0.5, 3],
+          ["hall", "stair-g", 0.1, 1.1],
+          ["stair-g", "bed-3", 0.5],
+          ["stair-g", "bath-g", 0.5],
+          ["kitchen", "porch", 0.5, 1.8],
+          ["kitchen", "mud", 0.5],
+          ["mud", "E", 0.5, 1.1]
+        ],
+        "windows": [
+          ["cabin", "W", 0.5, 0.8],
+          ["cabin", "S", 0.95, 0.8],
+          ["link", "N", 0.5, 2],
+          ["link", "S", 0.5, 2],
+          ["great", "N", 0.5, 5.4],
+          ["great", "E", 0.5, 2.4],
+          ["kitchen", "S", 0.05, 1.4],
+          ["bed-3", "N", 0.5, 1.8],
+          ["bed-3", "W", 0.5, 1.4],
+          ["bath-g", "N", 0.5, 0.9]
+        ]
+      },
+      {
+        "name": "Upper floor",
+        "height": 2.4,
+        "rooms": [
+          {"id": "bed-1", "name": "River bedroom", "kind": "bed", "at": [12.4, 1], "size": [8.6, 5], "note": "On the river side of the house."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [12.4, 7.2], "size": [4.2, 3.6], "note": "Tub under the slope."},
+          {"id": "bed-2", "name": "Barn bedroom", "kind": "bed", "at": [16.6, 6], "size": [4.4, 4.8], "note": "Looks at the horses."},
+          {"id": "landing", "name": "Landing", "kind": "hall", "at": [9, 5.4], "size": [3.4, 5.4], "note": "Books and a daybed."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [9, 3.2], "size": [3.4, 2.2]},
+          {"id": "pass-u", "name": "Passage", "kind": "hall", "at": [12.4, 6], "size": [4.2, 1.2], "note": "Leads to the river and barn bedrooms."}
+        ],
+        "doors": [
+          ["landing", "stair-1", 0.1, 1.1],
+          ["stair-1", "bed-1", 0.9],
+          ["landing", "pass-u", 0.5],
+          ["pass-u", "bed-1", 0.3],
+          ["pass-u", "bath-1", 0.7],
+          ["pass-u", "bed-2", 0.5]
+        ],
+        "windows": [["bed-1", "N", 0.5, 3], ["bed-1", "E", 0.5, 1.4], ["bed-2", "S", 0.5, 1.8], ["bath-1", "S", 0.5, 1], ["landing", "S", 0.5, 1.4]]
+      }
+    ],
+    "roofs": [
+      {"type": "gable", "axis": "x", "at": [9, 0], "size": [12, 11.8], "level": 1, "rise": 5.6, "over": 0.6},
+      {"type": "gable", "axis": "y", "at": [3.6, 0], "size": [5.4, 5.4], "level": 1, "rise": 2.6, "over": 0.4},
+      {"type": "gable", "axis": "x", "at": [0, 9], "size": [6.4, 5], "level": 0, "lift": 2.3, "rise": 2.3, "over": 0.5},
+      {"type": "flat", "at": [6.4, 9.8], "size": [2.6, 2], "level": 0, "lift": 2.6},
+      {"type": "shed", "at": [12.4, 11.8], "size": [8.6, 2.6], "level": 1, "rise": 0.8, "high": "N"},
+      {"type": "shed", "at": [21, 7], "size": [3.6, 4.8], "level": 1, "rise": 0.8, "high": "W"}
+    ],
+    "chimneys": [[20.2, 3.4, 6.6], [0.9, 11.5, 2.8]],
+    "site": {
+      "size": [100, 88],
+      "centre": [14, 6],
+      "step": 1.3,
+      "hills": [[-34, 48, 34, 10], [60, 50, 34, 11], [14, -58, 30, 16], [-28, -56, 26, 12], [58, -54, 28, 14]],
+      "creek": {"width": 6, "points": [[-38, -16], [-20, -20], [-2, -15], [16, -19], [34, -14], [50, -20], [68, -17]]},
+      "pines": [[-28, 34, 9, 18], [54, 36, 9, 18], [-26, -34, 6, 8]],
+      "rounds": [[-10, -10, 7], [-4, -8, 6], [6, -9, 7], [30, -8, 7], [38, -7, 6], [44, -11, 7], [-18, -13, 6]],
+      "barns": [
+        {"name": "Horse barn", "at": [36, 12], "size": [9, 18], "height": 3.4, "rise": 3.4, "axis": "y"},
+        {"name": "Tack house", "at": [30, 24], "size": [4.4, 5], "height": 2.4, "rise": 1.8, "axis": "y"},
+        {"name": "Staff cabin", "at": [-20, 12], "size": [6.4, 5], "height": 2.5, "rise": 2, "axis": "x"}
+      ],
+      "fences": [[27.6, 8, 27.6, 36, 58, 36, 58, 8, 27.6, 8], [-10, 20, 24, 20]]
+    }
+  },
+  "view": 0.5,
+  "acres": 1120
+}

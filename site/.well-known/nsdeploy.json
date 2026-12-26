@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "homes",
+      "front_man": "front_desk",
+      "aliases": [
+        "homes",
+        "front_desk"
+      ],
+      "url": "homes"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

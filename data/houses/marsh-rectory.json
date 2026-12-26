@@ -1,0 +1,191 @@
+{
+  "id": "marsh-rectory",
+  "name": "Marsh Rectory",
+  "office": "london",
+  "place": "Near Burnham Market, Norfolk",
+  "region": "English countryside",
+  "country": "United Kingdom",
+  "coords": [52.965, 0.735],
+  "built": 1791,
+  "period": "Late Georgian, 1791",
+  "type": "Former rectory",
+  "price": {"amount": 4850000, "currency": "GBP"},
+  "acres": 5.6,
+  "tenure": "Freehold",
+  "line": "An old brick rectory beside the marsh. The geese go over at dusk.",
+  "intro": "A rector with nine children was the first to live here, which explains the size of the house. The brick is soft red, with tall sashes on the south front. Most of life happens in the kitchen, dark green with a brass tap, and at the round table beside it. Wind off the marsh keeps the blossom late. The house has never flooded, though the lowest meadow has, twice.",
+  "history": "Built in 1791 as the rectory. A north range was added in 1840 and altered in 1996. The church sold the house in 1958.",
+  "facts": [
+    {"key": "plot", "label": "Garden", "value": "5.6 acres, with a walled garden of half an acre", "source": "Title file", "date": "2026-08"},
+    {"key": "heating", "label": "Heating", "value": "Oil boiler, 2012. No gas in the village.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Title file", "date": "2026-08"},
+    {"key": "parking", "label": "Parking", "value": "Coach house for three cars and a gravel sweep", "source": "Agency visit", "date": "2026-10"},
+    {"key": "flood", "label": "Flood record", "value": "The house has never flooded. The lowest meadow took sea water in 1953 and 2013.", "source": "Owner's statement", "date": "2026-08"},
+    {"key": "access", "label": "Level access", "value": "Ramp to the north door. All six bedrooms are upstairs.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "kitchen", "label": "Kitchen", "value": "Refitted in 2023 by a joiner in the next village", "source": "Owner's statement", "date": "2026-08"}
+  ],
+  "worth": [
+    {"text": "The lower meadow is on the flood plain. Insurance is available, and one insurer declined in 2025.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "It is windy. The north rooms need their shutters closed from November.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "In August the coast road is slow and the village is full. In January several shops close.", "source": "Agency visit", "date": "2026-10"}
+  ],
+  "papers": [
+    {"label": "Council tax", "value": "Band H, about £4,600 this year", "source": "Council bill", "date": "2026-07"},
+    {"label": "Energy rating", "value": "None. The owner relies on the listing, and your solicitor should test that.", "source": "Not on file", "date": "2026-08"},
+    {"label": "Drainage", "value": "Private treatment plant, installed in 2019", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "Broadband", "value": "Copper, about 30 megabits a second. A mast is planned and has no date.", "source": "Agency visit", "date": "2026-06"},
+    {"label": "Rights and covenants", "value": "The church kept a right of way to the churchyard along the east hedge.", "source": "Title file", "date": "2026-07"},
+    {"label": "Last sold", "value": "2009, for £2,350,000", "source": "Title file", "date": "2026-08"},
+    {"label": "Why it is for sale", "value": "The owners are moving nearer to a hospital.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since August 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 4600, "source": "Council bill", "date": "2026-07"},
+      {"label": "Oil and electricity", "amount": 9700, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance, with flood cover", "amount": 5900, "source": "Renewal letter", "date": "2026-05"},
+      {"label": "Gardener, two days a week", "amount": 15600, "source": "Owner's statement", "date": "2026-08"},
+      {"label": "Treatment plant service", "amount": 380, "source": "Owner's papers", "date": "2026-03"}
+    ],
+    "due": ["None on record."]
+  },
+  "seasons": {
+    "winter": {"text": "The geese go inland at first light and come back at dusk. The north shutters are kept closed.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "Blossom comes about ten days later here than in the next village. The walled garden is warm enough to sit in by April.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "Samphire is cut on the marsh from June. In August people here do their shopping before nine.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The first geese arrive in the third week of September. You hear them before you see them.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "Creeks, saltmarsh and very large skies. Burnham Market has a green, a fishmonger and a bakery. King's Lynn is the nearest railway town, and the line runs to London.",
+  "traits": {
+    "garden": true,
+    "quiet": true,
+    "study": true,
+    "parking": true,
+    "land": true,
+    "stepFree": false,
+    "listed": true,
+    "attached": false,
+    "needsWork": false,
+    "remote": true,
+    "modern": false,
+    "water": true,
+    "winterRoad": false
+  },
+  "questions": ["Has it ever flooded?", "What is August like?", "How is it heated?"],
+  "answers": [["Flood record:", "The lower meadow is"], ["In August the coast", "In summer."], ["Heating:"]],
+  "photos": [
+    ["1790377749744", "", "The south front and the blossom."],
+    ["1787755336845", "kitchen", "The kitchen, dark green and brass."],
+    ["1787755464323", "kitchen", "The sink, with flowers and a candle."],
+    ["1787755285035", "morning", "The breakfast table by the window."],
+    ["1787755144917", "morning", "Breakfast at the rectory."]
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 3.4,
+        "rooms": [
+          {"id": "drawing", "name": "Drawing room", "kind": "living", "at": [0, 4.4], "size": [6, 7.4], "note": "Two south sashes and one west, all with shutters."},
+          {"id": "hall", "name": "Hall", "kind": "hall", "at": [6, 6.6], "size": [3.6, 5.2], "note": "Stone flags, and a fanlight over the door."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [6, 4.4], "size": [3.6, 2.2]},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [9.6, 4.4], "size": [6, 7.4], "note": "Looks south across the lawn to the church."},
+          {"id": "morning", "name": "Breakfast room", "kind": "living", "at": [9.6, 0], "size": [6, 4.4], "note": "A round table, cane chairs and the first sun of the day."},
+          {"id": "study", "name": "Rector's study", "kind": "study", "at": [0, 0], "size": [6, 4.4], "note": "Where the sermons were written."},
+          {"id": "back-hall", "name": "Back hall", "kind": "hall", "at": [6, 0], "size": [3.6, 4.4], "note": "Bells on springs, still in order."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [4, -6.6], "size": [7.6, 6.6], "note": "Refitted in 2023, with a stone sink and an old cream fridge."},
+          {"id": "utility", "name": "Laundry", "kind": "service", "at": [11.6, -6.6], "size": [4, 3.4], "note": "The north door is here, with its ramp."},
+          {"id": "bath-g", "name": "Shower room", "kind": "bath", "at": [11.6, -3.2], "size": [4, 3.2], "note": "By the north door."}
+        ],
+        "doors": [
+          ["hall", "S", 0.5, 1.3],
+          ["hall", "drawing", 0.6],
+          ["hall", "dining", 0.6],
+          ["hall", "stair-g", 0.1, 1.2],
+          ["stair-g", "back-hall", 0.9],
+          ["back-hall", "study", 0.5],
+          ["back-hall", "morning", 0.5],
+          ["back-hall", "kitchen", 0.5, 1.1],
+          ["kitchen", "utility", 0.5],
+          ["utility", "bath-g", 0.5],
+          ["utility", "N", 0.5, 1.1]
+        ],
+        "windows": [
+          ["drawing", "S", 0.1, 1.2],
+          ["drawing", "S", 0.9, 1.2],
+          ["drawing", "W", 0.5, 1.2],
+          ["dining", "S", 0.1, 1.2],
+          ["dining", "S", 0.9, 1.2],
+          ["dining", "E", 0.5, 1.2],
+          ["morning", "E", 0.5, 1.6],
+          ["study", "W", 0.5, 1.4],
+          ["kitchen", "W", 0.5, 2.4],
+          ["kitchen", "N", 0.5, 2],
+          ["bath-g", "E", 0.5, 0.9]
+        ]
+      },
+      {
+        "name": "First floor",
+        "height": 3,
+        "rooms": [
+          {"id": "bed-1", "name": "Marsh bedroom", "kind": "bed", "at": [0, 0], "size": [6, 5.6], "note": "North over the marsh. The best room for geese."},
+          {"id": "bed-2", "name": "South bedroom", "kind": "bed", "at": [0, 5.6], "size": [6, 6.2], "note": "Two sashes, and sun until evening."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [6, 4.4], "size": [3.6, 2.2]},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [6, 0], "size": [3.6, 4.4], "note": "A long bath facing the window."},
+          {"id": "landing", "name": "Landing", "kind": "hall", "at": [6, 6.6], "size": [3.6, 5.2], "note": "The middle window, and a desk."},
+          {"id": "bed-3", "name": "Church bedroom", "kind": "bed", "at": [9.6, 5.6], "size": [6, 6.2], "note": "Faces the tower."},
+          {"id": "bed-4", "name": "East bedroom", "kind": "bed", "at": [9.6, 0], "size": [6, 5.6], "note": "Gets the sun first."}
+        ],
+        "doors": [
+          ["stair-1", "bed-1", 0.5],
+          ["landing", "bed-2", 0.6],
+          ["landing", "stair-1", 0.1, 1.2],
+          ["stair-1", "bath-1", 0.8],
+          ["landing", "bed-3", 0.6],
+          ["stair-1", "bed-4", 0.5]
+        ],
+        "windows": [
+          ["bed-1", "N", 0.5, 1.4],
+          ["bed-1", "W", 0.5, 1.2],
+          ["bed-2", "S", 0.1, 1.2],
+          ["bed-2", "S", 0.9, 1.2],
+          ["bath-1", "N", 0.5, 1.2],
+          ["landing", "S", 0.5, 1.2],
+          ["bed-3", "S", 0.1, 1.2],
+          ["bed-3", "S", 0.9, 1.2],
+          ["bed-4", "N", 0.5, 1.4],
+          ["bed-4", "E", 0.5, 1.2]
+        ]
+      },
+      {
+        "name": "Attic",
+        "height": 2.3,
+        "rooms": [
+          {"id": "bed-5", "name": "Attic bedroom", "kind": "bed", "at": [2, 2.6], "size": [4.6, 6.6], "note": "Dormer south."},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [6.6, 2.6], "size": [2.6, 1.8], "note": "Under the ridge."},
+          {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [6.6, 4.4], "size": [2.6, 1.4]},
+          {"id": "attic-hall", "name": "Attic landing", "kind": "hall", "at": [6.6, 5.8], "size": [2.6, 3.4], "note": "Trunks."},
+          {"id": "bed-6", "name": "Sailors' room", "kind": "bed", "at": [9.2, 2.6], "size": [4.4, 6.6], "note": "Four bunks built in 1922."}
+        ],
+        "doors": [["attic-hall", "bed-5", 0.5], ["attic-hall", "stair-2", 0.9], ["stair-2", "bath-2", 0.5], ["attic-hall", "bed-6", 0.5]],
+        "windows": [["bed-5", "S", 0.5, 1], ["bed-6", "S", 0.5, 1], ["attic-hall", "S", 0.5, 0.9]]
+      }
+    ],
+    "roofs": [
+      {"type": "hip", "at": [0, 0], "size": [15.6, 11.8], "level": 2, "rise": 4.2, "over": 0.35},
+      {"type": "hip", "at": [4, -6.6], "size": [11.6, 6.6], "level": 1, "rise": 2.6, "over": 0.3}
+    ],
+    "chimneys": [[0.8, 5, 5.2], [14.8, 5, 5.2]],
+    "site": {
+      "size": [52, 46],
+      "centre": [9, 3],
+      "barns": [{"name": "Coach house", "at": [22, -10], "size": [6, 12], "height": 3, "rise": 2.4, "axis": "y"}],
+      "terraces": [[4.6, 11.8, 6.4, 2.6]],
+      "paths": [[6.8, 14.4, 2, 11.6]],
+      "hedges": [[-15, -16, 0, -16, 2.4, "wall"], [-15, -16, -15, 4, 2.4, "wall"], [0, -16, 0, -8.6, 2.4, "wall"], [-15, 4, -3, 4, 2.4, "wall"]],
+      "trees": [[-12, -12.4, 3], [-8, -12.4, 3], [-4, -12.4, 3], [-12, -6, 3], [-8, -6, 3], [-4, -2, 3], [-12, 0, 3], [-10, 18, 8], [27, 16, 8], [21, 21, 7], [-3, 22, 6]]
+    }
+  },
+  "view": 0.5
+}

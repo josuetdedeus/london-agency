@@ -1,0 +1,138 @@
+{
+ "format": "house-record/1",
+ "records": [
+  {
+   "id": "quay-cottage",
+   "name": "Quay Cottage",
+   "place": "Fowey, Cornwall",
+   "price": {
+    "amount": 685000,
+    "currency": "GBP"
+   },
+   "bedrooms": 2,
+   "summary": "Two bedrooms above a slipway, with a boat ring in the kitchen wall.",
+   "status": "Demo, not for sale",
+   "has": [
+    "water",
+    "shared wall",
+    "stairs"
+   ],
+   "facts": [
+    {
+     "label": "Tenure",
+     "value": "Freehold",
+     "source": "Agency visit",
+     "date": "2026-10"
+    },
+    {
+     "label": "Heating",
+     "value": "Electric panels",
+     "source": "Agency visit",
+     "date": "2026-10"
+    },
+    {
+     "label": "Council tax band",
+     "value": "C",
+     "source": "Agency visit",
+     "date": "2026-10"
+    }
+   ],
+   "worth": [
+    {
+     "text": "The slipway floods at spring tides",
+     "source": "Agency visit",
+     "date": "2026-10"
+    },
+    {
+     "text": "Parking is on the hill, four minutes on foot",
+     "source": "Agency visit",
+     "date": "2026-10"
+    }
+   ],
+   "photos": []
+  },
+  {
+   "id": "the-signal-house",
+   "name": "The Signal House",
+   "place": "Settle, North Yorkshire",
+   "price": {
+    "amount": 540000,
+    "currency": "GBP"
+   },
+   "bedrooms": 3,
+   "summary": "A railway signalman's house with a long garden beside the line.",
+   "status": "Demo, not for sale",
+   "has": [
+    "garden",
+    "parking",
+    "quiet at night"
+   ],
+   "facts": [
+    {
+     "label": "Tenure",
+     "value": "Freehold",
+     "source": "Owner's statement",
+     "date": "2026-09"
+    },
+    {
+     "label": "Heating",
+     "value": "Oil boiler",
+     "source": "Owner's statement",
+     "date": "2026-09"
+    },
+    {
+     "label": "Council tax band",
+     "value": "D",
+     "source": "Owner's statement",
+     "date": "2026-09"
+    }
+   ],
+   "worth": [
+    {
+     "text": "Freight trains pass from six in the morning",
+     "source": "Owner's statement",
+     "date": "2026-09"
+    }
+   ],
+   "photos": []
+  },
+  {
+   "id": "flat-9",
+   "name": "Flat 9",
+   "place": "New Town, Edinburgh",
+   "price": {
+    "amount": 890000,
+    "currency": "GBP"
+   },
+   "bedrooms": 2,
+   "summary": "Third floor, two bedrooms, and the best cornice on the stair.",
+   "status": "Demo, not for sale",
+   "has": [
+    "shared wall",
+    "stairs",
+    "study"
+   ],
+   "facts": [
+    {
+     "label": "Heating",
+     "value": "Gas boiler",
+     "source": "Measured survey",
+     "date": "2026-11"
+    }
+   ],
+   "worth": [
+    {
+     "text": "There is no lift",
+     "source": "Measured survey",
+     "date": "2026-11"
+    },
+    {
+     "text": "The roof repair fund is due in 2027",
+     "source": "Measured survey",
+     "date": "2026-11"
+    }
+   ],
+   "photos": []
+  }
+ ]
+}

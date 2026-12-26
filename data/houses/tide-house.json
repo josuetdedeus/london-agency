@@ -1,0 +1,189 @@
+{
+  "id": "tide-house",
+  "name": "The Tide House",
+  "office": "london",
+  "place": "Rotherhithe, London",
+  "region": "London",
+  "coords": [51.5005, -0.051],
+  "built": 1788,
+  "period": "Late Georgian, 1788",
+  "type": "Riverside house",
+  "price": {"amount": 4950000, "currency": "GBP"},
+  "view": 2.4,
+  "line": "A captain's house with a terrace on the Thames.",
+  "intro": "Twice a day the river rises against the wall below the terrace. A captain built the house in 1788 so that he could see his ship from bed. His window still looks on the river. The street side is grey-blue, with railings and too much ivy. Oak panels and a brick hearth remain, and the kitchen has a long scarred table. The cellar has a sump and an alarm.",
+  "history": "Built in 1788 for a ship's master. A sailmaker's store from 1870. Bombed on one side in 1940 and made whole in 1958. Restored in 2014.",
+  "facts": [
+    {"key": "plot", "label": "Outdoor space", "value": "River terrace, 46 square metres", "source": "Measured survey", "date": "2026-08"},
+    {"key": "river", "label": "River", "value": "14 metres of river wall. The steps to the foreshore need a licence from the port authority.", "source": "Measured survey", "date": "2026-08"},
+    {"key": "heating", "label": "Heating", "value": "Gas boiler, 2014. Three working fireplaces.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "listing", "label": "Listing", "value": "Grade II listed", "source": "Owner's papers", "date": "2026-08"},
+    {"key": "parking", "label": "Parking", "value": "One space in the yard opposite, held on a lease to 2081", "source": "Owner's papers", "date": "2026-08"},
+    {"key": "flood", "label": "Flood", "value": "The river wall is part of the Thames tidal defences, and its owner has to keep it sound. The cellar has a sump and an alarm.", "source": "Flood report", "date": "2026-08"},
+    {"key": "access", "label": "Level access", "value": "Two steps to the door, stairs beyond, no lift", "source": "Agency visit", "date": "2026-08"}
+  ],
+  "worth": [
+    {"text": "The river wall belongs to the house. A survey in 2025 put repointing within five years at £60,000 to £80,000.", "source": "River wall survey", "date": "2025-10"},
+    {"text": "Party boats pass on summer Fridays. You will know every song.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "The cellar took in 20 centimetres of water in 2018, before the sump was fitted.", "source": "Owner's statement", "date": "2026-08"},
+    {"text": "The ivy on the street side is damaging the brick and needs to come down slowly.", "source": "Agency visit", "date": "2026-08"}
+  ],
+  "papers": [
+    {"label": "Council tax", "value": "Band H, about £3,900 this year", "source": "Council bill", "date": "2026-08"},
+    {"label": "Energy rating", "value": "None on file. We have asked whether the listing exempts the house.", "source": "Not on file", "date": "2026-09"},
+    {"label": "Drainage", "value": "Mains", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-07"},
+    {"label": "Rights and covenants", "value": "The Environment Agency may enter to inspect the wall. The parking lease runs with the house.", "source": "Title file", "date": "2026-08"},
+    {"label": "Last sold", "value": "2013, for £1,950,000", "source": "Title file", "date": "2026-09"},
+    {"label": "Why it is for sale", "value": "The owner is leaving London.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "On the market", "value": "Since May 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 3900, "source": "Council bill", "date": "2026-08"},
+      {"label": "Gas and electricity", "amount": 4600, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance, with flood cover", "amount": 7900, "source": "Renewal letter", "date": "2026-06"},
+      {"label": "Sump and alarm service", "amount": 420, "source": "Owner's papers", "date": "2026-03"}
+    ],
+    "due": ["Repointing the river wall within five years, at £60,000 to £80,000.", "Taking down the ivy has not been priced."]
+  },
+  "seasons": {
+    "winter": {"text": "Last winter's highest tide came in January. The water stopped about a metre below the terrace.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The swans build on an old barge upstream. The steps to the foreshore are scrubbed in April.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The light comes off the river and moves about on the bedroom ceiling.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "Fog holds on the river until mid-morning. The boats slow down and sound their horns.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "Rotherhithe has a church, a film archive, two pubs with river terraces and some long, empty streets. The Overground goes to Shoreditch in ten minutes. A path follows the river east past old wharves for several miles.",
+  "traits": {
+    "garden": false,
+    "quiet": false,
+    "study": true,
+    "parking": true,
+    "land": false,
+    "stepFree": false,
+    "listed": true,
+    "attached": true,
+    "needsWork": true,
+    "remote": false,
+    "modern": false,
+    "water": true,
+    "winterRoad": false
+  },
+  "questions": ["Has it ever flooded?", "Who pays for the river wall?", "How loud are the boats?"],
+  "answers": [["The cellar took in", "Flood:"], ["The river wall belongs"], ["Party boats"]],
+  "photos": [
+    ["1697615235353", "", "The river and the Shard at dusk, from high above."],
+    ["1580336590050", "", "The street door, and the ivy."],
+    ["1748881882313", "study", "Oak panels and the brick hearth."],
+    ["1774597997646", "dining", "The dining room at nightfall."],
+    ["1474866585491", "kitchen", "The kitchen table and the model ship."],
+    ["1552858725", "bed-1", "The captain's bedroom."]
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "Cellar",
+        "height": 2.2,
+        "rooms": [
+          {"id": "cellar", "name": "Cellar", "kind": "service", "at": [0, 5], "size": [8.2, 4.8], "note": "Brick vault, a sump and an alarm. Keep nothing on the floor."},
+          {"id": "stair-c", "name": "Stair", "kind": "stair", "at": [8.2, 5], "size": [2.6, 4.8]}
+        ],
+        "doors": [["cellar", "stair-c", 0.5]],
+        "windows": []
+      },
+      {
+        "name": "Ground floor",
+        "height": 2.9,
+        "rooms": [
+          {"id": "terrace", "name": "River terrace", "kind": "outside", "at": [0, -3.3], "size": [14, 3.3], "note": "Old deck boards, and steps to the foreshore."},
+          {"id": "dining", "name": "Dining room", "kind": "living", "at": [0, 0], "size": [6.6, 5], "note": "Dark walls and tall windows."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [6.6, 0], "size": [7.4, 5], "note": "A scarred table, and a model ship that came with the house."},
+          {"id": "study", "name": "Captain's study", "kind": "study", "at": [0, 5], "size": [5.2, 4.8], "note": "Oak panelling and a brick hearth."},
+          {"id": "hall", "name": "Hall", "kind": "hall", "at": [5.2, 5], "size": [3, 4.8], "note": "Stone floor, worn in the middle, two steps up from the street."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [8.2, 5], "size": [2.6, 4.8]},
+          {"id": "boots", "name": "Boot room", "kind": "service", "at": [10.8, 5], "size": [3.2, 4.8], "note": "Drain in the floor."}
+        ],
+        "doors": [
+          ["dining", "terrace", 0.5, 1.4],
+          ["kitchen", "terrace", 0.5, 1.4],
+          ["dining", "kitchen", 0.4, 1.6],
+          ["dining", "study", 0.5],
+          ["study", "hall", 0.5],
+          ["hall", "S", 0.5, 1.1],
+          ["hall", "kitchen", 0.5, 1.1],
+          ["hall", "stair-g", 0.5],
+          ["boots", "kitchen", 0.6],
+          ["stair-g", "boots", 0.5]
+        ],
+        "windows": [
+          ["dining", "N", 0.02, 1.2],
+          ["dining", "N", 0.98, 1.2],
+          ["kitchen", "N", 0.02, 1.2],
+          ["kitchen", "N", 0.98, 1.2],
+          ["study", "S", 0.5, 1.6],
+          ["boots", "S", 0.5, 1]
+        ]
+      },
+      {
+        "name": "First floor",
+        "height": 2.8,
+        "rooms": [
+          {"id": "drawing", "name": "River room", "kind": "living", "at": [0, 0], "size": [8.2, 5], "note": "Four windows on the water."},
+          {"id": "bed-2", "name": "Tide bedroom", "kind": "bed", "at": [8.2, 0], "size": [5.8, 5], "note": "You wake to light moving on the ceiling."},
+          {"id": "bed-3", "name": "Street bedroom", "kind": "bed", "at": [0, 5], "size": [5.2, 4.8], "note": "The quiet side."},
+          {"id": "hall-1", "name": "Landing", "kind": "hall", "at": [5.2, 5], "size": [3, 4.8], "note": "A ship's barometer, in working order."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [8.2, 5], "size": [2.6, 4.8]},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [10.8, 5], "size": [3.2, 4.8], "note": "Cast-iron bath from the sailmaker's time."}
+        ],
+        "doors": [
+          ["drawing", "hall-1", 0.5],
+          ["hall-1", "bed-3", 0.5],
+          ["hall-1", "stair-1", 0.5],
+          ["bed-2", "bath-2", 0.6],
+          ["stair-1", "bed-2", 0.5],
+          ["stair-1", "bath-2", 0.5]
+        ],
+        "windows": [
+          ["drawing", "N", 0.05, 1.2],
+          ["drawing", "N", 0.35, 1.2],
+          ["drawing", "N", 0.65, 1.2],
+          ["drawing", "N", 0.95, 1.2],
+          ["bed-2", "N", 0.25, 1.2],
+          ["bed-2", "N", 0.75, 1.2],
+          ["bed-3", "S", 0.5, 1.6],
+          ["hall-1", "S", 0.5, 1],
+          ["bath-2", "S", 0.5, 1]
+        ]
+      },
+      {
+        "name": "Second floor",
+        "height": 2.5,
+        "rooms": [
+          {"id": "bed-1", "name": "Captain's bedroom", "kind": "bed", "at": [0, 0], "size": [8.2, 5], "note": "One window, facing the river."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [8.2, 0], "size": [5.8, 5], "note": "The bath faces the river."},
+          {"id": "bed-4", "name": "Attic bedroom", "kind": "bed", "at": [0, 5], "size": [5.2, 4.8], "note": "Sloped on one side."},
+          {"id": "hall-2", "name": "Landing", "kind": "hall", "at": [5.2, 5], "size": [3, 4.8], "note": "A skylight and a ladder to the roof."},
+          {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [8.2, 5], "size": [2.6, 4.8]},
+          {"id": "sail", "name": "Sail store", "kind": "service", "at": [10.8, 5], "size": [3.2, 4.8], "note": "Still smells of canvas and tar."}
+        ],
+        "doors": [["bed-1", "hall-2", 0.5], ["bed-1", "bath-1", 0.5], ["hall-2", "bed-4", 0.5], ["hall-2", "stair-2", 0.5], ["stair-2", "sail", 0.5]],
+        "windows": [["bed-1", "N", 0.5, 2.6], ["bath-1", "N", 0.5, 1.6], ["bed-4", "S", 0.5, 1.4]]
+      }
+    ],
+    "roofs": [{"type": "gable", "axis": "x", "at": [0, 0], "size": [14, 9.8], "level": 4, "rise": 3.2, "over": 0.25}],
+    "chimneys": [[0.5, 4.9, 4.2], [13.5, 4.9, 4.2]],
+    "site": {
+      "size": [46, 42],
+      "centre": [7, 1],
+      "lake": [[-18, -4.4], [-8, -4.3], [0, -4.3], [7, -4.3], [14, -4.3], [22, -4.3], [32, -4.4], [32, -24], [-18, -24]],
+      "neighbours": [[-8.4, 0, 8.4, 9.8, 9.4, 2.6], [14, -1, 8, 10.8, 12, 2.2]],
+      "paths": [[-16, 9.8, 46, 4.6]],
+      "hedges": [[0, -4.2, 14, -4.2, 0.9, "wall"]],
+      "trees": [[-6, 17.6, 5], [4, 18.4, 4], [19, 17.6, 5]]
+    },
+    "sunk": 1
+  },
+  "country": "United Kingdom",
+  "tenure": "Freehold"
+}

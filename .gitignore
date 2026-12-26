@@ -1,0 +1,12 @@
+# Never commit keys or local settings.
+.env
+.env.*
+.dev.vars
+*.key
+key.env
+
+# The official repository, fetched by "npm run setup".
+.tools/
+.wrangler/
+node_modules/
+.DS_Store

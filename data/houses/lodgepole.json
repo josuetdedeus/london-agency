@@ -1,0 +1,178 @@
+{
+  "id": "lodgepole",
+  "name": "Lodgepole Camp",
+  "office": "west",
+  "place": "Near West Yellowstone, Montana",
+  "region": "Montana",
+  "country": "United States",
+  "coords": [44.75, -111.2],
+  "built": 1936,
+  "period": "Timber lodge, 1936",
+  "type": "Lake lodge",
+  "price": {"amount": 14200000, "currency": "USD"},
+  "tenure": "Fee simple",
+  "line": "A timber lodge on a lake, reached over snow from December to April.",
+  "intro": "This was a private fishing camp, built in 1936 beside a lake. The great room is tall and has one large fire. The kettle lives on the range, with pines at the window behind it. All the bedrooms are on one floor. There is a boathouse, and a cabin for the caretaker. From mid-December to mid-April the road is closed, and you come in over four miles of snow.",
+  "history": "Built in 1936 as a private fishing camp. The two sleeping wings were insulated in 1999. It has changed hands three times.",
+  "facts": [
+    {"key": "deeded", "label": "Deeded land", "value": "296 acres, with national forest on three sides", "source": "Title file", "date": "2026-07"},
+    {"key": "leased", "label": "Leased land", "value": "None", "source": "Title file", "date": "2026-07"},
+    {"key": "water", "label": "Water rights", "value": "One domestic spring right, dated 1935. No irrigation.", "source": "Water file", "date": "2026-07"},
+    {"key": "creek", "label": "Shore", "value": "0.6 miles of lake shore and the mouth of Otter Creek", "source": "Measured survey", "date": "2026-08"},
+    {"key": "elevation", "label": "Elevation", "value": "6,580 feet", "source": "Measured survey", "date": "2026-08"},
+    {"key": "winter", "label": "Winter road", "value": "Closed to cars from about 15 December to 15 April. Four miles by snowmobile.", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "town", "label": "Nearest town", "value": "West Yellowstone, 19 miles", "source": "Agency visit", "date": "2026-08"},
+    {"key": "airstrip", "label": "Air", "value": "West Yellowstone airport, 21 miles, summer only. Bozeman airport, 96 miles.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "hospital", "label": "Hospital", "value": "Big Sky, 51 miles. A clinic in West Yellowstone.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "stock", "label": "Livestock", "value": "None. A corral for six horses.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "fence", "label": "Fencing", "value": "None beyond the corral. Bison move through freely.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "wildlife", "label": "Seen here", "value": "Bison, elk, osprey, trumpeter swans, black and grizzly bear", "source": "Owner's statement", "date": "2026-07"},
+    {"key": "buildings", "label": "Buildings", "value": "Boathouse, wood barn, caretaker's cabin", "source": "Agency visit", "date": "2026-08"},
+    {"key": "heating", "label": "Heating", "value": "Wood boiler with propane behind it. Solar panels and a generator.", "source": "Agency visit", "date": "2026-08"},
+    {"key": "access", "label": "Level access", "value": "All bedrooms on one floor. Two steps to the door.", "source": "Agency visit", "date": "2026-08"}
+  ],
+  "worth": [
+    {"text": "For four months you cannot drive to it. Food, fuel and guests come in over snow, and so would a doctor.", "source": "Owner's statement", "date": "2026-07"},
+    {"text": "The roof must be shovelled after heavy snow. The caretaker did it eleven times last winter.", "source": "Owner's statement", "date": "2026-07"},
+    {"text": "Lodgepole pine burns. The camp was evacuated for six days in 2021. A sprinkler line now runs round the lodge.", "source": "Owner's statement", "date": "2026-07"},
+    {"text": "Bears are resident. Rubbish and the grill are locked away at night.", "source": "Agency visit", "date": "2026-08"}
+  ],
+  "papers": [
+    {"label": "Property tax", "value": "$52,600 in 2025", "source": "County bill", "date": "2026-07"},
+    {"label": "Mineral rights", "value": "None. The federal government kept them when the land was first claimed.", "source": "Title file", "date": "2026-08"},
+    {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-09"},
+    {"label": "Septic", "value": "Two systems, one replaced in 2016", "source": "County permit", "date": "2026-06"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-07"},
+    {"label": "Last sold", "value": "1998. Montana does not publish prices.", "source": "Title file", "date": "2026-08"},
+    {"label": "Why it is for sale", "value": "The caretaker is retiring, and the owners say they would rather sell than replace him.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since July 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "overSnow": {"from": "12-15", "to": "04-15", "miles": 4},
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 52600, "source": "County bill", "date": "2026-07"},
+      {"label": "Caretaker", "amount": 78000, "source": "Owner's statement", "date": "2026-07"},
+      {"label": "Insurance", "amount": 46000, "source": "Renewal letter", "date": "2026-05"},
+      {"label": "Propane, firewood and generator", "amount": 17300, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Snowmobiles", "amount": 9200, "source": "Owner's papers", "date": "2026-04"}
+    ],
+    "due": ["None on record. A new caretaker has to be found."]
+  },
+  "seasons": {
+    "winter": {"text": "You leave the car at the end of the ploughed road and come in by snowmobile. The lake carries weight by January.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The road opens around the middle of April and is mud until May. The ice goes off the lake in a single night, with a noise like furniture.", "source": "House diary", "date": "2026-06"},
+    "summer": {"text": "The boats go in. An osprey fishes off the dock.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The swans gather at the mouth of Otter Creek. The boathouse is shut and the wood is stacked by the end of October.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "The west gate of the park is the nearest landmark, and the town exists because of it. It is loud in July and nearly silent in November. The National Park Service recognises 27 tribes with ties to Yellowstone. Their trails cross this country and are older than any road here.",
+  "traits": {
+    "garden": false,
+    "quiet": true,
+    "study": false,
+    "parking": true,
+    "land": true,
+    "stepFree": false,
+    "listed": false,
+    "attached": false,
+    "needsWork": false,
+    "remote": true,
+    "modern": false,
+    "water": true,
+    "winterRoad": true,
+    "predators": true,
+    "stock": false
+  },
+  "questions": ["How do we get there in January?", "What happened in the 2021 fire?", "Can we keep horses?"],
+  "answers": [["Winter road:", "For four months"], ["Lodgepole pine burns"], ["Livestock:", "Fencing:"]],
+  "photos": [
+    ["1787674860115", "", "The lodge at the edge of the lake."],
+    ["1761657456935", "kitchen", "The range and the pines."],
+    ["1604087472033", "", "River country under heavy cloud, late autumn."]
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 3,
+        "rooms": [
+          {"id": "great", "name": "Great room", "kind": "living", "at": [10, 0], "size": [13, 9], "note": "Timber ceiling, stone fire, and a log five feet long."},
+          {"id": "porch", "name": "Lake porch", "kind": "outside", "at": [10, 9], "size": [13, 3.4], "note": "Screened, with a row of chairs."},
+          {"id": "kitchen", "name": "Camp kitchen", "kind": "living", "at": [10, -5.4], "size": [8, 5.4], "note": "The range runs on wood, with propane for the summer."},
+          {"id": "gear", "name": "Gear room", "kind": "service", "at": [18, -5.4], "size": [5, 5.4], "note": "Drying racks for skis and waders."},
+          {"id": "hall-w", "name": "West passage", "kind": "hall", "at": [0, 3.6], "size": [10, 1.6], "note": "Pine boards, one lamp."},
+          {"id": "bed-1", "name": "Lake bedroom", "kind": "bed", "at": [0, 5.2], "size": [5, 5], "note": "Water on two sides."},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [5, 5.2], "size": [5, 3], "note": "Tub, and a view of the dock."},
+          {"id": "bed-2", "name": "Pine bedroom", "kind": "bed", "at": [0, -0.6], "size": [5, 4.2], "note": "Faces the trees, so it is dark."},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [5, 0.6], "size": [5, 3], "note": "Shower."},
+          {"id": "hall-e", "name": "East passage", "kind": "hall", "at": [23, 3.6], "size": [10, 1.6], "note": "Leads to the bunks."},
+          {"id": "bed-3", "name": "Bunk room", "kind": "bed", "at": [23, -0.6], "size": [5, 4.2], "note": "Four bunks with wool blankets."},
+          {"id": "bed-4", "name": "Bunk room two", "kind": "bed", "at": [28, -0.6], "size": [5, 4.2], "note": "Four more bunks."},
+          {"id": "bath-3", "name": "Wash room", "kind": "bath", "at": [23, 5.2], "size": [5, 3], "note": "Three basins in a row."},
+          {"id": "bed-5", "name": "East bedroom", "kind": "bed", "at": [28, 5.2], "size": [5, 5], "note": "First sun, then the lake."}
+        ],
+        "doors": [
+          ["great", "porch", 0.5, 3],
+          ["great", "kitchen", 0.4, 1.4],
+          ["great", "gear", 0.8],
+          ["gear", "E", 0.5, 1.1],
+          ["kitchen", "gear", 0.5],
+          ["great", "hall-w", 0.5, 1.1],
+          ["hall-w", "bed-1", 0.6],
+          ["hall-w", "bath-1", 0.5],
+          ["hall-w", "bed-2", 0.5],
+          ["hall-w", "bath-2", 0.5],
+          ["great", "hall-e", 0.5, 1.1],
+          ["hall-e", "bed-3", 0.5],
+          ["hall-e", "bed-4", 0.5],
+          ["hall-e", "bath-3", 0.5],
+          ["hall-e", "bed-5", 0.4]
+        ],
+        "windows": [
+          ["great", "S", 0.05, 2.4],
+          ["great", "S", 0.95, 2.4],
+          ["kitchen", "N", 0.5, 2],
+          ["kitchen", "W", 0.5, 1.4],
+          ["bed-1", "S", 0.5, 1.8],
+          ["bed-1", "W", 0.5, 1.4],
+          ["bath-1", "S", 0.5, 1],
+          ["bed-2", "N", 0.5, 1.4],
+          ["bed-2", "W", 0.5, 1.2],
+          ["bath-2", "N", 0.5, 0.8],
+          ["bed-3", "N", 0.5, 1.4],
+          ["bed-4", "N", 0.5, 1.4],
+          ["bed-4", "E", 0.5, 1.2],
+          ["bath-3", "S", 0.5, 1.4],
+          ["bed-5", "S", 0.5, 1.8],
+          ["bed-5", "E", 0.5, 1.4],
+          ["hall-w", "W", 0.5, 0.8],
+          ["hall-e", "E", 0.5, 0.8]
+        ]
+      }
+    ],
+    "roofs": [
+      {"type": "gable", "axis": "y", "at": [10, 0], "size": [13, 9], "level": 1, "rise": 5.4, "over": 0.8},
+      {"type": "shed", "at": [10, 9], "size": [13, 3.4], "level": 1, "rise": 0.9, "high": "N"},
+      {"type": "gable", "axis": "y", "at": [10, -5.4], "size": [13, 5.4], "level": 1, "rise": 3.2, "over": 0.5},
+      {"type": "gable", "axis": "x", "at": [0, -0.6], "size": [10, 10.8], "level": 1, "rise": 3.2, "over": 0.6},
+      {"type": "gable", "axis": "x", "at": [23, -0.6], "size": [10, 10.8], "level": 1, "rise": 3.2, "over": 0.6}
+    ],
+    "chimneys": [[12, 1.6, 6.4]],
+    "site": {
+      "size": [104, 88],
+      "centre": [16, 6],
+      "step": 1.3,
+      "hills": [[-30, -46, 36, 12], [40, -52, 40, 14], [76, -14, 26, 8]],
+      "lake": [[-40, 27], [-22, 25], [-4, 28.5], [12, 26], [26, 29], [44, 25.6], [58, 29], [72, 27], [72, 54], [-40, 54]],
+      "pines": [[-20, -12, 13, 30], [16, -28, 16, 40], [50, -12, 12, 30], [-24, 14, 8, 14], [52, 14, 7, 14], [-2, 19, 3, 3], [37, 19, 3, 3]],
+      "barns": [
+        {"name": "Boathouse", "at": [30, 21.6], "size": [6, 9], "height": 2.6, "rise": 2.2, "axis": "y"},
+        {"name": "Wood barn", "at": [40, -8], "size": [6, 9], "height": 2.8, "rise": 2.4, "axis": "y"},
+        {"name": "Caretaker's cabin", "at": [-18, 4], "size": [7, 5.4], "height": 2.6, "rise": 2.2, "axis": "x"}
+      ],
+      "fences": []
+    }
+  },
+  "view": 0.35,
+  "acres": 296
+}

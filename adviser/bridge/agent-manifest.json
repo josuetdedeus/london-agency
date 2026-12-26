@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "second_reading"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

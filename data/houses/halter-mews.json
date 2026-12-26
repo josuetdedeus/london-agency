@@ -1,0 +1,136 @@
+{
+  "id": "halter-mews",
+  "name": "Halter Mews",
+  "office": "london",
+  "place": "Belgravia, London",
+  "region": "London",
+  "coords": [51.497, -0.153],
+  "built": 1838,
+  "period": "Early Victorian, 1838",
+  "type": "Mews house",
+  "price": {"amount": 7250000, "currency": "GBP"},
+  "view": 2.75,
+  "line": "A blue sitting room over a garage, on cobbles, five minutes from the park.",
+  "intro": "Horses lived downstairs until 1919. A car lives there now, and the tie rings are still in the wall beside it. Above the garage the sitting room is painted petrol blue from floor to cornice, with an old leather Chesterfield and a tripod lamp. The kitchen is nearly black. Two olive trees stand in tubs on the cobbles. The garage takes one long car or two short ones.",
+  "history": "Built in 1838 as stabling for a house on the square behind. Converted to a dwelling in 1921. Rewired, replumbed and repainted in 2019.",
+  "facts": [
+    {"key": "plot", "label": "Outdoor space", "value": "No garden. Two olive trees in tubs on the cobbles.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "heating", "label": "Heating", "value": "Gas boiler, 2019. Underfloor heating in the kitchen.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "listing", "label": "Listing", "value": "Not listed. In a conservation area, and the estate's management scheme must approve changes to the outside.", "source": "Owner's papers", "date": "2026-10"},
+    {"key": "parking", "label": "Parking", "value": "Garage for one long car or two short ones", "source": "Measured survey", "date": "2026-10"},
+    {"key": "charge", "label": "Shared costs", "value": "The mews association asks £1,900 a year for the cobbles and lamps", "source": "Owner's papers", "date": "2026-10"},
+    {"key": "access", "label": "Level access", "value": "Level to the garage, hall and kitchen. One bedroom is a floor up and two are two floors up. No lift.", "source": "Agency visit", "date": "2026-10"}
+  ],
+  "worth": [
+    {"text": "The garage doors are under the sitting room. You hear them, and the car, from the Chesterfield.", "source": "Agency visit", "date": "2026-10"},
+    {"text": "There is no garden, no terrace and no legal use of the flat roof next door.", "source": "Owner's papers", "date": "2026-09"},
+    {"text": "The mews is narrow. Delivery vans block it most weekday mornings for ten minutes at a time.", "source": "Owner's statement", "date": "2026-09"},
+    {"text": "Both side walls are shared and the rear wall has no windows.", "source": "Measured survey", "date": "2026-10"}
+  ],
+  "papers": [
+    {"label": "Council tax", "value": "Band H, about £2,000 this year", "source": "Council bill", "date": "2026-09"},
+    {"label": "Energy rating", "value": "C, 2019", "source": "Energy certificate", "date": "2026-06"},
+    {"label": "Drainage", "value": "Mains", "source": "Owner's statement", "date": "2026-07"},
+    {"label": "Broadband", "value": "Fibre to the house", "source": "Agency visit", "date": "2026-08"},
+    {"label": "Rights and covenants", "value": "Every owner in the mews may pass over the cobbles. Nobody may leave a car on them overnight.", "source": "Title file", "date": "2026-09"},
+    {"label": "Last sold", "value": "2018, for £6,700,000", "source": "Title file", "date": "2026-06"},
+    {"label": "Why it is for sale", "value": "The owners want a garden.", "source": "Owner's statement", "date": "2026-07"},
+    {"label": "On the market", "value": "Since September 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Council tax", "amount": 2000, "source": "Council bill", "date": "2026-09"},
+      {"label": "Gas and electricity", "amount": 4100, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Insurance", "amount": 3600, "source": "Renewal letter", "date": "2026-07"},
+      {"label": "Mews association", "amount": 1900, "source": "Owner's papers", "date": "2026-10"}
+    ],
+    "due": ["None on record."]
+  },
+  "seasons": {
+    "winter": {"text": "The lamps on the mews come on before four. The kitchen floor is the warmest place in the house.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The olive trees drop some leaves and recover by May. The cobbles dry by ten.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "It gets light at five and the first van arrives at seven. The sitting room stays cool with the curtains half drawn.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The lamps are on by six. The cobbles are slippery until the spring.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "The squares of Belgravia are white stucco. The mews behind them are brick. Hyde Park Corner is a short walk. There are two old pubs within three streets, one of them up its own set of steps. Sundays are very quiet.",
+  "traits": {
+    "garden": false,
+    "quiet": false,
+    "study": true,
+    "parking": true,
+    "land": false,
+    "stepFree": false,
+    "listed": false,
+    "attached": true,
+    "needsWork": false,
+    "remote": false,
+    "modern": false,
+    "water": false,
+    "winterRoad": false
+  },
+  "questions": ["Would a long car fit in the garage?", "Is there anywhere to sit outside?", "How noisy is the garage?"],
+  "answers": [["Parking:"], ["There is no garden", "Outdoor space:"], ["The garage doors are"]],
+  "photos": [
+    ["1778090533309", "", "The cobbles, the olives and the car."],
+    ["1678705387084", "drawing", "The blue room, first floor."],
+    ["1678705424487", "drawing", "The Chesterfield and its lamp."],
+    ["1784650064030", "kitchen", "The kitchen and its dark stone worktop."],
+    ["1721146609543", "bed-1", "The navy bedroom under the old chimney."]
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 2.8,
+        "rooms": [
+          {"id": "garage", "name": "Garage", "kind": "service", "at": [0, 0], "size": [4.6, 7], "note": "Tie rings in the wall and an old oil stain."},
+          {"id": "hall", "name": "Hall", "kind": "hall", "at": [4.6, 0], "size": [2.4, 4.2], "note": "Brick floor, coats, and the only cupboard."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [4.6, 4.2], "size": [2.4, 2.8]},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [7, 0], "size": [4.2, 5.2], "note": "Dark stone worktops and one window to the cobbles."},
+          {"id": "larder", "name": "Larder", "kind": "service", "at": [7, 5.2], "size": [4.2, 1.8], "note": "Shelved to the ceiling."}
+        ],
+        "doors": [["garage", "N", 0.5, 3.4], ["hall", "N", 0.5, 1.1], ["garage", "hall", 0.8], ["hall", "stair-g", 0.5], ["hall", "kitchen", 0.5], ["kitchen", "larder", 0.5]],
+        "windows": [["kitchen", "N", 0.5, 2.2]]
+      },
+      {
+        "name": "First floor",
+        "height": 3,
+        "rooms": [
+          {"id": "drawing", "name": "Blue room", "kind": "living", "at": [0, 0], "size": [7, 4.2], "note": "Petrol-blue panelling and an old leather Chesterfield."},
+          {"id": "study", "name": "Study", "kind": "study", "at": [0, 4.2], "size": [4.6, 2.8], "note": "No window. Two lamps and a desk."},
+          {"id": "stair-1", "name": "Stair", "kind": "stair", "at": [4.6, 4.2], "size": [2.4, 2.8]},
+          {"id": "bed-3", "name": "Small bedroom", "kind": "bed", "at": [7, 0], "size": [4.2, 4.2], "note": "One window, over the kitchen. Best as a single."},
+          {"id": "bath-2", "name": "Shower room", "kind": "bath", "at": [7, 4.2], "size": [4.2, 2.8], "note": "Slate. It has a fan and no window."}
+        ],
+        "doors": [["drawing", "stair-1", 0.5], ["stair-1", "bath-2", 0.5], ["drawing", "study", 0.3], ["drawing", "bed-3", 0.5]],
+        "windows": [["drawing", "N", 0.12, 1.3], ["drawing", "N", 0.5, 1.3], ["drawing", "N", 0.88, 1.3], ["bed-3", "N", 0.5, 1.4]]
+      },
+      {
+        "name": "Second floor",
+        "height": 2.5,
+        "rooms": [
+          {"id": "bed-1", "name": "Navy bedroom", "kind": "bed", "at": [0, 0], "size": [7, 4.2], "note": "Navy walls round a bare brick chimney breast."},
+          {"id": "bed-2", "name": "East bedroom", "kind": "bed", "at": [7, 0], "size": [4.2, 4.2], "note": "Looks over the roofs. The quietest of the three."},
+          {"id": "stair-2", "name": "Stair", "kind": "stair", "at": [4.6, 4.2], "size": [2.4, 2.8]},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [0, 4.2], "size": [4.6, 2.8], "note": "A long bath under the slope."},
+          {"id": "dress", "name": "Dressing room", "kind": "service", "at": [7, 4.2], "size": [4.2, 2.8], "note": "Hanging on both sides."}
+        ],
+        "doors": [["bed-1", "stair-2", 0.5], ["bed-1", "bath-1", 0.4], ["stair-2", "dress", 0.3], ["bed-2", "dress", 0.5], ["bed-1", "bed-2", 0.9], ["stair-2", "bath-1", 0.5]],
+        "windows": [["bed-1", "N", 0.2, 1.2], ["bed-1", "N", 0.8, 1.2], ["bed-2", "N", 0.5, 1.2]]
+      }
+    ],
+    "roofs": [{"type": "gable", "axis": "x", "at": [0, 0], "size": [11.2, 7], "level": 3, "rise": 2.3, "over": 0.15}],
+    "chimneys": [[0.7, 3.4, 2.6], [10.6, 3.4, 2.6]],
+    "site": {
+      "size": [34, 28],
+      "centre": [5.6, 2.6],
+      "neighbours": [[-8.6, 0, 8.6, 7, 7.4, 2], [11.2, 0, 8.8, 7, 8.2, 2.1]],
+      "paths": [[-11.4, -8.6, 34, 8.6]],
+      "trees": [[5, -0.9, 0.9], [7, -0.9, 0.9]],
+      "hedges": [[-8.6, 7, 20, 7, 3.2, "wall"]]
+    }
+  },
+  "country": "United Kingdom",
+  "tenure": "Freehold"
+}

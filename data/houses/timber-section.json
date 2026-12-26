@@ -1,0 +1,143 @@
+{
+  "id": "timber-section",
+  "name": "Timber Section",
+  "office": "west",
+  "place": "Near Red Lodge, Montana",
+  "region": "Montana",
+  "coords": [45.13, -109.33],
+  "built": 2018,
+  "period": "Contemporary, 2018",
+  "type": "Forest house",
+  "price": {"amount": 5900000, "currency": "USD"},
+  "view": 0.55,
+  "line": "A black A-frame with a green door, alone in 640 acres of pine.",
+  "intro": "Land here was drawn on the map in squares, one mile to a side, and each square was called a section. This one is nearly all trees. The house stands somewhere near the middle, and you do not see it until the last bend. The rooms are pale timber, and the kitchen island is sixteen feet long. A neighbour ploughs the 1.8 miles of private road for $95 a time.",
+  "history": "The section was logged in 1961 and left to grow back. The house was built in 2018, with the timber milled eleven miles away.",
+  "facts": [
+    {"key": "deeded", "label": "Deeded land", "value": "640 acres, one full section", "source": "Title file", "date": "2026-10"},
+    {"key": "leased", "label": "Leased land", "value": "None", "source": "Title file", "date": "2026-10"},
+    {"key": "water", "label": "Water rights", "value": "One domestic well, 2017. No irrigation.", "source": "Water file", "date": "2026-10"},
+    {"key": "creek", "label": "Stream", "value": "0.4 miles of a stream that runs dry in August", "source": "Measured survey", "date": "2026-10"},
+    {"key": "elevation", "label": "Elevation", "value": "6,020 feet", "source": "Measured survey", "date": "2026-10"},
+    {"key": "winter", "label": "Winter road", "value": "1.8 miles of private road. A neighbour ploughs it for $95 each time.", "source": "Owner's statement", "date": "2026-10"},
+    {"key": "town", "label": "Nearest town", "value": "Red Lodge, 7 miles", "source": "Agency visit", "date": "2026-10"},
+    {"key": "airstrip", "label": "Air", "value": "Billings airport, 66 miles", "source": "Agency visit", "date": "2026-10"},
+    {"key": "hospital", "label": "Hospital", "value": "Red Lodge, 7 miles", "source": "Agency visit", "date": "2026-10"},
+    {"key": "stock", "label": "Livestock", "value": "None", "source": "Owner's statement", "date": "2026-10"},
+    {"key": "fence", "label": "Fencing", "value": "None. The boundary is marked with painted trees.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "wildlife", "label": "Seen here", "value": "Black bear, mule deer, mountain lion, great grey owl", "source": "Owner's statement", "date": "2026-10"},
+    {"key": "buildings", "label": "Buildings", "value": "Garage and wood store", "source": "Agency visit", "date": "2026-10"},
+    {"key": "heating", "label": "Heating", "value": "Ground-source heat pump and one wood stove. Solar panels.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "access", "label": "Level access", "value": "One step to the door. One ground-floor bedroom.", "source": "Agency visit", "date": "2026-10"}
+  ],
+  "worth": [
+    {"text": "It is a timber house in a forest. The insurer requires a sprinkler line on the roof and tests it every June.", "source": "Insurance letter", "date": "2026-06"},
+    {"text": "There is one road in. In a fire you would leave early or not at all.", "source": "Fire district letter", "date": "2026-05"},
+    {"text": "A-frames give away headroom. Upstairs you can stand up in the middle two-thirds of each room.", "source": "Measured survey", "date": "2026-10"},
+    {"text": "Phone signal stops at the gate. The internet comes by satellite.", "source": "Agency visit", "date": "2026-10"}
+  ],
+  "papers": [
+    {"label": "Property tax", "value": "$19,400 in 2025", "source": "County bill", "date": "2026-08"},
+    {"label": "Mineral rights", "value": "None. The railroad kept them when it sold the section.", "source": "Title file", "date": "2026-09"},
+    {"label": "Grazing terms", "value": "None", "source": "Lease file", "date": "2026-06"},
+    {"label": "Septic", "value": "One system, 2018", "source": "County permit", "date": "2026-07"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-08"},
+    {"label": "Last sold", "value": "The land, in 2016. Montana does not publish prices.", "source": "Title file", "date": "2026-09"},
+    {"label": "Why it is for sale", "value": "The owners have moved to the coast for work.", "source": "Owner's statement", "date": "2026-06"},
+    {"label": "On the market", "value": "Since May 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 19400, "source": "County bill", "date": "2026-08"},
+      {"label": "Insurance", "amount": 21800, "source": "Insurance letter", "date": "2026-06"},
+      {"label": "Power and firewood", "amount": 3600, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Ploughing, 22 visits at $95", "amount": 2090, "source": "Owner's papers", "date": "2026-04"},
+      {"label": "Sprinkler test", "amount": 650, "source": "Owner's papers", "date": "2026-06"}
+    ],
+    "due": ["None on record."]
+  },
+  "seasons": {
+    "winter": {"text": "The neighbour ploughs the road when it is needed, which was 22 times last winter. The owl sits on the garage.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The stream runs from March. The solar panels need sweeping until about the middle of April.", "source": "House diary", "date": "2026-04"},
+    "summer": {"text": "The roof sprinklers are tested in June. The stream is dry by August and the woods go very quiet.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The aspens turn among the pines at the end of September. The mountain highway closes in October.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "Red Lodge is an old coal town with a wide main street, good breakfasts and a ski hill. The Beartooth Highway starts here and closes from October to May. This is Apsáalooke country, and the Crow Nation's reservation lies an hour to the east.",
+  "traits": {
+    "garden": false,
+    "quiet": true,
+    "study": true,
+    "parking": true,
+    "land": true,
+    "stepFree": false,
+    "listed": false,
+    "attached": false,
+    "needsWork": false,
+    "remote": true,
+    "modern": true,
+    "water": false,
+    "winterRoad": true,
+    "predators": true,
+    "stock": false
+  },
+  "questions": ["What happens if there is a fire?", "Can I stand up upstairs?", "Is there any phone signal?"],
+  "answers": [["There is one road in", "It is a timber house"], ["A-frames give"], ["Phone signal stops"]],
+  "photos": [
+    ["1697462247934", "", "The green door, just after sunset."],
+    ["1795180536929", "kitchen", "The kitchen and its island."],
+    ["1697462248415", "", "The house from the clearing."],
+    ["1697462248416", "", "The section from above, late autumn."]
+  ],
+  "plan": {
+    "north": 0,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 2.7,
+        "rooms": [
+          {"id": "deck", "name": "Deck", "kind": "outside", "at": [0, 13], "size": [8, 3.6], "note": "Faces the clearing."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [0, 5.4], "size": [8, 7.6], "note": "Pale timber with black fittings."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [5, 2.6], "size": [3, 2.8]},
+          {"id": "bath-2", "name": "Bathroom", "kind": "bath", "at": [5, 0], "size": [3, 2.6], "note": "Green tile."},
+          {"id": "bed-2", "name": "Ground bedroom", "kind": "bed", "at": [0, 0], "size": [5, 4.2], "note": "Faces the trees. Trees within thirty feet were felled in 2024."},
+          {"id": "hall", "name": "Passage", "kind": "hall", "at": [0, 4.2], "size": [5, 1.2], "note": "Coats and the wood basket."}
+        ],
+        "doors": [
+          ["kitchen", "deck", 0.5, 1.2],
+          ["kitchen", "hall", 0.4],
+          ["hall", "bed-2", 0.5],
+          ["hall", "stair-g", 0.5],
+          ["stair-g", "bath-2", 0.5],
+          ["kitchen", "stair-g", 0.5]
+        ],
+        "windows": [["kitchen", "S", 0.02, 2.4], ["kitchen", "S", 0.98, 2.4], ["bed-2", "N", 0.5, 2.4], ["bath-2", "N", 0.5, 0.8]]
+      },
+      {
+        "name": "Upper floor",
+        "height": 2.4,
+        "rooms": [
+          {"id": "bed-1", "name": "Peak bedroom", "kind": "bed", "at": [1.4, 8], "size": [5.2, 5], "note": "A triangle of glass at the end of the bed."},
+          {"id": "landing", "name": "Landing", "kind": "hall", "at": [1.4, 5.4], "size": [3.6, 2.6], "note": "A desk under the slope."},
+          {"id": "stair-u", "name": "Stair", "kind": "stair", "at": [5, 2.6], "size": [1.6, 5.4]},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [1.4, 2.6], "size": [3.6, 2.8], "note": "The tub sits under the ridge."},
+          {"id": "study", "name": "Study", "kind": "study", "at": [1.4, 0], "size": [5.2, 2.6], "note": "One window, over the trees."}
+        ],
+        "doors": [["bed-1", "landing", 0.5], ["landing", "stair-u", 0.5], ["landing", "bath-1", 0.5], ["stair-u", "study", 0.5]],
+        "windows": [["bed-1", "S", 0.5, 3.6], ["study", "N", 0.5, 2.2]]
+      }
+    ],
+    "roofs": [{"type": "gable", "axis": "y", "at": [-1.9, 0], "size": [11.8, 13], "level": 0, "lift": 0.15, "rise": 9.6, "over": 0.35, "eyes": false, "glazed": true}],
+    "chimneys": [[3.2, 6.2, 6.2]],
+    "site": {
+      "size": [84, 74],
+      "centre": [4, 6],
+      "step": 1.2,
+      "hills": [[-26, -36, 30, 8], [40, -40, 32, 11], [46, 34, 24, 5]],
+      "pines": [[-16, -8, 9, 26], [24, -10, 10, 30], [4, -24, 14, 38], [-22, 20, 8, 20], [28, 26, 8, 20], [2, 38, 10, 20]],
+      "barns": [{"name": "Garage and wood store", "at": [17, 4], "size": [6, 9], "height": 2.4, "rise": 3.4, "axis": "y"}]
+    }
+  },
+  "country": "United States",
+  "tenure": "Fee simple",
+  "acres": 640
+}

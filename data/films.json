@@ -1,0 +1,229 @@
+{
+ "licence": "Pexels licence, https://www.pexels.com/license/",
+ "about": "Every clip has a true 4K master, except the evening sky, which is only seen inside the letters at the foot of a page. MB is the size of the 4K file.",
+ "films": {
+  "sunrise": {
+   "id": 28972726,
+   "files": {
+    "uhd": "12533572_3840_2160_25fps.mp4",
+    "qhd": "12533571_2560_1440_25fps.mp4",
+    "hd": "12533569_1280_720_25fps.mp4"
+   },
+   "MB": 64,
+   "seconds": 12,
+   "still": "atmosphere-epice-fog-horizon-28972726.jpeg",
+   "by": "Kevin Kraemer",
+   "side": "both",
+   "place": null,
+   "shows": "From the air: the sun rising over low fog and fields"
+  },
+  "mansions": {
+   "id": 3105031,
+   "files": {
+    "uhd": "3105031-uhd_3840_2160_30fps.mp4",
+    "qhd": "3105031-uhd_2560_1440_30fps.mp4",
+    "hd": "3105031-hd_1280_720_30fps.mp4"
+   },
+   "MB": 12,
+   "seconds": 10.9,
+   "still": "free-video-3105031.jpg",
+   "by": "George Morina",
+   "side": "london",
+   "place": "London",
+   "shows": "A row of mansion houses in red brick and white stone, a black door, a man walking a dog past"
+  },
+  "tetons": {
+   "id": 34173616,
+   "files": {
+    "uhd": "14487207_3840_2160_60fps.mp4",
+    "qhd": "14487206_2560_1440_60fps.mp4",
+    "hd": "14487204_1280_720_60fps.mp4"
+   },
+   "MB": 25,
+   "seconds": 13,
+   "still": "adventure-animals-antelope-backpacking-34173616.jpeg",
+   "by": "Alex Moliski",
+   "side": "west",
+   "place": "Grand Teton, Wyoming",
+   "shows": "The Teton range over gold grass, with animals grazing"
+  },
+  "park": {
+   "id": 30038521,
+   "files": {
+    "uhd": "12886101_3840_2160_30fps.mp4",
+    "qhd": "12886100_2560_1440_30fps.mp4",
+    "hd": "12886098_1280_720_30fps.mp4"
+   },
+   "MB": 41,
+   "seconds": 8,
+   "still": "london-eye-in-distanxd-30038521.jpeg",
+   "by": "john smith",
+   "side": "london",
+   "place": "London",
+   "shows": "A lake in a London royal park, red autumn trees and pale palace buildings"
+  },
+  "mist": {
+   "id": 27112955,
+   "files": {
+    "uhd": "12076135_3840_2160_60fps.mp4",
+    "qhd": "12076134_2560_1440_60fps.mp4",
+    "hd": "12076132_1280_720_60fps.mp4"
+   },
+   "MB": 63,
+   "seconds": 12,
+   "still": "dirt-road-drone-explore-fog-27112955.jpeg",
+   "by": "Alex Moliski",
+   "side": "west",
+   "place": null,
+   "shows": "A river valley full of morning mist, and mountains in the first sun"
+  },
+  "rider": {
+   "id": 27979827,
+   "files": {
+    "uhd": "12280457_3840_2160_25fps.mp4",
+    "qhd": "12280456_2560_1440_25fps.mp4",
+    "hd": "12280454_1280_720_25fps.mp4"
+   },
+   "MB": 38,
+   "seconds": 9,
+   "still": "pexels-photo-27979827.jpeg",
+   "by": "Zeynep Sude Emek",
+   "side": "west",
+   "place": null,
+   "shows": "Rider in silhouette, horse rearing, orange sunset and dust"
+  },
+  "river": {
+   "id": 34173750,
+   "files": {
+    "uhd": "14487285_3840_2160_60fps.mp4",
+    "qhd": "14487283_2560_1440_60fps.mp4",
+    "hd": "14487278_1280_720_60fps.mp4"
+   },
+   "MB": 44,
+   "seconds": 10,
+   "still": "adventure-autumn-beautiful-nature-cabin-34173750.jpeg",
+   "by": "Alex Moliski",
+   "side": "west",
+   "place": "Grand Teton, Wyoming",
+   "shows": "River, autumn cottonwoods, old ranch buildings, Teton range"
+  },
+  "horses": {
+   "id": 26737869,
+   "files": {
+    "uhd": "11997585_3840_2160_60fps.mp4",
+    "qhd": "11997584_2560_1440_60fps.mp4",
+    "hd": "11997582_1280_720_60fps.mp4"
+   },
+   "MB": 37,
+   "seconds": 11,
+   "still": "pexels-photo-26737869.jpeg",
+   "by": "mutecevvil",
+   "side": "west",
+   "place": null,
+   "shows": "Horses in black silhouette against gold dust"
+  },
+  "horse": {
+   "id": 39941222,
+   "files": {
+    "uhd": "17042856_3840_2160_60fps.mp4",
+    "qhd": "17042855_2560_1440_60fps.mp4",
+    "hd": "17042853_1280_720_60fps.mp4"
+   },
+   "MB": 18,
+   "seconds": 7,
+   "still": "beautiful-chile-cinematic-country-39941222.jpeg",
+   "by": "Joshua Woroniecki",
+   "side": "west",
+   "place": null,
+   "shows": "A grey horse, close, with snow on the mountains behind"
+  },
+  "range": {
+   "id": 30490564,
+   "files": {
+    "uhd": "13065305_3840_2160_30fps.mp4",
+    "qhd": "13065304_2560_1440_30fps.mp4",
+    "hd": "13065302_1280_720_30fps.mp4"
+   },
+   "MB": 105,
+   "seconds": 32,
+   "still": "4k-drone-footage-montana-open-range-snow-capped-mountains-30490564.jpeg",
+   "by": "EJ Merl",
+   "side": "west",
+   "place": "Montana",
+   "shows": "From the air: open range in evening light, and snow on the mountains"
+  },
+  "meadow": {
+   "id": 6327825,
+   "files": {
+    "uhd": "6327825-uhd_3840_2160_24fps.mp4",
+    "qhd": "6327825-uhd_2560_1440_24fps.mp4",
+    "hd": "6327825-hd_1280_720_24fps.mp4"
+   },
+   "MB": 42,
+   "seconds": 15,
+   "still": "pexels-photo-6327825.jpeg",
+   "by": "Matthias Groeneveld",
+   "side": "both",
+   "place": null,
+   "shows": "A meadow and trees in morning mist"
+  },
+  "candles": {
+   "id": 30125807,
+   "files": {
+    "uhd": "12920162_3840_2160_60fps.mp4",
+    "qhd": "12920161_2560_1440_60fps.mp4",
+    "hd": "12920159_1280_720_60fps.mp4"
+   },
+   "MB": 52,
+   "seconds": 14,
+   "still": "author-book-lovers-candle-arrangement-comfortable-30125807.jpeg",
+   "by": "Stefanie Jockschat",
+   "side": "both",
+   "place": null,
+   "shows": "Candles, open book and a china teacup on a windowsill at night"
+  },
+  "rain": {
+   "id": 13619802,
+   "files": {
+    "uhd": "13619802-uhd_3840_2160_60fps.mp4",
+    "qhd": "13619802-uhd_2560_1440_60fps.mp4",
+    "hd": "13619802-hd_1280_720_60fps.mp4"
+   },
+   "MB": 56,
+   "seconds": 18,
+   "still": "after-rain-after-the-rain-glass-heavy-rain-13619802.jpeg",
+   "by": "Joey D.",
+   "side": "both",
+   "place": null,
+   "shows": "Rain on a window, with soft green behind"
+  },
+  "lake": {
+   "id": 28760854,
+   "files": {
+    "uhd": "12470263_3840_2160_30fps.mp4",
+    "qhd": "12470262_2560_1440_30fps.mp4",
+    "hd": "12470260_1280_720_30fps.mp4"
+   },
+   "MB": 89,
+   "seconds": 11,
+   "still": "amaneciendo-en-el-lago-moquehue-28760854.jpeg",
+   "by": "Silvia Cárcamo",
+   "side": "both",
+   "place": null,
+   "shows": "Low sun on a lake, with mist blowing across the water"
+  },
+  "evening": {
+   "id": 5936434,
+   "files": {
+    "qhd": "5936434-hd_1920_1080_30fps.mp4",
+    "hd": "5936434-hd_1280_720_30fps.mp4"
+   },
+   "seconds": 24,
+   "still": "pexels-photo-5936434.jpeg",
+   "by": "Al d'Vilas",
+   "side": "both",
+   "place": null,
+   "shows": "Open field and moving clouds at evening"
+  }
+ }
+}

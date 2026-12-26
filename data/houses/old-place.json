@@ -1,0 +1,170 @@
+{
+  "id": "old-place",
+  "name": "The Old Place",
+  "office": "west",
+  "place": "Near Big Timber, Montana",
+  "region": "Montana",
+  "coords": [46.08, -109.78],
+  "built": 1908,
+  "period": "Homestead, 1908",
+  "type": "Homestead",
+  "price": {"amount": 8300000, "currency": "USD"},
+  "view": 0.45,
+  "line": "A dark log homestead of 1908, with a cabin for whoever turns up.",
+  "intro": "Everyone within thirty miles calls it the old place, and they mean the house. It is dark, square and built of logs hauled by hand in 1908. The rooms were relined in warm timber in 2015. A stove hangs from the ceiling, with a string of small lights along the beam above. From May to October a neighbour pays to graze 150 cows and their calves here.",
+  "history": "Homesteaded in 1908 by two sisters from Norway, who took adjoining claims and built the house on the line between them. Sold once since, in 1979. The inside was relined in timber in 2015.",
+  "facts": [
+    {"key": "deeded", "label": "Deeded land", "value": "2,860 acres", "source": "Title file", "date": "2026-10"},
+    {"key": "leased", "label": "Leased land", "value": "1,240 acres of state land, on a lease to 2031", "source": "Title file", "date": "2026-10"},
+    {"key": "water", "label": "Water rights", "value": "Five rights, the oldest dated 1909, for 160 acres of hay", "source": "Water file", "date": "2026-10"},
+    {"key": "creek", "label": "Creek", "value": "2.6 miles of Sister Creek, both banks", "source": "Measured survey", "date": "2026-10"},
+    {"key": "elevation", "label": "Elevation", "value": "4,720 feet", "source": "Measured survey", "date": "2026-10"},
+    {"key": "winter", "label": "Winter road", "value": "Gravel county road, ploughed second. Allow a day after a storm.", "source": "Owner's statement", "date": "2026-10"},
+    {"key": "town", "label": "Nearest town", "value": "Big Timber, 21 miles", "source": "Agency visit", "date": "2026-10"},
+    {"key": "airstrip", "label": "Air", "value": "Big Timber airfield, 24 miles. Billings airport, 88 miles.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "hospital", "label": "Hospital", "value": "Big Timber, 21 miles, small. Billings, 85 miles.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "stock", "label": "Livestock", "value": "Leased to a neighbour for 150 cow-calf pairs, May to October", "source": "Owner's statement", "date": "2026-10"},
+    {"key": "fence", "label": "Fencing", "value": "17 miles. Six miles are new since 2020.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "wildlife", "label": "Seen here", "value": "Mule deer, elk, sharp-tailed grouse, coyote, golden eagle", "source": "Owner's statement", "date": "2026-10"},
+    {"key": "buildings", "label": "Buildings", "value": "Hay barn, chicken house, guest cabin", "source": "Agency visit", "date": "2026-10"},
+    {"key": "heating", "label": "Heating", "value": "Two wood stoves, electric heaters and a propane range. A third stove in the cabin.", "source": "Agency visit", "date": "2026-10"},
+    {"key": "garden", "label": "Garden", "value": "A fenced kitchen garden by the porch, first dug by the sisters", "source": "Agency visit", "date": "2026-10"},
+    {"key": "access", "label": "Level access", "value": "Two steps to the porch. One bedroom on the ground floor.", "source": "Agency visit", "date": "2026-10"}
+  ],
+  "worth": [
+    {"text": "The logs on the north wall are soft at the bottom two courses. A log builder quoted $48,000 to replace them.", "source": "Builder's quote", "date": "2026-09"},
+    {"text": "It is the windiest county road in the district. The house creaks, and hats leave.", "source": "Owner's statement", "date": "2026-10"},
+    {"text": "The state lease ends in 2031. Others may bid for it then, and the holder may match the highest bid.", "source": "Title file", "date": "2026-10"},
+    {"text": "The well tested high in iron. It is safe, and it stains the bath orange.", "source": "Water test", "date": "2026-05"}
+  ],
+  "papers": [
+    {"label": "Property tax", "value": "$11,900 in 2025. The land is taxed as grazing.", "source": "County bill", "date": "2026-07"},
+    {"label": "Mineral rights", "value": "A quarter. The railroad kept the rest when it sold the land round the homestead.", "source": "Title file", "date": "2026-08"},
+    {"label": "Grazing terms", "value": "State lease: 1,240 acres, about 310 animal unit months, to 2031. It can be assigned with the state's consent.", "source": "Lease file", "date": "2026-09"},
+    {"label": "Septic", "value": "One system, 1996. No permit has been found.", "source": "County search", "date": "2026-06"},
+    {"label": "Internet", "value": "Satellite", "source": "Agency visit", "date": "2026-07"},
+    {"label": "Last sold", "value": "1979. Montana does not publish prices.", "source": "Title file", "date": "2026-08"},
+    {"label": "Why it is for sale", "value": "The owner is 79 and wants to see it settled.", "source": "Owner's statement", "date": "2026-09"},
+    {"label": "On the market", "value": "Since September 2026. The price has not changed.", "source": "Agency file", "date": "2026-11"}
+  ],
+  "keeping": {
+    "lines": [
+      {"label": "Property tax", "amount": 11900, "source": "County bill", "date": "2026-07"},
+      {"label": "Insurance", "amount": 14600, "source": "Renewal letter", "date": "2026-04"},
+      {"label": "Power, propane and firewood", "amount": 6800, "source": "Bills for 2025", "date": "2026-01"},
+      {"label": "Rent on the state lease", "amount": 5600, "source": "Lease file", "date": "2026-03"},
+      {"label": "Fence repairs", "amount": 4000, "source": "Ranch log", "date": "2026-06"}
+    ],
+    "comesIn": {"label": "grazing rent from a neighbour", "amount": 28000, "source": "Lease file", "date": "2026-06"},
+    "due": ["New logs at the foot of the north wall, at $48,000.", "The septic system may need a permit. Nobody has priced that."]
+  },
+  "seasons": {
+    "winter": {"text": "After a storm the road is ploughed second, so nobody comes for a day. The hanging stove is fed every four hours.", "source": "House diary", "date": "2026-01"},
+    "spring": {"text": "The neighbour's cattle arrive in May. The wind drops for about a week and everyone remarks on it.", "source": "House diary", "date": "2026-06"},
+    "summer": {"text": "The hay is cut and the evenings are long. It is light enough to read on the porch until after nine.", "source": "House diary", "date": "2026-07"},
+    "autumn": {"text": "The cattle leave in October. Then it is grouse, wind and the small string of lights.", "source": "House diary", "date": "2025-10"}
+  },
+  "neighbourhood": "Big Timber sits where the Boulder River meets the Yellowstone. It has a grocery, a newspaper and a hotel with a proper bar. The Crazy Mountains stand to the north-west. They are sacred to the Apsáalooke, whose young people went there to fast, and some still do.",
+  "traits": {
+    "garden": true,
+    "quiet": true,
+    "study": false,
+    "parking": true,
+    "land": true,
+    "stepFree": false,
+    "listed": false,
+    "attached": false,
+    "needsWork": true,
+    "remote": true,
+    "modern": false,
+    "water": true,
+    "winterRoad": true,
+    "predators": false,
+    "stock": true
+  },
+  "questions": ["What is wrong with the north wall?", "Who grazes the land?", "What was the sisters' story?"],
+  "answers": [["The logs on the north"], ["Livestock:", "Grazing terms:"], ["Homesteaded in 1908"]],
+  "photos": [
+    ["1611849793043", "", "The house in January."],
+    ["1631630259742", "great", "The timber room and the hanging stove."],
+    ["1631756964162", "great", "Four o'clock, low sun."],
+    ["1631555542605", "kitchen", "The kitchen and its wood stove."],
+    ["1631941392209", "hall", "Through the door to the stove."],
+    ["1631805991633", "bed-1", "The bed against the timber wall."]
+  ],
+  "plan": {
+    "north": 15,
+    "levels": [
+      {
+        "name": "Ground floor",
+        "height": 2.6,
+        "rooms": [
+          {"id": "porch", "name": "Porch", "kind": "outside", "at": [0, 8.4], "size": [11.6, 2.4], "note": "Two chairs and a boot scraper from 1908."},
+          {"id": "great", "name": "Timber room", "kind": "living", "at": [0, 3.4], "size": [7, 5], "note": "A stove hung from the ceiling, and small lights along the beam."},
+          {"id": "kitchen", "name": "Kitchen", "kind": "living", "at": [7, 3.4], "size": [4.6, 5], "note": "The wood stove is lit most days for bread."},
+          {"id": "bed-2", "name": "North room", "kind": "bed", "at": [0, 0], "size": [4.4, 3.4], "note": "The sisters' room. The coldest in the house."},
+          {"id": "hall", "name": "Passage", "kind": "hall", "at": [4.4, 0], "size": [2.6, 3.4], "note": "Frames the stove when both doors are open."},
+          {"id": "stair-g", "name": "Stair", "kind": "stair", "at": [7, 0], "size": [2, 3.4]},
+          {"id": "bath-1", "name": "Bathroom", "kind": "bath", "at": [9, 0], "size": [2.6, 3.4], "note": "An orange stain and a good window."},
+          {"id": "cabin", "name": "Guest cabin", "kind": "bed", "at": [17, 2], "size": [5, 5], "note": "One room and a wood stove."},
+          {"id": "bath-3", "name": "Cabin washroom", "kind": "bath", "at": [22, 2], "size": [2, 5], "note": "Added in 2015."}
+        ],
+        "doors": [
+          ["great", "porch", 0.7, 1],
+          ["kitchen", "porch", 0.5],
+          ["great", "kitchen", 0.5, 1.4],
+          ["great", "hall", 0.8],
+          ["hall", "bed-2", 0.5],
+          ["hall", "stair-g", 0.5],
+          ["kitchen", "bath-1", 0.7],
+          ["cabin", "S", 0.5, 1],
+          ["cabin", "bath-3", 0.5]
+        ],
+        "windows": [
+          ["great", "W", 0.5, 1.8],
+          ["great", "S", 0.1, 1.6],
+          ["kitchen", "E", 0.5, 1.6],
+          ["bed-2", "N", 0.5, 1.2],
+          ["bath-1", "E", 0.5, 0.8],
+          ["cabin", "W", 0.5, 1.2],
+          ["cabin", "N", 0.5, 1.2]
+        ]
+      },
+      {
+        "name": "Upper floor",
+        "height": 2.3,
+        "rooms": [
+          {"id": "bed-1", "name": "Timber bedroom", "kind": "bed", "at": [0, 2], "size": [7, 6.4], "note": "The bed stands against a warm timber wall."},
+          {"id": "stair-u", "name": "Stair", "kind": "stair", "at": [7, 2], "size": [2, 3.4]},
+          {"id": "bath-2", "name": "Shower room", "kind": "bath", "at": [9, 2], "size": [2.6, 3.4], "note": "Pine and tin."},
+          {"id": "bed-3", "name": "Hay bedroom", "kind": "bed", "at": [7, 5.4], "size": [4.6, 3], "note": "Looks at the barn and beyond it."}
+        ],
+        "doors": [["bed-1", "stair-u", 0.5], ["stair-u", "bath-2", 0.5], ["stair-u", "bed-3", 0.5]],
+        "windows": [["bed-1", "W", 0.5, 1.6], ["bed-3", "E", 0.5, 1.2], ["bed-1", "S", 0.5, 1.2]]
+      }
+    ],
+    "roofs": [
+      {"type": "gable", "axis": "x", "at": [0, 0], "size": [11.6, 8.4], "level": 1, "lift": 1.2, "rise": 4.4, "over": 0.5},
+      {"type": "shed", "at": [0, 8.4], "size": [11.6, 2.4], "level": 1, "rise": 0.7, "high": "N"},
+      {"type": "gable", "axis": "y", "at": [17, 2], "size": [7, 5], "level": 1, "rise": 2.4, "over": 0.45}
+    ],
+    "chimneys": [[3.4, 6, 7], [10.8, 5.6, 6], [18, 6, 3.6]],
+    "site": {
+      "size": [104, 86],
+      "centre": [12, 8],
+      "step": 1.2,
+      "hills": [[-36, -46, 38, 12], [24, -58, 38, 15], [70, -40, 32, 11], [72, 40, 26, 4]],
+      "creek": {"width": 2.6, "points": [[-42, 34], [-22, 30], [-2, 35], [18, 31], [38, 36], [60, 32], [76, 36]]},
+      "rounds": [[-14, 26, 6], [-4, 28, 5], [26, 28, 6], [34, 29, 5], [-3, 1, 3]],
+      "pines": [[-30, -20, 8, 10], [56, -22, 8, 10]],
+      "barns": [
+        {"name": "Hay barn", "at": [34, -6], "size": [9, 16], "height": 4, "rise": 4, "axis": "y"},
+        {"name": "Chicken house", "at": [-12, 14], "size": [4, 3], "height": 2, "rise": 1.2, "axis": "x"}
+      ],
+      "fences": [[30, -12, 62, -12, 62, 18, 30, 18], [-20, 20, 26, 20]]
+    }
+  },
+  "country": "United States",
+  "tenure": "Fee simple",
+  "acres": 2860
+}

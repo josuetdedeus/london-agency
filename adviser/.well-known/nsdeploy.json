@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "second_reading",
+      "front_man": "second_reader",
+      "aliases": [
+        "second_reading",
+        "second_reader"
+      ],
+      "url": "second_reading"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

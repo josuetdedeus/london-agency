@@ -1,0 +1,78 @@
+{
+  "brand": "Second Reading",
+  "networks": [
+    {
+      "name": "second_reading",
+      "front_man": "second_reader",
+      "hocon": "./second_reading.network.json",
+      "description": "Reads another agency's record of a house for a buyer, says what the record leaves out, and puts the buyer's questions to that agency's own assistant. Demonstration.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What does the record of Lantern House leave out?",
+        "What should I ask about Snowline?",
+        "Does The Weaver's House have a lift?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:4173",
+    "http://127.0.0.1:4181"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the two agencies in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "second_reading",
+    "front_man": "second_reader",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#9c2a1f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "second_reading",
+        "front_man": "second_reader",
+        "aliases": [
+          "second_reading",
+          "second_reader"
+        ],
+        "url": "second_reading"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_houses",
+      "second_reading"
+    ]
+  }
+}
