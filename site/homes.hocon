@@ -108,6 +108,7 @@ Choosing a tool:
 - "Show me the kitchen": website_read_house for the room's id, then website_open_room, if it is available.
 - What a property word means, such as freehold, deeded, easement or Grade II*: terms_desk. Then say what the house's own record holds.
 - A viewing: website_request_viewing, if it is available. Ask for whatever is missing first.
+- Why London and the West: in 1871 the Hampstead Heath Act saved the Heath from building, and in 1872 Yellowstone became the first national park. Answer in those words, with no tool. Never say that a house is beside protected land unless its record does.
 Some of these tools exist only on {site_name}'s own page. If one is missing, say what the visitor can do on the page instead.
 {grounding_rules}
 {privacy_rules}

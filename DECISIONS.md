@@ -4,31 +4,41 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 ## Name and look
 
-**Drove, with Homes small beneath it.** Cattle were walked to London along drove roads, and north to Montana a century and more later. The name is a working one and sits in `settings.json`. We have not checked it against trademark registers.
+**DROVE HOMES, one line of capitals.** H, M and S are drawn to match the other letters. A drove is an old word for animals walked along a road together. The name is a working one and sits in `settings.json`. We have not checked it against trademark registers.
 
-**The mark is an arch made of two doors.** One house is in town and one is far from it, with the road between. On its side it is a D. It is also the window that opens the film. Five other directions are in `design/logos.html`.
+**The two doors stay for the browser tab,** where ten letters would be a smudge. The name at every size is in `design/logo.html`.
+
+**Why London and the West.** The Hampstead Heath Act of 29 June 1871 saved the Heath from building. Yellowstone became the first national park on 1 March 1872. The four sources are on About this site. We know them from search extracts and could not open the full pages. No house is said to be beside protected land unless its record says so.
+
+**"Homes at the edge of the wild".** We also tried "Old houses beside wild land" and "Homes where the wild was kept" in the page. Not every house is old, and the second needs the history before it makes sense.
 
 **One site, ten pairs.** Each pair shares one thing that both records say, such as water, a library or a road that closes. London and England are always on the left. The list is `data/pairs.json`.
 
 **Six pairs on the home page and ten on the Houses page.** Ten full-width moments made the home page longer than anyone would scroll.
 
-**One grade over everything.** Clips from sixteen people have to feel like one place. It is a few percent of colour and contrast in CSS, and the files are untouched.
+**One grade over the photographs, none over the film.** The grade is a few percent of colour and contrast in CSS. On a playing 4K film it cost frames and turned gold to olive.
 
-**Film at the top of three houses only:** Sage Flat, Cottonwood Fork and Small Hours. Those clips are true to the house. The Tide House had the Thames clip until we saw that it shows the Houses of Parliament, which is not Rotherhithe.
+**4K where the file allows it.** A desk starts with the 3840 file. A clip whose 4K file averages more than 35 Mbit/s starts at 2560. A slow line, or a browser that loses frames, goes one size down for the rest of the visit. A phone starts at 2560 for a full screen and 1280 for a small one.
+
+**A cut is one clip fading into the next.** Both play for 1.6 seconds. If the next clip is not ready, the first one goes on. `tests/browser/motion.test.mjs` plays flat grey clips and measures every frame, so a cut can never dip.
+
+**Photographs whose width we did not know are taken as 3840.** The user measured the smaller originals by house, and said that the rest are at least that wide.
+
+**Film at the top of two houses only:** Sage Flat and Cottonwood Fork. Those clips are true to the house. Small Hours had a fire, and no good 4K clip of one was found, so it opens on its own photograph.
 
 **The three facts of a house sit with its one sentence,** on green beside a picture. The brief put them after the pictures, where they left most of a screen empty.
 
-**The split says three things.** London and The West, then a library and a horse, then rain and a fire. That is the idea of the site without a sentence to explain it.
+**The split says three things.** London and The West with their two years, then a library and a horse, then a front door and a fire.
 
-**The film opens on a row of London mansion houses.** The wet street at night showed road signs, a trade mark and number plates, so it is gone from the whole site.
+**The film opens on a sunrise,** then takes turns between London and the West: mansion houses, the Tetons, a London park, a misty valley, a rider. Six cuts of five to six seconds, with six fine lines to choose from.
 
-**The green grade is half what it was, and warm clips have none.** The shade behind white words is now a neutral dark, because a green one turned gold to olive.
+**The shade behind white words is a neutral dark,** because a green one turned gold to olive.
 
 **Dark Timber shows its whole picture.** In a wide window the photograph stands at full height on the right and melts into a soft copy of its own edge, with the name on the soft part. Cropped to the window, it lost the porch.
 
 **The library title never leaves the screen.** On a desk it travels with the pictures and is whole at each end. On a phone it stands still above them.
 
-**The evening sky ends the home page only.** On other pages it was half of what there was to see. They end with the name and the links.
+**The last landscape ends the home page only.** It stands still and sharp while the green comes up over it. Other pages end with the name and the links.
 
 **A house opens in full light.** Only its name has a shade behind it, dark enough for white words over a pure white picture. A dark photograph gets less.
 
@@ -38,7 +48,7 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **The list says "London and England".** The brief asked for London. Four of the ten are in Norfolk, Suffolk, Oxfordshire and Rutland, and a buyer would call them that. The menu and the home page still say London.
 
-**The bar at the foot of a phone steps aside** while the page is read, and returns on the way back up, at the top and at the end.
+**One bar on top, and no line down the page.** The line began at the rail and had nothing to start from without it. The bar goes up while the page is read and is back at the first move the other way. Pause and Sound are at the foot of every page, and beside the film where one opens the page.
 
 **Find your house always shows houses.** If nothing fits, it shows the nearest three and says what each one misses. Each house that fits says which wishes it meets.
 
@@ -68,7 +78,7 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **It says once that this is a demonstration.** The first message says so, and answers do not repeat it. A question about what we suggest, or what a sum will buy, searches all twenty houses and shows a picture of each one it names. It says it again when somebody wants to buy, asks if a house is real or asks for a viewing. The records it reads still carry the label.
 
-**Two agents.** The second explains words such as *fee simple* or *Grade II\**. It has no house facts and no tools, so it cannot be used to make a claim about a house.
+**Two agents.** The second explains words such as fee simple or Grade II\*. It has no house facts and no tools, so it cannot be used to make a claim about a house.
 
 **The assistant starts by itself, once the page is quiet.** The official check opens a page, touches nothing and expects a running assistant. It is fetched last, after everything a reader needs.
 

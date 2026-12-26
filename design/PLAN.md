@@ -1,10 +1,10 @@
 # Plan: one site, mostly pictures
 
-**The idea.** One agency for people who keep two houses, one in town and one a long way from it. London and England are always on the left, the West always on the right, from the opening film to the footer.
+**The idea.** Homes beside land that was kept wild. London saved Hampstead Heath in 1871, and Yellowstone became the first national park in 1872. London and England are always on the left, the West always on the right, from the opening film to the footer.
 
-**Name and mark.** Drove, with Homes small beneath it. The mark is an arch made of two doors with a thin gap between them: two houses and the road between. Laid on its side it is a D. The same shape is the window that opens the film, the split screen and the door at the end. The name is one setting.
+**Name and mark.** DROVE HOMES, one line of thin capitals. Two doors with a gap between them stand for it in the browser tab, and are the window that opens the film. The name is one setting.
 
-**Type.** Fraunces at its lightest weight and largest cut for headlines, with its italic in the second half only. Instrument Sans for everything else. A handwriting face, turned into outlines, for one note.
+**Type.** Fraunces at its lightest weight and largest cut for headlines, upright. Instrument Sans for everything else. A handwriting face for one note.
 
 **Colour.** Page `#F6F1E9`. Ink `#18241C`. Deep green `#2C3D2F`. Sage `#5F7058`. Straw `#D9DEA8`. Pictures bring everything else, under one light grade that lifts black to a dark green.
 
@@ -12,11 +12,10 @@
 
 | Part | What it does |
 | --- | --- |
-| `melt` | The foot of a full-width film or picture goes soft in steps, and that soft band stays at the top while the next part arrives |
-| `film` | Two stacked videos, a still first, a short blur between cuts, only this clip and the next one loaded |
-| `pic` | A framed photograph with the grade, arriving slightly out of focus |
-| `road` | One fine line from the rail, across the note, to the edge between the two halves. The line on the rail fills as the page is read. |
-| `rail` | Mark, menu and Ask on the left edge, blurring what is behind them |
+| `melt` | The foot of a full-width film or picture goes soft as the page starts to move, and that band stays at the top while the next part arrives |
+| `film` | Two stacked videos. The next one is ready before the cut, and fades in over the first |
+| `pic` | A framed photograph with the grade, arriving with a fade and a small move |
+| `bar` | The name, five words, Ask and Enquire. Clear over film, off-white over the page |
 
 **Home.** Opening film, note, split, six pairs, find your house, ending. Under 200 words. All ten pairs are on the Houses page.
 

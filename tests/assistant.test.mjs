@@ -347,3 +347,11 @@ test("a sum or a request for a suggestion looks at every house, even on one hous
   assert.match(await ask("Something quiet in London under 7 million", on), /No house here fits all of that/);
   assert.match(await ask("Can I afford it with 5 million pounds?", on), /The Tide House[^]*within the figure/);
 });
+
+test("asked why London and the West, the reader gives the two dates and where they come from", async () => {
+  const { smallTalk } = await import("../site/js/plain-talk.js");
+  for (const words of ["why london and the west?", "why do you have houses in london and montana"]) {
+    const said = smallTalk(words, { base: BASE, here: null, named: null });
+    assert.match(said, /1871[^]*Hampstead Heath[^]*1872[^]*Yellowstone[^]*about\/#why/, words);
+  }
+});

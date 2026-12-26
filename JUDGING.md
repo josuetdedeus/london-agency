@@ -76,3 +76,16 @@ The user looked at `e65799b` in Chrome at 1536 by 695. The opening, the note, th
 5. **A pink flare topped Cottonwood Fork.** The home page has the saddled horse instead, and the frost picture is cut below the flare on the house page.
 6. **The library title was cut at each end of the slide.** It is whole at both, on a desk and on a phone.
 7. **The menu had a scrollbar.** Its words fit the height of the window.
+
+## Round 2 of the redesign: the user's own review, 26 December 2026
+
+The user likes the direction, colours and type, and asked for a clean-up. What changed:
+
+1. **The rail and the phone pill are gone.** One bar across the top.
+2. **Each cut seemed to darken.** A still came first and the film faded in over it. Now film fades into film. With the old way put back, the new test fails: brightness fell to 34 where both clips were above 62.
+3. **Film was 1080p.** Nine clips are retired and the rest have 4K files.
+4. **The opening had a pale band at its foot.** It fills the window, and the soft foot comes only with the first scroll.
+5. **The film above the ending was soft.** One sharp landscape stands still while the green rises over it.
+6. **Italics, the cattle story and the old headline are gone.**
+
+Frame times on the home page, scrolled from top to bottom at 1536 by 695 with stand-in films and no graphics card: half of all frames within 16.7 ms, 95 in 100 within 50 ms, the slowest 83 ms.

@@ -2,19 +2,17 @@
 
 **To start:** double-click `Start site.bat`. It needs Node 22 or later and installs nothing. The pull request is [here](https://github.com/josuetdedeus/london-agency/pull/1).
 
-**The redesign is in place on every page.** One site, called Drove Homes for now: home, Houses, twenty house pages, Find your house, About this site, the menu, Enquire and Ask. The two old designs are gone, and their addresses lead to the new ones.
+**Round 2 is done on every page.** The bar is on top, the wordmark is DROVE HOMES, nothing is in italics, the film is 4K, the opening fills the screen, and one clip fades into the next with no darkening. The letter, the headline and the reason for London and the West are new.
 
-**Your seven points from Chrome are done.** This machine cannot reach Pexels or Unsplash, so I set the crops without seeing the photographs. Please look at these once more.
-1. The opening: the mansion houses from second 2, with nobody's name or number in view.
-2. Dark Timber: the whole house, clear of the soft foot and of its own name.
-3. The Weaver's House on the home page: the table and candles, with no black at the left.
-4. Cottonwood Fork: the saddled horse on the home page, and no pink flare on the house page.
-5. Gold in the rider, the horses, the fire and the candles.
-6. White words over snow: Snowline and The Old Place.
-7. The split screen: are number plates out of frame in the white terraces?
-8. The two history sources under About this site, The name. I found them by search and could not open the pages.
+**Please look at these.** This machine cannot reach Pexels or Unsplash, so I worked with drawn stand-ins.
+1. The opening: six clips at full size. Does the first line of the headline read over the sunrise? Is each clip sharp and calm for its five or six seconds?
+2. The mansion houses run from second 2 to 9, to stay clear of people. Check for number plates.
+3. The split: the London park on the left, the Tetons on the right, with 1871 and 1872. Then the hearth on the right, which is a photograph now.
+4. The ending: low sun on a lake, sharp to its edge, with the green rising over it.
+5. Smoothness on your laptop. Here, with no graphics card, the home page scrolled at 60 frames a second for most of its length, and the slowest one in twenty took 50 ms.
+6. Photographs at 3840. You measured the smaller ones by house. I took every other original to be at least 3840 wide.
+7. The four history sources under Why London and the West, on About this site. I could not open the pages.
 
 **For you to choose**
-1. The logo. Six directions are in `design/logos.html`. The first one is on the site.
-2. The name. Change `settings.json`, then run `npm run build`.
-3. Your handwriting. Save it as `data/brand/handwriting.svg` or `.png`, then run `npm run pages`.
+1. The name. Change `settings.json`, then run `npm run build`.
+2. Your handwriting. Save it as `data/brand/handwriting.svg` or `.png`, then run `npm run pages`.

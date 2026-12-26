@@ -16,7 +16,7 @@
 
 **8. Does it advise on value, lending, law or offers?** No. The instructions rule it out, the reader without a key refuses, and tests cover it. It says what it cannot do and offers what the record holds. The terms desk gives general meanings and says so.
 
-**9. Are the photographs honest?** They are real photographs from Unsplash, cropped, under one light colour grade, with each photographer named and linked. The films are from Pexels and are treated the same way. The foot of every page says that this is a demonstration, and About this site says that the pictures show other homes. There are no generated pictures. The timber models and plans are drawings of the made-up houses, from the same measurements.
+**9. Are the photographs honest?** They are real photographs from Unsplash, cropped, under one light colour grade, with each photographer named and linked. The films are from Pexels, credited in the same way and shown as their makers left them. The foot of every page says that this is a demonstration, and About this site says that the pictures show other homes. There are no generated pictures. The timber models and plans are drawings of the made-up houses, from the same measurements.
 
 **10. Is it only for London?** No. Half the houses are in Montana and Wyoming, with prices in dollars, sizes in feet and acres, and the facts a western buyer asks for: water rights, leased land, elevation and who clears the road. The terms desk covers the gap between the two kinds of buyer. The kit in `community/` takes any currency. Second Reading asks western houses about wells, wildfire cover and conservation easements, and English ones about damp, wiring and flood risk.
 

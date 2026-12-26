@@ -10,7 +10,7 @@ A static site for a made-up estate agency, Drove Homes: ten demonstration houses
 - `node community/make-site.mjs community/example-listings.csv --name "Harbour & Fell" --out community/example-site --no-runtime --replace`: rebuild the kit's example after a change to `community/template/`. Copy `reader.js` to `adviser/` too.
 - `npm test`, `npm run test:browser`: run both before you push.
 - `npm run conformance -- http://127.0.0.1:8123/ --local-site --scripted-only`: the official check.
-- `node scripts/stills.mjs [house-id | cards | home]`: redraw model stills and share cards after a plan or a name changes.
+- `node scripts/stills.mjs [house-id | cards | home]`: redraw model stills and share cards after a plan or a name changes. `node scripts/logo.mjs` redraws `design/logo.html`.
 
 ## Rules
 
@@ -26,11 +26,13 @@ A static site for a made-up estate agency, Drove Homes: ten demonstration houses
 ## Look
 
 - Pictures first. The home page has fewer than 200 words, and a house page fewer than 60 before anything is opened. If a section feels full, take something out.
-- London and England on the left, the West on the right, everywhere.
+- London and England on the left, the West on the right, everywhere. The reason for the two places is 1871 and 1872, on About this site. Never say that a house is beside protected land unless its record does.
 - Page off-white, deep green ink, one deep green, one sage, straw as the accent. Nothing else. The colour comes from the pictures.
-- Blur is the signature: the foot of a full-width picture, the header, a picture arriving, a cut between clips. Never blur words that somebody is reading.
-- Italic only in the second half of a main headline, once to a screen.
-- White words over film need checking at the brightest frame.
+- Blur is the signature, in two places: the foot of a full-width picture once the page has begun to move, and the bar. Never at rest, never between clips, never on words that somebody is reading. No more than those two over film that is playing.
+- Nothing is in italics, in the site or in its documents. A headline in two parts uses the line break.
+- The bar is clear over film and off-white over the page. Mark a full-width picture that reaches the top with `data-clear`, and give it the `--sky` shade.
+- One curve (`--ease`) and two lengths (`--quick`, `--slow`). Animate transform and opacity only.
+- White words over film need checking at the brightest frame, which means over pure white.
 
 ## Words
 
@@ -38,4 +40,8 @@ Hotel plain: short, warm, exact. British English on both sides, with US units an
 
 ## Pictures and film
 
-Real photographs from Unsplash and clips from Pexels, loaded from their own addresses, under the one light grade in `site.css`. Clips marked `warm` in `films.json` carry no grade, so that gold stays gold. `keep` and `fit` in `photos.json` say which part of a photograph to show. Each has its maker and a link in `data/photos.json` or `data/films.json`. One photograph belongs to one house. Never name a place for a clip unless `films.json` does.
+Real photographs from Unsplash and clips from Pexels, loaded from their own addresses. Photographs have the one light grade in `site.css`. Film has none.
+
+- **Film:** three files for each clip in `data/films.json`, 3840, 2560 and 1280 wide. A 4K file above 35 Mbit/s is left out by `parts.mjs`. `site/js/film.js` picks the size. A still is for the first paint only and never comes between two clips. A clip needs 1.6 seconds left after its `stay`, for the cross-fade.
+- **Photographs:** `width` in `data/photos.json` is the width of the original, and nothing asks for more. Use `img()` or `picture()` with `fill`, the space the picture covers in vw and vh, so that `sizes` is true. `keep` and `fit` say which part to show.
+- Each has its maker and a link in `data/photos.json` or `data/films.json`. One photograph belongs to one house. Never name a place for a clip unless `films.json` does.
