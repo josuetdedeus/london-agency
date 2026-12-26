@@ -1,6 +1,6 @@
 # Drove Homes
 
-Homes at the edge of the wild. In 1871 London saved Hampstead Heath from building, and in 1872 Yellowstone became the first national park. This demonstration estate agency pairs ten made-up houses in London and England with ten in Montana and Wyoming. Nothing is for sale.
+Homes at the edge of the wild. This demonstration estate agency pairs ten made-up houses in London and England with ten in Montana and Wyoming. Nothing is for sale.
 
 It is an entry for the Open Agentic Web Challenge.
 

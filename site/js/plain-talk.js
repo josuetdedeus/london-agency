@@ -57,7 +57,7 @@ export function smallTalk(low, { base, here, named }) {
     return `The photographs are real, but they show other people’s homes. No picture was made by a computer. ${link(base, "about/", "The credits name each photographer")}.`;
   }
   if (/\bwhy\b/.test(low) && /\blondon\b|\bengland\b/.test(low) && /\b(?:west|montana|wyoming|yellowstone|america)\b/.test(low) && !named) {
-    return `In 1871 an Act saved Hampstead Heath in London from building. Eight months later, in 1872, Yellowstone became the first national park. Both places chose to keep their wild land wild, and this site looks for homes beside that kind of land. ${link(base, "about/#why", "The sources are here")}.`;
+    return `There is a reason, and it is on ${link(base, "about/#why", "About this site")}, with its sources.`;
   }
   const subject = `(?:it|this|that|they|these|those|any of (?:them|these)|the (?:houses?|homes?|ranch(?:es)?|place|property)|(?:this|these|your) (?:houses?|homes?|ranch(?:es)?|place|property|site|agency|company|office)|${named ? "[\\w' ]{3,24}" : "you"})`;
   if (new RegExp(`\\b(?:is|are) ${subject} (?:all |actually |really |even )*(?:an? )?(?:real|fake|made[- ]up|fictional|genuine|legit|invented)(?: (?:house|home|place|property|company|agency|estate agents?|one)s?)?\\W*$`).test(low) || /\bdo(?:es)? (?:it|this|they|these|the house) (?:really |actually )?exist\b/.test(low)) {

@@ -200,4 +200,14 @@ test("London and the West belong together for one reason, with its sources", () 
   const about = read("site/about/index.html");
   for (const source of ["gardenmuseum.org.uk", "oss.org.uk", "archives.gov/milestone-documents", "home.nps.gov"]) assert.ok(about.includes(source), source);
   for (const page of pages) assert.doesNotMatch(visible(read(page)), /cattle (?:were )?walked|need both|A house in town/i, page);
+  // The history is told on that page and nowhere else.
+  for (const page of pages) assert.equal(/187[12]/.test(read(page)), page === "site/about/index.html", page);
+});
+
+test("the letter is the lines in data/brand/note.json, and the handwriting can write them", () => {
+  const { lines, signed } = JSON.parse(read("data/brand/note.json"));
+  const [, letter] = read("site/index.html").match(/<div class="hand">([^]*?)<\/div>/);
+  assert.equal(visible(letter).replace(/\s+/g, " ").trim(), [...lines, signed].join(" ").replaceAll("'", "’"));
+  // The font holds these characters and no others.
+  assert.match([...lines, signed].join(" "), /^[ ,.0-9A-Za-zé'’]+$/);
 });

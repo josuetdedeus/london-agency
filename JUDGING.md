@@ -89,3 +89,15 @@ The user likes the direction, colours and type, and asked for a clean-up. What c
 6. **Italics, the cattle story and the old headline are gone.**
 
 Frame times on the home page, scrolled from top to bottom at 1536 by 695 with stand-in films and no graphics card: half of all frames within 16.7 ms, 95 in 100 within 50 ms, the slowest 83 ms.
+
+## Seen in a real browser again, `745d1cc`, 26 December 2026
+
+The user looked at it in Chrome at 1536 by 730 and a density of 1.25, with the real film. The bar, the wordmark, the full opening, the headline and the cuts are right. Five faults:
+
+1. **Film fell to 1280 by the fourth clip.** Frames lost while a clip started were counted, and one bad start was remembered for the visit. The new rule is in DECISIONS.md, with tests.
+2. **A dark band stayed at the top of pictures when the bar had gone.** The shade is part of the bar now. A test over pure white finds no dark dot there.
+3. **The opening was dimmed all over.** The shade is an oval behind the words and a small one behind the controls.
+4. **The letter read like a history lesson.** It has three new lines, and the years are off the split.
+5. **Fifteen photographs measured 15 to 25 percent small.** They were measured in page pixels, which read low at this density. The files were just large enough, and now have room to spare.
+
+A new test reads every white word over pure white at five window sizes. It found faults that the earlier check had missed, because a drawn picture was still showing in it: the scene lines at the right of the opening had 1.1 to 1, and Pause on two house pages had 0.9. Large words now have 3 to 1 or better, and small ones 4.5 to 1.

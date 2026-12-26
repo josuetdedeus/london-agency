@@ -32,7 +32,7 @@ const files = ({ id, files, MB, seconds }) => Object.fromEntries(Object.entries(
 export function film(cuts, { eager = false, cls = "", alt = "", sizes = "100vw" } = {}) {
   const list = cuts.map(([name, from = 0, stay = 0]) => ({ ...files(FILMS[name]), from, stay, fit: FILMS[name].fit }));
   const first = FILMS[cuts[0][0]];
-  return `<div class="film ${cls}" data-film="${esc(JSON.stringify(list))}"><img class="shot on" src="${still(first, 1920)}" srcset="${[960, 1280, 1920, 2560, 3840].map(w => `${still(first, w)} ${w}w`).join(", ")}" sizes="${sizes === "100vw" ? "max(100vw, 178vh)" : sizes}" width="1920" height="1080" alt="${esc(alt)}"${first.fit ? ` style="object-position:${first.fit}"` : ""} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+  return `<div class="film ${cls}" data-film="${esc(JSON.stringify(list))}"><img class="shot on" src="${still(first, 1880)}" srcset="${[960, 1200, 1500, 1880, 2350, 2900, 3840].map(w => `${still(first, w)} ${w}w`).join(", ")}" sizes="${sizes === "100vw" ? "max(113vw, 201vh)" : sizes}" width="1920" height="1080" alt="${esc(alt)}"${first.fit ? ` style="object-position:${first.fit}"` : ""} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 }
 
 /** The foot of a full-width picture. It goes out of focus once the page starts to move, and not before. */
@@ -60,7 +60,7 @@ export function note() {
   const word = text => {
     const start = at;
     at += 0.05 + text.length * 0.014;
-    return `<span style="--at:${start.toFixed(2)}s;--y:${uneven(0.09).toFixed(3)}em;--r:${uneven(2.6).toFixed(2)}deg">${esc(text)}</span>`;
+    return `<span style="--at:${start.toFixed(2)}s;--y:${uneven(0.09).toFixed(3)}em;--r:${uneven(2.6).toFixed(2)}deg">${esc(text.replaceAll("'", "’"))}</span>`;
   };
   return `<div class="hand">${NOTE.lines.map(line => { at += 0.12; return `<p>${line.split(" ").map(word).join(" ")}</p>`; }).join("")}<p class="signed">${word(NOTE.signed)}</p></div>`;
 }
@@ -78,7 +78,7 @@ export function frame({ site, houses, path }) {
   const after = `<dialog class="menu" id="menu" aria-label="Menu"><div class="menu-words"><button type="button" class="menu-close" data-close>Close</button><ul>${MENU.map(([words, href, name], i) => `<li><a href="${href}" data-shows="${i}">${words}</a></li>`).join("")}</ul><p class="menu-quiet"><button type="button" data-open="enquire">Enquire</button><button type="button" data-hold="film" aria-pressed="false"><span>Pause film</span></button><button type="button" class="sound" data-sound aria-pressed="false"><span>Sound</span></button></p></div>
 <div class="menu-films" aria-hidden="true">${MENU.map(([, , name], i) => film([[name, 1, 0]], { cls: i ? "" : "on" })).join("")}</div></dialog>
 <dialog class="sheet" id="enquire" aria-labelledby="enquire-title"><button type="button" class="menu-close" data-close>Close</button><h2 class="headline" id="enquire-title">Enquire</h2>${enquiry(houses)}</dialog>
-<footer class="ending"><div class="ending-film" data-under="dark" data-clear>${film([["lake", 1, 0]])}</div>
+<footer class="ending"><div class="ending-film" data-under="dark">${film([["lake", 1, 0]])}</div>
 <div class="ending-block" data-under="dark"><a class="ending-name" href="/" aria-label="${site.name}, home page"><div class="letters">${film([["evening", 8, 0]])}</div></a>
 <div class="ending-rows"><ol class="ending-map">${MENU.map(([words, href]) => `<li><a href="${href}">${words}</a></li>`).join("")}</ol><p class="ending-contact"><button type="button" data-open="enquire">Enquire</button><button type="button" data-open="office">Ask</button></p>
 <p class="ending-keys"><button type="button" data-hold="film" aria-pressed="false"><span>Pause film</span></button><button type="button" class="sound" data-sound aria-pressed="false"><span>Sound</span></button></p>

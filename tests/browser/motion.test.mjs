@@ -66,21 +66,25 @@ test("the opening fills the window, and nothing is soft until the page moves", a
   }
 });
 
-test("each window is given a film it can show", async () => {
-  const page = await open("");
-  const sizes = await page.evaluate(async () => {
-    const { sizeFor } = await import("/js/film.js");
-    const full = (wide, high) => ({ clientWidth: wide, clientHeight: high });
-    const fast = { effectiveType: "4g", downlink: 10 };
-    return {
-      laptop: sizeFor(full(1536, 695), { dense: 1.25, wide: 1536, connection: fast, limit: 0 }),
-      slow: sizeFor(full(1536, 695), { dense: 1.25, wide: 1536, connection: { effectiveType: "4g", downlink: 4 }, limit: 0 }),
-      losing: sizeFor(full(1920, 1080), { dense: 1, wide: 1920, connection: fast, limit: 1 }),
-      phone: sizeFor(full(390, 844), { dense: 3, wide: 390, connection: fast, limit: 0 }),
-      half: sizeFor(full(195, 844), { dense: 3, wide: 390, connection: fast, limit: 0 }),
-    };
+test("a desk plays the 3840 file where there is one, and never less than the 2560 one", async () => {
+  // Every full-width and half-width film on the home page, at the window and density of a common laptop.
+  const page = await open("", { viewport: { width: 1536, height: 730 }, deviceScaleFactor: 1.25 });
+  const asked = await page.evaluate(async () => {
+    const { films } = await import("/js/film.js");
+    const out = [];
+    for (const film of films.values()) {
+      if (film.box.closest(".letters, dialog")) continue;
+      for (let i = 0; i < film.cuts.length; i += 1) {
+        film.next = null;
+        film.prepare(i);
+        const { uhd, qhd } = film.cuts[i];
+        out.push({ full: film.box.clientWidth > 1000, best: film.next.src === (uhd ?? qhd), fair: [uhd, qhd].includes(film.next.src), src: film.next.src });
+      }
+    }
+    return out;
   });
-  assert.deepEqual(sizes, { laptop: "uhd", slow: "qhd", losing: "qhd", phone: "qhd", half: "hd" });
+  assert.ok(asked.length >= 11 && asked.some(({ full }) => !full), "the opening, the split, the horses and the ending");
+  for (const { full, best, fair, src } of asked) assert.ok(full ? best : fair, src);
 });
 
 test("a cut goes evenly from one clip to the next, and is never darker or lighter than both", async () => {

@@ -1,6 +1,6 @@
 # Plan: one site, mostly pictures
 
-**The idea.** Homes beside land that was kept wild. London saved Hampstead Heath in 1871, and Yellowstone became the first national park in 1872. London and England are always on the left, the West always on the right, from the opening film to the footer.
+**The idea.** Homes beside land that was kept wild. The history behind it is on About this site and nowhere else. London and England are always on the left, the West always on the right, from the opening film to the footer.
 
 **Name and mark.** DROVE HOMES, one line of thin capitals. Two doors with a gap between them stand for it in the browser tab, and are the window that opens the film. The name is one setting.
 

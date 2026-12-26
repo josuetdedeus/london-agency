@@ -18,7 +18,9 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **One grade over the photographs, none over the film.** The grade is a few percent of colour and contrast in CSS. On a playing 4K film it cost frames and turned gold to olive.
 
-**4K where the file allows it.** A desk starts with the 3840 file. A clip whose 4K file averages more than 35 Mbit/s starts at 2560. A slow line, or a browser that loses frames, goes one size down for the rest of the visit. A phone starts at 2560 for a full screen and 1280 for a small one.
+**4K where the file allows it.** A desk starts with the 3840 file. A clip whose 4K file averages more than 35 Mbit/s starts at 2560. A phone starts at 2560 for a full screen and 1280 for a small one. A desk never goes below 2560.
+
+**Lost frames are judged slowly.** The first two seconds of a clip, a hidden tab and a loading page are not counted. Two clips in a row must lose more than a quarter of their frames before the size goes down by one, and good clips bring it back. Nothing is stored. The code is `site/js/film-size.js`. The speed that the browser reports for the line is not used, because it is a guess.
 
 **A cut is one clip fading into the next.** Both play for 1.6 seconds. If the next clip is not ready, the first one goes on. `tests/browser/motion.test.mjs` plays flat grey clips and measures every frame, so a cut can never dip.
 
@@ -28,9 +30,15 @@ These were made without asking the owner, at the owner's request. Each can be un
 
 **The three facts of a house sit with its one sentence,** on green beside a picture. The brief put them after the pictures, where they left most of a screen empty.
 
-**The split says three things.** London and The West with their two years, then a library and a horse, then a front door and a fire.
+**The split says three things.** London and The West, then a library and a horse, then a front door and a fire.
 
 **The film opens on a sunrise,** then takes turns between London and the West: mansion houses, the Tetons, a London park, a misty valley, a rider. Six cuts of five to six seconds, with six fine lines to choose from.
+
+**The shade for the bar is part of the bar.** Painted on the pictures, it stayed as a dark band when the bar had gone. The ending film carries no white words, so the bar over it is off-white.
+
+**The letter has no history in it.** Hampstead Heath and Yellowstone are on About this site only, and Ask points there. The three lines are the user's, in `data/brand/note.json`.
+
+**A photograph is asked for a little larger than its space.** Chrome may choose the next file down when it is close, so `sizes` adds 13 percent and the files are 25 percent apart.
 
 **The shade behind white words is a neutral dark,** because a green one turned gold to olive.
 

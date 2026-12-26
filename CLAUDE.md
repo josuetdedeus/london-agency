@@ -26,13 +26,13 @@ A static site for a made-up estate agency, Drove Homes: ten demonstration houses
 ## Look
 
 - Pictures first. The home page has fewer than 200 words, and a house page fewer than 60 before anything is opened. If a section feels full, take something out.
-- London and England on the left, the West on the right, everywhere. The reason for the two places is 1871 and 1872, on About this site. Never say that a house is beside protected land unless its record does.
+- London and England on the left, the West on the right, everywhere. The reason for the two places is 1871 and 1872, on About this site and nowhere else. Never say that a house is beside protected land unless its record does.
 - Page off-white, deep green ink, one deep green, one sage, straw as the accent. Nothing else. The colour comes from the pictures.
 - Blur is the signature, in two places: the foot of a full-width picture once the page has begun to move, and the bar. Never at rest, never between clips, never on words that somebody is reading. No more than those two over film that is playing.
 - Nothing is in italics, in the site or in its documents. A headline in two parts uses the line break.
-- The bar is clear over film and off-white over the page. Mark a full-width picture that reaches the top with `data-clear`, and give it the `--sky` shade.
+- The bar is clear over film and off-white over the page. Mark a full-width picture that reaches the top with `data-clear`. The shade for the bar is `.bar::after`, so it leaves with the bar. Never paint it on a picture.
 - One curve (`--ease`) and two lengths (`--quick`, `--slow`). Animate transform and opacity only.
-- White words over film need checking at the brightest frame, which means over pure white.
+- White words over film need checking at the brightest frame, which means over pure white. `tests/browser/light.test.mjs` does it: `MEASURE=1` prints every figure. Shade goes behind words only, and the rest of a picture keeps its brightness.
 
 ## Words
 
@@ -42,6 +42,6 @@ Hotel plain: short, warm, exact. British English on both sides, with US units an
 
 Real photographs from Unsplash and clips from Pexels, loaded from their own addresses. Photographs have the one light grade in `site.css`. Film has none.
 
-- **Film:** three files for each clip in `data/films.json`, 3840, 2560 and 1280 wide. A 4K file above 35 Mbit/s is left out by `parts.mjs`. `site/js/film.js` picks the size. A still is for the first paint only and never comes between two clips. A clip needs 1.6 seconds left after its `stay`, for the cross-fade.
-- **Photographs:** `width` in `data/photos.json` is the width of the original, and nothing asks for more. Use `img()` or `picture()` with `fill`, the space the picture covers in vw and vh, so that `sizes` is true. `keep` and `fit` say which part to show.
+- **Film:** three files for each clip in `data/films.json`, 3840, 2560 and 1280 wide. A 4K file above 35 Mbit/s is left out by `parts.mjs`. `site/js/film-size.js` picks the size: on a desk never below 2560, and nothing is stored. A still is for the first paint only and never comes between two clips. A clip needs 1.6 seconds left after its `stay`, for the cross-fade.
+- **Photographs:** `width` in `data/photos.json` is the width of the original, and nothing asks for more. Use `img()` or `picture()` with `fill`, the space the picture covers in vw and vh, so that `sizes` is true. To check one, read `w=` in `currentSrc`, because `naturalWidth` is in page pixels. `keep` and `fit` say which part to show.
 - Each has its maker and a link in `data/photos.json` or `data/films.json`. One photograph belongs to one house. Never name a place for a clip unless `films.json` does.

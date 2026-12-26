@@ -12,7 +12,7 @@ export function home({ houses, pools }) {
   const house = (id, which, { cls = "", ...more } = {}) => `<a class="house ${cls}" href="/houses/${id}/">${pic(photo(id, which), more)}${label(by(id))}</a>`;
   const pair = id => PAIRS.find(item => item.id === id);
   const words = (id, cls = "") => headline(pair(id).words, "h2", cls);
-  const half = (side, title, year, href, panels) => `<a class="half half-${side}" href="${href}"><div class="track">${panels.map(panel => `<div class="panel">${panel}</div>`).join("")}</div>${title.map((word, i) => `<span class="half-word"${i ? ' aria-hidden="true"' : ""}><span>${word}${i ? "" : ` <small>${year}</small>`}</span></span>`).join("")}</a>`;
+  const half = (side, title, href, panels) => `<a class="half half-${side}" href="${href}"><div class="track">${panels.map(panel => `<div class="panel">${panel}</div>`).join("")}</div>${title.map((word, i) => `<span class="half-word"${i ? ' aria-hidden="true"' : ""}>${word}</span>`).join("")}</a>`;
 
   return `<div class="intro" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><mask id="window"><rect width="1600" height="900" fill="#fff"/><g class="hole"><g transform="translate(692 300) scale(3)"><path fill="#000" d="M0 100V36A36 36 0 0 1 72 36V100z"/><path class="post" fill="#fff" d="M33.2 -2h5.6V102h-5.6z"/></g></g></mask><rect width="1600" height="900" fill="#f6f1e9" mask="url(#window)"/></svg></div>
 <div class="stay"><section class="opening melt" data-under="dark" data-clear aria-label="Opening film">
@@ -23,8 +23,8 @@ ${film(CUTS, { eager: true, cls: "opening-film" })}${foot}
 <section class="note" aria-label="A note from Josué">${note()}</section></div>
 
 <section class="split" data-split data-at="0" data-under="dark" data-clear aria-label="London and the West"><div class="split-stage">
-${half("left", ["London", "A library", "A front door"], 1871, "/houses/#london", [film([["park", 1, 0]], { sizes: "max(50vw, 178vh)" }), img(photo("long-library", 1), { ratio: 0.9, fill: [50, 100, 50] }), film([["mansions", 7, 0]], { sizes: "max(50vw, 178vh)" })])}
-${half("right", ["The West", "A horse", "A fire"], 1872, "/houses/#west", [img(photo("small-hours", 2), { ratio: 0.9, fill: [50, 100, 50] }), img(pools["1709876676285"], { ratio: 0.9, fill: [50, 100, 50] }), film([["river", 1, 0]], { sizes: "max(50vw, 178vh)" })])}
+${half("left", ["London", "A library", "A front door"], "/houses/#london", [film([["park", 1, 0]], { sizes: "max(57vw, 201vh)" }), img(photo("long-library", 1), { ratio: 0.9, fill: [50, 100, 50] }), film([["mansions", 7, 0]], { sizes: "max(57vw, 201vh)" })])}
+${half("right", ["The West", "A horse", "A fire"], "/houses/#west", [img(photo("small-hours", 2), { ratio: 0.9, fill: [50, 100, 50] }), img(pools["1709876676285"], { ratio: 0.9, fill: [50, 100, 50] }), film([["river", 1, 0]], { sizes: "max(57vw, 201vh)" })])}
 </div></section>
 
 <div class="pairs">

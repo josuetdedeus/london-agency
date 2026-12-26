@@ -2,18 +2,17 @@
 // scripts/templates/parts.mjs. The still is for the first paint only. After that one clip gives way
 // to the next, video to video, and no still, blur or shade ever comes between them.
 import { calm, el } from "./dom.js";
+import { Judge, Meter, SIZES, sizeFor } from "./film-size.js";
 
 /** How long two clips are seen together. The same length is in site.css, on .shot. */
 export const FADE = 1600;
-const films = new Map();
-const SIZES = ["uhd", "qhd", "hd"];
+export const films = new Map();
 const memory = {
   get: key => { try { return sessionStorage.getItem(key); } catch { return null; } },
   set: (key, value) => { try { sessionStorage.setItem(key, value); } catch {} },
 };
 let held = memory.get("films") === "held";
-/** The largest file this browser has shown it can play without losing frames. */
-let most = Math.max(0, SIZES.indexOf(memory.get("film-size")));
+const judge = new Judge();
 const line = () => navigator.connection ?? {};
 const allowed = () => !calm() && !line().saveData && !/2g/.test(line().effectiveType ?? "");
 export const isHeld = () => held;
@@ -23,18 +22,6 @@ export function hold(on) {
   held = on;
   memory.set("films", on ? "held" : "run");
   films.forEach(film => film.wake());
-}
-
-/**
- * Which file to play. A desk starts with 4K and a dense phone with 2560, and a small space takes less.
- * A slow line, or a browser that has been losing frames, goes one size down.
- */
-export function sizeFor(box, { dense = devicePixelRatio, wide = innerWidth, connection = line(), limit = most } = {}) {
-  const full = box.clientWidth > wide * 0.6;
-  const needs = Math.max(box.clientWidth, (box.clientHeight * 16) / 9) * dense;
-  const slow = /3g/.test(connection.effectiveType ?? "") || connection.type === "cellular" || (connection.downlink ?? 10) < 9;
-  const start = wide < 1000 ? (full && dense > 1.5 ? 1 : 2) : full ? 0 : needs > 1500 ? 1 : 2;
-  return SIZES[Math.min(2, Math.max(start + (slow ? 1 : 0), limit))];
 }
 
 /** Resolves once the clip has put a frame of its own on the screen. */
@@ -82,10 +69,9 @@ export class Film extends EventTarget {
       this.misses = (this.misses ?? 0) + 1;
       if (this.misses < this.cuts.length && this.cuts.length > 1) this.prepare((i + 1) % this.cuts.length);
     }, { once: true });
-    video.addEventListener("waiting", () => { if (video === this.shot) video.stalls = (video.stalls ?? 0) + 1; });
-    const size = sizeFor(this.box);
-    video.size = SIZES.indexOf(size);
-    video.src = SIZES.slice(video.size).map(name => cut[name]).find(Boolean) ?? cut.hd ?? cut.qhd;
+    video.meter = new Meter();
+    const size = sizeFor(this.box, { dense: devicePixelRatio, wide: innerWidth, slow: /3g/.test(line().effectiveType ?? "") || line().type === "cellular", low: judge.low });
+    video.src = SIZES.slice(SIZES.indexOf(size)).map(name => cut[name]).find(Boolean) ?? cut.qhd;
     this.next = video;
     this.box.append(video);
   }
@@ -112,6 +98,7 @@ export class Film extends EventTarget {
     this.on = on;
     clearInterval(this.clock);
     if (!on) {
+      this.weigh();
       this.shot.pause?.();
       return;
     }
@@ -124,6 +111,7 @@ export class Film extends EventTarget {
   /** Ten times a second: how far the clip has run, whether it plays well, and whether to move on. */
   look() {
     const { shot, next } = this;
+    this.weigh();
     if (this.turning) return;
     if (!shot.play) {
       if (next?.ready) this.turn();
@@ -135,17 +123,15 @@ export class Film extends EventTarget {
     this.dispatchEvent(new CustomEvent("run", { detail: Math.min(1, Math.max(0, run)) }));
     // A film of one clip needs its second copy only near the end, where it fades into its own beginning.
     if (!next && (this.misses ?? 0) < this.cuts.length && (this.cuts.length > 1 || run > 0.6)) this.prepare((this.at + 1) % this.cuts.length);
-    this.weigh(shot);
     if (next?.ready && (run >= 1 || this.wanted === next.cut)) this.turn();
   }
 
-  /** A browser that loses many frames, or waits for the line, is given smaller files from the next clip on. */
-  weigh(video) {
-    const { droppedVideoFrames: lost = 0, totalVideoFrames: all = 0 } = video.getVideoPlaybackQuality?.() ?? {};
-    if (video.weighed || !((all > 90 && lost / all > 0.15) || video.stalls > 1)) return;
-    video.weighed = true;
-    most = Math.min(2, Math.max(most, video.size + 1));
-    memory.set("film-size", SIZES[most]);
+  /** Count the frames lost while this clip plays alone. */
+  weigh() {
+    const { shot } = this;
+    if (!shot.meter) return;
+    const { droppedVideoFrames: lost = 0, totalVideoFrames: all = 0 } = shot.getVideoPlaybackQuality?.() ?? {};
+    shot.meter.read({ steady: this.on && !this.turning && !shot.paused && !shot.seeking && !document.hidden && document.readyState === "complete", time: performance.now() / 1000, lost, all });
   }
 
   /** Cross-fade to the clip that is waiting. Both play. The old one stays whole beneath until the new one covers it. */
@@ -161,6 +147,7 @@ export class Film extends EventTarget {
       this.turning = false;
       return;
     }
+    if (old.meter) judge.hear(old.meter.share);
     this.next = null;
     this.wanted = null;
     this.misses = 0;

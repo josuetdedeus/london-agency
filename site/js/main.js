@@ -198,7 +198,7 @@ function setUpList(list) {
     list.dataset.list = side;
     $$("[data-side]", list).forEach(card => { card.hidden = side !== "all" && card.dataset.side !== side; });
     // One side alone has the whole width, so its pictures need larger files.
-    $$("img", list).forEach(image => { image.dataset.sizes ??= image.sizes; image.sizes = side === "all" ? image.dataset.sizes : "max(100vw, 118vh)"; });
+    $$("img", list).forEach(image => { image.dataset.sizes ??= image.sizes; image.sizes = side === "all" ? image.dataset.sizes : "max(113vw, 134vh)"; });
     mark();
     picks.forEach(pick => pick.dataset.pick === side ? pick.setAttribute("aria-current", "true") : pick.removeAttribute("aria-current"));
   };
