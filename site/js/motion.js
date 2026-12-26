@@ -1,5 +1,5 @@
-// What moves with the page: the opening window, pictures coming into focus, the split screen,
-// the road down the page, and the colour of whatever sits over a picture.
+// What moves with the page: the bar, the opening, pictures arriving, the split screen and the pair
+// that goes past sideways. Everything here moves by transform or opacity and nothing else.
 import { calm, el } from "./dom.js";
 import { filmOf, hold, isHeld } from "./film.js";
 
@@ -14,7 +14,7 @@ function opening(signal) {
   const intro = document.querySelector(".intro");
   const done = () => {
     intro?.classList.add("gone");
-    setTimeout(() => { document.documentElement.classList.remove("intro-on"); intro?.remove(); }, 260);
+    setTimeout(() => { document.documentElement.classList.remove("intro-on"); intro?.remove(); }, 360);
   };
   const say = () => box.classList.add("said");
   if (first && intro) {
@@ -25,28 +25,29 @@ function opening(signal) {
   }
   if (calm()) say();
   else {
-    setTimeout(say, first ? 3900 : 1500);
+    setTimeout(say, first ? 3000 : 900);
     for (const name of ["scroll", "keydown", "pointerdown"]) addEventListener(name, say, { once: true, passive: true, signal });
   }
 
-  const strip = box.querySelector("[data-strip]");
-  if (!strip) return;
+  const row = box.querySelector("[data-scenes]");
+  if (!row) return;
   const film = filmOf(box.querySelector("[data-film]"));
-  const buttons = film.cuts.map((cut, i) => el("button", { type: "button", "aria-label": `Scene ${i + 1} of ${film.cuts.length}`, "aria-current": String(i === 0), onclick: () => film.go(i) }, el("img", { src: `${cut.still}&w=220`.replaceAll("&amp;", "&"), alt: "", width: 110, height: 70 })));
-  strip.replaceChildren(...buttons);
-  film.addEventListener("cut", ({ detail }) => buttons.forEach((button, i) => { button.setAttribute("aria-current", String(i === detail)); button.style.setProperty("--run", 0); }));
-  film.addEventListener("run", ({ detail }) => buttons[film.at].style.setProperty("--run", detail.toFixed(3)));
+  const buttons = film.cuts.map((cut, i) => el("button", { type: "button", "aria-label": `Scene ${i + 1} of ${film.cuts.length}`, "aria-current": String(i === 0), onclick: () => film.go(i) }, el("i")));
+  row.replaceChildren(...buttons);
+  const run = value => { buttons[film.at].firstElementChild.style.transform = `scaleX(${value.toFixed(3)})`; };
+  film.addEventListener("cut", ({ detail }) => buttons.forEach((button, i) => { button.setAttribute("aria-current", String(i === detail)); button.firstElementChild.style.transform = ""; }));
+  film.addEventListener("run", ({ detail }) => run(detail));
 }
 
-/** Pictures arrive a little out of focus and settle. Only those that were not on screen already. */
-function focus(scope, signal) {
+/** Pictures arrive with a fade and a very small move. Only those that were not on screen already. */
+function arrive(scope, signal) {
   if (calm()) return;
   const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
       entry.target.classList.remove("wait");
       watcher.unobserve(entry.target);
     }
-  }), { rootMargin: "0px 0px -8% 0px" });
+  }), { rootMargin: "0px 0px -6% 0px" });
   signal.addEventListener("abort", () => watcher.disconnect());
   for (const item of $$(".pic, .hand", scope)) {
     if (item.getBoundingClientRect().top < innerHeight * 0.92) continue;
@@ -55,41 +56,100 @@ function focus(scope, signal) {
   }
 }
 
-/** Dark ink over pale things and pale ink over dark ones, for the parts that never scroll. */
-function tones() {
-  const grounds = $$("[data-under]").map(box => ({ box, dark: box.dataset.under === "dark", over: box.matches(".stay > .melt"), aside: box.closest("[data-sideways]") }));
-  const items = $$("[data-tone]");
+/**
+ * The bar. Clear over film, a soft pale sheet over everything else. It goes up as the page is
+ * read, and is back with the first move the other way.
+ */
+function bar() {
+  const box = document.querySelector(".bar");
+  const grounds = $$("[data-clear]");
+  let last = scrollY;
+  let turned = scrollY;
+  box.classList.remove("away");
   return () => {
-    const rects = grounds.map(ground => ({ ...ground, rect: ground.box.getBoundingClientRect() })).filter(({ rect, aside }) => !aside && rect.bottom > 0 && rect.top < innerHeight && rect.width);
-    const tone = items.map(item => {
-      const own = item.getBoundingClientRect();
-      const [x, y] = [own.left + own.width / 2, own.top + own.height / 2];
-      const under = rects.filter(({ rect }) => rect.left <= x && rect.right >= x && rect.top <= y && rect.bottom >= y);
-      const top = under.find(ground => ground.over) ?? under.at(-1);
-      return top?.dark ? "pale" : "ink";
-    });
-    items.forEach((item, i) => { if (item.dataset.tone !== tone[i]) item.dataset.tone = tone[i]; });
+    const line = box.offsetHeight / 2;
+    box.classList.toggle("clear", grounds.some(ground => {
+      const { top, bottom, width } = ground.getBoundingClientRect();
+      // Once the page has begun to push the picture up, the bar needs its sheet.
+      return width && top <= line && bottom >= innerHeight * 0.9;
+    }));
+    const now = Math.max(0, scrollY);
+    if (now === last) return;
+    // The point where the page last changed direction. A few pixels of jitter are not a change.
+    if ((now > last) !== (last > turned)) turned = last;
+    last = now;
+    if (now < 24) box.classList.remove("away");
+    else if (Math.abs(now - turned) > 6) box.classList.toggle("away", now > turned);
   };
 }
 
-/** The two halves travel against each other, then lock. */
+/** The foot of a full-width picture goes soft as the page begins to move. At rest it is as sharp as the rest. */
+function melt() {
+  const boxes = calm() ? [] : $$(".melt").map(box => ({ box, foot: box.querySelector(":scope > .foot"), film: box.querySelector("[data-film]"), words: $$(":scope > :is(.opening-words, .opening-side, .opening-keys, .over)", box) })).filter(({ foot }) => foot);
+  return () => boxes.forEach(item => {
+    const { top, height } = item.box.getBoundingClientRect();
+    if (top + height < 0 || top > innerHeight) return;
+    // Its words leave before they reach the soft band.
+    const gone = clamp((-top / height - 0.3) / 0.35);
+    if (gone !== item.gone) item.words.forEach(word => { word.style.opacity = gone ? (1 - gone).toFixed(3) : ""; word.style.visibility = gone === 1 ? "hidden" : ""; word.style.transition = gone ? "none" : ""; });
+    item.gone = gone;
+    // A clip that is only a soft band need not go on playing under its own blur.
+    if (item.film) filmOf(item.film)?.rest(-top > height * 0.7);
+    const soft = clamp(-top / (height * 0.2));
+    if (soft === item.soft) return;
+    item.soft = soft;
+    item.foot.style.opacity = soft.toFixed(3);
+    item.foot.style.visibility = soft ? "visible" : "hidden";
+    item.box.classList.toggle("melted", soft === 1);
+  });
+}
+
+/** A value that follows the page a little late, so that a turn of the wheel becomes a glide. */
+function glide(box, read, write) {
+  let now = null;
+  let goal = 0;
+  let last = 0;
+  let frame = 0;
+  const step = time => {
+    const past = Math.min(64, time - last);
+    last = time;
+    now += (goal - now) * (1 - Math.exp(-past / 110));
+    if (Math.abs(goal - now) < 0.0004) now = goal;
+    write(now);
+    frame = now === goal ? 0 : requestAnimationFrame(step);
+  };
+  return () => {
+    const { top, bottom } = box.getBoundingClientRect();
+    goal = read();
+    // Out of sight it goes straight to its place.
+    if (now === null || bottom < 0 || top > innerHeight) {
+      now = goal;
+      write(now);
+    } else if (goal !== now && !frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+  };
+}
+
+/** The two halves travel against each other, then rest. */
 function split() {
   const box = document.querySelector("[data-split]");
-  if (!box) return () => {};
-  if (calm()) {
-    box.style.setProperty("--s", 0.5);
-    return () => {};
-  }
-  return () => {
+  if (!box || calm()) return () => {};
+  const [left, right] = $$(".track", box);
+  return glide(box, () => {
     const { top, height } = box.getBoundingClientRect();
     const raw = clamp((-top / (height - innerHeight)) * 1.12) * 2;
     // Each picture rests for a moment before the next one comes.
     const step = Math.floor(raw);
     const part = clamp((raw - step - 0.16) / 0.68);
-    box.style.setProperty("--s", ((step + part * part * (3 - 2 * part)) / 2).toFixed(4));
-    const at = String(Math.min(2, step + Math.round(part)));
+    return (step + part * part * (3 - 2 * part)) / 2;
+  }, value => {
+    left.style.transform = `translate3d(0, ${(value * -66.6667).toFixed(3)}%, 0)`;
+    right.style.transform = `translate3d(0, ${((1 - value) * -66.6667).toFixed(3)}%, 0)`;
+    const at = String(Math.round(value * 2));
     if (box.dataset.at !== at) box.dataset.at = at;
-  };
+  });
 }
 
 /** One pair goes past from side to side while the page is held still. */
@@ -97,6 +157,7 @@ function sideways(scope, signal) {
   const box = scope.querySelector("[data-sideways]");
   if (!box || calm()) return () => {};
   const track = box.querySelector(".side-track");
+  const words = box.querySelector(".headline");
   const far = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
   const long = () => box.offsetHeight - innerHeight;
   // The keyboard can reach a picture that is still off to the side, so the page goes to it.
@@ -104,70 +165,12 @@ function sideways(scope, signal) {
     const want = clamp((target.offsetLeft + target.offsetWidth / 2 - track.parentElement.clientWidth / 2) / Math.max(1, far()));
     scrollTo({ top: box.getBoundingClientRect().top + scrollY + want * long() });
   }, { signal });
-  return () => {
-    track.parentElement.style.setProperty("--x", `${(-far() * clamp(-box.getBoundingClientRect().top / Math.max(1, long()))).toFixed(1)}px`);
-  };
-}
-
-/** On a phone the bar at the foot steps aside while the page is read, and returns on the way back up. */
-function bar() {
-  const rail = document.querySelector(".rail");
-  let last = scrollY;
-  rail?.classList.remove("away");
-  return () => {
-    const now = scrollY;
-    if (Math.abs(now - last) < 8) return;
-    const end = document.documentElement.scrollHeight - innerHeight * 1.5;
-    rail?.classList.toggle("away", now > last && now > innerHeight * 0.5 && now < end);
-    last = now;
-  };
-}
-
-function lines() {
-  const boxes = calm() ? [] : $$(".between");
-  return () => boxes.forEach(box => {
-    const { top, height } = box.getBoundingClientRect();
-    box.style.setProperty("--p", clamp((innerHeight - top) / (innerHeight + height)).toFixed(4));
+  return glide(box, () => clamp(-box.getBoundingClientRect().top / Math.max(1, long())), value => {
+    const move = `translate3d(${(-far() * value).toFixed(1)}px, 0, 0)`;
+    track.style.transform = move;
+    // On a phone the title stands still above the pictures.
+    words.style.transform = innerWidth > 860 ? move : "";
   });
-}
-
-/**
- * The road. One line leaves the rail under the opening, crosses the note and becomes the edge
- * between the two halves of the split. The rail's own line carries on, and fills as the page is read.
- */
-function road(scope, signal) {
-  const rail = document.querySelector(".rail");
-  const run = () => rail?.style.setProperty("--read", clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
-  const from = scope.querySelector(".note");
-  const fork = scope.querySelector(".split");
-  if (!from || !fork || calm()) return run;
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("class", "road");
-  svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS(NS, "path");
-  svg.append(path);
-  scope.prepend(svg);
-  let [a, b, length] = [0, 0, 0];
-  const draw = () => {
-    const w = scope.clientWidth;
-    a = innerHeight * 0.9;
-    b = fork.getBoundingClientRect().top - scope.getBoundingClientRect().top + 40;
-    svg.setAttribute("height", b);
-    svg.setAttribute("viewBox", `0 0 ${w} ${b}`);
-    path.setAttribute("d", w < 861 ? `M9 ${a}V${b - 150}C9 ${b - 60} ${w / 2} ${b - 110} ${w / 2} ${b}` : `M72 ${a}V${b - 260}C72 ${b - 90} ${w / 2} ${b - 170} ${w / 2} ${b}`);
-    length = path.getTotalLength();
-    path.style.strokeDasharray = `${length}`;
-  };
-  draw();
-  const again = new ResizeObserver(draw);
-  again.observe(scope);
-  signal.addEventListener("abort", () => again.disconnect());
-  return () => {
-    run();
-    const line = innerHeight * 0.72 - scope.getBoundingClientRect().top;
-    path.style.strokeDashoffset = (length * (1 - clamp((line - a) / (b - a)))).toFixed(1);
-  };
 }
 
 function menuFilms() {
@@ -203,14 +206,14 @@ function holding() {
 export function setUpMotion(scope, signal) {
   holding();
   opening(signal);
-  focus(document, signal);
-  const steps = [tones(), split(), sideways(scope, signal), bar(), lines(), road(scope, signal)];
+  arrive(document, signal);
+  const steps = [bar(), melt(), split(), sideways(scope, signal)];
   const run = () => steps.forEach(step => step());
   let waiting = false;
   const ask = () => {
     if (waiting) return;
     waiting = true;
-    requestAnimationFrame(() => { waiting = false; run(); });
+    requestAnimationFrame(() => { waiting = false; if (!signal.aborted) run(); });
   };
   addEventListener("scroll", ask, { passive: true, signal });
   addEventListener("resize", ask, { signal });

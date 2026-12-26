@@ -6,11 +6,11 @@ import { headline, label, PAIRS, pic } from "./parts.mjs";
 const SHAPES = ["wide-left", "even", "wide-right", "joined", "wide-left", "wide-right", "joined", "even", "wide-left", "wide-right"];
 
 export function list({ houses }) {
-  const card = (id, side) => {
+  const card = (id, side, joined) => {
     const house = houses.find(item => item.id === id);
-    return `<a class="house" href="/houses/${id}/" data-side="${side}">${pic(house.photos[0], { ratio: 1.25, sizes: "(max-width: 860px) 100vw, 58vw", eager: id === PAIRS[0].left })}${label(house)}</a>`;
+    return `<a class="house" href="/houses/${id}/" data-side="${side}">${pic(house.photos[0], { ratio: 1.3, fill: joined ? [50, 92, 50, 78] : [58, 62, 100, 54], eager: id === PAIRS[0].left })}${label(house)}</a>`;
   };
   return `<h1 class="sr">Houses</h1>
 <nav class="sides-pick" aria-label="Choose a side"><a href="/houses/" data-pick="all" aria-current="true">All</a><a href="#london" data-pick="london">London and England</a><a href="#west" data-pick="west">The West</a></nav>
-<div class="list" data-list="all">${PAIRS.map((pair, i) => `<div class="list-row ${SHAPES[i]}"${SHAPES[i] === "joined" ? ' data-under="dark"' : ""}>${card(pair.left, "london")}${SHAPES[i] === "joined" ? headline(pair.words, "h2", "over") : ""}${card(pair.right, "west")}</div>`).join("\n")}</div>`;
+<div class="list" data-list="all">${PAIRS.map((pair, i) => `<div class="list-row ${SHAPES[i]}"${SHAPES[i] === "joined" ? ' data-under="dark" data-clear' : ""}>${card(pair.left, "london", SHAPES[i] === "joined")}${SHAPES[i] === "joined" ? headline(pair.words, "h2", "over") : ""}${card(pair.right, "west", SHAPES[i] === "joined")}</div>`).join("\n")}</div>`;
 }

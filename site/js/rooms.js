@@ -48,7 +48,7 @@ export function setUpRooms(holder, house) {
     const room = levels[level].rooms.find(item => item.id === id);
     const photo = house.photos.find(item => item.room === id);
     card.replaceChildren(...[
-      photo && el("figure", {}, picture(photo, small() ? 1.5 : 1, "(max-width: 860px) 100vw, 200px", [240, 420, 640, 960])),
+      photo && el("figure", {}, picture(photo, small() ? 1.5 : 1, [14, 24, 100, 30])),
       el("div", {}, el("h3", {}, room.name), el("p", { class: "room-facts" }, `${levels[level].name}. ${room.kind === "outside" ? "" : `${roomSize(room, imperial)}.`}`), room.note && el("p", {}, room.note)),
     ].filter(Boolean));
     return true;

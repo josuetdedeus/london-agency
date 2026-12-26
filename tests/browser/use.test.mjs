@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { together } from "../../scripts/start.mjs";
-import { browser, houses, lastReply, open, send, start, url } from "./kit.mjs";
+import { browser, houses, lastReply, open, press, send, start, url } from "./kit.mjs";
 
 start(4320);
 
@@ -135,7 +135,7 @@ test("the private brief never leaves, even with a real key and a model that fish
   await page.locator("form[data-find] details summary").click();
   await page.fill('[name="reasons"]', "My mother can no longer manage the stairs");
   await page.check('[name="wants"][value="stepFree"]', { force: true });
-  await page.click('[data-open="office"]:visible');
+  await press(page, "office");
   await page.click(".office-key summary");
   await page.fill("#ns-key", "otk_not_a_real_key");
   await page.click("#ns-apply");
@@ -183,16 +183,17 @@ test("Find your house answers in pictures, from the home page to its own, and wr
 test("the home page runs without film, without motion and without script", async () => {
   const still = await open("", { reducedMotion: "reduce" });
   assert.equal(await still.locator("main video[src]").count(), 0);
-  assert.ok(await still.getByText("A house in town").isVisible());
+  assert.ok(await still.getByText("Homes at the edge").isVisible());
   await still.context().close();
   const plain = await open("", { javaScriptEnabled: false });
-  assert.ok(await plain.getByText("A house in town").isVisible());
+  assert.ok(await plain.getByText("Homes at the edge").isVisible());
   assert.ok(await plain.getByText("Drove is a demonstration. The houses are not for sale.").isVisible());
   await plain.context().close();
   const page = await open("");
   await page.keyboard.press("Tab");
-  await page.locator('[data-open="menu"]').first().click();
-  await page.locator('#menu a[href="/about/"]').first().click();
+  await page.keyboard.press("Tab");
+  assert.ok(await page.locator(".bar :focus").count(), "after the skip link, the first stop is in the bar");
+  await page.locator('.bar a[href="/about/"]').click();
   await page.getByRole("heading", { name: "About this site" }).waitFor();
   assert.deepEqual(page.faults, []);
   await page.context().close();
@@ -249,13 +250,13 @@ test("the model opens a floor and a room by mouse, by keyboard and by asking", a
   await page.locator("[data-room-card] h3", { hasText: "Great hall" }).waitFor();
   await page.locator(".model canvas").focus();
   await page.keyboard.press("ArrowRight");
-  await page.click('[data-open="office"]:visible');
+  await press(page, "office");
   await page.waitForSelector("#office[data-mode]");
   await send(page, "Show me the library");
   await page.locator("[data-room-card] h3", { hasText: "Library" }).waitFor();
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Running costs" }).click();
-  await page.click('[data-open="office"]:visible');
+  await press(page, "office");
   await send(page, "Show me the great hall");
   await page.locator("[data-room-card] h3", { hasText: "Great hall" }).waitFor();
   assert.ok(await page.locator("#part-plans").isVisible(), "asking for a room opens the part it is in");
@@ -383,7 +384,7 @@ test("on a phone a wide plan says that it slides, and stops fading once it has",
 
 test("on a phone the assistant steps aside to show a room, and gives the page back", async () => {
   const page = await open("houses/tide-house/", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await page.locator('.rail [data-open="office"]').click();
+  await press(page, "office");
   await page.waitForSelector("#office[data-mode]");
   await send(page, "Show me the kitchen");
   await page.waitForFunction(() => document.querySelector("#office").hidden, null, { timeout: 15000 });
@@ -484,7 +485,7 @@ test("the rooms never slide under the model, and an enquiry ends with somewhere 
   await page.locator(".room-list").evaluate(list => list.scrollIntoView({ block: "end" }));
   const [stage, list] = await page.evaluate(() => [".stage", ".room-list"].map(name => document.querySelector(name).getBoundingClientRect().toJSON()));
   assert.ok(list.left >= stage.right, "the list stands beside the model");
-  await page.click('.enquire-top');
+  await press(page, "enquire");
   const form = page.locator("#enquire form");
   await form.locator('[name="date"]').evaluate(field => { field.value = field.min; });
   await form.locator('[name="name"]').fill("A Visitor");
@@ -498,15 +499,15 @@ test("the rooms never slide under the model, and an enquiry ends with somewhere 
   await page.context().close();
 });
 
-test("the sideways pair can be reached by keyboard, and the phone bar steps aside", async () => {
+test("the sideways pair can be reached by keyboard, and the bar steps aside on a phone", async () => {
   const page = await open("", { viewport: { width: 1440, height: 900 } });
   await page.locator(".side-track > .house").last().focus();
   await page.waitForFunction(() => { const box = document.querySelector(".side-track > .house:last-child").getBoundingClientRect(); return box.left < innerWidth / 2 && box.top >= 0 && box.top < 100; });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.evaluate(() => scrollTo(0, 2000));
-  await page.waitForSelector(".rail.away", { state: "attached" });
+  await page.evaluate(() => new Promise(done => { scrollTo(0, 1000); requestAnimationFrame(() => requestAnimationFrame(() => { scrollTo(0, 2000); done(); })); }));
+  await page.waitForSelector(".bar.away", { state: "attached" });
   await page.evaluate(() => scrollTo(0, 1500));
-  await page.waitForSelector(".rail:not(.away)");
+  await page.waitForSelector(".bar:not(.away)");
   await page.context().close();
 });
 
@@ -525,8 +526,9 @@ test("on a short screen the menu fits, and the sideways title is whole at each e
       });
       assert.ok(left >= edge && right <= width, `${width} wide, end ${end}: ${left} to ${right}`);
     }
-    if (width > 900) {
-      await page.click(".rail-menu");
+    {
+      await page.setViewportSize({ width: Math.min(width, 990), height });
+      await press(page, "menu");
       const over = await page.locator(".menu-words").evaluate(box => box.scrollHeight - box.clientHeight);
       assert.ok(over <= 0, `the menu is ${over}px too tall`);
     }

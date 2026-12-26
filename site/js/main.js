@@ -63,7 +63,7 @@ function setUpEnquiry(form) {
       form.elements.houseId.focus();
     };
     form.replaceChildren(el("div", { class: "done", tabindex: "-1" },
-      el("div", { class: "pic" }, picture(house.photos[0], 1.4, "(max-width: 860px) 100vw, 560px", [640, 960, 1280])),
+      el("div", { class: "pic" }, picture(house.photos[0], 1.4, [40, 38, 100, 38])),
       el("h3", {}, `Recorded as ${request.reference}`),
       el("p", {}, `${request.house}, ${request.day}, in the ${request.slot}. ${request.note}`),
       el("p", { class: "done-next" }, el("a", { href: `/houses/${house.id}/`, onclick: () => form.closest("dialog")?.close() }, "Back to the house"), el("button", { type: "button", onclick: again }, "Ask about another house"))));
@@ -108,7 +108,7 @@ function setUpFind(form) {
     if (beside && list.length && list[0].id !== shown) {
       shown = list[0].id;
       const photo = by(shown).photos[0];
-      const next = el("a", { class: "pic wait", href: `/houses/${shown}/`, "aria-label": `${by(shown).name}, ${by(shown).place}` }, picture(photo, 1, "58vw", [640, 960, 1280]));
+      const next = el("a", { class: "pic wait", href: `/houses/${shown}/`, "aria-label": `${by(shown).name}, ${by(shown).place}` }, picture(photo, 1.5, [100, 112, 100, 150]));
       beside.append(next);
       requestAnimationFrame(() => requestAnimationFrame(() => next.classList.remove("wait")));
       setTimeout(() => { while (beside.children.length > 1) beside.firstElementChild.remove(); }, 900);
@@ -128,7 +128,7 @@ function setUpFind(form) {
     const line = item => el("span", { class: "label" }, el("b", {}, by(item.id).name), el("span", {}, by(item.id).place), el("span", {}, money(by(item.id).price)));
     results.replaceChildren(...[
       !isEmpty(brief) && el("h2", { class: "found-head" }, near.length ? "No house fits all of that. These are the nearest." : list.length === 1 ? "One house" : `${list.length} houses`),
-      ...[...list, ...near].map((item, i) => el("a", { class: `house found-${i % 3}`, href: `/houses/${item.id}/` }, el("div", { class: "pic" }, picture(by(item.id).photos[0], i % 3 ? 0.9 : 1.5, i % 3 ? "(max-width: 860px) 100vw, 30vw" : "(max-width: 860px) 100vw, 62vw", [640, 960, 1400])), line(item), why(item) && el("span", { class: "found-note" }, why(item)))),
+      ...[...list, ...near].map((item, i) => el("a", { class: `house found-${i % 3}`, href: `/houses/${item.id}/` }, el("div", { class: "pic" }, picture(by(item.id).photos[0], i % 3 ? 1 : 1.5, i % 3 ? [33, 60, 100, 66] : [65, 82, 100, 66])), line(item), why(item) && el("span", { class: "found-note" }, why(item)))),
       !isEmpty(brief) && out.length > 0 && el("details", { class: "fold", open }, el("summary", {}, "The others"), el("ul", { class: "fold-in" }, out.map(item => el("li", {}, el("a", { href: `/houses/${item.id}/` }, by(item.id).name), `: ${item.against.join(", ")}`)))),
     ].filter(Boolean));
   };
@@ -197,6 +197,9 @@ function setUpList(list) {
     const side = ["london", "west"].find(name => location.hash === `#${name}`) ?? "all";
     list.dataset.list = side;
     $$("[data-side]", list).forEach(card => { card.hidden = side !== "all" && card.dataset.side !== side; });
+    // One side alone has the whole width, so its pictures need larger files.
+    $$("img", list).forEach(image => { image.dataset.sizes ??= image.sizes; image.sizes = side === "all" ? image.dataset.sizes : "max(100vw, 118vh)"; });
+    mark();
     picks.forEach(pick => pick.dataset.pick === side ? pick.setAttribute("aria-current", "true") : pick.removeAttribute("aria-current"));
   };
   picks.forEach(pick => pick.addEventListener("click", event => {
@@ -208,6 +211,18 @@ function setUpList(list) {
   show();
 }
 
+/** One fine line in the bar, under the page that is open. A house belongs to Houses. */
+function mark() {
+  const { pathname, hash } = location;
+  const at = href => href === pathname + (pathname === "/houses/" && ["#london", "#west"].includes(hash) ? hash : "");
+  for (const link of $$(".bar-links a, .menu li a")) {
+    const href = link.getAttribute("href");
+    if (at(href)) link.setAttribute("aria-current", "page");
+    else if (href === "/houses/" && /^\/houses\/./.test(pathname)) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+}
+
 // --- Page turns ----------------------------------------------------------------------
 let ready = Promise.resolve();
 function setUpPage() {
@@ -217,6 +232,7 @@ function setUpPage() {
   rooms = null;
   $$("[data-parts]", main()).forEach(setUpParts);
   $$("[data-list]", main()).forEach(setUpList);
+  mark();
   setUpFilms();
   setUpMotion(main(), page.signal);
   refreshSound();

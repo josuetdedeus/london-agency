@@ -44,7 +44,7 @@ export class Office {
 
   /** On a phone the panel is the whole window, so nothing behind it can be reached. */
   cover(on) {
-    document.querySelectorAll("body > .skip, body > .top, body > .rail, body > .ending, body > main").forEach(part => { part.inert = on && innerWidth <= 860; });
+    document.querySelectorAll("body > .skip, body > .bar, body > .ending, body > main").forEach(part => { part.inert = on && innerWidth <= 860; });
   }
 
   /** Start the runtime. Safe to call often: it starts once. */
@@ -108,7 +108,7 @@ export class Office {
       wait = setTimeout(() => {
         for (const name of messages.querySelectorAll(".ns-msg.bot p > strong:first-child")) {
           const house = name.parentElement.textContent.startsWith(name.textContent) && !name.parentElement.querySelector(".office-pic") && state.houses.find(one => one.name === name.textContent);
-          if (house) name.before(el("a", { class: "office-pic", href: `/houses/${house.id}/`, "aria-label": `Open ${house.name}` }, picture(house.photos[0], 1.9, "360px", [400, 720])));
+          if (house) name.before(el("a", { class: "office-pic", href: `/houses/${house.id}/`, "aria-label": `Open ${house.name}` }, picture(house.photos[0], 1.9, [32, 20, 100, 20])));
         }
         const asked = [...messages.querySelectorAll(".ns-msg.user")].at(-1);
         if (asked) messages.scrollTop = Math.min(messages.scrollTop, asked.offsetTop - messages.offsetTop - 8);

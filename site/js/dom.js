@@ -1,5 +1,6 @@
 // Small helpers for building page parts without ever writing visitor text as HTML.
 import { trustedHtml } from "../runtime/trusted-types.js";
+import { source } from "./photo.js";
 
 /** A printed apostrophe in words, and never in feet and inches. */
 export const curl = text => text.replace(/([A-Za-z])'(?=[A-Za-z\s.,;:?!)]|$)/g, "$1\u2019");
@@ -26,11 +27,5 @@ export function el(tag, options = {}, ...children) {
 export const parse = html => new DOMParser().parseFromString(trustedHtml(html), "text/html");
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** A photograph from the library, sized by its address. */
-export function picture(photo, ratio, sizes, widths = [480, 800, 1200], alt = photo.alt) {
-  if (photo.rect) ratio = photo.ratio;
-  if (photo.keep) ratio = Math[["left", "right"].includes(photo.keep.crop) ? "min" : "max"](ratio, photo.keep.ratio);
-  const crop = photo.keep ? `&crop=${photo.keep.crop}` : "";
-  const at = w => photo.rect ? `${photo.url}?auto=format&rect=${photo.rect}&w=${w}&q=75` : `${photo.url}?auto=format&fit=crop&w=${w}&h=${Math.round(w / ratio)}${crop}&q=75`;
-  return el("img", { src: at(widths[1]), srcset: widths.map(w => `${at(w)} ${w}w`).join(", "), sizes, width: widths[1], height: Math.round(widths[1] / ratio), alt, loading: "lazy", decoding: "async", style: `background-color:${photo.tone}${photo.fit ? `;object-position:${photo.fit}` : ""}` });
-}
+/** A photograph from the library. ratio and fill are as in photo.js. */
+export const picture = (photo, ratio, fill, alt = photo.alt) => el("img", { ...source(photo, ratio, fill), alt, loading: "lazy", decoding: "async", style: `background-color:${photo.tone}${photo.fit ? `;object-position:${photo.fit}` : ""}` });

@@ -1,13 +1,13 @@
 The typefaces in this folder are used under the SIL Open Font License, Version 1.1.
 They are the Latin subsets published on npm by Fontsource.
 
-drove-display, drove-display-italic: Fraunces, cut down to one optical size
+drove-display: Fraunces, cut down to one optical size
 Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) Fraunces-Italic[SOFT,WONK,opsz,wght].ttf: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
 
 drove-text: Instrument Sans
 Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) InstrumentSans-Italic[wdth,wght].ttf: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
 
-The handwriting in data/brand/note.json is drawn from outlines of La Belle Aurore
+drove-hand: La Belle Aurore, for the note on the home page
 Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com kimberlygeswein@gmail.com)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

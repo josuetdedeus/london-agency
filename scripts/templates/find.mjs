@@ -30,4 +30,4 @@ ${more ? "" : further}
 
 /** The page of its own: the panel stays, and the houses arrive beside it as pictures. */
 export const find = () => `<section class="finder" aria-labelledby="find-title"><div class="finder-panel">${findForm()}</div>
-<div class="finder-out"><div class="finder-film" data-under="dark" data-find-empty>${film([["rain", 4, 0]], { eager: true })}</div><div id="found" data-find-results></div></div></section>`;
+<div class="finder-out"><div class="finder-film" data-find-empty>${film([["rain", 4, 0]], { eager: true })}</div><div id="found" data-find-results></div></div></section>`;

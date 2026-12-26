@@ -1,5 +1,6 @@
 // A house's record as HTML: facts, bills, drawbacks, plans and photographs, all from data/.
 import { money, yearly } from "../../site/js/agency.js";
+import { source } from "../../site/js/photo.js";
 import { bounds, measure, planSvg, planWidth, roomSize, roomsOf } from "../../site/js/plan.js";
 
 export { measure, money };
@@ -16,21 +17,13 @@ export const month = date => {
   return `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][Number(m) - 1]} ${year}`;
 };
 
-// A photograph with its own "rect" is always that one part of the picture, at every width.
-// "keep" names the side to crop towards and the shape of the part worth keeping, and "fit" where to look in it.
-const at = (photo, w, ratio) => photo.rect ? `${photo.url}?auto=format&amp;rect=${photo.rect}&amp;w=${w}&amp;q=75` : `${photo.url}?auto=format&amp;fit=crop&amp;w=${w}&amp;h=${Math.round(w / ratio)}${photo.keep ? `&amp;crop=${photo.keep.crop}` : ""}&amp;q=75`;
-const kept = ({ keep }, ratio) => !keep ? ratio : ["left", "right"].includes(keep.crop) ? Math.min(ratio, keep.ratio) : Math.max(ratio, keep.ratio);
 /**
- * A photograph from the library's own address, cropped only by its size.
- * :param ratio: Width over height of the space it fills. sizes: as in HTML.
+ * A photograph from the library's own address.
+ * :param ratio: Width over height of the crop. fill: the space it covers, as in site/js/photo.js.
  */
-export function img(photo, { ratio = photo.ratio, sizes = "100vw", eager = false, widths = [640, 960, 1280, 1680, 2200], cls = "", alt = photo.alt } = {}) {
-  if (photo.rect) ratio = photo.ratio;
-  // The part that is kept is not the shape of its frame, so a larger file fills it.
-  if (photo.keep) [ratio, sizes] = [kept(photo, ratio), photo.keep.ratio > 1.5 ? "(max-width: 860px) 240vw, 110vw" : sizes];
-  const set = widths.map(w => `${at(photo, w, ratio)} ${w}w`).join(", ");
-  const mid = widths[Math.min(2, widths.length - 1)];
-  return `<img${cls && ` class="${cls}"`} src="${at(photo, mid, ratio)}" srcset="${set}" sizes="${sizes}" width="${mid}" height="${Math.round(mid / ratio)}" alt="${esc(alt)}" style="background-color:${photo.tone}${photo.fit ? `;object-position:${photo.fit}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+export function img(photo, { ratio = photo.ratio, fill = [100, 100], eager = false, cls = "", alt = photo.alt } = {}) {
+  const { src, srcset, sizes, width, height } = source(photo, ratio, fill);
+  return `<img${cls && ` class="${cls}"`} src="${esc(src)}" srcset="${esc(srcset)}" sizes="${sizes}" width="${width}" height="${height}" alt="${esc(alt)}" style="background-color:${photo.tone}${photo.fit ? `;object-position:${photo.fit}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 export const by = photo => `<a class="credit" href="${photo.credit}" rel="noopener">${esc(photo.by)}</a>`;
 

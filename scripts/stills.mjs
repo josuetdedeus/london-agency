@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serve } from "./start.mjs";
-import { wordmark } from "./templates/brand.mjs";
+import { SHORT, wordmark } from "./templates/brand.mjs";
 
 const require = createRequire(join(process.env.NODE_PATH ?? process.cwd(), "x"));
 const { chromium } = require("playwright");
@@ -25,12 +25,12 @@ async function card(page, house) {
   await page.setViewportSize({ width: 1200, height: 630 });
   // A plain file, because the site's own pages refuse markup written into them.
   await page.goto(`${url}links.json`);
-  const { width, parts } = wordmark(9);
+  const { width, parts } = wordmark(7.5);
   await page.setContent(`<link rel="stylesheet" href="${url}css/site.css"><body style="margin:0;background:#2c3d2f;color:#f6f1e9;overflow:hidden">
 <div style="position:absolute;inset:0;background:#2c3d2f"></div>
 <img src="${url}stills/${house.id}.webp" alt="" style="position:absolute;right:-120px;top:-40px;width:1000px">
 <div style="position:absolute;inset:0;background:linear-gradient(18deg,#2c3d2f 22%,rgb(44 61 47 / 0) 58%)"></div>
-<svg viewBox="0 0 ${width} 100" width="190" style="position:absolute;left:58px;top:50px" fill="currentColor">${parts}</svg>
+<svg viewBox="0 0 ${width} 100" width="380" style="position:absolute;left:58px;top:50px" fill="currentColor">${parts}</svg>
 <p style="position:absolute;left:54px;bottom:88px;font:200 104px/1 Drove;letter-spacing:-.02em">${house.name}</p>
 <p style="position:absolute;left:58px;bottom:46px;font:400 25px 'Drove Text'">${house.place}. A demonstration.</p>`);
   await page.evaluate(() => Promise.all([document.fonts.load("200 100px Drove"), document.fonts.load("400 25px 'Drove Text'"), ...[...document.images].map(image => image.decode())]));
@@ -60,7 +60,7 @@ for (const house of houses.filter(item => !wanted.length || wanted.includes("car
 }
 if (!wanted.length || wanted.includes("home")) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  const { width, parts } = wordmark(17);
+  const { width, parts } = wordmark(17, SHORT);
   await page.setContent(`<body style="margin:0;background:#2c3d2f"><svg viewBox="0 0 1200 630" width="1200" height="630"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fa0a4"/><stop offset=".55" stop-color="#e6c79c"/><stop offset=".78" stop-color="#d9dea8"/><stop offset="1" stop-color="#5f7058"/></linearGradient></defs><svg x="90" y="190" width="1020" height="${1020 / width * 100}" viewBox="0 0 ${width} 100" fill="url(#g)">${parts}</svg></svg></body>`);
   await encodeCard(page, "home");
 }

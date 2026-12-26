@@ -2,7 +2,7 @@
 // Each returns HTML. site/css/site.css dresses them and site/js/ moves them.
 import { existsSync, readFileSync } from "node:fs";
 import { DEMO_LABEL, money } from "../../site/js/agency.js";
-import { DOORS, markSvg, nameSvg } from "./brand.mjs";
+import { DOORS, nameSvg } from "./brand.mjs";
 import { esc, img } from "./record.mjs";
 
 const read = path => JSON.parse(readFileSync(new URL(`../../data/${path}`, import.meta.url), "utf8"));
@@ -20,27 +20,28 @@ const light = photo => {
 export const shade = photo => `--shade:${(light(photo) < 70 ? 0.42 : 0.68)}`;
 export const under = photo => `data-under="${light(photo) > 128 ? "pale" : "dark"}"`;
 
-const still = (film, w) => `${film.still}&amp;w=${w}`;
+const FROM = "https://images.pexels.com/videos/";
+const still = (film, w) => `${FROM}${film.id}/${film.still}?auto=compress&amp;w=${w}`;
+/** A 4K file above about 35 Mbit/s stops and starts on a good line, so the 2560 one is used instead. */
+const HEAVY = 35;
+const files = ({ id, files, MB, seconds }) => Object.fromEntries(Object.entries(files).filter(([size]) => size !== "uhd" || (MB * 8) / seconds <= HEAVY).map(([size, file]) => [size, `https://videos.pexels.com/video-files/${id}/${file}`]));
 /**
- * A film of one or more cuts: ["mansions", 2, 3] is the clip, the second it starts at and how
- * long it stays. The first still is ordinary HTML, so the page has its picture before any script.
+ * A film of one or more cuts: ["mansions", 2, 5] is the clip, the second it starts at and how
+ * long it stays. The still is ordinary HTML and is there for the first paint only.
  */
 export function film(cuts, { eager = false, cls = "", alt = "", sizes = "100vw" } = {}) {
-  const list = cuts.map(([name, from = 0, stay = 0]) => {
-    const { large, small, still: image, fit, zoom, warm } = FILMS[name] ?? {};
-    return { large, small, still: image, from, stay, fit, zoom, warm };
-  });
+  const list = cuts.map(([name, from = 0, stay = 0]) => ({ ...files(FILMS[name]), from, stay, fit: FILMS[name].fit }));
   const first = FILMS[cuts[0][0]];
-  return `<div class="film ${cls}" data-film="${esc(JSON.stringify(list))}"><div class="scene on${first.warm ? " warm" : ""}"><img src="${still(first, 1280)}" srcset="${[640, 960, 1280, 1920].map(w => `${still(first, w)} ${w}w`).join(", ")}" sizes="${sizes}" width="1280" height="720" alt="${esc(alt)}" style="${first.fit ? `object-position:${first.fit};` : ""}${first.zoom ? `scale:${first.zoom};transform-origin:${first.fit}` : ""}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div></div>`;
+  return `<div class="film ${cls}" data-film="${esc(JSON.stringify(list))}"><img class="shot on" src="${still(first, 1920)}" srcset="${[960, 1280, 1920, 2560, 3840].map(w => `${still(first, w)} ${w}w`).join(", ")}" sizes="${sizes === "100vw" ? "max(100vw, 178vh)" : sizes}" width="1920" height="1080" alt="${esc(alt)}"${first.fit ? ` style="object-position:${first.fit}"` : ""} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 }
 
-/** The foot of a full-width picture, going out of focus in steps. */
-export const foot = '<div class="foot" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
+/** The foot of a full-width picture. It goes out of focus once the page starts to move, and not before. */
+export const foot = '<div class="foot" aria-hidden="true"><i></i><i></i><i></i></div>';
 
-/** A photograph in the site's own light. It arrives a little out of focus and settles. */
+/** A photograph in the site's own light. */
 export const pic = (photo, { cls = "", inside = "", ...rest } = {}) => `<div class="pic ${cls}" ${under(photo)}>${img(photo, rest)}${inside}</div>`;
 
-export const headline = ([first, second], tag = "h2", cls = "") => `<${tag} class="headline ${cls}"><span>${esc(first)}</span> <em>${esc(second)}</em></${tag}>`;
+export const headline = ([first, second], tag = "h2", cls = "") => `<${tag} class="headline ${cls}"><span>${esc(first)}</span> <span>${esc(second)}</span></${tag}>`;
 export const arrow = '<span class="cell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></span>';
 export const button = (words, href, cls = "") => `<a class="button ${cls}" href="${href}"><span>${words}</span>${arrow}</a>`;
 
@@ -48,37 +49,39 @@ export const short = house => house.place.replace(/^Near /, "").split(", ").at(h
 /** A house, as a picture with its name, place and price beneath. */
 export const label = house => `<span class="label"><b>${esc(house.name)}</b><span>${esc(short(house))}</span><span>${money(house.price)}</span></span>`;
 
-/** The handwritten note. Each word waits behind its own shutter and is written in turn. */
+/** The handwritten note. Every word stands a little off the line, and they are written in turn. */
 export function note() {
   // Real handwriting wins: save it as data/brand/handwriting.svg or .png and build again.
-  if (HAND) return `<img class="hand" src="/brand/${HAND}" alt="${NOTE.says}">`;
+  if (HAND) return `<img class="hand" src="/brand/${HAND}" alt="${NOTE.lines.join(" ")} ${NOTE.signed}">`;
   let at = 0;
-  const words = NOTE.words.map(([from, to, d], i) => {
-    const time = Math.max(0.1, (to - from) / 1700);
+  let turn = 7;
+  // The same small unevenness at every build, so the page only changes when the words do.
+  const uneven = size => ((turn = (turn * 16807) % 2147483647) / 2147483647 - 0.5) * size;
+  const word = text => {
     const start = at;
-    at += time + (i > NOTE.words.length - 3 ? 0.16 : 0.02);
-    return `<g style="--at:${start.toFixed(2)}s;--for:${time.toFixed(2)}s"><mask id="w${i}" maskUnits="userSpaceOnUse" x="${from - 12}" y="-20" width="${Math.round((to - from + 26) * 1.25)}" height="${NOTE.height + 60}"><rect x="${from - 12}" y="-20" width="${Math.round((to - from + 26) * 1.25)}" height="${NOTE.height + 60}" fill="url(#ink)"/></mask><path mask="url(#w${i})" d="${d}"/></g>`;
-  });
-  return `<svg class="hand" viewBox="0 0 ${NOTE.width} ${NOTE.height}" role="img" aria-label="${NOTE.says}"><linearGradient id="ink"><stop offset="0.8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>${words.join("")}</svg>`;
+    at += 0.05 + text.length * 0.014;
+    return `<span style="--at:${start.toFixed(2)}s;--y:${uneven(0.09).toFixed(3)}em;--r:${uneven(2.6).toFixed(2)}deg">${esc(text)}</span>`;
+  };
+  return `<div class="hand">${NOTE.lines.map(line => { at += 0.12; return `<p>${line.split(" ").map(word).join(" ")}</p>`; }).join("")}<p class="signed">${word(NOTE.signed)}</p></div>`;
 }
 
 const MENU = [
-  ["Houses", "/houses/", "road"], ["London", "/houses/#london", "thames"], ["The West", "/houses/#west", "river"], ["Find your house", "/find/", "rain"], ["About", "/about/", "evening"],
+  ["Houses", "/houses/", "mansions"], ["London", "/houses/#london", "park"], ["The West", "/houses/#west", "range"], ["Find your house", "/find/", "rain"], ["About", "/about/", "meadow"],
 ];
 
-/** Everything round the page: the rail, the name, the menu, the enquiry sheet and the ending. */
-export function frame({ site, houses }) {
-  const lines = '<svg viewBox="0 0 28 10" aria-hidden="true"><path d="M0 1.5h28M0 8.5h28"/></svg>';
-  const before = `<header class="top"><div class="top-blur" aria-hidden="true"><i></i><i></i><i></i></div>
-<a class="name-top" href="/" aria-label="${site.name} ${site.descriptor}, home page" data-tone>${nameSvg({ weight: 7.5 })}<small>${site.descriptor}</small></a>
-<button type="button" class="button enquire-top" data-open="enquire" data-tone><span>Enquire</span>${arrow}</button></header>
-<nav class="rail" aria-label="Main"><a class="rail-mark" href="/" aria-label="Home" data-tone>${markSvg()}</a><button type="button" class="rail-menu" data-open="menu" aria-haspopup="dialog" data-tone>${lines}<span>Menu</span></button><a class="rail-houses" href="/houses/" data-tone>Houses</a><button type="button" class="rail-enquire" data-open="enquire" data-tone>Enquire</button><button type="button" class="rail-ask" data-open="office" aria-expanded="false" aria-controls="office" data-tone>Ask</button></nav>`;
+/** Everything round the page: the bar, the menu, the enquiry sheet and the ending. path is the page's own address. */
+export function frame({ site, houses, path }) {
+  const here = href => href === path ? ' aria-current="page"' : href === "/houses/" && path.startsWith("/houses/") ? ' aria-current="true"' : "";
+  const before = `<header class="bar"><a class="bar-name" href="/" aria-label="${site.name} ${site.descriptor}, home page">${nameSvg({ weight: 7.5 })}</a>
+<nav class="bar-links" aria-label="Main">${MENU.map(([words, href]) => `<a href="${href}"${here(href)}>${words}</a>`).join("")}</nav>
+<div class="bar-acts"><button type="button" data-open="office" aria-expanded="false" aria-controls="office">Ask</button><button type="button" class="bar-enquire" data-open="enquire">Enquire</button><button type="button" class="bar-menu" data-open="menu" aria-haspopup="dialog">Menu</button></div></header>`;
   const after = `<dialog class="menu" id="menu" aria-label="Menu"><div class="menu-words"><button type="button" class="menu-close" data-close>Close</button><ul>${MENU.map(([words, href, name], i) => `<li><a href="${href}" data-shows="${i}">${words}</a></li>`).join("")}</ul><p class="menu-quiet"><button type="button" data-open="enquire">Enquire</button><button type="button" data-hold="film" aria-pressed="false"><span>Pause film</span></button><button type="button" class="sound" data-sound aria-pressed="false"><span>Sound</span></button></p></div>
 <div class="menu-films" aria-hidden="true">${MENU.map(([, , name], i) => film([[name, 1, 0]], { cls: i ? "" : "on" })).join("")}</div></dialog>
 <dialog class="sheet" id="enquire" aria-labelledby="enquire-title"><button type="button" class="menu-close" data-close>Close</button><h2 class="headline" id="enquire-title">Enquire</h2>${enquiry(houses)}</dialog>
-<footer class="ending"><div class="ending-film melt" data-under="dark">${film([["evening", 2, 0]])}${foot}</div>
+<footer class="ending"><div class="ending-film" data-under="dark" data-clear>${film([["lake", 1, 0]])}</div>
 <div class="ending-block" data-under="dark"><a class="ending-name" href="/" aria-label="${site.name}, home page"><div class="letters">${film([["evening", 8, 0]])}</div></a>
 <div class="ending-rows"><ol class="ending-map">${MENU.map(([words, href]) => `<li><a href="${href}">${words}</a></li>`).join("")}</ol><p class="ending-contact"><button type="button" data-open="enquire">Enquire</button><button type="button" data-open="office">Ask</button></p>
+<p class="ending-keys"><button type="button" data-hold="film" aria-pressed="false"><span>Pause film</span></button><button type="button" class="sound" data-sound aria-pressed="false"><span>Sound</span></button></p>
 <p class="ending-line"><a href="/about/">${site.name} is a demonstration. The houses are not for sale.</a></p></div></div></footer>`;
   return { before, after };
 }
@@ -90,4 +93,4 @@ export const enquiry = (houses, chosen) => `<form class="enquiry" data-viewing n
 <div class="row"><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label><label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label></div>
 <label>Anything you would like to ask<textarea name="question" rows="2" maxlength="400"></textarea></label>
 <p class="form-status" role="status"></p><button class="button solid" type="submit"><span>Review and send</span>${arrow}</button><p class="small">This is a demonstration. Nothing is sent.</p></form>`;
-export { DEMO_LABEL, DOORS, markSvg, money, nameSvg };
+export { DEMO_LABEL, DOORS, money, nameSvg };

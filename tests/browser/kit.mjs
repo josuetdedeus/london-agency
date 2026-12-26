@@ -33,6 +33,8 @@ export async function open(path, options = {}) {
   await context.route(/images\.pexels\.com/, route => route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="100%" height="100%" fill="#453"/></svg>' }));
   // No clip plays here, so every test also shows that the stills carry the page on their own.
   await context.route(/videos\.pexels\.com/, route => route.fulfill({ status: 204 }));
+  // A missing button fails its test in ten seconds, not thirty.
+  context.setDefaultTimeout(10000);
   const page = await context.newPage();
   page.faults = [];
   page.on("pageerror", error => page.faults.push(error.message));
@@ -41,6 +43,19 @@ export async function open(path, options = {}) {
   await page.waitForLoadState("networkidle");
   return page;
 }
+/** The bar goes up while a page is read, so come back a little, as a visitor would, and press a button in it. */
+export const press = async (page, what) => {
+  // An earlier scroll may still be gliding, so wait until the page has stood still.
+  await page.evaluate(async () => {
+    for (let at = null, still = 0; still < 3; still = at === scrollY ? still + 1 : 0) {
+      at = scrollY;
+      await new Promise(done => setTimeout(done, 60));
+    }
+  });
+  await page.evaluate(() => scrollBy({ top: -40, behavior: "instant" }));
+  await page.waitForSelector(".bar:not(.away)");
+  await page.click(`.bar [data-open="${what}"]:visible`);
+};
 export const send = async (page, text) => {
   await page.fill("#ns-input", text);
   await page.press("#ns-input", "Enter");

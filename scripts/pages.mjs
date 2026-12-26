@@ -8,7 +8,7 @@ import { house as housePage } from "./templates/house.mjs";
 import { list } from "./templates/houses.mjs";
 import { find } from "./templates/find.mjs";
 import { about, missing } from "./templates/about.mjs";
-import { DOORS, wordmark } from "./templates/brand.mjs";
+import { DOORS, nameSvg, SHORT, wordmark } from "./templates/brand.mjs";
 import { esc, PHOTO_NOTE } from "./templates/record.mjs";
 import { checkPlan } from "../site/js/plan.js";
 
@@ -83,7 +83,7 @@ const CSP = [
 
 /** A whole page: its head, the frame round it and the assistant's panel. */
 function sheet({ path, title, description, main, status, image }) {
-  const { before, after } = frame({ site: brand, houses });
+  const { before, after } = frame({ site: brand, houses, path });
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -127,11 +127,12 @@ ${after}
 `;
 }
 if (HAND && !check) copyFileSync(new URL(`data/brand/${HAND}`, root), new URL(`site/brand/${HAND}`, root));
-const heavy = wordmark(19);
+const heavy = wordmark(19, SHORT);
 write("brand/name-heavy.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${heavy.width} 100" preserveAspectRatio="none">${heavy.parts}</svg>\n`);
+write("brand/name.svg", `${nameSvg({ weight: 7.5 }).replace("<svg", `<svg xmlns="http://www.w3.org/2000/svg" color="#2c3d2f"`)}\n`);
 write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 124"><style>path{fill:#2c3d2f}@media (prefers-color-scheme:dark){path{fill:#f6f1e9}}</style><path transform="translate(0 12)" d="${DOORS}"/></svg>\n`);
 
-const slim = ({ url, rect, by, credit, alt, caption, room, ratio, tone, id, keep, fit }) => ({ id, url, rect, keep, fit, by, credit, alt, caption, room, ratio, tone });
+const slim = ({ url, rect, by, credit, alt, caption, room, ratio, tone, id, keep, fit, width }) => ({ id, url, rect, keep, fit, width, by, credit, alt, caption, room, ratio, tone });
 write("houses.json", `${JSON.stringify({ about: `The demonstration houses of ${brand.name} ${brand.descriptor}. All fictional. Built from data/houses by scripts/pages.mjs.`, photoNote: PHOTO_NOTE, houses: houses.map(house => ({ ...house, photos: house.photos.map(slim) })) })}\n`);
 
 const names = Object.fromEntries(houses.map(house => [house.id, house.name]));
@@ -151,7 +152,7 @@ ${photos.map(photo => `| ${photo.on ?? "Home page"} | [${photo.by}](${photo.cred
 `;
 write("../PHOTO_CREDITS.md", creditFile);
 
-write("index.html", curled(sheet({ path: "/", title: `${brand.name} ${brand.descriptor}`, description: "Houses in London and the English country, and houses a long way from it in Montana and Wyoming. A demonstration. The houses are not for sale.", main: front })));
+write("index.html", curled(sheet({ path: "/", title: `${brand.name} ${brand.descriptor}`, description: "Homes in London, the English country, Montana and Wyoming, near land that was kept wild. A demonstration. The houses are not for sale.", main: front })));
 const PAGES = [
   ["houses/", `Houses, ${brand.name}`, "Twenty houses in London, the English country, Montana and Wyoming. A demonstration. Not for sale.", list({ houses })],
   ["find/", `Find your house, ${brand.name}`, "Say what you can spend and what matters. Your answers stay on this device.", find()],

@@ -153,13 +153,51 @@ test("a photograph with its own crop has that crop at every width", () => {
   for (const page of ["houses/lodgepole", "houses"]) {
     const asked = read(`site/${page}/index.html`).match(/photo-1787674860115[^" ]*/g);
     assert.ok(asked?.length > 1, page);
-    for (const address of asked) assert.match(address, new RegExp(`\\?auto=format&amp;rect=${rect}&amp;w=\\d+&amp;q=75$`));
+    for (const address of asked) assert.match(address, new RegExp(`\\?auto=format&amp;rect=${rect}&amp;w=\\d+&amp;q=(75|85)$`));
   }
 });
 
-test("the clip with street signs and number plates is gone from every page", () => {
-  const films = readFileSync(new URL("../data/films.json", import.meta.url), "utf8");
-  const home = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
-  for (const text of [films, home]) assert.ok(!text.includes("3037170"));
-  assert.match(home, /data-film="\[\{&quot;large&quot;:&quot;[^&]*3105031/);
+test("film is 4K where it can be, and the retired clips are gone", () => {
+  const { films } = JSON.parse(read("data/films.json"));
+  const all = pages.map(read).join("\n");
+  const retired = ["3037170", "18360106", "25460961", "6507556", "6073492", "5206798", "3971957", "5372941", "6252535", "30305814", "34173617"];
+  for (const id of retired) assert.ok(!all.includes(id) && !read("data/films.json").includes(id), id);
+  for (const [name, film] of Object.entries(films)) {
+    const heavy = (film.MB * 8) / film.seconds > 35;
+    assert.ok(all.includes(`video-files/${film.id}/`), `${name} is not used`);
+    if (film.files.uhd) assert.equal(all.includes(film.files.uhd), !heavy, `${name} averages ${((film.MB * 8) / film.seconds).toFixed(0)} Mbit/s`);
+  }
+  const opening = JSON.parse(read("site/index.html").match(/data-film="([^"]+)"/)[1].replaceAll("&quot;", '"').replaceAll("&amp;", "&"));
+  assert.equal(opening.length, 6);
+  for (const cut of opening) {
+    const { seconds } = Object.values(films).find(film => cut.hd.includes(`/${film.id}/`));
+    assert.ok(cut.stay >= 5 && cut.stay <= 6.5 && cut.from + cut.stay + 1.6 <= seconds, `${cut.hd} runs out before it has faded`);
+  }
+});
+
+test("no photograph is asked for above its own width, and a full-width one goes up to 3840", () => {
+  let widest = 0;
+  for (const page of pages) {
+    for (const [, id, query] of read(page).matchAll(/images\.unsplash\.com\/photo-([\w-]+)\?([^" ]+)/g)) {
+      const photo = photos[id.split("-")[0]] ?? Object.values(photos).find(one => one.url.includes(id));
+      const asked = new URLSearchParams(query.replaceAll("&amp;", "&"));
+      const share = asked.get("rect") ? Number(asked.get("rect").split(",")[2]) : 1;
+      assert.ok(Number(asked.get("w")) <= Math.ceil(photo.width * share), `${id} in ${page} at ${asked.get("w")}`);
+      widest = Math.max(widest, Number(asked.get("w")));
+    }
+  }
+  assert.equal(widest, 3840);
+});
+
+test("nothing leans", () => {
+  const styles = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "*.css", "*.html", "*.svg"], { cwd: root, encoding: "utf8" }).split("\n").filter(file => file && !file.startsWith("site/runtime/") && existsSync(new URL(file, root)));
+  for (const file of styles) assert.doesNotMatch(read(file), /italic|oblique|<em[ >]/i, file);
+  assert.match(read("site/css/site.css"), /:is\(em, i, cite, address, dfn, var\) \{ font-style: normal; \}/);
+  assert.deepEqual(readdirSync(new URL("site/fonts/", root)).filter(file => /italic/i.test(file)), []);
+});
+
+test("London and the West belong together for one reason, with its sources", () => {
+  const about = read("site/about/index.html");
+  for (const source of ["gardenmuseum.org.uk", "oss.org.uk", "archives.gov/milestone-documents", "home.nps.gov"]) assert.ok(about.includes(source), source);
+  for (const page of pages) assert.doesNotMatch(visible(read(page)), /cattle (?:were )?walked|need both|A house in town/i, page);
 });
